@@ -82,6 +82,7 @@ How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac
 7-modbus
 8-can
 9-juxie
+10-hardware_parameters
 ```
 
 ## Public Hardware Interfaces

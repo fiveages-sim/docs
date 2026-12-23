@@ -1,0 +1,1377 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024-2026, FiveAges
+# This file is distributed under the same license as the FiveAges Sim
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: FiveAges Sim \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 18:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:1
+#: 0565bf846c604df088dbe4c1789f9618
+msgid "Configurable Hardware Parameters"
+msgstr "各硬件可配置参数参考"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:3
+#: bb21a0c8597e45d392bd68b4d9ad77c3
+msgid "This page summarizes configurable parameters across the FiveAges deployment stack and `ros2_control` hardware interfaces, organized by hardware category, with each parameter's meaning, location, and when it takes effect."
+msgstr "本文按硬件分类汇总了第五纪部署系统与各 `ros2_control` 硬件驱动的可配置参数，方便查阅每个参数的作用、写在哪儿以及什么时候生效。"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:5
+#: 8ffc8fb77d3745f7b0aad591339eabd1
+msgid "**Startup**: requires a restart after editing. Deployment-layer real-hardware parameters live under `hardware:` in `config/robot.local.yaml` and are injected only on real hardware. Parameters marked `xacro` are preconfigured in the robot description package and normally do not need changes during routine deployment; edit the corresponding `*.ros2_control.xacro` when customizing."
+msgstr "**启动时**：改完配置得重启才生效。部署层的真机参数写在 `config/robot.local.yaml` 的 `hardware:` 下，只在跑真机时注入。标为 `xacro` 的参数由机型描述包预先配好，平时部署不用动；二次开发需要微调时，去对应机型的 `*.ros2_control.xacro` 里改就行。"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:6
+#: c286a5eb733b42888388dfd497b498eb
+msgid "**Runtime**: declared as ROS parameters by the driver and tunable online via `ros2 param set /<hardware_node> <param> <value>`."
+msgstr "**运行中**：驱动把这些参数注册成了 ROS 参数，节点跑起来后随时可以用 `ros2 param set /<hardware_node> <参数> <值>` 在线热调。"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:10
+#: e28d5d6274ea453f8df3534940475821
+msgid "1. Common deployment-layer hardware keys (`robot.local.yaml`)"
+msgstr "1. 部署层通用硬件项（`robot.local.yaml`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:12
+#: 0b28c6f1340949dbbb7d4e0d511c8457
+msgid "Cross-robot keys under `hardware:` in `config/robot.local.yaml`; arm-specific keys are listed in Section 2."
+msgstr "这里只列各机型通用的 `config/robot.local.yaml` `hardware:` 配置项；某款机械臂专有的配置项放在第 2 节对应的驱动表里。"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 06326c2246da471ca0e7bc97218bbfee 2510fb96747d4802a6823e2296c8039d
+#: 2e04e105dfcd4da4ba3e63b235e99b74 45000c3dae454be98e14ea922e151d61
+#: 4d542423e1a945889041710cbedbda0a 6d580564c016411587eda5f12618d12d
+#: 725a524c9aa7471c94eb671bd880ce65 8704b83efff64c84b01cb90ca9dfe369
+#: 95cd1693bca64598b9922e4b831349ee d128047c4d18464eb077657290c32409
+#: f10bb30b080548688f6f0ac83f5b248c ffd1845ab16e4d10af745bad2e5d78ab
+msgid "Parameter"
+msgstr "参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 07246a14b2b74554938a920abb0f6fa3 0901aca0f1c644609e9d3d11b7b40953
+#: 0a46acd1c7b844c19ec78576a4d7c196 0b169d496b0b400f9325732539e789cc
+#: 2c3a217510a34aa8b30fb610d38942a9 34ec0274daf548e3966c0c8a0409193e
+#: 66df79e581f84d4db7ba9c773f69618c 81e8f66fdb694316a724d0f70104d9cb
+#: ca27b75e8b0448d5a4c8aed32e598119 d0af629e3aa347cda39bef0126675e38
+#: e1631e97d214416db8ccf6d28d672971 fb1f7b4a7d484e92bb0d881480b255a3
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 068223a1f82442f9913402efd54aa5e4 0ec2305b4f104badba69461019d0f6c0
+#: 15616e81befb4d668e5cec55217223c5 18137ba743ca4507812ee8d381b46226
+#: 319d0431a0e040cbbde12f8a9da0ce72 353509bfa5e746129b1d83068d420a2f
+#: 3ab4c2ebcdcd4e84b21307aad6c595ff 45cc92ccdf284c27bc73c57ff4fc06ca
+#: c3bc1957fcb44dfc97ada450b2889fc6 ce850f5017c1430280d44841a441c98d
+#: f1ea4ae1ba74422c8903838c302aa492 f4d54fd1979448b2a8a2358c456dc49a
+msgid "When"
+msgstr "生效时机"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3d5900e78c81491ebef511c84230604f fec319b25dc0419bb24295fb41fa182e
+msgid "`arm_ctrl_mode`"
+msgstr "`arm_ctrl_mode`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: af1a996deeaa4681a72259c56ab7a158
+msgid "Startup arm control mode, e.g. `position`, `joint_impedance`, `cart_impedance` (Tianji), `cartesian_impedance` (Rokae), `pd` (Tianji)"
+msgstr "机械臂启动时的控制模式，比如 `position`、`joint_impedance`、`cart_impedance`（天机）、`cartesian_impedance`（珞石 Rokae）、`pd`（天机）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 06304a1049804b6083980e7e395ca949 08eed42e21594a98923901bc346b0c17
+#: 0ab44b93d9fb4d50bf237b430f2822b1 0bbcc5f44dd64c76a1810fc3f4ba2418
+#: 0bd9ec78f9aa4583b7c2a17f6f59895d 0dd0124601e84483ab0541afa02254ed
+#: 18f8295b091a40259b945f5df7354d86 22416c659d924dee86c7dcf065334b2e
+#: 22dde47d91154703aafddee8508bf3ec 23953b21b297404f97d3a3443bf70897
+#: 28026f5c917b4e9f978ec964ff582c64 2d404c8d3849417786f501923aaf3dcd
+#: 38357b8bef8a427a8c819f0a00bebe2a 3899f00e4bb84955bfbba83bf02f9461
+#: 3e724a5733e8483983d1eba61a11e4b6 426d504eae8442f8a09964865c57a570
+#: 438536a90d914cfda3b28a3cca1f059a 45ee7e781bb74a8a8a6016e0c15e81b5
+#: 4984a4473b094784a1fc1ed0890ba7bf 4aa17b2d7d7345e0b994944454517957
+#: 4b2c5653489b4ea4a69f13a2380c627d 4b8f6b0eb5f0442ebcae5141fbf04156
+#: 4c2f278f6ca14265a9b7f95f7cb0b8e3 4c3625286a4e460d9f7fc6d4400a72d8
+#: 547d1daa9330439093ffcb3dda3a03d9 58ee9bf975a24aa887a4031c96ad0974
+#: 59caf27a947f487cb7f2bff8a2c1f09e 5d204ccceb8d40a5bc45634179920a90
+#: 5fe12e371d334bf991c5285443a97ee8 618185cf989a4b098b3b66ab399a2f8b
+#: 62f45da2504c4f0c890f0018829cd363 641bf5b53c674bbdaf401074ce67d26b
+#: 66364a1690044e8fb9a7d2db3af034c5 68295a5d08f34481b317032414319299
+#: 6a6675058f9b49cf9d6e8058012b0846 72e63bb866a5435d8cb906e184613c92
+#: 73917a869831475194e75156a67d75a3 762dd025a06f44d999973c69632455cb
+#: 7d53e4a0b49542ad83843deda1b1d600 816d9507f1d5408195f86b7fb60e2e62
+#: 827292f71b5d498dad2ed8a6986e969e 8abcf14fff0e4dc2a0c6afea25d881fe
+#: 8c0757e6b8ab46268e1c638231545f89 8f52570b8bf6472688489422780d933f
+#: 900d9d8062da4b27a05ae3e99e7f448f 90c7118514e845c8ae7496b9350f7e75
+#: 927bc28cf20445739010864ebf36c935 95a1b8636d494694870707f1a7d30d1e
+#: 99d482821ffd465ba1180be50463bd4c 9a596829bf194790ac4f9400d48fe5ea
+#: 9d39fc89146a466bb2b17340abbd5b32 a01655c370f54e528f1784b19c9e019e
+#: a241b8752f0c4dacb8821a76247e803d a97fa8746f9b4b8cbf329b20679d832c
+#: abef1a4c8efc47a798f60c1861d9e012 ad65697d3a344f71810c7112a9eb015f
+#: afe45d04a7664555bbb74b348e30884c b0bf83ce5b94475886da0c7d7dcca7ae
+#: b106a22405504bfe877a6a48722f88e7 b6e06c00bb16495c950edcd0f5c997af
+#: b8cadf5297624f91bdf69e95bbe20384 be0314ef2f6d4572aadd69bc7955baf6
+#: c3b302e3311f4e7eaad8d09d2fcae20c c527b05897a84b94a1c742ea4584a992
+#: c648f295ad73490d8a8361f8f934b219 c6b697d236e8476c807f576c5f740505
+#: c862eee138b44c3aa7476dadb1ce5ae3 c9a026d6915b410dad6e4d68f4dc1be2
+#: ca2d5acc1d4f4314982adccf61bca2a0 d0c3ec8a3eed435bb7551c4b86f90c7c
+#: d2d889b2115c4ed88feef773d3bfa7bd d34d3a0b0b7d4ff491075d7becd14507
+#: d7df20dc31d04dd08dd58fcd2a28c83b d854d70128fe4d7abb04c24040f62d28
+#: df0ed1b8b09d44a6bfbc20e79bdb1775 dfd517ce62584ad0b55feb95b9d2366d
+#: e1b52c6bd8f54f3a8042889fdcdae498 e1e2a5db81004754a462a1823159307b
+#: e6ade819f9d04c48afdb367e037b6e0d eb622052f68b4b11b1e46938716781cb
+#: ee2dc74397ae44dd88ad98f9fadafba7 f626a25d2c0a44bb820dbd66ef2189bb
+#: f6489f1f691d4f3b83c57007fa915b2e f862b6e2ffe0463f97ed534d4bbc277e
+#: f9ec7ed2c57141c1be4d6ce4c22a3d93 fb0dde0ea8d54306b76c4215bce928d1
+msgid "Startup"
+msgstr "启动时"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 81c631c822a64f27809b946281545ed7
+msgid "`left_ee_drive_type` / `right_ee_drive_type`"
+msgstr "`left_ee_drive_type` / `right_ee_drive_type`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1e2e479787a34ccb9822d2c2dc363a48
+msgid "Physical communication link for left/right end-effector, e.g. `marvin`, `tianji_can`, `rokae_rs485`, `usb`, `usb_can`, `ethernet`"
+msgstr "左右末端走哪条真机通信链路，比如 `marvin`、`tianji_can`、`rokae_rs485`、`usb`、`usb_can`、`ethernet`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b3781f838c374fca8a000f70f13e8bbc
+msgid "`left_ee_rw_rate` / `right_ee_rw_rate`"
+msgstr "`left_ee_rw_rate` / `right_ee_rw_rate`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f5006a41258a4f55a3e10ac4bee8044a
+msgid "`ros2_control` read/write rate (Hz) for standalone USB or USB-CAN end-effectors"
+msgstr "末端走独立 USB 或 USB-CAN 时，`ros2_control` 的读写频率（Hz）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4f61c708bfe040afaaa0739abc2dd22c
+msgid "`body_can_interface`"
+msgstr "`body_can_interface`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b507fef8c39244689bd7bbcf79322542
+msgid "CAN FD interface name for torso and head, matching the host NIC"
+msgstr "躯干和头部用的 CAN FD 网卡名，按工控机实际识别到的接口填"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7e07cc6c2df9494294f52fe726c7c898
+msgid "`left_ee_can_interface` / `right_ee_can_interface`"
+msgstr "`left_ee_can_interface` / `right_ee_can_interface`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4b72d5a024a54ae5acf53570292e8ffa
+msgid "SocketCAN interface names for left/right end-effectors, matching the host NIC"
+msgstr "左右末端用的 SocketCAN 网卡名，按工控机实际识别到的接口填"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5212c3f018164c78997bb8f3bb9389be
+msgid "`usb_left_port` / `usb_right_port`"
+msgstr "`usb_left_port` / `usb_right_port`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 620b4f8a41504de7a2756482600490ad
+msgid "USB serial device paths for left/right end-effectors (`/dev/ttyUSB*` or udev alias)"
+msgstr "左右末端的 USB 串口设备路径，按本机 `/dev/ttyUSB*` 或绑定的 udev 别名填"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4ce3b131712748f4815c15ae76f10a48
+msgid "`left_read_tactile` / `right_read_tactile`"
+msgstr "`left_read_tactile` / `right_read_tactile`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8ef86483f669472f90a989a9d96b0cf6
+msgid "Enable tactile data reading for left/right end-effectors"
+msgstr "要不要采集左右末端的触觉数据"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:26
+#: 1820f48ca9c94180bdfa40cd352a5293
+msgid "2. Robotic arm drivers"
+msgstr "2. 机械臂驱动"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:28
+#: cb80f0b71f3847df9ca83edbc7681a8b
+msgid "2.1 Tianji (Marvin, `marvin_ros2_control`)"
+msgstr "2.1 天机（Marvin，`marvin_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2107e9dc0dd44bf3932a00702ce708b0 2ddfdc787662497d9c45a531bd0e0c62
+#: 2eabf80ce01f426f8906c63603cc0876 37fe1fd0c0b84e47a77de28b4795a3bb
+#: 71ef78e4b2ec49c7bb8b96a92016a571 7d7d2a5b31044420a4b7a2b44542ff3b
+#: 7eacc3430c0b4abc8f600a891277c40d 8177d18bdb6b44a0a2da87adff830d07
+#: 9ae3c35886134946b35b6ccfefbcc18a e1657df2b29c4e2cbca59cd181d78005
+#: e52e233ac9364398a22a95e1d161a53b
+msgid "Location"
+msgstr "配置位置"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 45bbdfac309749fe8181cec1582ed69f
+msgid "`arm_type`"
+msgstr "`arm_type`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 491e1b6d7cf54371b545593e86fd3eaa
+msgid "Arm configuration: `left`, `right`, or `dual`"
+msgstr "单双臂形态：`left`、`right` 或 `dual`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 00fded5d2c194cc682c96e600e90c8c0 0201273c1776414f84dbc29fdf1d20ba
+#: 0223b4d592d84f549c4fde91d165fcbc 05fc463fa3e543988327923c8eb3bb60
+#: 0b7af64f693b4cdb898d09353daca6bd 2045143dd47c4f178a5ae7588a73be12
+#: 2847e1fd5f56424b9a45e995580a8b15 2909a655435f45c3b72ebfb30256616c
+#: 2aa79ae8e64749d18a5a2bae0028d85e 2b2d7b2664e3468c8c50dd88f4dea9e3
+#: 2c3275ac552148bb9b2093549893154e 35fbd0b17e8a424296d466198cac94ff
+#: 3ec25f70c164407e84a6d4cb103150e2 54166eea8f6d4898981ef57ba34a9791
+#: 5a58d5cc985f44f4a8ce73dd93b81943 61cbd9e817a44feab0e18f22006e3ef9
+#: 652cd9c740724094b9579289e9a928bb 67704b8bf6fe4fb29e5affa4da7a16d8
+#: 72ea26c09b164bbbb3698d2d41082b77 75650f83a2b944998b3682afd4e6aef1
+#: 75ea616e06074da89fa92c6e7364265a 7bf55f97d1214d9d90337b95532f0932
+#: 7d93686b07a94941851eb77504c8848b 7f7b1e1690544add8aee3879c8dc8698
+#: 85367bb173ec46ecbaf2b058b30c456a 8a33ed14f485449fb75a6fc5d157af9f
+#: 8d0be850cf274aa7a556bf9d74257199 8e97c225a2fe43b8ba7d245f7ddb2385
+#: 92dbaae8af2943baa4d9bd6dca97f07d 977baeef093740a2b1a847f645e68c35
+#: 985805eb0af14d02bd01e16e6311e689 9b9da834abd74f80b4b7765b665af27b
+#: 9c92421f3aba41b9af31a47760de9071 9d1aaff0bd334949b61ddce97f55f7de
+#: a69b1938f46a4b349f9dec5821fbd092 b7dac9e94b9d4ed8a4b0b50975f95b35
+#: c028e65b01b3441ca5f2b66630a36e9c c06320c57ed34a94b68817cf11558ce9
+#: c4d61ef2303b430492420fd76b75c348 c7a43404813e49f7bc767bf571b3305d
+#: c7dd384945d84c63926bad0edd4a0c48 c899f0a628ef493ea99d5322e11c9d6b
+#: d1225d8ed9b749d08cc90359831660e1 d5913ec8d595453facc0663a957f5fb0
+#: d92dde1ba0fd4e548864c1cec69050d3 d9f9a8c3339e4ad5b5e8f87682e4538c
+#: e1b712a310854cf2840078851c9d4cb3 e723d931ee7046769b90ceb97a10b3cf
+#: f1d9fbc8a01f4054a0580b53cde475b7 f355392f9a2646f2ab65f75c72692284
+#: f79f5ec9091e49a49bc14fd4cf3af878 f9b031b6c7b245c3844e06559ebf8ee4
+#: fd559e4e6e6f4a4c88221661162eba83
+msgid "xacro"
+msgstr "xacro"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 083ed0b5506d4f858e002a8d2a498614
+msgid "`device_ip` / `device_port`"
+msgstr "`device_ip` / `device_port`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: eb94477ed4f74f7b98ce6e51445b02f4
+msgid "Tianji (Marvin) controller IP and port"
+msgstr "天机（Marvin）控制器的 IP 和端口"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0cbf5beba07249e6bca94e3e949cbb9c a3aa34723cc34476a19866f690881bfe
+msgid "`robot.local.yaml` / xacro"
+msgstr "`robot.local.yaml` / xacro"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b1d28f84c9b446eaa7f3e54f7aad129d
+msgid "`left_ee_type` / `right_ee_type`"
+msgstr "`left_ee_type` / `right_ee_type`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9b22b3c676f64e2db74ed4694f04c571
+msgid "End-effector type on the arm's internal bus (e.g. `rg75`, `linkerhand_o7`)"
+msgstr "挂在机械臂内部总线上的末端型号标识（如 `rg75`、`linkerhand_o7` 等）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0da288771a454c1980f5ad4604319cdd
+msgid "`left_ee_channel` / `right_ee_channel`"
+msgstr "`left_ee_channel` / `right_ee_channel`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b25734d6fac244f885f246794496bcc1
+msgid "Internal end-effector bus channel: `1` for CAN/CAN FD, `2` for COM1 RS485"
+msgstr "臂内末端的通信通道：`1` 走 CAN/CAN FD，`2` 走 COM1 RS485"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: bfe02c74404a4b8fafdd3510f1348840
+msgid "`ctrl_mode`"
+msgstr "`ctrl_mode`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3b44f567fa7f447685e94dd742ca8d35
+msgid "Control mode: `POSITION`, `JOINT_IMPEDANCE`, `CART_IMPEDANCE`, `PD`, `POWER_OFF`"
+msgstr "控制模式：`POSITION`、`JOINT_IMPEDANCE`、`CART_IMPEDANCE`、`PD`、`POWER_OFF`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5cb7512fddc6445b9d7011630a329667
+msgid "`robot.local.yaml` (`arm_ctrl_mode`) / ROS param"
+msgstr "`robot.local.yaml`（`arm_ctrl_mode`）/ ROS 参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 023fe557e36c474faf99a0a99dbfdd62 6878e32c3709401093e1492b8a8db048
+#: 85dab537524e4baea8f6f6e9a13275a5 97e2bcc1ca23456a8f0a3630eb6c2087
+#: aed7b41aa5f44803b13e5870d1d7e519 b49e22c81d854d9faf54bb4f6fc66728
+#: c30c108cd5c04123b28f05611dc925c3 c9362e0bf0204234bd9b9d82f00d0aea
+#: e965af729c13471792db3f13c047a91f
+msgid "Startup / Runtime"
+msgstr "启动时 / 运行中"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1173fd6f1dce47e682ae864d7118748f b56b104121db467c844c7c702dadfca3
+msgid "`joint_k_gains` / `joint_d_gains`"
+msgstr "`joint_k_gains` / `joint_d_gains`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a9ba2d7d5f3a47b6a225ba7a61b80524
+msgid "Per-joint impedance stiffness and damping (7 values)"
+msgstr "7 个关节各自的关节阻抗刚度和阻尼"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9c932dc0b4614a249b27ad33061b0627
+msgid "`robot.local.yaml` (selected robots) / xacro / ROS param"
+msgstr "`robot.local.yaml`（部分机型）/ xacro / ROS 参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2a8e10ea07c64f74a7526b63765c4e64
+msgid "`cart_k_gains` / `cart_d_gains`"
+msgstr "`cart_k_gains` / `cart_d_gains`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 99f4fbb0c85244348ac09baaf5ed883b
+msgid "7-D Cartesian impedance stiffness and damping (first 6 for end-effector pose, 7th for nullspace / elbow angle)"
+msgstr "7 维笛卡尔阻抗刚度和阻尼（前 6 维对应末端位姿，第 7 维管零空间/肘部角）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0ead44d9f3c6485a9320a2ad20b95a24 30ea9777c92841c1b9345664e1f3b008
+#: 31fcbeae4dd64fdc95f5f3412ca465e2 411f0f0f107742628451c5459c9b835a
+#: 412bb294ddf342088eab3c5840dfe7ae 566f469a69a847cdb4d019228176b057
+#: abe246f7ba494937951b639e40bd17c7 cf2a1b5796d44e678aed8fc659d7e5ea
+msgid "xacro / ROS param"
+msgstr "xacro / ROS 参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 62723c1adb3c41fc8fd9e0f3f6cba1e5
+msgid "`cart_type`"
+msgstr "`cart_type`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1004f7f9a9df42028cbdf5fb772b74c2
+msgid "Cartesian impedance type enum integer in Marvin SDK"
+msgstr "Marvin SDK 里的笛卡尔阻抗类型号（填 SDK 枚举对应的整数）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 6a9c87fc67d9489d857d21de7d3c58a4
+msgid "`pd_k_gains` / `pd_d_gains`"
+msgstr "`pd_k_gains` / `pd_d_gains`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ed3b8769fc24497d94936c6dca8dc935
+msgid "Per-joint stiffness and damping in PD mode (7 values)"
+msgstr "PD 模式下 7 个关节的刚度和阻尼"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 52858704942548a898d9c83f74fa007c
+msgid "`pd_control_period_ms`"
+msgstr "`pd_control_period_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 159c3b6ba41a4baca04481cfb0b4d122
+msgid "Command period for PD velocity feedforward (ms, 0–20; below 1 disables feedforward)"
+msgstr "PD 模式下用来算速度前馈的指令下发周期（ms，0 到 20；小于 1 时关闭速度前馈）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9dbf609b0a144444ab5240f069170bce
+msgid "`drag_mode`"
+msgstr "`drag_mode`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7f1d8356d77e4d7b8eb7b739b564f887
+msgid "Gravity-compensated drag teaching: `-1` unchanged, `0` off, `1` joint space, `2` Cartesian space"
+msgstr "零力拖动示教开关：`-1` 保持不变、`0` 关闭、`1` 关节空间拖动、`2` 笛卡尔空间拖动"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 047bd8a7685b4bddac8448c30b5058aa 1580c5202ae7430985bb34d44fe1ad45
+#: 3483a35d97be41408dee56eb12adcaa0 386c90157bd94c3f878b33e438cbceb3
+#: 86725d491ed940389dd5324d7a60eb69 ccce94ca22f34c2eb22d6b7468dd6656
+#: d157362e0d134467a7a662a54393c8a2
+msgid "ROS param"
+msgstr "ROS 参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 47233bc0968a4f4b82aa004e1b1dd2f6 8b9b56121b574153b3f75e80485fc0be
+#: a4f5bf0e00db4a22872b05495c04ac58 cd0dc0363ae4476e8ffe57123700e894
+#: cd9bfe0054f444c3832444c5a155b5f6 f699c16366d24b82bdfdc80bbf1d062c
+#: f6a796f3b0154d45a843350f4d64b377 fa79aca7e697479189e3a8a6f4ab40d4
+msgid "Runtime"
+msgstr "运行中"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f421fbc9d3aa4a8689594357a6857544
+msgid "`max_joint_speed` / `max_joint_acceleration`"
+msgstr "`max_joint_speed` / `max_joint_acceleration`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 480a91451f5d4611beab6dbfe9bf99a1
+msgid "Maximum joint speed and acceleration limits (Marvin SDK scale)"
+msgstr "关节最大速度和最大加速度限制（数值口径对齐 Marvin SDK）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 63ad754ac81449019045361c935c372b
+msgid "`robot.local.yaml` / xacro / ROS param"
+msgstr "`robot.local.yaml` / xacro / ROS 参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2507e394755d42ffb665e524edd1e08d
+msgid "`left_dyn_param` / `right_dyn_param`"
+msgstr "`left_dyn_param` / `right_dyn_param`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 972a7873d4564663ab90bb0c4a765e82
+msgid "10-D tool dynamics `[m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]` (generate with the payload identification wizard)"
+msgstr "10 维末端工具动力学参数 `[m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]`（推荐跑负载辨识向导自动生成）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 535d424626434538958f97c904ad18b8 6c8d68cc77ca463f879d162d562d54f5
+msgid "`robot.local.yaml` / ROS param"
+msgstr "`robot.local.yaml` / ROS 参数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f84493ed2f214ff595661bc048b9a662
+msgid "`left_kine_param` / `right_kine_param`"
+msgstr "`left_kine_param` / `right_kine_param`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a3739bf53c29429faed6577f1cac564e
+msgid "6-D tool kinematics (flange-to-TCP position and orientation offset)"
+msgstr "6 维末端工具运动学参数（法兰中心到 TCP 的位置和姿态偏移）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1703a5529d9c413983477309be32a898
+msgid "`left_tool_torque` / `left_tool_velocity` (and right counterparts)"
+msgstr "`left_tool_torque` / `left_tool_velocity`（及右侧同名项）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: aa6c7d9a07b84a1b9acd1499fde1ea60
+msgid "Internal end-effector torque and velocity ratio (normalized 0–1)"
+msgstr "臂内末端的力矩和速度百分比（归一化到 0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: dfd5a4c41c3e40a89e0027e6374e7c16
+msgid "`left_brake_release` / `right_brake_release`"
+msgstr "`left_brake_release` / `right_brake_release`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: e2eca0e88eab469ab3cb433775eeb1f9
+msgid "Manual brake release switch (allowed only in `POWER_OFF` with hardware `inactive`)"
+msgstr "手动松抱闸开关（出于安全限制，只能在 `POWER_OFF` 且硬件处于 `inactive` 状态时操作）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:49
+#: c5980377c28e450ab2835c5b244a704f
+msgid "2.2 Rokae AR5 (Rokae driver, `rokae_ros2_control`)"
+msgstr "2.2 珞石 AR5（Rokae 驱动，`rokae_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 019da99d292444f9a511f6c3bf8b9e49
+msgid "`arm_hardware_driver`"
+msgstr "`arm_hardware_driver`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5134607681684aabbe4039fba78d8523
+msgid "Explicitly select `rokae` as the arm driver"
+msgstr "显式指定机械臂底层驱动用 `rokae`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 076e7b1340f24c3b84c62f23b78efc4c 12aa19007aef4e8b904fdb37484b313d
+#: 35965c3cf06e43b68b7efb9adce0dff8 499795fe666047ff8529484c335f53a2
+#: 54299b3d0d914025b58fe8e3a177d148 5e716c8e85e44137bee742f6af49de94
+#: 647ed49788af4068ae888fe747df0f59 692105ebf041496cbcd4b6939f4dea7d
+#: 6ccb1aba3ec2411ba9d7579feb2b1905 88018e0ea477457ab41275ad75bc5d7a
+#: 94a7f2847c39422d9ae79ccf3ed1d691 965221cf78f84d80968730d7e910d4dc
+#: aef9aaac1a3b4a31a477b55155e61908 bafb54c418b34ccc9c297d0b277041c7
+#: ccdf2f236120489eb81bbb19bc3f5ccd cfe35bc5fd05476cb29f856930a15ebb
+#: e20192cbcb204c5fbaa1e874c2e1ba51 fa471711dac547fda1c68ebcce1cbbcc
+msgid "`robot.local.yaml`"
+msgstr "`robot.local.yaml`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: aea7052f44cc483b963fea4a14274fb3
+msgid "`ctrl_mode` (deploy key `arm_ctrl_mode`)"
+msgstr "`ctrl_mode`（部署项 `arm_ctrl_mode`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 6b4add22ac7743db8b581dafc7ee2ad5
+msgid "Control mode: `POSITION`, `JOINT_IMPEDANCE`, `CARTESIAN_IMPEDANCE`"
+msgstr "控制模式：`POSITION`、`JOINT_IMPEDANCE`、`CARTESIAN_IMPEDANCE`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 74520a027ef342788c2b045c4666a6c4
+msgid "`joint_impedance`"
+msgstr "`joint_impedance`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c6f1b6ec248e4ca5909935228d7735a9
+msgid "7-joint impedance stiffness (N·m/rad)"
+msgstr "7 个关节的阻抗刚度（N·m/rad）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2106e49c9d4c4ee8b1d58f895d9e3da7 9cba2c00a2bd44a9b02ad1b406ee695c
+msgid "Startup / Runtime (`POSITION` mode only)"
+msgstr "启动时 / 运行中（仅 `POSITION` 下可改）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: da6a684e40434c04b79cf3460391e968
+msgid "`cartesian_impedance`"
+msgstr "`cartesian_impedance`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7f623980accf45fda61684496c9a6d5b
+msgid "6-D Cartesian impedance stiffness `[X, Y, Z, Rx, Ry, Rz]` (translation N/m, rotation N·m/rad)"
+msgstr "6 维笛卡尔阻抗刚度，顺序为 `[X, Y, Z, Rx, Ry, Rz]`（平移 N/m，旋转 N·m/rad）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b89af6f87292481e9887cd8f8055d25e
+msgid "`left_arm_ip` / `right_arm_ip`"
+msgstr "`left_arm_ip` / `right_arm_ip`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a0c9a72b1fab414d8a0370c143467b73
+msgid "Left/right arm cabinet IP addresses"
+msgstr "左右臂控制柜的 IP"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: fc07b8c1fc82497aa79e6c70beeb2fa4
+msgid "`left_local_ip` / `right_local_ip`"
+msgstr "`left_local_ip` / `right_local_ip`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: dcb58cffaa2648f48ca7fff85f9403ac
+msgid "Host NIC IP addresses on the left/right arm subnets"
+msgstr "工控机上连接左右臂网段的本机网卡 IP"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f10e2bf51d0e49ffa3446145c55c37a7
+msgid "`left_arm_cpu_affinity` / `right_arm_cpu_affinity`"
+msgstr "`left_arm_cpu_affinity` / `right_arm_cpu_affinity`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7480567b4fee4a2b88191da077fb0af9
+msgid "CPU core IDs pinned for left/right real-time control threads"
+msgstr "左右臂实时控制线程绑定的 CPU 核心号"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: fee2f0d809274b76a25da3b35036d208
+msgid "`rokae_command_filter_mode`"
+msgstr "`rokae_command_filter_mode`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 74aa718db35d43289a7ca3a6e6990818
+msgid "Command smoothing filter: `double_s` (double-S profile) or `off` (passthrough)"
+msgstr "指令平滑滤波开关：`double_s`（双 S 曲线规划）或 `off`（直通）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: be53e546eac743b9bd7d03782abf66da
+msgid "`rokae_command_filter_max_velocity`"
+msgstr "`rokae_command_filter_max_velocity`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d928bb6ce551463b809de42e5b744b3f
+msgid "Command filter maximum joint velocity limit"
+msgstr "指令滤波器的关节最大速度限制"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: cfae005d2d564f53be3828b8e465b3c5
+msgid "`rokae_command_filter_max_acceleration`"
+msgstr "`rokae_command_filter_max_acceleration`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 14f3b2171cf844659ddaa12083b11041
+msgid "Command filter maximum joint acceleration limit"
+msgstr "指令滤波器的关节最大加速度限制"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 49559537d280404c8ce3ea5db1faa8ca
+msgid "`rokae_command_filter_max_jerk`"
+msgstr "`rokae_command_filter_max_jerk`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 995ecc7dfc514c7e9118c4d27c06629d
+msgid "Command filter maximum joint jerk limit"
+msgstr "指令滤波器的关节最大加加速度（jerk）限制"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a6748fa0f27846ba8d7bc64cb82b93dc
+msgid "`rokae_dynamic_gravity`"
+msgstr "`rokae_dynamic_gravity`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 6c99521bdcc64644a56c5f9dac49d343
+msgid "Dynamic gravity compensation for tilted base: `off`, `external` (pose topic), or `body` (`base_footprint -> arm_base` TF)"
+msgstr "基座倾斜时的动态重力补偿方式：`off`（关闭）、`external`（订阅外部位姿话题）或 `body`（查 `base_footprint -> arm_base` 的 TF）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3109c650c9b945d1ba1b562a7ccb560a
+msgid "`left_load_mass` / `left_load_cog` / `left_load_inertia` (and right counterparts)"
+msgstr "`left_load_mass` / `left_load_cog` / `left_load_inertia`（及右侧同名项）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 67af4aa8b80947119b6bee4a0ff75e57
+msgid "Payload mass (kg), center of gravity `[x, y, z]` (m), and inertia `[ixx, iyy, izz]` (kg·m²); all three on a side must be set to override cabinet load"
+msgstr "末端负载的质量（kg）、质心 `[x, y, z]`（m）和惯量 `[ixx, iyy, izz]`（kg·m²）；同一侧三项都填了才会覆盖控制柜原有配置"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d8df358539464c65880d3b28470fe894
+msgid "`tool_torque` / `tool_velocity`"
+msgstr "`tool_torque` / `tool_velocity`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 156362f659644dbe8099815d836b55ba
+msgid "Internal RS485 end-effector torque and velocity ratio (normalized 0–1)"
+msgstr "臂内 RS485 末端的力矩和速度百分比（归一化到 0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:68
+#: d6787d0f8df94d8fb47607a29edaef99
+msgid "2.3 Rokae AR5 (iNex driver, `inex_ros2_control`)"
+msgstr "2.3 珞石 AR5（iNex 驱动，`inex_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: cc4af9330a724e14bbba3a25c12ca160
+msgid "Startup control mode: `position` or `joint_impedance`"
+msgstr "启动时的控制模式：`position` 或 `joint_impedance`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7ee55d5ffed94cfda735b087b472a529
+msgid "`inex_left_joint_stiffness` / `inex_right_joint_stiffness`"
+msgstr "`inex_left_joint_stiffness` / `inex_right_joint_stiffness`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4318387c5f644755b112ecf796612541
+msgid "Left/right J1–J7 joint impedance stiffness (N·m/rad)"
+msgstr "左右臂 J1–J7 关节的阻抗刚度（N·m/rad）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5b1d383eebd345c0acd856320d076c0a
+msgid "`inex_servo_lookahead_s`"
+msgstr "`inex_servo_lookahead_s`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 33be8bf35b69476a919ff50a7598c753
+msgid "ServoJ trajectory lookahead time (s)"
+msgstr "ServoJ 轨迹前瞻时间（s）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a305de45639f40d7b5e4385f83fe8b59
+msgid "`inex_servo_damping_ratio`"
+msgstr "`inex_servo_damping_ratio`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 944adaf46ac34119bc1772a49a19b9cf
+msgid "ServoJ tracking damping ratio (dimensionless)"
+msgstr "ServoJ 跟踪阻尼比（无量纲）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: bd1c95dfefa149c1a3155d9f11020072
+msgid "`inex_servo_ff_filter_tau_s`"
+msgstr "`inex_servo_ff_filter_tau_s`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2543d6d1c58d47fa8c908bd5f03dbfd9
+msgid "ServoJ velocity feedforward low-pass filter time constant (s)"
+msgstr "ServoJ 速度前馈的低通滤波时间常数（s）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0112129c73d643bebdadf09b3395ce35
+msgid "`inex_servo_ff_gain`"
+msgstr "`inex_servo_ff_gain`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 23acc832f26d4820a4037d4abe0a8e18
+msgid "ServoJ velocity feedforward gain (0–1)"
+msgstr "ServoJ 速度前馈增益（0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 02d6b2f9fab54b46b56d0b917c7a3ea2
+msgid "`inex_servo_max_vel_deg_s` / `inex_servo_max_acc_deg_s2` / `inex_servo_jerk_deg_s3`"
+msgstr "`inex_servo_max_vel_deg_s` / `inex_servo_max_acc_deg_s2` / `inex_servo_jerk_deg_s3`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ebe540114f0d485595297e1344f7e7f1
+msgid "ServoJ velocity (deg/s), acceleration (deg/s²), and jerk (deg/s³) limits"
+msgstr "ServoJ 的速度（deg/s）、加速度（deg/s²）和加加速度（deg/s³）上限"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c1cf051579624f29ab2a4d9436a24233
+msgid "`inex_state_timeout_ms`"
+msgstr "`inex_state_timeout_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1a9bbc8ca57c4866af812d3e9fcc8da3
+msgid "Low-level state feedback timeout (ms)"
+msgstr "底层状态回传的超时阈值（ms）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 63e2733963ca45b3beb7ae0d260ab8d9
+msgid "`inex_command_hold_timeout_ms` / `inex_command_fault_timeout_ms`"
+msgstr "`inex_command_hold_timeout_ms` / `inex_command_fault_timeout_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 64a5e6b898bc420290fe3efa8248c8c3
+msgid "Command dropout thresholds for holding position and faulting (ms)"
+msgstr "上层断流多久后保持当前位置、断流多久后直接报错停机（ms）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 45e0855f5d7349ae8f44ca32067678f8
+msgid "`ctrl_mode` (node `/<hardware_name>_mode_control`)"
+msgstr "`ctrl_mode`（节点 `/<hardware_name>_mode_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3586658ad72e46c782890471469e743d
+msgid "Runtime switch between `POSITION` and `JOINT_IMPEDANCE` (also available via `set_joint_impedance` service)"
+msgstr "在线切换 `POSITION` 和 `JOINT_IMPEDANCE`（也可以调 `set_joint_impedance` 服务来切）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: e30540170041414f92ee1d621fd76d6e
+msgid "ROS param / service"
+msgstr "ROS 参数 / 服务"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:83
+#: 4fd53c93094d40e49926ae4e2462f02a
+msgid "2.4 HighTorque Panthera HT (`ht_ros2_control`)"
+msgstr "2.4 高擎 Panthera HT（`ht_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a7b21a7092c44b19b86f6f5f3f067dc3 f88ebb4ee5b844f68c5bad31eb8f41ac
+msgid "`control_mode`"
+msgstr "`control_mode`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1b6c2e5e10c04b7997efa0929efbe0b5
+msgid "Motor control mode: `mit` (position + velocity + feedforward torque + kp/kd), `effort` (torque only), or `position` (position only)"
+msgstr "电机控制模式：`mit`（位置+速度+前馈力矩+kp/kd）、`effort`（纯力矩）或 `position`（纯位置）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4aab4eb872a84bafb254ad3f31759ddf 7db7266ef5b94c759918be5c363eb904
+msgid "xacro / launch"
+msgstr "xacro / launch"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9a41ad854e1b4ba189d325689cead1e8
+msgid "`config_file` / `dual_config_file`"
+msgstr "`config_file` / `dual_config_file`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 68bc742345e44506ac9d90b625cc5362
+msgid "Path to single-arm or dual-arm motor YAML config"
+msgstr "单臂或双臂电机底层配置文件（YAML）的路径"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f80141c0d05b4514b406ef77a324dae5
+msgid "`usb_select`"
+msgstr "`usb_select`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 12fe9b7cf5394ca1941bef7d13885f60
+msgid "USB control box selection: `auto` or explicit USB port path (when multiple boxes are connected)"
+msgstr "选哪个 USB 控制盒：`auto` 自动识别，或者手动填指定 USB 端口路径（一台机器接多套控制盒时用）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5db2aed83999483a861a2688ef8ad11e
+msgid "`max_torques` / `max_velocities`"
+msgstr "`max_torques` / `max_velocities`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1716de2510b94a818ea1f948ccfeb3ee
+msgid "Torque and velocity limits for 7 DOF per arm (6 arm joints + 1 gripper)"
+msgstr "单臂 7 个自由度（6 个臂关节 + 1 个夹爪）的力矩和速度上限"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f437808e8eb8402e97cf4f87d4122e20
+msgid "`joint_kp` / `joint_kd`"
+msgstr "`joint_kp` / `joint_kd`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7e41dfb3542040a083cd00fb527c17ce
+msgid "MIT stiffness and damping for 6 arm joints per arm"
+msgstr "单臂 6 个臂关节的 MIT 刚度和阻尼"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3d5ddefa36994da699d620c108dc988d a2bc47c295434d39b4d8aa104d0dfc6d
+msgid "Startup / Runtime (supports rqt)"
+msgstr "启动时 / 运行中（支持 rqt）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2ede847459f04471881b0752e3f5f0e7 89f41105d63046bf9cb7dbdb581a2535
+msgid "`gripper_kp` / `gripper_kd`"
+msgstr "`gripper_kp` / `gripper_kd`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 022d0854aa4c493bb2682eb94c2760f4
+msgid "Gripper motor MIT stiffness and damping (scalar)"
+msgstr "夹爪电机的 MIT 刚度和阻尼（单值）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c9a6e49a517c42e184000e9480c8d40d
+msgid "`gripper_rad_to_m`"
+msgstr "`gripper_rad_to_m`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: fe69031317484d9195626fb8d55b681b
+msgid "Conversion ratio from gripper motor angle (rad) to stroke (m)"
+msgstr "夹爪电机转角（rad）到夹爪开合行程（m）的换算比例"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8cb314a5a4b1401fa129d1729828ab4c
+msgid "`shutdown_return_home`"
+msgstr "`shutdown_return_home`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ca8ed0e9076544ab96d87f63d0275c73
+msgid "Smoothly interpolate to zero position before entering damping on shutdown"
+msgstr "节点退出时，要不要先平滑插值回到零位再切进阻尼模式"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:96
+#: 670dea50d3ae46ca938c0faa665cec8d
+msgid "2.5 ARX (`arx_ros2_control`)"
+msgstr "2.5 方舟无限 ARX（`arx_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 653620f1784545608b3eb74e63ef951d
+msgid "Arm control mode, fixed to `full_control` (MIT MIX)"
+msgstr "机械臂控制模式，固定用 `full_control`（即 MIT 混合阻抗模式）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0fc8e89575964edf8721304765f67197 1a90bc7d1c434a3ca9b06a49aa324775
+#: 1b388fd78af746e29cb3f113694a135e 21b94c0e4f3e44489d716d987b6bc09a
+msgid "`can_interface`"
+msgstr "`can_interface`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 141402c37cbf4800af0cdd098734799d
+msgid "SocketCAN interface name for the arm"
+msgstr "机械臂接的 SocketCAN 网卡名"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4682e23c86164983b96883588baa20d0
+msgid "MIT stiffness and damping for 6 arm joints"
+msgstr "6 个臂关节的 MIT 刚度和阻尼"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5b94265f7f474b69848778f084fb4587
+msgid "Gripper position-control stiffness and damping"
+msgstr "夹爪的位置控制刚度和阻尼"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 725a5140a03e4974b9b80dc0e28f7c4d
+msgid "`shutdown_return_home` / `shutdown_home` / `shutdown_home_velocity` / `shutdown_home_timeout`"
+msgstr "`shutdown_return_home` / `shutdown_home` / `shutdown_home_velocity` / `shutdown_home_timeout`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 302724bb882043d1951467fcca3c48e3
+msgid "Return-to-home on shutdown, target angles, speed, and timeout"
+msgstr "停机时要不要自动回零，以及回零的目标关节角、运动速度和超时时间"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:106
+#: bd5133ade7f74375ac13a97adac3b56a
+msgid "2.6 Dobot CR (`dobot_cr_ros2_control`)"
+msgstr "2.6 越疆 Dobot CR（`dobot_cr_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d11dc9dc607344db938d0cbbb0bf3698
+msgid "`robot_ip`"
+msgstr "`robot_ip`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 42d7293f4c1f4911841f27208759d835
+msgid "Arm cabinet IP address"
+msgstr "机械臂控制柜 IP"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 77dca813bdab43648a97b9e236c1db39
+msgid "`servo_time`"
+msgstr "`servo_time`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 278849cb7f934d71b2e7f3a665b511ab
+msgid "ServoJ command period (s), matching `1 / controller_manager.update_rate`"
+msgstr "ServoJ 指令周期（s），需要和 `1 / controller_manager.update_rate` 对齐"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 510fd15c500c4be8b719cf0ae6b4f902
+msgid "`aheadtime`"
+msgstr "`aheadtime`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: db846d7543074b49a58e7057c2d40492
+msgid "ServoJ trajectory lookahead smoothing factor (dimensionless, 20–100; higher is smoother with more lag)"
+msgstr "ServoJ 轨迹前瞻平滑系数（无量纲，20 到 100，越大越平滑但滞后增加）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d4beb21b5b41479abf537b54594bd4d5
+msgid "`gain`"
+msgstr "`gain`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 72c583b004e04c3db46603aff3b887c5
+msgid "ServoJ trajectory tracking proportional gain (dimensionless, 200–1000; higher is stiffer)"
+msgstr "ServoJ 轨迹跟踪比例增益（无量纲，200 到 1000，越大响应越硬）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1633a885ed0c414c9f48c463f7bfda33
+msgid "`speed_factor`"
+msgstr "`speed_factor`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7f2dd4c121714c6e8a6ddb8d19dbd64b
+msgid "Global speed scaling factor (percent, 1–100)"
+msgstr "全局速度倍率（百分比，1 到 100）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b7115c33206044b69646faa1563cd8f1
+msgid "`verbose`"
+msgstr "`verbose`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d8f44d66b24f405788369f9290f2b621
+msgid "Print TCP communication and low-level command debug logs"
+msgstr "要不要打印 TCP 通信和底层指令的调试日志"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: e4dcbfbefc0e41109abb8a41bd2c1e59
+msgid "`gripper_type` / `gripper_read_frequency_divider`"
+msgstr "`gripper_type` / `gripper_read_frequency_divider`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 00a453fbbdd142ecb2b2444877c62a7d
+msgid "Gripper brand (e.g. `changingtek`) and state-read frequency divider"
+msgstr "带夹爪时指定夹爪型号（如 `changingtek`）以及状态读取的分频倍数"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:118
+#: ea512608b015438e99116a223ac27922
+msgid "2.7 Unitree (`unitree_ros2_control`)"
+msgstr "2.7 宇树 Unitree（`unitree_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ecdca62379fa4769a6d56093a97f8b27
+msgid "`domain`"
+msgstr "`domain`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ea0dea0c92c44cd9b46a600e22fe3cc2
+msgid "DDS Domain ID for `unitree_sdk2`"
+msgstr "`unitree_sdk2` 通信用的 DDS Domain ID"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 631d8146746a4f76b6909184fe477d7e
+msgid "`network_interface`"
+msgstr "`network_interface`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1453f1db8a994a32890a8c27bdb240c3
+msgid "NIC name for DDS communication (typically `lo` in local simulation)"
+msgstr "走 DDS 通信的网卡名（跑本机仿真一般填 `lo`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 70be38d2e2034744b09c68abb7ceb1e5
+msgid "`robot_type`"
+msgstr "`robot_type`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 10a367885f9c4d86b168d53eb7c8d629
+msgid "Robot and interface mode: `quadruped`, `humanoid`, `humanoid_arm_sdk`, `g1_arm_sdk`"
+msgstr "机型与接口模式标识：`quadruped`、`humanoid`、`humanoid_arm_sdk`、`g1_arm_sdk`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c5c37702c1bc4ecfb1b37e2f12619c07
+msgid "`enable_high_state`"
+msgstr "`enable_high_state`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 61fc589f334649a78d4c01e804994b69
+msgid "Subscribe to high-level robot motion state (commonly used in simulation)"
+msgstr "要不要订阅机器人的高层运动状态（仿真里常用）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0b0336db8a724b59a19512dad3c1f083
+msgid "`show_foot_force`"
+msgstr "`show_foot_force`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 44407240783a4c2e9f1790497548b1d8
+msgid "Print real-time foot contact force in terminal logs"
+msgstr "要不要在终端日志里实时打印足端接触力"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0f793ce45f3d4b0aaf692ea247717082
+msgid "`default_kp` / `default_kd`"
+msgstr "`default_kp` / `default_kd`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: e8a64e7fdfab4b9198ec1e0de5bab73d
+msgid "Initial per-joint kp and kd sent at startup"
+msgstr "启动时给各关节下发的初始 kp 和 kd"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:131
+#: 05dd63e60c3b4e8295f5cf6d3373ce63
+msgid "3. Torso and head drivers (CSP position control)"
+msgstr "3. 躯干与头部驱动（CSP 位置控制）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:133
+#: 6747561169c34808b7c7bdacbb2f8912
+msgid "3.1 Juxie (`juxie_ros2_control`, CAN FD)"
+msgstr "3.1 Juxie（`juxie_ros2_control`，CAN FD）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 39970a09e1fe4430b7cdf0547157b52d cb133dd89711458ca6cbe26183cf349f
+msgid "CAN FD interface name"
+msgstr "CAN FD 网卡名"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7b1818736a164ad59af16d3f9ec5007e
+msgid "`robot.local.yaml` (`body_can_interface`) / xacro"
+msgstr "`robot.local.yaml`（`body_can_interface`）/ xacro"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8f6267d8cc404d46afda7a5c030f484b cdf9cb19555a4486b31b866420bc5898
+msgid "`motor_ids`"
+msgstr "`motor_ids`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 4f98ef7a16c54fe88b1db6c1b7fd8a79
+msgid "Motor CAN ID list, matching URDF joint order"
+msgstr "电机 CAN ID 列表，排列顺序必须和 URDF 里的关节顺序一一对应"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0acb3fe672b04e888e5412d3b492411c fdcd2b0c07604649b0ebc559fd3a0660
+msgid "`control_period_ms`"
+msgstr "`control_period_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2eb0dd3819c744058c86d0673589ef67
+msgid "CSP synchronous position control period (ms)"
+msgstr "CSP 同步位置控制的下发周期（ms）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8743766bf5734ba8b546296b1ee13528
+msgid "`max_position_step_nct`"
+msgstr "`max_position_step_nct`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: fd156a8298ba45ea9a82321577713925
+msgid "Maximum per-cycle position step in `nct` (drive encoder counts), guarding against command jumps"
+msgstr "单周期允许的最大位置步进量（单位 `nct`，即驱动器编码器计数），用来防指令突变飞车"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 06c15a626aed4cbe8d91d6a2ab8ada79
+msgid "`max_position_accel_nct`"
+msgstr "`max_position_accel_nct`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: db6aad3842ac4e678287ed6a0c83a631
+msgid "Maximum change in per-cycle position step (`nct/cycle²`, acceleration guard; `0` disables)"
+msgstr "相邻两周期位置步进量的最大变化上限（单位 `nct/cycle²`，相当于限加速度；填 `0` 不限制）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:143
+#: ca41da939e204fd0b65e74fddd37b3bf
+msgid "3.2 Eyou CAN FD (`eyou_canfd_ros2_control`)"
+msgstr "3.2 Eyou CAN FD（`eyou_canfd_ros2_control`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ee6a8e45a04d47c7a1e409bbacf85d54
+msgid "Motor CAN ID list (required), matching URDF joint order"
+msgstr "电机 CAN ID 列表（必填），顺序必须和 URDF 关节一一对应"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: fad85931fbf543b39cddbade6b7fb067
+msgid "`reduction_ratios`"
+msgstr "`reduction_ratios`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 993ef0cf8bf740cbb3e53950d7eda5ba
+msgid "Per-joint gear reduction ratios"
+msgstr "各关节的减速比列表"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a60aeeeb79a34d9eb08001c5f115a85a
+msgid "CSP synchronous position control period (ms, 1–20)"
+msgstr "CSP 同步位置控制的下发周期（ms，1 到 20）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 16e78abcac444ad096053e3c10fd81c7
+msgid "`command_timeout_ms`"
+msgstr "`command_timeout_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f5966f96d19c4a89b17534b0f2fb23d6
+msgid "Upper-level command dropout timeout (ms)"
+msgstr "上层指令断流超时阈值（ms）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 53d54bfb9f1b43348229ff729dba2fb4
+msgid "`max_velocity_rad_s`"
+msgstr "`max_velocity_rad_s`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 6bbd3ad315424731ab77cbdb91071553
+msgid "Per-axis maximum velocity limit (rad/s)"
+msgstr "各轴的最大速度限制（rad/s）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 88f8b350ff6c4fd295fe161d93b41065
+msgid "`max_acceleration_rad_s2`"
+msgstr "`max_acceleration_rad_s2`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d7df3b57348e4eeca2aa7fd5e722ceab
+msgid "Per-axis maximum acceleration limit during normal tracking (rad/s²)"
+msgstr "各轴正常跟踪时的最大加速度限制（rad/s²）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f55b8aa3bcda4ba783a504a6efda139d
+msgid "`max_jerk_rad_s3`"
+msgstr "`max_jerk_rad_s3`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 2e67db8c4f2c4f9888399f399b54a491
+msgid "Per-axis maximum jerk limit shared by normal tracking and emergency stop (rad/s³)"
+msgstr "各轴正常跟踪和急停减速共用的最大加加速度限制（rad/s³）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a91ffb66f2f04eef9a693575ae3aed9e
+msgid "`stop_deceleration_rad_s2`"
+msgstr "`stop_deceleration_rad_s2`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 1661cb6c03394c3fb09393917c413a33
+msgid "Maximum controlled-stop deceleration on fault (rad/s²)"
+msgstr "触发异常保护时的受控停车最大减速度（rad/s²）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c595b60bba044496bb489cf815b45867
+msgid "`cpu_affinity` / `irq_cpu_affinity`"
+msgstr "`cpu_affinity` / `irq_cpu_affinity`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: f2d0de6a94ad4685a8a22c064bee4be1
+msgid "CPU core IDs pinned for the CAN thread and NIC hardware IRQ"
+msgstr "CAN 收发实时线程和网卡硬件中断分别绑定的 CPU 核心号"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 527c02f1d29e425192ee3a11aa8f01b1
+msgid "`position_loop_bandwidth_1_per_s`"
+msgstr "`position_loop_bandwidth_1_per_s`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5be9195af3ea40439a921b2fc3fa08b8
+msgid "Motor position-loop bandwidth (1/s)"
+msgstr "电机底层位置环带宽（1/s）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:161
+#: 1777d610d3b843a9af9321561e92cf09
+msgid "4. End-effector drivers"
+msgstr "4. 末端执行器驱动"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:163
+#: f7349e92579c444eb8b393e8d498fb21
+msgid "4.1 Modbus end-effectors (`modbus_ros2_control`, USB-RS485)"
+msgstr "4.1 Modbus 末端（`modbus_ros2_control`，USB-RS485）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3c87964f24284a34b2d7016e7b427ed8
+msgid "`serial_port`"
+msgstr "`serial_port`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 600906644e1a42cfb42b6894bd9fa6a7
+msgid "USB-to-RS485 serial device path"
+msgstr "USB 转 RS485 串口设备路径"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8d8c35aa0e9e45a88e41eb809c9232a7
+msgid "`robot.local.yaml` (`usb_left_port` / `usb_right_port`) / xacro"
+msgstr "`robot.local.yaml`（`usb_left_port` / `usb_right_port`）/ xacro"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 484dbda99b3c4da2abf76861616332f8
+msgid "`baudrate`"
+msgstr "`baudrate`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 69e4595cc0464b99a70a5b7920593ecb
+msgid "Serial baud rate"
+msgstr "串口波特率"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8b79f2f207ac4ab9937fb23a92bf7869
+msgid "`slave_id`"
+msgstr "`slave_id`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 7aa8ee4b37a34dafbd9c7a5de01bfef1
+msgid "Modbus slave ID (some dexterous hands accept `auto` to match left/right defaults)"
+msgstr "Modbus 从站站号（部分灵巧手支持填 `auto`，驱动会按左右手自动匹配默认站号）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8a9e893fb266484d966c92d6e15e8b1a
+msgid "`gripper_type` / `variant`"
+msgstr "`gripper_type` / `variant`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9ec1151a35474b819ca68d48419f416d
+msgid "Gripper brand (`changingtek` or `jodell`) and stroke variant (e.g. `90c`, `90d`)"
+msgstr "夹爪品牌（`changingtek` 或 `jodell`）及具体行程型号（如 `90c`、`90d`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 81da2ad99c424eff82b3a04a1f51e4cd
+msgid "`hand_side` / `hand_type`"
+msgstr "`hand_side` / `hand_type`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 07fe953a40984d9f906a75d7e0aa126d
+msgid "Left/right side (affects default slave ID) and hand model (O6 / L6 / O7)"
+msgstr "灵巧手分左右手（影响默认站号）及具体型号（区分 O6 / L6 / O7）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 887f4f6d20524d8a9eddc1610d9adae2
+msgid "`response_timeout_ms` / `byte_timeout_ms`"
+msgstr "`response_timeout_ms` / `byte_timeout_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a8d5521e732c4bb19bcb16862d08ca9b
+msgid "Modbus frame response timeout and inter-byte timeout (ms)"
+msgstr "Modbus 帧应答超时和字节间断流超时（ms）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 3c22f481fe0740c18dcf8df1e0a08ec9 c68e0e9f7b8241749855178f73a75d8b
+msgid "`read_feedback`"
+msgstr "`read_feedback`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c784e4bd7d4346f7a255e72b28423030
+msgid "Poll end-effector state feedback (disable to save bus bandwidth)"
+msgstr "要不要轮询读取末端的状态反馈（关掉可省总线带宽）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: b1ee3fa855844f1195d6721573dece73
+msgid "`left_tool_torque` / `right_tool_torque` (or `tool_torque`)"
+msgstr "`left_tool_torque` / `right_tool_torque`（或 `tool_torque`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: a4b10771baec4b8295cfd28811263279
+msgid "Dexterous hand grasp torque ratio (normalized 0–1)"
+msgstr "灵巧手抓握力矩百分比（归一化到 0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 53ae870af4ba416e8868d9793e5a2905
+msgid "`left_tool_velocity` / `right_tool_velocity` (or `tool_velocity`)"
+msgstr "`left_tool_velocity` / `right_tool_velocity`（或 `tool_velocity`）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 657adebf4c4a47d6ae90df3b2ca26797
+msgid "Dexterous hand motion velocity ratio (normalized 0–1)"
+msgstr "灵巧手运动速度百分比（归一化到 0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: c165796b7eed49c58fd4cb95a216d19d
+msgid "`kp` / `ki` / `kd`, `torque_limit`"
+msgstr "`kp` / `ki` / `kd`、`torque_limit`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 45237c0060e9436c88c6bb5b5a995f7e
+msgid "XHand1 dexterous hand PID gains and torque limit"
+msgstr "XHand1 灵巧手的 PID 增益与最大力矩限制"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:178
+#: ca3978275b894160a6266e4490126855
+msgid "4.2 CAN end-effectors (`can_ros2_control`, SocketCAN / CAN FD)"
+msgstr "4.2 CAN 末端（`can_ros2_control`，SocketCAN / CAN FD）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 04a35a021d9d4d88b099656354910202
+msgid "SocketCAN / CAN FD interface name"
+msgstr "SocketCAN / CAN FD 网卡名"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: e2e9b41faf0f4ec2b6453909e7bb6585
+msgid "`robot.local.yaml` (`left_ee_can_interface` / `right_ee_can_interface`) / xacro"
+msgstr "`robot.local.yaml`（`left_ee_can_interface` / `right_ee_can_interface`）/ xacro"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 480b7a5814004b25812511eb14785572
+msgid "`hand_side`"
+msgstr "`hand_side`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 615d330de37642b59a15a15f2f0b7304
+msgid "Left or right side (matches default CAN ID)"
+msgstr "区分左手还是右手（用来匹配默认 CAN ID）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: cab5b705ed6b44d3aa62e03ec112ce3f
+msgid "`can_id` / `device_id`"
+msgstr "`can_id` / `device_id`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5b832fb293e24f62ba3f2a417a6cab86
+msgid "Explicit device CAN ID (overrides left/right default)"
+msgstr "手动指定设备的 CAN ID（填了就覆盖左右手默认 ID）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 95b68a86901c4c69a7dbb521ffd8cd93
+msgid "Read end-effector joint state feedback"
+msgstr "要不要读取末端关节状态反馈"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 0378118d388d4622a6cfa132a3eb8f93
+msgid "`read_tactile`"
+msgstr "`read_tactile`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ff57b1ad61d64cfb8dccadffd1a4adeb
+msgid "Read and publish five-finger tactile topics"
+msgstr "要不要采集并发布五指触觉数据话题"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: ba7a80365794476f82029415ef062e19
+msgid "`robot.local.yaml` (`left_read_tactile` / `right_read_tactile`) / xacro"
+msgstr "`robot.local.yaml`（`left_read_tactile` / `right_read_tactile`）/ xacro"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 5e855f6cab5247859e308f4121517e3f
+msgid "`tactile_period_ms` / `tactile_timeout_ms`"
+msgstr "`tactile_period_ms` / `tactile_timeout_ms`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: d78283eb8ad94552832c91c5182a17c4
+msgid "Tactile polling interval and timeout (ms)"
+msgstr "触觉数据的轮询间隔和等待超时时间（ms）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9cfac0bb66274aaeaae1c30ab7d3554f
+msgid "`left_tool_torque` / `right_tool_torque`"
+msgstr "`left_tool_torque` / `right_tool_torque`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 9213f4fcd3e5449f83d2dd5b5ef37ef8
+msgid "LinkerHand grasp torque ratio (normalized 0–1)"
+msgstr "LinkerHand 抓握力矩百分比（归一化到 0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: 8cede85f5eaa4fda9d9ba34ffd214848
+msgid "`left_tool_velocity` / `right_tool_velocity`"
+msgstr "`left_tool_velocity` / `right_tool_velocity`"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md
+#: eb64f874d224471b95e189eb5fc844f4
+msgid "LinkerHand motion velocity ratio (normalized 0–1)"
+msgstr "LinkerHand 运动速度百分比（归一化到 0 到 1）"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:193
+#: 20a1cfe2b1cc44fea9b43299b5241edc
+msgid "Related"
+msgstr "相关页面"
+
+#: ../../source/4-reference/hardware/10-hardware_parameters.md:195
+#: 343f94a0605b40c2971319f8536b42c0
+msgid "Full impedance and force control configuration steps: [How to configure impedance mode](../../2-how_to/4-controllers/13-force_control.md)"
+msgstr "阻抗与力控的完整配置步骤见 [如何配置阻抗模式](../../2-how_to/4-controllers/13-force_control.md)。"
+
