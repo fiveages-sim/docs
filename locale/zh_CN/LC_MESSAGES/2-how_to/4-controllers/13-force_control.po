@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 18:41+0800\n"
+"POT-Creation-Date: 2026-12-24 11:58+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -32,8 +32,8 @@ msgstr "开启阻抗模式后，真机机械臂在接触外部环境时会有柔
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:5
 #: 1e8c9079f74c42728bbb55d15a065c6f
-msgid "Choose your path"
-msgstr "选择路径"
+msgid "1. Choose your path"
+msgstr "1. 先看清该走哪条路"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
 #: ../../source/2-how_to/4-controllers/13-force_control.md:30
@@ -57,8 +57,7 @@ msgid "Config key & available modes"
 msgstr "配置项与可用模式"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: ../../source/2-how_to/4-controllers/13-force_control.md:49
-#: 0e7082793ab944f8a16079db74be3d04 b12d22044a9a43ceb28152ea7f6a079c
+#: b12d22044a9a43ceb28152ea7f6a079c
 msgid "Tianji (Marvin driver)"
 msgstr "天机（Marvin 驱动）"
 
@@ -79,8 +78,7 @@ msgid "`arm_ctrl_mode:` `position`, `joint_impedance`, `cart_impedance`, `pd`"
 msgstr "`arm_ctrl_mode:` `position`、`joint_impedance`、`cart_impedance`、`pd`"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: ../../source/2-how_to/4-controllers/13-force_control.md:118
-#: 73cad2e8048444ca95bb6e82a5f3f258 8504666d39954d4d9e0ecdf41e6539e1
+#: 8504666d39954d4d9e0ecdf41e6539e1
 msgid "Rokae AR5 (Rokae driver)"
 msgstr "珞石 AR5（Rokae 驱动）"
 
@@ -95,8 +93,7 @@ msgid "`arm_ctrl_mode:` `position`, `joint_impedance`, `cartesian_impedance`"
 msgstr "`arm_ctrl_mode:` `position`、`joint_impedance`、`cartesian_impedance`"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: ../../source/2-how_to/4-controllers/13-force_control.md:173
-#: 1edc95e284bd46bbbf8f6934dbc82601 b01d30e9137145c19b244883f8371838
+#: 1edc95e284bd46bbbf8f6934dbc82601
 msgid "Rokae AR5 (iNex driver)"
 msgstr "珞石 AR5（iNex 驱动）"
 
@@ -111,8 +108,7 @@ msgid "`arm_ctrl_mode:` `position`, `joint_impedance`"
 msgstr "`arm_ctrl_mode:` `position`、`joint_impedance`"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: ../../source/2-how_to/4-controllers/13-force_control.md:199
-#: 0d67c1b6701243b88c9559f3693b1f16 8baf3d22ab554a389dc47fdf32fc8be3
+#: 0d67c1b6701243b88c9559f3693b1f16
 msgid "HighTorque Panthera HT"
 msgstr "高擎 Panthera HT"
 
@@ -132,8 +128,7 @@ msgid "Driver `control_mode:` `mit`, `effort`, `position`"
 msgstr "驱动 `control_mode:` `mit`、`effort`、`position`"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: ../../source/2-how_to/4-controllers/13-force_control.md:219
-#: ab4e55518a594bc0a6e135829e8de898 add6593d032c46b7874d2340feb455fb
+#: ab4e55518a594bc0a6e135829e8de898
 msgid "ARX"
 msgstr "方舟无限 ARX"
 
@@ -159,8 +154,8 @@ msgstr "天机、珞石和 iNex 的柔顺控制由厂商控制器或控制柜内
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:17
 #: 8ac517629fbe4ce899534761c9af4b7c
-msgid "Enable in deployment config"
-msgstr "在部署配置里开启"
+msgid "2. Enable in deployment config"
+msgstr "2. 在部署配置里开启"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:19
 #: 44d1d7c607bf4ecf871059be84a87ccd
@@ -271,6 +266,11 @@ msgstr "`position`、`joint_impedance`"
 msgid "Under the hood, the Tianji and Rokae descriptions uppercase `arm_ctrl_mode` and pass it to the driver's `ctrl_mode` parameter. The iNex driver enters joint impedance only when `arm_ctrl_mode` is `joint_impedance`; any other value stays in position mode."
 msgstr "笛卡尔阻抗的字段名在两家机械臂上拼写不一样：天机写 `cart_impedance`，珞石 Rokae 写 `cartesian_impedance`，配的时候别写串了。"
 
+#: ../../source/2-how_to/4-controllers/13-force_control.md:49
+#: 0e7082793ab944f8a16079db74be3d04
+msgid "3. Tianji (Marvin driver)"
+msgstr "3. 天机（Marvin 驱动）"
+
 #: ../../source/2-how_to/4-controllers/13-force_control.md:51
 #: f99b3168b86e4ce6b75e0fbecf6bebc1
 msgid "Startup mode comes from `hardware.arm_ctrl_mode` in `config/robot.local.yaml`. Once running, you can also switch modes dynamically via ROS parameters—first run `ros2 param list | grep ctrl_mode` to find the actual hardware node name."
@@ -349,8 +349,8 @@ msgstr ""
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:67
 #: 15570d3b7a95447d873b0997b385f433
-msgid "Joint impedance and Cartesian impedance"
-msgstr "下电"
+msgid "3.1 Joint impedance and Cartesian impedance"
+msgstr "3.1 关节阻抗与笛卡尔阻抗"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:61
 #: ../../source/2-how_to/4-controllers/13-force_control.md:78
@@ -426,8 +426,8 @@ msgstr "xacro（启动时加载）；运行中可用 `ros2 param set` 在线修�
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:82
 #: 0a4ce7161b5e44759696c339013541c1
-msgid "PD mode"
-msgstr "在线切模式或大幅改动刚度之前，务必确认机械臂已经停稳，且当前期望位置和实际位置基本重合，否则容易引起突跳；另外如果末端负载没辨识准，把刚度调太低会导致机械臂下坠。"
+msgid "3.2 PD mode"
+msgstr "3.2 PD 模式"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:84
 #: b18e74b264c94bfab7a26c6a825fb3d5
@@ -466,8 +466,8 @@ msgstr "速度前馈的轨迹周期，单位 ms，范围 0 到 20，小于 1 时
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:95
 #: b0d275510d034d2fab9b08a4391cd3f7
-msgid "Payload identification"
-msgstr "切进 PD 模式前，得先确认控制器已经打开了 PD 控制开关（`robot.ini` 里 `JointPIDCtlType=1`，需要控制柜配置权限，拿不准可以找技术支持确认），并且关节轨迹速度不能超过 180°/s。速度前馈要求 SDK 在 43 版及以上，老版本会自动退化成普通关节阻抗。"
+msgid "3.3 Payload identification"
+msgstr "3.3 负载辨识"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:97
 #: 92fc6b00beb040b6be49a47ac410f57c
@@ -509,16 +509,20 @@ msgstr "如果留空写成 `[]`，系统会按当前配置的末端类型自动�
 msgid "ros2 run marvin_ros2_control tool_dyn_identify_wizard"
 msgstr "也可以直接调命令行跑向导："
 
+#: ../../source/2-how_to/4-controllers/13-force_control.md:118
+#: 73cad2e8048444ca95bb6e82a5f3f258
+msgid "4. Rokae AR5 (Rokae driver)"
+msgstr "4. 珞石 Rokae AR5（Rokae 驱动）"
+
 #: ../../source/2-how_to/4-controllers/13-force_control.md:120
 #: e229e99cb2a140cdbdb48c03bb98e464
 msgid "All three modes send 7 joint positions from ROS. Even in Cartesian impedance mode, the impedance loop runs inside the Rokae cabinet while ROS continues to stream joint positions."
 msgstr "Rokae 驱动的三种模式在 ROS 侧都是下发 7 个关节位置。即便开了笛卡尔阻抗，阻抗解算也是在控制柜里完成的，ROS 这边照样只发关节位置。"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:122
-#: ../../source/2-how_to/4-controllers/13-force_control.md:177
-#: 4c88b29b306046a080617c254b1f8059 7387270b59fc4e94810abe4a52126469
-msgid "Startup configuration"
-msgstr "启动配置"
+#: 4c88b29b306046a080617c254b1f8059
+msgid "4.1 Startup configuration"
+msgstr "4.1 启动配置"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:124
 #: cdc85fe40658486fb661a5dba185e4c5
@@ -585,8 +589,8 @@ msgstr "这两套刚度各自独立，当前切在哪个模式就用哪一套。
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:147
 #: cebf73ce8a9740e2b7a5fe22594db801
-msgid "Runtime switching and stiffness tuning"
-msgstr "运行中切换与修改刚度"
+msgid "4.2 Runtime switching and stiffness tuning"
+msgstr "4.2 运行时切换与刚度调节"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:149
 #: 10b6a8e5f9ba45debf0d162e460783f7
@@ -636,10 +640,20 @@ msgstr "切模式前先把上层发轨迹的节点停掉，等新模式切稳了
 msgid "Do not modify `joint_impedance` or `cartesian_impedance` while the arm is already in an impedance mode, and do not combine a mode switch and a stiffness change in the same parameter request."
 msgstr "机械臂还处在阻抗模式时，严禁直接改 `joint_impedance` 或 `cartesian_impedance`；也不要图省事在同一次参数请求里把切模式和改刚度打包一起发。"
 
+#: ../../source/2-how_to/4-controllers/13-force_control.md:173
+#: b01d30e9137145c19b244883f8371838
+msgid "5. Rokae AR5 (iNex driver)"
+msgstr "5. 珞石 Rokae AR5（iNex 驱动）"
+
 #: ../../source/2-how_to/4-controllers/13-force_control.md:175
 #: e42c374fdab54a1aaabc3f2509be911b
 msgid "Under the iNex driver, both position mode and joint impedance mode stream position targets via 1 kHz ServoJ."
 msgstr "iNex 驱动下，不管位置模式还是关节阻抗模式，底层都是走 1 kHz 的 ServoJ 下发位置目标。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:177
+#: 7387270b59fc4e94810abe4a52126469
+msgid "5.1 Startup configuration"
+msgstr "5.1 启动配置"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:179
 #: 9e02e0ca500048d4ac9c7b0db63f8bec
@@ -661,8 +675,8 @@ msgstr ""
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:188
 #: 61768bc279bb4e90af953d45401c60e1
-msgid "Runtime switching"
-msgstr "运行中切换"
+msgid "5.2 Runtime switching"
+msgstr "5.2 运行时切换"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:190
 #: 034b0730e1934aa699302c87e0273757
@@ -683,6 +697,11 @@ msgstr ""
 #: 9d354ab5e06f47cf81cbe661f53ff7e3
 msgid "During a transition, the selected arm halts until stationary, switches mode, and then resumes tracking position targets. You can also set the `ctrl_mode` parameter (`POSITION` or `JOINT_IMPEDANCE`) on the dedicated `/<hardware_name>_mode_control` node."
 msgstr "触发切换时，对应那条手臂会自动先停稳、切完模式，再接着跟位置目标。除此之外，也可以直接往 `/<hardware_name>_mode_control` 这个专用节点上设 `ctrl_mode` 参数（填 `POSITION` 或 `JOINT_IMPEDANCE`）。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:199
+#: 8baf3d22ab554a389dc47fdf32fc8be3
+msgid "6. HighTorque Panthera HT"
+msgstr "6. 高擎 Panthera HT"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:201
 #: 58dbc037653d406289cd850c2a901861
@@ -745,6 +764,11 @@ msgstr "ros2 launch ht_gravity_compensation gravity_compensation.launch.py hardw
 msgid "Without gravity compensation, lowering `joint_kp` will cause the arm to drop. Make sure the arm is stationary and the workspace is clear before tuning gains at runtime."
 msgstr "没开重力补偿的时候，把 `joint_kp` 调低会导致机械臂直接掉下来；在线调增益之前，一定要确保机械臂处于静止状态，且周围没有碰撞风险。"
 
+#: ../../source/2-how_to/4-controllers/13-force_control.md:219
+#: 82aecdbf0bf84b0fa74ba57a59820af2
+msgid "7. ARX"
+msgstr "7. 方舟无限 ARX"
+
 #: ../../source/2-how_to/4-controllers/13-force_control.md:221
 #: 18d4ded2005d48459ec5c2af343f2f99
 msgid "ARX arms run in `full_control` (MIT MIX) mode, where the driver always sends position, velocity, and effort. MIT stiffness and damping are configured in the robot description xacro hardware block and read at startup."
@@ -762,8 +786,8 @@ msgstr "夹爪增益（夹爪只做位置跟踪）"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:228
 #: 4ace5d750ba847e0b3d478cea8ae5d83
-msgid "Verify after changes"
-msgstr "改完后怎么确认"
+msgid "8. Verify after changes"
+msgstr "8. 改完后怎么确认"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:230
 #: 4803d157317647fb99108eda173501b4
@@ -823,8 +847,8 @@ msgstr "**珞石 Rokae 笛卡尔阻抗**：日志里会出现 `Started Cartesian
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:252
 #: bda4ab6bdb6f4adeb7190a438333c747
-msgid "Typical scenario: high-dynamic VR teleoperation"
-msgstr "典型场景：高动态 VR 遥操"
+msgid "9. Typical scenario: high-dynamic VR teleoperation"
+msgstr "9. 典型场景：高动态 VR 遥操"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:254
 #: ac9811681b3947c394fc152272682f93

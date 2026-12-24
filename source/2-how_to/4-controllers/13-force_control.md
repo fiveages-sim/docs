@@ -2,7 +2,7 @@
 
 With impedance mode enabled, a real robotic arm yields smoothly under external contact instead of pushing back rigidly. The deployment stack chooses the startup arm control mode through `hardware.arm_ctrl_mode` in `config/robot.local.yaml`. This guide explains how to pick the right path for your robot, enable impedance mode, switch modes and tune stiffness at runtime, and verify that the change took effect.
 
-## Choose your path
+## 1. Choose your path
 
 | Robot | Impedance mechanism | ROS command sent | Config key & available modes |
 |---|---|---|---|
@@ -14,7 +14,7 @@ With impedance mode enabled, a real robotic arm yields smoothly under external c
 
 On Tianji, Rokae, and iNex arms, compliance runs inside the vendor controller or cabinet. On HighTorque and ARX arms, compliance comes from the motor-level MIT gains.
 
-## Enable in deployment config
+## 2. Enable in deployment config
 
 This section applies to Tianji and Rokae robots. HighTorque and ARX do not use `arm_ctrl_mode`; jump straight to their sections below.
 
@@ -46,7 +46,7 @@ Cartesian impedance uses different spellings across the two vendors: Tianji uses
 
 Under the hood, the Tianji and Rokae descriptions uppercase `arm_ctrl_mode` and pass it to the driver's `ctrl_mode` parameter. The iNex driver enters joint impedance only when `arm_ctrl_mode` is `joint_impedance`; any other value stays in position mode.
 
-## Tianji (Marvin driver)
+## 3. Tianji (Marvin driver)
 
 Startup mode comes from `hardware.arm_ctrl_mode` in `config/robot.local.yaml`. Once running, you can also switch modes dynamically via ROS parameters—first run `ros2 param list | grep ctrl_mode` to find the actual hardware node name.
 
@@ -64,7 +64,7 @@ ros2 param set /<hardware_node> ctrl_mode CART_IMPEDANCE
 ros2 param set /<hardware_node> ctrl_mode PD
 :::
 
-### Joint impedance and Cartesian impedance
+### 3.1 Joint impedance and Cartesian impedance
 
 | Parameter | Meaning | Where to configure & when it takes effect |
 |---|---|---|
@@ -79,7 +79,7 @@ ros2 param set /<hardware_node> joint_k_gains "[k1, k2, k3, k4, k5, k6, k7]"
 Before switching modes or making large stiffness changes at runtime, make sure the arm is stationary and the commanded position matches the actual position to avoid sudden jumps. If the payload is not accurately identified, lowering stiffness too far can cause the arm to sag.
 :::
 
-### PD mode
+### 3.2 PD mode
 
 PD mode adds velocity feedforward on top of joint impedance. It uses its own gain parameters rather than `joint_k_gains`.
 
@@ -92,7 +92,7 @@ PD mode adds velocity feedforward on top of joint impedance. It uses its own gai
 Before entering PD mode, confirm that the controller has PD control enabled (`JointPIDCtlType=1` in `robot.ini`, which requires cabinet configuration access—check with support if unsure) and keep joint trajectory velocity within 180°/s. Velocity feedforward requires SDK version 43 or newer; older SDKs fall back to standard joint impedance.
 :::
 
-### Payload identification
+### 3.3 Payload identification
 
 Tool dynamics is a 10-element array `[m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]` under `hardware:` in `config/robot.local.yaml`:
 
@@ -115,11 +115,11 @@ You can also run the wizard directly from the command line:
 ros2 run marvin_ros2_control tool_dyn_identify_wizard
 :::
 
-## Rokae AR5 (Rokae driver)
+## 4. Rokae AR5 (Rokae driver)
 
 All three modes send 7 joint positions from ROS. Even in Cartesian impedance mode, the impedance loop runs inside the Rokae cabinet while ROS continues to stream joint positions.
 
-### Startup configuration
+### 4.1 Startup configuration
 
 Under `hardware:` in `config/robot.local.yaml`:
 
@@ -144,7 +144,7 @@ Initial stiffness values live in the Rokae xacro hardware block. You can also up
 
 The two stiffness sets are independent; the active mode applies its own set.
 
-### Runtime switching and stiffness tuning
+### 4.2 Runtime switching and stiffness tuning
 
 Left and right arms run as separate nodes and must be configured individually (find their names with `ros2 param list | grep ctrl_mode`):
 
@@ -170,11 +170,11 @@ ros2 param set /<rokae_hardware_node> ctrl_mode CARTESIAN_IMPEDANCE
 2. Do not modify `joint_impedance` or `cartesian_impedance` while the arm is already in an impedance mode, and do not combine a mode switch and a stiffness change in the same parameter request.
 :::
 
-## Rokae AR5 (iNex driver)
+## 5. Rokae AR5 (iNex driver)
 
 Under the iNex driver, both position mode and joint impedance mode stream position targets via 1 kHz ServoJ.
 
-### Startup configuration
+### 5.1 Startup configuration
 
 Set the control mode and per-arm stiffness (7 finite non-negative values for J1–J7 in N·m/rad) under `hardware:` in `config/robot.local.yaml`, then restart:
 
@@ -185,7 +185,7 @@ hardware:
   inex_right_joint_stiffness: [k1, k2, k3, k4, k5, k6, k7]
 :::
 
-### Runtime switching
+### 5.2 Runtime switching
 
 Call the `std_srvs/srv/SetBool` service at runtime—`true` enters joint impedance, `false` returns to position mode:
 
@@ -196,7 +196,7 @@ ros2 service call /<inex_namespace>/ar5_right_system/set_joint_impedance std_srv
 
 During a transition, the selected arm halts until stationary, switches mode, and then resumes tracking position targets. You can also set the `ctrl_mode` parameter (`POSITION` or `JOINT_IMPEDANCE`) on the dedicated `/<hardware_name>_mode_control` node.
 
-## HighTorque Panthera HT
+## 6. HighTorque Panthera HT
 
 Panthera HT does not use `arm_ctrl_mode`. Choose its control mode through `control_mode` in the robot description xacro or launch arguments.
 
@@ -216,7 +216,7 @@ ros2 launch ht_gravity_compensation gravity_compensation.launch.py hardware:=rea
 Without gravity compensation, lowering `joint_kp` will cause the arm to drop. Make sure the arm is stationary and the workspace is clear before tuning gains at runtime.
 :::
 
-## ARX
+## 7. ARX
 
 ARX arms run in `full_control` (MIT MIX) mode, where the driver always sends position, velocity, and effort. MIT stiffness and damping are configured in the robot description xacro hardware block and read at startup.
 
@@ -225,7 +225,7 @@ ARX arms run in `full_control` (MIT MIX) mode, where the driver always sends pos
 | `joint_k_gains` / `joint_d_gains` | Arm joint MIT stiffness and damping (6 values) |
 | `gripper_kp` / `gripper_kd` | Gripper gains (position tracking only) |
 
-## Verify after changes
+## 8. Verify after changes
 
 After editing configuration and restarting, check these three items:
 
@@ -249,7 +249,7 @@ Key startup log lines to look for:
 - **Tianji PD mode**: `Set to PD mode`
 - **Rokae Cartesian impedance**: `Started Cartesian impedance with joint position commands`
 
-## Typical scenario: high-dynamic VR teleoperation
+## 9. Typical scenario: high-dynamic VR teleoperation
 
 The example below uses a Tianji robot (for Rokae, replace the dynamics fields with `*_load_mass`, `*_load_cog`, and `*_load_inertia`; for iNex, configure payload on the teach pendant or cabinet). All three items are required together:
 
