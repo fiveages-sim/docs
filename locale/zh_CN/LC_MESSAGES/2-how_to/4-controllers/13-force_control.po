@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 11:33+0000\n"
+"POT-Creation-Date: 2026-12-24 11:58+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -21,439 +21,1053 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:1
-#: e8418a5c5abf4320a9d99491a2906208
-msgid "How to use impedance control"
-msgstr "如何使用阻抗控制"
+#: bf159c41a2734359ba585056ab457826
+msgid "How to configure impedance mode"
+msgstr "如何配置阻抗模式"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:3
-#: b83c8fce4a744df7ad5e8de7767f0bf9
-msgid ""
-"On a real arm, impedance control is how the arm gives under contact. Two "
-"kinds are in use. Pick the one that matches the robot."
-msgstr "真机上，阻抗控制就是手臂在接触时会退让。现在用的是两种。按机器人选对应的那一种。"
+#: 06570136a4184973a0c3b96dba17b885
+msgid "With impedance mode enabled, a real robotic arm yields smoothly under external contact instead of pushing back rigidly. The deployment stack chooses the startup arm control mode through `hardware.arm_ctrl_mode` in `config/robot.local.yaml`. This guide explains how to pick the right path for your robot, enable impedance mode, switch modes and tune stiffness at runtime, and verify that the change took effect."
+msgstr "开启阻抗模式后，真机机械臂在接触外部环境时会有柔顺性，遇到外力能顺势退让，而不是死顶。部署系统通过 `config/robot.local.yaml` 里的 `hardware.arm_ctrl_mode` 决定启动时用哪种臂控模式。下面按不同机械臂说明怎么选型、怎么开阻抗、运行中怎么切模式和调刚度，以及改完后怎么验证生效。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:5
+#: 1e8c9079f74c42728bbb55d15a065c6f
+msgid "1. Choose your path"
+msgstr "1. 先看清该走哪条路"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: 1c6f9febb420424897bddefc699c0f89
-msgid "Kind"
-msgstr "种类"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md
-#: a0dc657c538e4177a943d50aad90dbd7
-msgid "Robots"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 1be26aa2fc0a4e9db8a7c9252756e5d9 533783b858784fc8b9b729ba21b7ac40
+msgid "Robot"
 msgstr "机器人"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: 3d9009bcd24247158fe991a1160e16e1
-msgid "Who provides compliance"
-msgstr "柔顺由谁提供"
+#: d8e3c4ccb65e4da292699a1e7c811eae
+msgid "Impedance mechanism"
+msgstr "阻抗方式"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: 9054c7191d3048b5a054bde8498ef8b1
-msgid "What the controller commands"
-msgstr "控制器下发什么"
+#: f64395e6db22416f9a12ede8bd84ada3
+msgid "ROS command sent"
+msgstr "ROS 下发指令"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: 3a117e344f26467ea4d07cad39b0563d
-msgid "**MIT-mode force / MIX**"
-msgstr "**MIT 力控 / MIX**"
+#: 980a3006e02d4080af535b17f3d98672
+msgid "Config key & available modes"
+msgstr "配置项与可用模式"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: c29918b58898441d876db9c2c749957d
-msgid "**HighTorque** (高擎) **Panthera HT**; **ARX** (方舟无限) arms"
-msgstr "**高擎 Panthera HT**；**方舟无限** 机械臂"
+#: b12d22044a9a43ceb28152ea7f6a079c
+msgid "Tianji (Marvin driver)"
+msgstr "天机（Marvin 驱动）"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: ed9ba3f6eb194165b5f7e93ca1b77073
-msgid ""
-"Controller + hardware interface in MIT / `full_control` (position + "
-"velocity + effort; stiffness on the HI)"
-msgstr "控制器和驱动层都在 MIT / `full_control`（位置 + 速度 + 力矩；刚度在驱动层参数上）"
+#: 13755b6f918d4498bc785c15de385b68
+msgid "Vendor joint impedance, Cartesian impedance, PD"
+msgstr "厂商关节阻抗、笛卡尔阻抗、PD"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: eaad55f502704d0eaadf9809794ccd2c
-msgid "Force-capable / MIX when those interfaces are present"
-msgstr "这些接口都在时，走带力控 / MIX"
+#: 3af37ae91a6e4ee295190d63ac1ce45e 4fa754a2a2274473886bcadee32edc86
+#: be09ca3963624a29ba8e02b6e6f3810f
+msgid "Joint position"
+msgstr "关节位置"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: f5bcb9ec5a034908b287169716a953ca
-msgid "**Vendor joint impedance**"
-msgstr "**厂商关节阻抗**"
+#: 131924b747fc4b21a69c0a866d2d6b7f
+msgid "`arm_ctrl_mode:` `position`, `joint_impedance`, `cart_impedance`, `pd`"
+msgstr "`arm_ctrl_mode:` `position`、`joint_impedance`、`cart_impedance`、`pd`"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: f2ec9b3703bf4e97a254103c3655ae71
-msgid "**Tianji** (天机); **Rokae** (珞石)"
-msgstr "**天机**；**珞石**"
+#: 8504666d39954d4d9e0ecdf41e6539e1
+msgid "Rokae AR5 (Rokae driver)"
+msgstr "珞石 AR5（Rokae 驱动）"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: a2f985de6ab04dec8686fc4f0cb113c0
-msgid "Vendor stack, on the hardware interface"
-msgstr "厂商栈，在驱动层上"
+#: c6412c74f115458c8654ad79920d5c1b
+msgid "Vendor joint impedance, Cartesian impedance"
+msgstr "厂商关节阻抗、笛卡尔阻抗"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md
-#: 7e155b3b786343fdaf96dbafafa979e0
-msgid "**Joint position**"
-msgstr "**关节位置**"
+#: 55ea58fcf50841eebb4e8d7156f9af80
+msgid "`arm_ctrl_mode:` `position`, `joint_impedance`, `cartesian_impedance`"
+msgstr "`arm_ctrl_mode:` `position`、`joint_impedance`、`cartesian_impedance`"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:10
-#: 0ec288588b6343f2bde9ff4ae7516f0c
-msgid "1. MIT-mode force control (Panthera HT / ARX)"
-msgstr "​1. MIT 力控（Panthera HT / 方舟无限）"
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 1edc95e284bd46bbbf8f6934dbc82601
+msgid "Rokae AR5 (iNex driver)"
+msgstr "珞石 AR5（iNex 驱动）"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:12
-#: b98442b59e9b4f288118dee6104fba1e
-msgid ""
-"Use this path on **Panthera HT** and **ARX** arms. The hardware interface"
-" runs a force-capable MIT configuration. The controller tracks the pose "
-"with that mix of position, velocity, and effort. VR teleop is one client:"
-" [VR Teleoperation](../5-teleoperation/6-vr_teleop.md)."
-msgstr "在 **Panthera HT** 和 **方舟无限** 机械臂上用这一条。驱动层跑带力控的 MIT 配置。控制器用位置、速度和力矩的组合跟踪位姿。VR 遥操作是这条路径上的一种用法：[VR 遥操作](../5-teleoperation/6-vr_teleop.md)。"
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 5a6e9ae7deab4ecab91b84072fb6d938
+msgid "Vendor joint impedance"
+msgstr "厂商关节阻抗"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:14
-#: d052c08ad9c840c6b8ccced15939a16a
-msgid ""
-"**HighTorque Panthera HT** — [ht-ros2-control README](https://github.com"
-"/fiveages-sim/ht-ros2-control/blob/main/README.md):"
-msgstr ""
-"**高擎 Panthera HT** — [ht-ros2-control README](https://github.com"
-"/fiveages-sim/ht-ros2-control/blob/main/README.md)："
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 857fec31f9604dacb6db846f81301a97
+msgid "`arm_ctrl_mode:` `position`, `joint_impedance`"
+msgstr "`arm_ctrl_mode:` `position`、`joint_impedance`"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:16
-#: 5208e35a1d214212b78e46fa6caff320
-msgid ""
-"HI `control_mode:=mit` (default; the older name `full_control` is still "
-"accepted)"
-msgstr "驱动层 `control_mode:=mit`（默认；旧名 `full_control` 仍然可用）"
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 0d67c1b6701243b88c9559f3693b1f16
+msgid "HighTorque Panthera HT"
+msgstr "高擎 Panthera HT"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: a1bab6b744d3447b843dbee36063a1f5
+msgid "MIT force control"
+msgstr "MIT 力控"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: a421d54147dc4f6bb7d327b14a05d417
+msgid "Position, velocity, effort, and kp/kd"
+msgstr "位置、速度、力矩和 kp/kd"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: e596f9f819404ef7b043cd3014572df3
+msgid "Driver `control_mode:` `mit`, `effort`, `position`"
+msgstr "驱动 `control_mode:` `mit`、`effort`、`position`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: ab4e55518a594bc0a6e135829e8de898
+msgid "ARX"
+msgstr "方舟无限 ARX"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 986974bb21504eff88be0687b55fcd17
+msgid "MIT MIX"
+msgstr "MIT MIX"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 525516a0427e49ccaa68d66ac9e0bcf7
+msgid "Position, velocity, and effort"
+msgstr "位置、速度、力矩"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md
+#: 398aab7716cc4f9a9f13b9e9b8837244
+msgid "Driver `control_mode:` `full_control`"
+msgstr "驱动 `control_mode:` `full_control`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:15
+#: 2dda14f4cfef4d82b947c4162104e69c
+msgid "On Tianji, Rokae, and iNex arms, compliance runs inside the vendor controller or cabinet. On HighTorque and ARX arms, compliance comes from the motor-level MIT gains."
+msgstr "天机、珞石和 iNex 的柔顺控制由厂商控制器或控制柜内部闭环完成；高擎和方舟无限则是靠底层电机的 MIT 增益做出柔顺效果。"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:17
-#: e242eb41c366436784c01a6d7501c990
-msgid ""
-"The driver sends position + velocity + effort + kp/kd "
-"(`pos_vel_tqe_kp_kd`)"
-msgstr "驱动下发位置 + 速度 + 力矩 + kp/kd（`pos_vel_tqe_kp_kd`）"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:18
-#: 2989f8d50e6d4e87949dd5a6f30286e5
-msgid ""
-"Stiffness is the HI parameters `joint_kp` / `joint_kd` (rqt / `ros2 "
-"param`)"
-msgstr "刚度在驱动层参数 `joint_kp` / `joint_kd` 上（rqt / `ros2 param`）"
+#: 8ac517629fbe4ce899534761c9af4b7c
+msgid "2. Enable in deployment config"
+msgstr "2. 在部署配置里开启"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:19
-#: a14b4aa307e24b02a7fe393d238b9b29
-msgid ""
-"Other documented HI modes: `effort` (torque only), `position` (position "
-"only)"
-msgstr "文档里驱动层的其他模式：`effort`（仅力矩）、`position`（仅位置）"
+#: 44d1d7c607bf4ecf871059be84a87ccd
+msgid "This section applies to Tianji and Rokae robots. HighTorque and ARX do not use `arm_ctrl_mode`; jump straight to their sections below."
+msgstr "这一节适用于天机和珞石机型。高擎和方舟无限不走 `arm_ctrl_mode`，直接跳到后面对应章节即可。"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:21
-#: 42d5b5cecb8248e6ab2beb1ea99b0300
-msgid ""
-"**ARX arms** — [arx-ros2-control README](https://github.com/fiveages-sim"
-"/arx-ros2-control/blob/main/README.md):"
-msgstr ""
-"**方舟无限机械臂** — [arx-ros2-control README](https://github.com/fiveages-sim"
-"/arx-ros2-control/blob/main/README.md)："
+#: ce329fb2be7148158c74f482232d3e17
+msgid "Open `config/robot.local.yaml` on the host."
+msgstr "打开本机的 `config/robot.local.yaml`。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:22
+#: 54d6d71203ee408d85a3c06902bba49b
+msgid "Set `arm_ctrl_mode` under `hardware:`."
+msgstr "在 `hardware:` 字段下配置 `arm_ctrl_mode`。"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:23
-#: 25b6543574694123ba88ff4a40f4a632
-msgid ""
-"Arms use `full_control` / MIT MIX. Other `control_mode` values in xacro "
-"are ignored, with a warning"
-msgstr "机械臂使用 `full_control` / MIT MIX。xacro 里其他 `control_mode` 会告警并被忽略"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:24
-#: c44c06fa9b9a4430a2ae3825a9d2f42f
-msgid "`write()` sends position + velocity + effort"
-msgstr "`write()` 下发位置 + 速度 + 力矩"
+#: 8131c2a74ea0450ea711d8871d9725c9
+msgid "Run `./quick_start.sh` and choose real hardware (or real hardware headless) from the menu to restart."
+msgstr "运行 `./quick_start.sh`，在菜单里选「真机」或「真机 headless」重启系统。"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:25
-#: 3959a10eddba4d158cbf810585592eb5
-msgid "MIT `kp` / `kd` come from HI `joint_k_gains` / `joint_d_gains`"
-msgstr "MIT 的 `kp` / `kd` 来自驱动层的 `joint_k_gains` / `joint_d_gains`"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:26
-#: 77fd53eb6357468c9bdfd201ee42eb7f
+#: e1b9de5f6f134b8790f1c4844c4ee17d
 msgid ""
-"README mapping: OCS2 trajectory → position; OCS2 `future_input` → "
-"velocity; OCS2 effort → gravity / static feedforward torque"
-msgstr "README 映射：OCS2 轨迹 → 位置；OCS2 `future_input` → 速度；OCS2 力矩 → 重力 / 静力学前馈力矩"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:28
-#: e8d86728877344bf8c55e13f88973ade
-msgid ""
-"**Controller** — [ocs2_arm_controller README — Interface "
-"Configuration](https://github.com/fiveages-"
-"sim/arms_ros2_control/blob/main/controller/ocs2_arm_controller/README.md):"
+"hardware:\n"
+"  arm_ctrl_mode: joint_impedance"
 msgstr ""
-"**控制器** — [ocs2_arm_controller README — 接口配置](https://github.com"
-"/fiveages-"
-"sim/arms_ros2_control/blob/main/controller/ocs2_arm_controller/README.md)："
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:30
-#: 7fc34903572c46d49daaef1b58857cbb
-msgid "The mode is auto-detected from the robot config"
-msgstr "模式由机器人配置自动检测"
+"hardware:\n"
+"  arm_ctrl_mode: joint_impedance"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:31
-#: e838d654402a4576a312caa8340e881e
-msgid "Position-only: command `position`; state `position` + `velocity`"
-msgstr "仅位置：命令 `position`；状态 `position` + `velocity`"
+#: f5a78a0aa2254f30ba9c572b09f90758
+msgid "The `hardware:` block is injected only when launching real hardware. Simulation launches ignore it."
+msgstr "`hardware:` 这一段只在真机启动时生效，跑仿真不会读这里的配置。"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:32
-#: 704d8dbf823f48349117d33702f4c73e
-msgid ""
-"Force / MIX: command `position`, `velocity`, `effort`, `kp`, and `kd` are"
-" all present. `[kp, kd]` is `default_gains` (HOME / HOLD) and `pd_gains` "
-"(OCS2), at **Startup**"
-msgstr "力控 / MIX：命令接口里 `position`、`velocity`、`effort`、`kp`、`kd` 都在。`[kp, kd]` 用 `default_gains`（HOME / HOLD）和 `pd_gains`（OCS2），只在 **Startup** 时写入"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:34
+#: 6cf35bf5b1414abb9af3a7aaed716e64
+msgid "Supported `arm_ctrl_mode` values by robot:"
+msgstr "各机型支持的 `arm_ctrl_mode` 取值如下："
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:33
-#: 31b96583d9e84275aff2d54975348426
-msgid ""
-"ARX documents OCS2 MIX as position + velocity + effort, with kp/kd on the"
-" HI. On HT, when kp/kd stay HI parameters, OCS2 may stay in position "
-"mode. Gravity compensation then uses `ht_gravity_compensation` or a "
-"larger `joint_kp` (same HT README)"
-msgstr "方舟无限文档把 OCS2 MIX 写成位置 + 速度 + 力矩，kp/kd 在驱动层上。高擎上，kp/kd 留在驱动层参数时，OCS2 可以停在位置模式。重力补偿用 `ht_gravity_compensation`，或把 `joint_kp` 调大（同一份 HT README）"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: d470f9277d43485fa395890e11ace518
+msgid "Arm"
+msgstr "机型"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:35
-#: 2d594e3ed0194310bb08bc78db5c88ef
-msgid ""
-"Bring the robot up with the lean-branch `./quick_start.sh` / "
-"`hardware:=real` path on [HighTorque Panthera "
-"HT](../6-deployment/9-go_real_hardware/2-panthera_ht.md) or [ARX Lift "
-"2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md). For the headset,"
-" follow [VR Teleoperation](../5-teleoperation/6-vr_teleop.md)."
-msgstr "用精简分支的 `./quick_start.sh` / `hardware:=real` 把机器人拉起来，见 [高擎 Panthera HT](../6-deployment/9-go_real_hardware/2-panthera_ht.md) 或 [方舟无限 Lift 2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md)。头显按 [VR 遥操作](../5-teleoperation/6-vr_teleop.md)。"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 70ce277ba7554e16a9886fc95e57af5d
+msgid "Allowed `arm_ctrl_mode` values"
+msgstr "臂"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:37
-#: ab416f3ffd8843d4930326e58f51962f
-msgid ""
-"Master–slave `mode:=mit` / `effort` on Panthera HT is [Isomorphic "
-"Teleop](../5-teleoperation/7-isomorphic_teleop.md)."
-msgstr ""
-"Panthera HT 上主从的 `mode:=mit` / `effort` 见 "
-"[同构遥操作](../5-teleoperation/7-isomorphic_teleop.md)。"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: f36b7f1342594d0a9a79b7f874c8b268
+msgid "W2, S2, M6-CCS"
+msgstr "`arm_ctrl_mode` 可写"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:39
-#: 92828c7084a14cd5a3cb811bc81e48f2
-msgid "2. Vendor joint impedance (Tianji / Rokae)"
-msgstr "​2. 厂商关节阻抗（天机 / 珞石）"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: b60e940b58f94a048c2858258ad6e6cd
+msgid "Tianji M6"
+msgstr "W2、S2、M6-CCS"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:41
-#: 6f23aef9b6184e788a5927eacff9985c
-msgid ""
-"Use this path on **Tianji** (天机) and **Rokae** (珞石). The controller sends"
-" **joint position**. Joint impedance is the vendor feature on the "
-"hardware interface."
-msgstr "在 **天机** 和 **珞石** 上用这一条。控制器发送 **关节位置**。关节阻抗是驱动层上的厂商功能。"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 4886cae1f2de4145bdaecb7ec4a2aafd 82bc61feeb6842fda6aae088051fde46
+msgid "`position`, `joint_impedance`, `cart_impedance`, `pd`"
+msgstr "天机 M6"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:43
-#: 434db51fc65545a684809d36d1ee4b9b
-msgid ""
-"**Tianji** — [marvin-ros2-control README](https://github.com/fiveages-sim"
-"/marvin-ros2-control/blob/master/README.md):"
-msgstr ""
-"**天机** — [marvin-ros2-control README](https://github.com/fiveages-sim"
-"/marvin-ros2-control/blob/master/README.md)："
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 41ede8d52a2446f486a092db83ede101
+msgid "M20S-CCS"
+msgstr "`position`、`joint_impedance`、`cart_impedance`、`pd`"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:45
-#: 200c9729c8364348bbe7eb2b4d4c3cca
-msgid ""
-"Command interface: joint **`position`**. State: `position`, `velocity`, "
-"`effort`"
-msgstr "命令接口：关节 **`position`**。状态：`position`、`velocity`、`effort`"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 3d9b8360d87d45778513957b54c135af
+msgid "Tianji M20S"
+msgstr "M20S-CCS"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:46
-#: cbdee36998ce4a72be1cdec97dc3bdb8
-msgid ""
-"Runtime `ctrl_mode`: `POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / "
-"`POWER_OFF`"
-msgstr ""
-"运行时 `ctrl_mode`：`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / "
-"`POWER_OFF`"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 5444f4570d6a48b7b69c778e107d4de2
+msgid "AR5-CCS, and Rokae presets on W2R / S2R"
+msgstr "天机 M20S"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: bba23493723e43108db53b8ff442bf9b d0f3045372cf4a368aab2ae6a40e20de
+msgid "Rokae AR5"
+msgstr "AR5-CCS，以及 W2R、S2R 的 Rokae 预设"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 3f0945532239418ea078d09d0810ccb0
+msgid "`position`, `joint_impedance`, `cartesian_impedance`"
+msgstr "珞石 AR5"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: 207fc1bd18a748fd8b94e950821a54ff
+msgid "iNex presets on W2R / S2R"
+msgstr "`position`、`joint_impedance`、`cartesian_impedance`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:30
+#: aa5de2a7b95946a0b0c51a3a1398b3f6
+msgid "`position`, `joint_impedance`"
+msgstr "W2R、S2R 的 iNex 预设"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:44
+#: 38eb8db9782546a2b84aadc0e63e1638
+msgid "Cartesian impedance uses different spellings across the two vendors: Tianji uses `cart_impedance`, while Rokae uses `cartesian_impedance`. Double-check the spelling when editing `robot.local.yaml`."
+msgstr "`position`、`joint_impedance`"
 
 #: ../../source/2-how_to/4-controllers/13-force_control.md:47
-#: e665559dc66547979698b27187c102c1
+#: d0b538e11c18421a82cda5f85f02952d
+msgid "Under the hood, the Tianji and Rokae descriptions uppercase `arm_ctrl_mode` and pass it to the driver's `ctrl_mode` parameter. The iNex driver enters joint impedance only when `arm_ctrl_mode` is `joint_impedance`; any other value stays in position mode."
+msgstr "笛卡尔阻抗的字段名在两家机械臂上拼写不一样：天机写 `cart_impedance`，珞石 Rokae 写 `cartesian_impedance`，配的时候别写串了。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:49
+#: 0e7082793ab944f8a16079db74be3d04
+msgid "3. Tianji (Marvin driver)"
+msgstr "3. 天机（Marvin 驱动）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:51
+#: f99b3168b86e4ce6b75e0fbecf6bebc1
+msgid "Startup mode comes from `hardware.arm_ctrl_mode` in `config/robot.local.yaml`. Once running, you can also switch modes dynamically via ROS parameters—first run `ros2 param list | grep ctrl_mode` to find the actual hardware node name."
+msgstr "底层逻辑上，天机和珞石 Rokae 的描述文件会把 `arm_ctrl_mode` 转成大写，再传给驱动参数 `ctrl_mode`。iNex 驱动则只在配成 `joint_impedance` 时才进关节阻抗，填其他值都会保持位置模式。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 42e005979d4b4385a40c991024ff6cf0
+msgid "`ctrl_mode`"
+msgstr "启动时的默认模式由 `config/robot.local.yaml` 里的 `hardware.arm_ctrl_mode` 决定。系统跑起来之后，也可以通过 ROS 参数动态切模式——切之前先用 `ros2 param list | grep ctrl_mode` 查一下当前硬件节点的实际名字。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 13ac65ce621048a1a9d397c793e2cf71
+msgid "Behavior"
+msgstr "`ctrl_mode`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 4a011a28d9a5432f8bf8cda5eb4930ff
+msgid "`POSITION`"
+msgstr "作用"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 855758b1c53841f5a0c15a9f98c238c7
+msgid "Position control"
+msgstr "`POSITION`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: f44241e0789b4bb3b4464cd396a6ea7a
+msgid "`JOINT_IMPEDANCE`"
+msgstr "位置模式"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: b2b04211468b4c77ab7562e50fc2109b
+msgid "Joint impedance"
+msgstr "`JOINT_IMPEDANCE`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: be51e602ecc543bd8244ef5d85dff939
+msgid "`CART_IMPEDANCE`"
+msgstr "关节阻抗"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 941ee384666a4ed8b9c1dd093a4c0c8f
+msgid "Cartesian impedance"
+msgstr "`CART_IMPEDANCE`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 95a7ea4a53ef4056b6b25f84bd137ca8
+msgid "`PD`"
+msgstr "笛卡尔阻抗"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: b5fe4eed48e84ec6adbcff67a910ad73
+msgid "Joint impedance with velocity feedforward, for low-latency teleoperation tracking"
+msgstr "`PD`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: dc4928937abc4fb7a922d6b3a52c77ff
+msgid "`POWER_OFF`"
+msgstr "关节阻抗加速度前馈，适合遥操这类要求低延时跟踪的场景"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:43
+#: 686887487117415295b0708a7fb27c50
+msgid "Servo power off"
+msgstr "`POWER_OFF`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: 6bc7b69102f147bf9c77a96c0fd685cc
 msgid ""
-"Joint impedance gains: `joint_k_gains` / `joint_d_gains` (7 values). "
-"Cartesian: `cart_k_gains` / `cart_d_gains`"
+"ros2 param set /<hardware_node> ctrl_mode JOINT_IMPEDANCE\n"
+"ros2 param set /<hardware_node> ctrl_mode CART_IMPEDANCE\n"
+"ros2 param set /<hardware_node> ctrl_mode PD"
 msgstr ""
-"关节阻抗增益：`joint_k_gains` / `joint_d_gains`（7 维）。笛卡尔：`cart_k_gains` / "
-"`cart_d_gains`"
+"ros2 param set /<hardware_node> ctrl_mode JOINT_IMPEDANCE\n"
+"ros2 param set /<hardware_node> ctrl_mode CART_IMPEDANCE\n"
+"ros2 param set /<hardware_node> ctrl_mode PD"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:48
-#: 0471f8de129a48788352b79182664899
-msgid "Example: `ros2 param set /<hardware_node> ctrl_mode JOINT_IMPEDANCE`"
-msgstr "示例：`ros2 param set /<hardware_node> ctrl_mode JOINT_IMPEDANCE`"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:67
+#: 15570d3b7a95447d873b0997b385f433
+msgid "3.1 Joint impedance and Cartesian impedance"
+msgstr "3.1 关节阻抗与笛卡尔阻抗"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:50
-#: bba66045ca704ca486171308262fc56f
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: ../../source/2-how_to/4-controllers/13-force_control.md:215
+#: 267717bb30ec472bb11e6dac7db52377 522b3d6fd90a45cfa16ecdbea07752c8
+#: e67b30b676c84a45ae60fb9be49e8e9b ebde8fc5bdc0462b8f7d93ae5f15e203
+#: f2db3043ef1140e683475359ab9c3509
+msgid "Parameter"
+msgstr "关节阻抗与笛卡尔阻抗"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: ../../source/2-how_to/4-controllers/13-force_control.md:215
+#: 47130d4af01943f8bf7ed7a5e4c62888 58e93610a8d34d548def00f70d1441a4
+#: a2d5e853d20e4331871e06e06113f712 ca32147037ac4299987e0cb7b1d41b27
+#: e1c58b70685c40cea051b154bd763688
+msgid "Meaning"
+msgstr "参数"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: 1a89ddeaaed84af38a5551113ccbacd0 525f504217424fa8a6d13f3d759a590c
+#: e5abdc2d87e54a29894ea47f56ca8675 f31d0c74dada44f29cc198618231240f
+msgid "Where to configure & when it takes effect"
+msgstr "含义"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: ../../source/2-how_to/4-controllers/13-force_control.md:215
+#: c6678681ce5a491395295e78f4a21061 d9e5004b474f486f8501918e0f4cec58
+msgid "`joint_k_gains` / `joint_d_gains`"
+msgstr "配置位置与生效时机"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: 0ef5926a998d4cdcb608b847976f8734
+msgid "Joint impedance stiffness and damping (7 values, one per joint)"
+msgstr "`joint_k_gains` / `joint_d_gains`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: 3ad748567e6d4fb1a5789bc93c70bb13
+msgid "`robot.local.yaml` (selected robots) / xacro (startup); tunable at runtime via `ros2 param set`"
+msgstr "关节阻抗的刚度与阻尼（7 维，对应 7 个关节）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: 7d3d952204fa4065b041b75db8135b66
+msgid "`cart_k_gains` / `cart_d_gains`"
+msgstr "`robot.local.yaml`（部分机型）/ xacro（启动时加载）；运行中可用 `ros2 param set` 在线修改"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: f5aa88568d0d4447844ca9b8fae5f14c
+msgid "Cartesian impedance stiffness and damping (7 values: first 6 for end-effector pose, 7th for nullspace / elbow angle)"
+msgstr "`cart_k_gains` / `cart_d_gains`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:61
+#: a467dacc9c4f4e59bfa20eec7c5a488b
+msgid "xacro (startup); tunable at runtime via `ros2 param set`"
+msgstr "笛卡尔阻抗的刚度与阻尼（7 维：前 6 维对应末端位姿，第 7 维是零空间/肘部角刚度）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:74
+#: 1510111ab2c845f583ce96088a774f80
+msgid "ros2 param set /<hardware_node> joint_k_gains \"[k1, k2, k3, k4, k5, k6, k7]\""
+msgstr "ros2 param set /<hardware_node> joint_k_gains \"[k1, k2, k3, k4, k5, k6, k7]\""
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:79
+#: 5b0962532580433b8eba87ea7bb43c2d
+msgid "Before switching modes or making large stiffness changes at runtime, make sure the arm is stationary and the commanded position matches the actual position to avoid sudden jumps. If the payload is not accurately identified, lowering stiffness too far can cause the arm to sag."
+msgstr "xacro（启动时加载）；运行中可用 `ros2 param set` 在线修改"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:82
+#: 0a4ce7161b5e44759696c339013541c1
+msgid "3.2 PD mode"
+msgstr "3.2 PD 模式"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:84
+#: b18e74b264c94bfab7a26c6a825fb3d5
+msgid "PD mode adds velocity feedforward on top of joint impedance. It uses its own gain parameters rather than `joint_k_gains`."
+msgstr "PD 模式"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: ee7e2bb616034c589aba96a0f7fe3d1e
+msgid "`pd_k_gains` / `pd_d_gains`"
+msgstr "PD 模式是在关节阻抗的基础上加了速度前馈。它用的是独立的一套增益参数，不和 `joint_k_gains` 共用。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: 65a07d3817be4997a58591768fd6579f
+msgid "PD mode stiffness and damping (7 values)"
+msgstr "`pd_k_gains` / `pd_d_gains`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: e526bba02191478e9a00431fdd631aff ff50e09ecf90490b8dc3275ecf1801e3
+msgid "Robot description xacro, read at startup"
+msgstr "PD 模式的刚度与阻尼（7 维）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: 851e4a11e119477989291b6543067b5b
+msgid "`pd_control_period_ms`"
+msgstr "机器人描述 xacro，启动时读取"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:78
+#: 7d24c3e1b6ef4f67a4ead69d5225f088
+msgid "Velocity feedforward trajectory period in ms (0–20; values below 1 disable feedforward)"
+msgstr "`pd_control_period_ms`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:92
+#: 874ada04fba243fb90f3c50d09124767
+msgid "Before entering PD mode, confirm that the controller has PD control enabled (`JointPIDCtlType=1` in `robot.ini`, which requires cabinet configuration access—check with support if unsure) and keep joint trajectory velocity within 180°/s. Velocity feedforward requires SDK version 43 or newer; older SDKs fall back to standard joint impedance."
+msgstr "速度前馈的轨迹周期，单位 ms，范围 0 到 20，小于 1 时不加前馈"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:95
+#: b0d275510d034d2fab9b08a4391cd3f7
+msgid "3.3 Payload identification"
+msgstr "3.3 负载辨识"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:97
+#: 92fc6b00beb040b6be49a47ac410f57c
+msgid "Tool dynamics is a 10-element array `[m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]` under `hardware:` in `config/robot.local.yaml`:"
+msgstr "负载辨识"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:99
+#: b8bf4113455d44488e130264d0908396
 msgid ""
-"**Rokae** uses the same split: the controller sends position, and "
-"compliance is the vendor hardware interface. Parameter names are in the "
-"private `rokae-ros2-control` README after access. Overview: [Hardware "
-"Interfaces](../../4-reference/hardware/0-index.md)."
-msgstr "**珞石** 也是这一分法：控制器发送位置，柔顺在厂商驱动层上。参数名在开通后的私有 `rokae-ros2-control` README。概览：[驱动层](../../4-reference/hardware/0-index.md)。"
+"hardware:\n"
+"  left_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]\n"
+"  right_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]"
+msgstr ""
+"hardware:\n"
+"  left_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]\n"
+"  right_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:52
-#: 70197140d9e94f6eacac5d98aacca4d6
+#: ../../source/2-how_to/4-controllers/13-force_control.md:105
+#: 58104b40b36f4d41a18daa6a7d3c045e
+msgid "Leaving it empty (`[]`) applies the preset payload for the configured end-effector type. Whenever you change the end-effector or fixture, run the identification wizard to measure a fresh set (avoid estimating by hand):"
+msgstr "工具动力学参数是一个 10 维数组 `[m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]`，配在 `config/robot.local.yaml` 的 `hardware:` 下面："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:107
+#: 932f4ddfc28e41b0835a10b8691388cd
 msgid ""
-"Internal FA robots that use Tianji / Rokae arms are in [fa-deploy-ws "
-"Setup](../../1-getting_started/4-fa_deploy_ws.md). Robot IDs and launch "
-"flags for that workspace are in its README after access."
-msgstr "使用天机 / 珞石臂的内部第五纪机器人见 [fa-deploy-ws 配置](../../1-getting_started/4-fa_deploy_ws.md)。该工作区的机器人 ID 和 launch 参数在开通后的 README。"
+"./quick_start.sh\n"
+"# Select \"机械臂负载辨识（工具动力学参数辨识）\""
+msgstr ""
+"./quick_start.sh\n"
+"# Select \"机械臂负载辨识（工具动力学参数辨识）\""
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:54
-#: 0926d6dbbe8843f1a5bcce635a670ce4
-msgid "3. Payload identification (负载辨识)"
-msgstr "​3. 负载辨识"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:112
+#: 24eef5807e99446b9443454292ca7a8c
+msgid "You can also run the wizard directly from the command line:"
+msgstr "如果留空写成 `[]`，系统会按当前配置的末端类型自动套用预设负载。只要换过末端执行器或夹具，就应该跑一遍辨识向导重新测一套（强烈建议直接用向导生成，别自己手算手填）："
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:56
-#: aa82a9120a10427bb3390f635ff0f3a1
-msgid "负载辨识 is on the Tianji / Rokae path. Run the public Tianji wizard:"
-msgstr "负载辨识在天机 / 珞石这条路径上做。运行公开的天机向导："
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:58
-#: a6b0aa5c9ba7444ca9386cfa11c39748
+#: ../../source/2-how_to/4-controllers/13-force_control.md:114
+#: 42f76bb9f9254db19136e32e57b68c37
 msgid "ros2 run marvin_ros2_control tool_dyn_identify_wizard"
-msgstr "ros2 run marvin_ros2_control tool_dyn_identify_wizard"
+msgstr "也可以直接调命令行跑向导："
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:62
-#: af3279babd5f4e71aa98261fbfb39522
+#: ../../source/2-how_to/4-controllers/13-force_control.md:118
+#: 73cad2e8048444ca95bb6e82a5f3f258
+msgid "4. Rokae AR5 (Rokae driver)"
+msgstr "4. 珞石 Rokae AR5（Rokae 驱动）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:120
+#: e229e99cb2a140cdbdb48c03bb98e464
+msgid "All three modes send 7 joint positions from ROS. Even in Cartesian impedance mode, the impedance loop runs inside the Rokae cabinet while ROS continues to stream joint positions."
+msgstr "Rokae 驱动的三种模式在 ROS 侧都是下发 7 个关节位置。即便开了笛卡尔阻抗，阻抗解算也是在控制柜里完成的，ROS 这边照样只发关节位置。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:122
+#: 4c88b29b306046a080617c254b1f8059
+msgid "4.1 Startup configuration"
+msgstr "4.1 启动配置"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:124
+#: cdc85fe40658486fb661a5dba185e4c5
+msgid "Under `hardware:` in `config/robot.local.yaml`:"
+msgstr "在 `config/robot.local.yaml` 的 `hardware:` 下配置："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: 6ae7d9c4259c4080a38df2a5a0752283
 msgid ""
-"The program is [`scripts/tool_dyn_identify_wizard.py`](https://github.com"
-"/fiveages-sim/marvin-"
-"ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py), installed "
-"by `CMakeLists.txt` as `tool_dyn_identify_wizard`. The banner is "
-"**机械臂负载辨识向导（工具动力学参数辨识 / CCS）**. It connects to the Marvin controller IP, "
-"collects a no-load PVT trajectory and then a loaded one, and prints the "
-"10-D tool dynamics (`m, mx, my, mz, ixx, …`). Those values are the HI "
-"parameters `left_dyn_param` / `right_dyn_param` on the same README."
-msgstr "程序是 [`scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py)，由 `CMakeLists.txt` 安装为 `tool_dyn_identify_wizard`。标题是 **机械臂负载辨识向导（工具动力学参数辨识 / CCS）**。它连接 Marvin 控制器 IP，先采空载 PVT 轨迹，再采带载轨迹，并打印 10 维工具动力学（`m, mx, my, mz, ixx, …`）。这些值就是同一 README 里的驱动层参数 `left_dyn_param` / `right_dyn_param`。"
+"hardware:\n"
+"  arm_hardware_driver: rokae\n"
+"  arm_ctrl_mode: cartesian_impedance\n"
+"  rokae_command_filter_mode: double_s     # double_s | off\n"
+"  rokae_dynamic_gravity: \"off\"            # off | external | body\n"
+"  # Left/right payload (all three fields on a side must be set to override default load)\n"
+"  left_load_mass: 1.2874\n"
+"  left_load_cog: [-0.030145, -0.010147, 0.14785]\n"
+"  left_load_inertia: [0.0, 0.0, 0.0]"
+msgstr ""
+"hardware:\n"
+"  arm_hardware_driver: rokae\n"
+"  arm_ctrl_mode: cartesian_impedance\n"
+"  rokae_command_filter_mode: double_s     # double_s | off\n"
+"  rokae_dynamic_gravity: \"off\"            # off | external | body\n"
+"  # Left/right payload (all three fields on a side must be set to override default load)\n"
+"  left_load_mass: 1.2874\n"
+"  left_load_cog: [-0.030145, -0.010147, 0.14785]\n"
+"  left_load_inertia: [0.0, 0.0, 0.0]"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:64
-#: da4e57e2c8dd4effb6d0a7bbd3c41440
+#: ../../source/2-how_to/4-controllers/13-force_control.md:138
+#: f5edb68e4a1a48d78f2e206ab2464fdb
+msgid "Initial stiffness values live in the Rokae xacro hardware block. You can also update them at runtime via ROS parameters, but only while in `POSITION` mode:"
+msgstr "刚度的初始值写在机器人描述的 Rokae xacro 硬件块里；运行过程中也可以通过 ROS 参数去改，但只能在 `POSITION` 模式下改："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: 4ff262e733344e11bc88a805b10525f3
+msgid "`joint_impedance`"
+msgstr "`joint_impedance`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: 5791260dbe8f460d9a8681feccc02014
+msgid "Joint impedance stiffness (7 values, N·m/rad)"
+msgstr "关节阻抗刚度（7 维，单位 N·m/rad）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: 4752602ddfcb40e3975099aaf1daefb7 83c90e3ce53d409a97b51a1a469e6357
+msgid "xacro (startup); runtime via `ros2 param set` in `POSITION` mode only"
+msgstr "xacro（启动时加载）；运行中仅限在 `POSITION` 模式下用 `ros2 param set` 修改"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: 0e2d6c88bf4347ca80eec843be819737
+msgid "`cartesian_impedance`"
+msgstr "`cartesian_impedance`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:126
+#: a777b484c391423fa72ed1fb0c3fe572
+msgid "Cartesian impedance stiffness (6 values, `[X, Y, Z, Rx, Ry, Rz]`, translation in N/m, rotation in N·m/rad)"
+msgstr "笛卡尔阻抗刚度（6 维，顺序 `[X, Y, Z, Rx, Ry, Rz]`，平移 N/m，旋转 N·m/rad）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:145
+#: 2e0c650fadc7460d8a4ba550f12c7271
+msgid "The two stiffness sets are independent; the active mode applies its own set."
+msgstr "这两套刚度各自独立，当前切在哪个模式就用哪一套。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:147
+#: cebf73ce8a9740e2b7a5fe22594db801
+msgid "4.2 Runtime switching and stiffness tuning"
+msgstr "4.2 运行时切换与刚度调节"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:149
+#: 10b6a8e5f9ba45debf0d162e460783f7
+msgid "Left and right arms run as separate nodes and must be configured individually (find their names with `ros2 param list | grep ctrl_mode`):"
+msgstr "左右臂是两个独立的节点，需要分别设置（节点名同样可以用 `ros2 param list | grep ctrl_mode` 查到）："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:151
+#: f810cdd72ec84b218690c15dcc24fe65
 msgid ""
-"On the MIT / OCS2 path, `[kp, kd]` is `default_gains` and `pd_gains`. On-"
-"site identification for internal robots is in the private **fa-deploy-"
-"ws** README after access (the default branch is typically `fa-w2`)."
-msgstr "在 MIT / OCS2 这条路径上，`[kp, kd]` 是 `default_gains` 和 `pd_gains`。内部机器人的现场辨识在开通后的私有 **fa-deploy-ws** README（默认分支一般是 `fa-w2`）。"
+"ros2 param set /<rokae_hardware_node> ctrl_mode JOINT_IMPEDANCE\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode CARTESIAN_IMPEDANCE\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode POSITION"
+msgstr ""
+"ros2 param set /<rokae_hardware_node> ctrl_mode JOINT_IMPEDANCE\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode CARTESIAN_IMPEDANCE\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode POSITION"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:66
-#: 73f9291c3f094663b4d1f55b0841c4d9
-msgid "4. Related"
-msgstr "​4. 相关"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:157
+#: bc79c325cc614cc4b206b2d93910f689
+msgid "To change stiffness at runtime, follow these three separate steps:"
+msgstr "如果要在运行中调整刚度，必须严格按下面三步分开执行："
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:66
-#: 8085f98e54444b398338c79a9cd98ee1
+#: ../../source/2-how_to/4-controllers/13-force_control.md:159
+#: 6a0bc2bc578f4f4f8bdb82c890f6e2b3
+msgid ""
+"# 1. Switch to POSITION mode first\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode POSITION\n"
+"# 2. Update stiffness (Cartesian impedance example)\n"
+"ros2 param set /<rokae_hardware_node> cartesian_impedance \"[kx, ky, kz, krx, kry, krz]\"\n"
+"# 3. Switch back to impedance mode\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode CARTESIAN_IMPEDANCE"
+msgstr ""
+"# 1. Switch to POSITION mode first\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode POSITION\n"
+"# 2. Update stiffness (Cartesian impedance example)\n"
+"ros2 param set /<rokae_hardware_node> cartesian_impedance \"[kx, ky, kz, krx, kry, krz]\"\n"
+"# 3. Switch back to impedance mode\n"
+"ros2 param set /<rokae_hardware_node> ctrl_mode CARTESIAN_IMPEDANCE"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:169
+#: 88e1edf7168d4323a4a8804dd72b1521
+msgid "Stop upper-level trajectory senders before switching modes, and wait until the new mode is active before resuming targets."
+msgstr "切模式前先把上层发轨迹的节点停掉，等新模式切稳了再重新发目标指令。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:170
+#: dffd87fcd40c4fa0944a2edd2028729f
+msgid "Do not modify `joint_impedance` or `cartesian_impedance` while the arm is already in an impedance mode, and do not combine a mode switch and a stiffness change in the same parameter request."
+msgstr "机械臂还处在阻抗模式时，严禁直接改 `joint_impedance` 或 `cartesian_impedance`；也不要图省事在同一次参数请求里把切模式和改刚度打包一起发。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:173
+#: b01d30e9137145c19b244883f8371838
+msgid "5. Rokae AR5 (iNex driver)"
+msgstr "5. 珞石 Rokae AR5（iNex 驱动）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:175
+#: e42c374fdab54a1aaabc3f2509be911b
+msgid "Under the iNex driver, both position mode and joint impedance mode stream position targets via 1 kHz ServoJ."
+msgstr "iNex 驱动下，不管位置模式还是关节阻抗模式，底层都是走 1 kHz 的 ServoJ 下发位置目标。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:177
+#: 7387270b59fc4e94810abe4a52126469
+msgid "5.1 Startup configuration"
+msgstr "5.1 启动配置"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:179
+#: 9e02e0ca500048d4ac9c7b0db63f8bec
+msgid "Set the control mode and per-arm stiffness (7 finite non-negative values for J1–J7 in N·m/rad) under `hardware:` in `config/robot.local.yaml`, then restart:"
+msgstr "在 `config/robot.local.yaml` 的 `hardware:` 下配好控制模式和左右臂刚度（每侧 7 个有限非负数，对应 J1 到 J7，单位 N·m/rad），改完需要重启生效："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:181
+#: f90971dc217a4d45bbc1cc80ceb56fbb
+msgid ""
+"hardware:\n"
+"  arm_ctrl_mode: joint_impedance\n"
+"  inex_left_joint_stiffness: [k1, k2, k3, k4, k5, k6, k7]\n"
+"  inex_right_joint_stiffness: [k1, k2, k3, k4, k5, k6, k7]"
+msgstr ""
+"hardware:\n"
+"  arm_ctrl_mode: joint_impedance\n"
+"  inex_left_joint_stiffness: [k1, k2, k3, k4, k5, k6, k7]\n"
+"  inex_right_joint_stiffness: [k1, k2, k3, k4, k5, k6, k7]"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:188
+#: 61768bc279bb4e90af953d45401c60e1
+msgid "5.2 Runtime switching"
+msgstr "5.2 运行时切换"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:190
+#: 034b0730e1934aa699302c87e0273757
+msgid "Call the `std_srvs/srv/SetBool` service at runtime—`true` enters joint impedance, `false` returns to position mode:"
+msgstr "运行中调 `std_srvs/srv/SetBool` 类型的服务就能切模式，传 `true` 进关节阻抗，传 `false` 回位置模式："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: d2950f08e7ce418ca2c9cda518549320
+#, python-brace-format
+msgid ""
+"ros2 service call /<inex_namespace>/ar5_left_system/set_joint_impedance std_srvs/srv/SetBool \"{data: true}\"\n"
+"ros2 service call /<inex_namespace>/ar5_right_system/set_joint_impedance std_srvs/srv/SetBool \"{data: true}\""
+msgstr ""
+"ros2 service call /<inex_namespace>/ar5_left_system/set_joint_impedance std_srvs/srv/SetBool \"{data: true}\"\n"
+"ros2 service call /<inex_namespace>/ar5_right_system/set_joint_impedance std_srvs/srv/SetBool \"{data: true}\""
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:197
+#: 9d354ab5e06f47cf81cbe661f53ff7e3
+msgid "During a transition, the selected arm halts until stationary, switches mode, and then resumes tracking position targets. You can also set the `ctrl_mode` parameter (`POSITION` or `JOINT_IMPEDANCE`) on the dedicated `/<hardware_name>_mode_control` node."
+msgstr "触发切换时，对应那条手臂会自动先停稳、切完模式，再接着跟位置目标。除此之外，也可以直接往 `/<hardware_name>_mode_control` 这个专用节点上设 `ctrl_mode` 参数（填 `POSITION` 或 `JOINT_IMPEDANCE`）。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:199
+#: 8baf3d22ab554a389dc47fdf32fc8be3
+msgid "6. HighTorque Panthera HT"
+msgstr "6. 高擎 Panthera HT"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:201
+#: 58dbc037653d406289cd850c2a901861
+msgid "Panthera HT does not use `arm_ctrl_mode`. Choose its control mode through `control_mode` in the robot description xacro or launch arguments."
+msgstr "高擎不走 `arm_ctrl_mode` 那套配置，而是通过机器人描述 xacro 或者 launch 启动参数里的 `control_mode` 来选控制方式。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: f2976333a7e84c368b328902576e0459
+msgid "`control_mode`"
+msgstr "`control_mode`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: 0ef14d3f44164566a729210070c26cdc
+msgid "`mit` sends position, velocity, effort, and kp/kd; `effort` sends torque only; `position` sends position only"
+msgstr "`mit` 同时下发位置、速度、力矩和 kp/kd；`effort` 仅发力矩；`position` 仅发位置"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: f4b6e1edecd448649670544b77babbab
+msgid "xacro / launch argument (startup)"
+msgstr "xacro / launch 参数（启动时加载）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: 2b3a2b72f3954b41ab6bf8dfe9a3a733
+msgid "`joint_kp` / `joint_kd`"
+msgstr "`joint_kp` / `joint_kd`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: 0c1f67c6426a4f0abb351d8e8dc0251c
+msgid "Arm joint MIT stiffness and damping (6 values per arm)"
+msgstr "臂关节 MIT 刚度与阻尼（单臂 6 维）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: a2d297d924974f8da34953b55f6ac080 df9e51db79844dfcadaa8b6b4449ec2f
+msgid "xacro (startup); tunable at runtime via `ros2 param set` or rqt"
+msgstr "xacro（启动时加载）；运行中可用 `ros2 param set` 或 rqt 动态调整"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: ../../source/2-how_to/4-controllers/13-force_control.md:215
+#: 69e57f2308754e779c2268c41747256b ae9a233934934461a08df2ddd20a77a4
+msgid "`gripper_kp` / `gripper_kd`"
+msgstr "`gripper_kp` / `gripper_kd`"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:192
+#: 17e6464abbee4003910db4cff9cc31c1
+msgid "Gripper MIT stiffness and damping"
+msgstr "夹爪 MIT 刚度与阻尼"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:209
+#: 591fec81f8964408951572b05eba2242
+msgid "If you need gravity compensation, launch `ht_gravity_compensation` separately (or increase `joint_kp` as needed):"
+msgstr "如果需要重力补偿，得单独把 `ht_gravity_compensation` 包拉起来（或者视情况直接把 `joint_kp` 调大一点硬撑住）："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:211
+#: 466a059ffe35438da967a71b226c9c2b
+msgid "ros2 launch ht_gravity_compensation gravity_compensation.launch.py hardware:=real"
+msgstr "ros2 launch ht_gravity_compensation gravity_compensation.launch.py hardware:=real"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:216
+#: 4e427a9257b54485a85308ce4a446351
+msgid "Without gravity compensation, lowering `joint_kp` will cause the arm to drop. Make sure the arm is stationary and the workspace is clear before tuning gains at runtime."
+msgstr "没开重力补偿的时候，把 `joint_kp` 调低会导致机械臂直接掉下来；在线调增益之前，一定要确保机械臂处于静止状态，且周围没有碰撞风险。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:219
+#: 82aecdbf0bf84b0fa74ba57a59820af2
+msgid "7. ARX"
+msgstr "7. 方舟无限 ARX"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:221
+#: 18d4ded2005d48459ec5c2af343f2f99
+msgid "ARX arms run in `full_control` (MIT MIX) mode, where the driver always sends position, velocity, and effort. MIT stiffness and damping are configured in the robot description xacro hardware block and read at startup."
+msgstr "方舟无限机械臂固定跑在 `full_control`（也就是 MIT MIX）模式下，驱动层始终同时下发位置、速度和力矩。MIT 的刚度和阻尼作为驱动参数写在机器人描述的 xacro 硬件块里，只在启动时读取一次。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:215
+#: ca04b648f3a44aecb598f69213ca61a3
+msgid "Arm joint MIT stiffness and damping (6 values)"
+msgstr "臂关节的 MIT 刚度与阻尼（6 维）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:215
+#: ee3988cf6def471aa8bdd80d380102ce
+msgid "Gripper gains (position tracking only)"
+msgstr "夹爪增益（夹爪只做位置跟踪）"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:228
+#: 4ace5d750ba847e0b3d478cea8ae5d83
+msgid "8. Verify after changes"
+msgstr "8. 改完后怎么确认"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:230
+#: 4803d157317647fb99108eda173501b4
+msgid "After editing configuration and restarting, check these three items:"
+msgstr "配置改完重启后，按下面三步确认阻抗是不是真开起来了："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:232
+#: 471de9fcc5654876b0240ead5c1b4a0d
+msgid "Confirm that you selected real hardware—not simulation—in the `./quick_start.sh` menu."
+msgstr "确认 `./quick_start.sh` 启动菜单里选的是真机，不是仿真。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:233
+#: 2f2192e7ed55452183608195925c76d9
+msgid "Check `hardware.arm_ctrl_mode` in `config/robot.local.yaml` for typos or indentation errors."
+msgstr "检查一遍 `config/robot.local.yaml` 里的 `hardware.arm_ctrl_mode` 有没有拼错或缩进错位。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:234
+#: f2dfac6925864d519cce721e5b2c0442
+msgid "Read the runtime node parameter or check startup logs:"
+msgstr "直接读一下运行时的节点参数，或者翻一下启动日志："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:236
+#: 93f0c6aa44b84a0188fc34413e605733
+msgid ""
+"# Tianji / Rokae: check active control mode\n"
+"ros2 param get /<hardware_node> ctrl_mode\n"
+"\n"
+"# Rokae iNex: check mode control node\n"
+"ros2 param get /<hardware_name>_mode_control ctrl_mode\n"
+"\n"
+"# HighTorque Panthera HT: check active joint stiffness\n"
+"ros2 param get /<ht_hardware_node> joint_kp"
+msgstr ""
+"# Tianji / Rokae: check active control mode\n"
+"ros2 param get /<hardware_node> ctrl_mode\n"
+"\n"
+"# Rokae iNex: check mode control node\n"
+"ros2 param get /<hardware_name>_mode_control ctrl_mode\n"
+"\n"
+"# HighTorque Panthera HT: check active joint stiffness\n"
+"ros2 param get /<ht_hardware_node> joint_kp"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:247
+#: f7135718c57c4a6694fc5875a321ebc6
+msgid "Key startup log lines to look for:"
+msgstr "看启动日志的话，可以留意这两条关键打印："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:249
+#: 49c14000dc9a4eb8a1f22c4441bc7951
+msgid "**Tianji PD mode**: `Set to PD mode`"
+msgstr "**天机 PD 模式**：日志里会出现 `Set to PD mode`。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:250
+#: 9d960e2a882640c2855cb5d41c151a37
+msgid "**Rokae Cartesian impedance**: `Started Cartesian impedance with joint position commands`"
+msgstr "**珞石 Rokae 笛卡尔阻抗**：日志里会出现 `Started Cartesian impedance with joint position commands`。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:252
+#: bda4ab6bdb6f4adeb7190a438333c747
+msgid "9. Typical scenario: high-dynamic VR teleoperation"
+msgstr "9. 典型场景：高动态 VR 遥操"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:254
+#: ac9811681b3947c394fc152272682f93
+msgid "The example below uses a Tianji robot (for Rokae, replace the dynamics fields with `*_load_mass`, `*_load_cog`, and `*_load_inertia`; for iNex, configure payload on the teach pendant or cabinet). All three items are required together:"
+msgstr "下面拿天机机型举例（如果用的是珞石 Rokae 驱动，把下面的动力学参数换成 `*_load_mass`、`*_load_cog`、`*_load_inertia`；如果是珞石 iNex 预设，负载直接去示教器或控制柜那边配）。想跑好高动态 VR 遥操，下面三件事必须同时配齐："
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:256
+#: b368be8e34a34b0da33c4bb4f84980ce
+msgid "Run payload identification and write the result into `left_dyn_param` and `right_dyn_param`."
+msgstr "做完负载辨识，把辨识出来的参数填进 `left_dyn_param` 和 `right_dyn_param`。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:257
+#: 148df4020e67412d85be29bef2ff0ddf
+msgid "Set `hardware.arm_ctrl_mode` to `joint_impedance`."
+msgstr "把 `hardware.arm_ctrl_mode` 设成 `joint_impedance`。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:258
+#: c884ce18efac4c29a2a5bf2fddebb74b
+msgid "Switch OCS2 `info_file_name` to the `_tcp` variant: `fixed_base_tcp` for full-body WBC, or `task_tcp` for dual-arm / split-body control."
+msgstr "把 OCS2 的 `info_file_name` 改成带 `_tcp` 后缀的配置文件：全身 WBC 用 `fixed_base_tcp`，双臂或分体控制用 `task_tcp`。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:260
+#: 83c9063ed14e49d4b7ea1709a8b702e6
+msgid ""
+"hardware:\n"
+"  arm_ctrl_mode: joint_impedance\n"
+"  left_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]\n"
+"  right_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]\n"
+"\n"
+"control:\n"
+"  patch:\n"
+"    ocs2_wbc_controller:\n"
+"      ros__parameters:\n"
+"        info_file_name: fixed_base_tcp\n"
+"    # For dual-arm or split-body, use:\n"
+"    # ocs2_arm_controller:\n"
+"    #   ros__parameters:\n"
+"    #     info_file_name: task_tcp"
+msgstr ""
+"hardware:\n"
+"  arm_ctrl_mode: joint_impedance\n"
+"  left_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]\n"
+"  right_dyn_param: [m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]\n"
+"\n"
+"control:\n"
+"  patch:\n"
+"    ocs2_wbc_controller:\n"
+"      ros__parameters:\n"
+"        info_file_name: fixed_base_tcp\n"
+"    # 双臂或分体控制用：\n"
+"    # ocs2_arm_controller:\n"
+"    #   ros__parameters:\n"
+"    #     info_file_name: task_tcp"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:277
+#: aa455d81bafd45cfac30bf4d73d99120
+msgid "Restart via `./quick_start.sh` and connect VR as usual. If tracking feels sluggish, floaty, or unresponsive, verify payload parameters, `arm_ctrl_mode`, and `info_file_name` in order."
+msgstr "配好之后用 `./quick_start.sh` 重启系统，再按现场标准流程连上 VR。如果觉得机械臂跟手性不好、发飘或者滞后，按顺序回头排查负载参数、`arm_ctrl_mode` 和 `info_file_name` 这三项是不是都真正生效了。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:279
+#: a958c09e1b1a4adba7a103df67756b6f
+msgid "Related"
+msgstr "相关页面"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:281
+#: 41706d14510949d39d99cd819bc4c0ff
+msgid "Full per-hardware parameter index: [Configurable Hardware Parameters](../../4-reference/hardware/10-hardware_parameters.md)"
+msgstr "各硬件完整参数索引见 [各硬件可配置参数参考](../../4-reference/hardware/10-hardware_parameters.md)。"
+
+#: ../../source/2-how_to/4-controllers/13-force_control.md:282
+#: a27f5364e2364b5e9e301056708eb114
 msgid "[VR Teleoperation](../5-teleoperation/6-vr_teleop.md)"
 msgstr "[VR 遥操作](../5-teleoperation/6-vr_teleop.md)"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:67
-#: 140521647d0d4288a4500b3180792511
-msgid ""
-"[ocs2_arm_controller](../../4-reference/controllers/2-ocs2_arm_controller.md)"
-" — MIX detection, `default_gains` / `pd_gains`"
-msgstr ""
-"[ocs2_arm_controller](../../4-reference/controllers/2-ocs2_arm_controller.md)"
-" — MIX 检测、`default_gains` / `pd_gains`"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:283
+#: 5afc9b910cc041f7ad5419304c0f840f
+msgid "[ocs2_arm_controller](../../4-reference/controllers/2-ocs2_arm_controller.md)"
+msgstr "[ocs2_arm_controller](../../4-reference/controllers/2-ocs2_arm_controller.md)"
 
-#: ../../source/2-how_to/4-controllers/13-force_control.md:68
-#: 671fe50ffee54db4aea9c67004349103
-msgid ""
-"[Controller ROS 2 "
-"parameters](../../4-reference/controllers/8-ros2_parameters.md)"
-msgstr "[控制器 ROS 2 参数](../../4-reference/controllers/8-ros2_parameters.md)"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:69
-#: 7069c7402063485492f4872e341d6c14
-msgid ""
-"[HighTorque](../../4-reference/hardware/5-ht.md) — `control_mode:=mit`, "
-"`joint_kp` / `joint_kd`"
-msgstr ""
-"[高擎](../../4-reference/hardware/5-ht.md) — `control_mode:=mit`、`joint_kp`"
-" / `joint_kd`"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:70
-#: 25a5c5f00377431f8f12d5c62aac6232
-msgid ""
-"[ARX](../../4-reference/hardware/4-arx.md) — `full_control`, "
-"`joint_k_gains` / `joint_d_gains`"
-msgstr ""
-"[方舟无限](../../4-reference/hardware/4-arx.md) — "
-"`full_control`、`joint_k_gains` / `joint_d_gains`"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:71
-#: f79b9348bdbd4b3eb16f0e40170c55a9
-msgid ""
-"[Marvin](../../4-reference/hardware/6-marvin.md) — `JOINT_IMPEDANCE`, "
-"`left_dyn_param` / `right_dyn_param`"
-msgstr ""
-"[Marvin](../../4-reference/hardware/6-marvin.md) — "
-"`JOINT_IMPEDANCE`、`left_dyn_param` / `right_dyn_param`"
-
-#: ../../source/2-how_to/4-controllers/13-force_control.md:72
-#: 32a03c9ea1eb4751a952d3dfb3bae92e
-msgid "[Isomorphic Teleop](../5-teleoperation/7-isomorphic_teleop.md)"
-msgstr "[同构遥操作](../5-teleoperation/7-isomorphic_teleop.md)"
+#: ../../source/2-how_to/4-controllers/13-force_control.md:284
+#: a6e77417243740ee8553956e75a3da4e
+msgid "[Hardware Interfaces](../../4-reference/hardware/0-index.md)"
+msgstr "[硬件接口参考](../../4-reference/hardware/0-index.md)"
 
 #~ msgid "Force control and compliance"
 #~ msgstr "力控与柔顺"
 
-#~ msgid ""
-#~ "On a real arm, use one of "
-#~ "the two paths below so the arm "
-#~ "can give under contact. **Payload "
-#~ "identification (负载辨识)** belongs to the "
-#~ "**vendor-impedance** path (Tianji / Rokae)."
+#~ msgid "On a real arm, use one of the two paths below so the arm can give under contact. **Payload identification (负载辨识)** belongs to the **vendor-impedance** path (Tianji / Rokae)."
 #~ msgstr "真机上，手臂要在接触时能退让，用下面两条路径之一。**负载辨识**属于**厂商阻抗**路径（天机 / 珞石）。"
 
 #~ msgid "Path"
 #~ msgstr "路径"
 
-#~ msgid ""
-#~ "负载辨识 is **only** on the Tianji /"
-#~ " Rokae (vendor impedance) path. The "
-#~ "MIT / OCS2 side uses `default_gains` "
-#~ "/ `pd_gains` for `[kp, kd]`. It "
-#~ "does not run this wizard."
-#~ msgstr ""
-#~ "负载辨识**只**在天机 / 珞石（厂商阻抗）路径上。MIT / OCS2 "
-#~ "这边用 `default_gains` / `pd_gains` 写 `[kp,"
-#~ " kd]`，不跑这个向导。"
+#~ msgid "负载辨识 is **only** on the Tianji / Rokae (vendor impedance) path. The MIT / OCS2 side uses `default_gains` / `pd_gains` for `[kp, kd]`. It does not run this wizard."
+#~ msgstr "负载辨识**只**在天机 / 珞石（厂商阻抗）路径上。MIT / OCS2 这边用 `default_gains` / `pd_gains` 写 `[kp, kd]`，不跑这个向导。"
 
-#~ msgid ""
-#~ "**Public, verified Tianji wizard** (semi-"
-#~ "automatic tool-dynamics ID on CCS): "
-#~ "[marvin-ros2-control "
-#~ "`scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-"
-#~ "sim/marvin-"
-#~ "ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py), "
-#~ "installed as `ros2 run marvin_ros2_control "
-#~ "tool_dyn_identify_wizard` (`CMakeLists.txt` "
-#~ "`install(PROGRAMS … RENAME "
-#~ "tool_dyn_identify_wizard)`)."
-#~ msgstr ""
-#~ "**公开、核对过的天机向导**（CCS 上半自动工具动力学辨识）：[marvin-ros2-control "
-#~ "`scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-"
-#~ "sim/marvin-"
-#~ "ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py)，安装后为 "
-#~ "`ros2 run marvin_ros2_control "
-#~ "tool_dyn_identify_wizard`（`CMakeLists.txt` 的 "
-#~ "`install(PROGRAMS … RENAME "
-#~ "tool_dyn_identify_wizard)`）。"
+#~ msgid "**Public, verified Tianji wizard** (semi-automatic tool-dynamics ID on CCS): [marvin-ros2-control `scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py), installed as `ros2 run marvin_ros2_control tool_dyn_identify_wizard` (`CMakeLists.txt` `install(PROGRAMS … RENAME tool_dyn_identify_wizard)`)."
+#~ msgstr "**公开、核对过的天机向导**（CCS 上半自动工具动力学辨识）：[marvin-ros2-control `scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py)，安装后为 `ros2 run marvin_ros2_control tool_dyn_identify_wizard`（`CMakeLists.txt` 的 `install(PROGRAMS … RENAME tool_dyn_identify_wizard)`）。"
 
-#~ msgid ""
-#~ "There is **no** public `open-deploy-"
-#~ "ws` payload-ID flow. Internal on-"
-#~ "site Tianji payload identification is in"
-#~ " the private **fa-deploy-ws** README"
-#~ " after access (default branch is "
-#~ "typically `fa-w2`). Use that README’s "
-#~ "script names — they are not listed"
-#~ " here."
-#~ msgstr ""
-#~ "公开的 `open-deploy-ws` "
-#~ "**没有**负载辨识流程。内部现场天机负载辨识在开通后的私有 **fa-deploy-ws** "
-#~ "README（默认分支通常是 `fa-w2`）。脚本名以该 README 为准，这里不列出。"
+#~ msgid "There is **no** public `open-deploy-ws` payload-ID flow. Internal on-site Tianji payload identification is in the private **fa-deploy-ws** README after access (default branch is typically `fa-w2`). Use that README’s script names — they are not listed here."
+#~ msgstr "公开的 `open-deploy-ws` **没有**负载辨识流程。内部现场天机负载辨识在开通后的私有 **fa-deploy-ws** README（默认分支通常是 `fa-w2`）。脚本名以该 README 为准，这里不列出。"
+
+#~ msgid "On a real arm, impedance control is how the arm gives under contact. Two kinds are in use. Pick the one that matches the robot."
+#~ msgstr "真机上，阻抗控制就是手臂在接触时会退让。现在用的是两种。按机器人选对应的那一种。"
+
+#~ msgid "Kind"
+#~ msgstr "种类"
+
+#~ msgid "Who provides compliance"
+#~ msgstr "柔顺由谁提供"
+
+#~ msgid "What the controller commands"
+#~ msgstr "控制器下发什么"
+
+#~ msgid "**MIT-mode force / MIX**"
+#~ msgstr "**MIT 力控 / MIX**"
+
+#~ msgid "**HighTorque** (高擎) **Panthera HT**; **ARX** (方舟无限) arms"
+#~ msgstr "**高擎 Panthera HT**；**方舟无限** 机械臂"
+
+#~ msgid "Controller + hardware interface in MIT / `full_control` (position + velocity + effort; stiffness on the HI)"
+#~ msgstr "控制器和驱动层都在 MIT / `full_control`（位置 + 速度 + 力矩；刚度在驱动层参数上）"
+
+#~ msgid "Force-capable / MIX when those interfaces are present"
+#~ msgstr "这些接口都在时，走带力控 / MIX"
+
+#~ msgid "**Tianji** (天机); **Rokae** (珞石)"
+#~ msgstr "**天机**；**珞石**"
+
+#~ msgid "Vendor stack, on the hardware interface"
+#~ msgstr "厂商栈，在驱动层上"
+
+#~ msgid "1. MIT-mode force control (Panthera HT / ARX)"
+#~ msgstr "​1. MIT 力控（Panthera HT / 方舟无限）"
+
+#~ msgid "Use this path on **Panthera HT** and **ARX** arms. The hardware interface runs a force-capable MIT configuration. The controller tracks the pose with that mix of position, velocity, and effort. VR teleop is one client: [VR Teleoperation](../5-teleoperation/6-vr_teleop.md)."
+#~ msgstr "在 **Panthera HT** 和 **方舟无限** 机械臂上用这一条。驱动层跑带力控的 MIT 配置。控制器用位置、速度和力矩的组合跟踪位姿。VR 遥操作是这条路径上的一种用法：[VR 遥操作](../5-teleoperation/6-vr_teleop.md)。"
+
+#~ msgid "**HighTorque Panthera HT** — [ht-ros2-control README](https://github.com/fiveages-sim/ht-ros2-control/blob/main/README.md):"
+#~ msgstr "**高擎 Panthera HT** — [ht-ros2-control README](https://github.com/fiveages-sim/ht-ros2-control/blob/main/README.md)："
+
+#~ msgid "HI `control_mode:=mit` (default; the older name `full_control` is still accepted)"
+#~ msgstr "驱动层 `control_mode:=mit`（默认；旧名 `full_control` 仍然可用）"
+
+#~ msgid "The driver sends position + velocity + effort + kp/kd (`pos_vel_tqe_kp_kd`)"
+#~ msgstr "驱动下发位置 + 速度 + 力矩 + kp/kd（`pos_vel_tqe_kp_kd`）"
+
+#~ msgid "Stiffness is the HI parameters `joint_kp` / `joint_kd` (rqt / `ros2 param`)"
+#~ msgstr "刚度在驱动层参数 `joint_kp` / `joint_kd` 上（rqt / `ros2 param`）"
+
+#~ msgid "**ARX arms** — [arx-ros2-control README](https://github.com/fiveages-sim/arx-ros2-control/blob/main/README.md):"
+#~ msgstr "**方舟无限机械臂** — [arx-ros2-control README](https://github.com/fiveages-sim/arx-ros2-control/blob/main/README.md)："
+
+#~ msgid "Arms use `full_control` / MIT MIX. Other `control_mode` values in xacro are ignored, with a warning"
+#~ msgstr "机械臂使用 `full_control` / MIT MIX。xacro 里其他 `control_mode` 会告警并被忽略"
+
+#~ msgid "README mapping: OCS2 trajectory → position; OCS2 `future_input` → velocity; OCS2 effort → gravity / static feedforward torque"
+#~ msgstr "README 映射：OCS2 轨迹 → 位置；OCS2 `future_input` → 速度；OCS2 力矩 → 重力 / 静力学前馈力矩"
+
+#~ msgid "**Controller** — [ocs2_arm_controller README — Interface Configuration](https://github.com/fiveages-sim/arms_ros2_control/blob/main/controller/ocs2_arm_controller/README.md):"
+#~ msgstr "**控制器** — [ocs2_arm_controller README — 接口配置](https://github.com/fiveages-sim/arms_ros2_control/blob/main/controller/ocs2_arm_controller/README.md)："
+
+#~ msgid "The mode is auto-detected from the robot config"
+#~ msgstr "模式由机器人配置自动检测"
+
+#~ msgid "Position-only: command `position`; state `position` + `velocity`"
+#~ msgstr "仅位置：命令 `position`；状态 `position` + `velocity`"
+
+#~ msgid "Force / MIX: command `position`, `velocity`, `effort`, `kp`, and `kd` are all present. `[kp, kd]` is `default_gains` (HOME / HOLD) and `pd_gains` (OCS2), at **Startup**"
+#~ msgstr "力控 / MIX：命令接口里 `position`、`velocity`、`effort`、`kp`、`kd` 都在。`[kp, kd]` 用 `default_gains`（HOME / HOLD）和 `pd_gains`（OCS2），只在 **Startup** 时写入"
+
+#~ msgid "ARX documents OCS2 MIX as position + velocity + effort, with kp/kd on the HI. On HT, when kp/kd stay HI parameters, OCS2 may stay in position mode. Gravity compensation then uses `ht_gravity_compensation` or a larger `joint_kp` (same HT README)"
+#~ msgstr "方舟无限文档把 OCS2 MIX 写成位置 + 速度 + 力矩，kp/kd 在驱动层上。高擎上，kp/kd 留在驱动层参数时，OCS2 可以停在位置模式。重力补偿用 `ht_gravity_compensation`，或把 `joint_kp` 调大（同一份 HT README）"
+
+#~ msgid "Bring the robot up with the lean-branch `./quick_start.sh` / `hardware:=real` path on [HighTorque Panthera HT](../6-deployment/9-go_real_hardware/2-panthera_ht.md) or [ARX Lift 2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md). For the headset, follow [VR Teleoperation](../5-teleoperation/6-vr_teleop.md)."
+#~ msgstr "用精简分支的 `./quick_start.sh` / `hardware:=real` 把机器人拉起来，见 [高擎 Panthera HT](../6-deployment/9-go_real_hardware/2-panthera_ht.md) 或 [方舟无限 Lift 2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md)。头显按 [VR 遥操作](../5-teleoperation/6-vr_teleop.md)。"
+
+#~ msgid "Master–slave `mode:=mit` / `effort` on Panthera HT is [Isomorphic Teleop](../5-teleoperation/7-isomorphic_teleop.md)."
+#~ msgstr "Panthera HT 上主从的 `mode:=mit` / `effort` 见 [同构遥操作](../5-teleoperation/7-isomorphic_teleop.md)。"
+
+#~ msgid "Use this path on **Tianji** (天机) and **Rokae** (珞石). The controller sends **joint position**. Joint impedance is the vendor feature on the hardware interface."
+#~ msgstr "在 **天机** 和 **珞石** 上用这一条。控制器发送 **关节位置**。关节阻抗是驱动层上的厂商功能。"
+
+#~ msgid "**Tianji** — [marvin-ros2-control README](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/README.md):"
+#~ msgstr "**天机** — [marvin-ros2-control README](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/README.md)："
+
+#~ msgid "Command interface: joint **`position`**. State: `position`, `velocity`, `effort`"
+#~ msgstr "命令接口：关节 **`position`**。状态：`position`、`velocity`、`effort`"
+
+#~ msgid "Joint impedance gains: `joint_k_gains` / `joint_d_gains` (7 values). Cartesian: `cart_k_gains` / `cart_d_gains`"
+#~ msgstr "关节阻抗增益：`joint_k_gains` / `joint_d_gains`（7 维）。笛卡尔：`cart_k_gains` / `cart_d_gains`"
+
+#~ msgid "**Rokae** uses the same split: the controller sends position, and compliance is the vendor hardware interface. Parameter names are in the private `rokae-ros2-control` README after access. Overview: [Hardware Interfaces](../../4-reference/hardware/0-index.md)."
+#~ msgstr "**珞石** 也是这一分法：控制器发送位置，柔顺在厂商驱动层上。参数名在开通后的私有 `rokae-ros2-control` README。概览：[驱动层](../../4-reference/hardware/0-index.md)。"
+
+#~ msgid "Internal FA robots that use Tianji / Rokae arms are in [fa-deploy-ws Setup](../../1-getting_started/4-fa_deploy_ws.md). Robot IDs and launch flags for that workspace are in its README after access."
+#~ msgstr "使用天机 / 珞石臂的内部第五纪机器人见 [fa-deploy-ws 配置](../../1-getting_started/4-fa_deploy_ws.md)。该工作区的机器人 ID 和 launch 参数在开通后的 README。"
+
+#~ msgid "负载辨识 is on the Tianji / Rokae path. Run the public Tianji wizard:"
+#~ msgstr "负载辨识在天机 / 珞石这条路径上做。运行公开的天机向导："
+
+#~ msgid "The program is [`scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py), installed by `CMakeLists.txt` as `tool_dyn_identify_wizard`. The banner is **机械臂负载辨识向导（工具动力学参数辨识 / CCS）**. It connects to the Marvin controller IP, collects a no-load PVT trajectory and then a loaded one, and prints the 10-D tool dynamics (`m, mx, my, mz, ixx, …`). Those values are the HI parameters `left_dyn_param` / `right_dyn_param` on the same README."
+#~ msgstr "程序是 [`scripts/tool_dyn_identify_wizard.py`](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/scripts/tool_dyn_identify_wizard.py)，由 `CMakeLists.txt` 安装为 `tool_dyn_identify_wizard`。标题是 **机械臂负载辨识向导（工具动力学参数辨识 / CCS）**。它连接 Marvin 控制器 IP，先采空载 PVT 轨迹，再采带载轨迹，并打印 10 维工具动力学（`m, mx, my, mz, ixx, …`）。这些值就是同一 README 里的驱动层参数 `left_dyn_param` / `right_dyn_param`。"
+
+#~ msgid "On the MIT / OCS2 path, `[kp, kd]` is `default_gains` and `pd_gains`. On-site identification for internal robots is in the private **fa-deploy-ws** README after access (the default branch is typically `fa-w2`)."
+#~ msgstr "在 MIT / OCS2 这条路径上，`[kp, kd]` 是 `default_gains` 和 `pd_gains`。内部机器人的现场辨识在开通后的私有 **fa-deploy-ws** README（默认分支一般是 `fa-w2`）。"
+
+#~ msgid "[Controller ROS 2 parameters](../../4-reference/controllers/8-ros2_parameters.md)"
+#~ msgstr "[控制器 ROS 2 参数](../../4-reference/controllers/8-ros2_parameters.md)"
+
+#~ msgid "[HighTorque](../../4-reference/hardware/5-ht.md) — `control_mode:=mit`, `joint_kp` / `joint_kd`"
+#~ msgstr "[高擎](../../4-reference/hardware/5-ht.md) — `control_mode:=mit`、`joint_kp` / `joint_kd`"
+
+#~ msgid "[ARX](../../4-reference/hardware/4-arx.md) — `full_control`, `joint_k_gains` / `joint_d_gains`"
+#~ msgstr "[方舟无限](../../4-reference/hardware/4-arx.md) — `full_control`、`joint_k_gains` / `joint_d_gains`"
+
+#~ msgid "[Marvin](../../4-reference/hardware/6-marvin.md) — `JOINT_IMPEDANCE`, `left_dyn_param` / `right_dyn_param`"
+#~ msgstr "[Marvin](../../4-reference/hardware/6-marvin.md) — `JOINT_IMPEDANCE`、`left_dyn_param` / `right_dyn_param`"
+
+#~ msgid "[Isomorphic Teleop](../5-teleoperation/7-isomorphic_teleop.md)"
+#~ msgstr "[同构遥操作](../5-teleoperation/7-isomorphic_teleop.md)"
+

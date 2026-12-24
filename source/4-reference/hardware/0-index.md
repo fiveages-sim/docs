@@ -82,6 +82,7 @@ How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac
 7-modbus
 8-can
 9-juxie
+10-hardware_parameters
 ```
 
 ## Public Hardware Interfaces
@@ -134,6 +135,7 @@ Hardware `<param>` values do **not** appear on `ros2 param list` unless that plu
 
 ## Related
 
+- [Configurable Hardware Parameters](10-hardware_parameters.md)
 - [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)
 - [Controller ROS 2 parameters](../controllers/8-ros2_parameters.md)
 - [ros2_control in This Stack](../../3-concepts/1-ros2_control_here.md)
