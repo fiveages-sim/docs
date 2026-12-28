@@ -188,7 +188,7 @@ Bindings depend on whether the robot is running **分体** (`split_body.launch.p
 | Right grip + right stick | WBC: up = dual-arm couple on/off, down = chassis unlock/lock, left = reserved, right = reference-joint track |
 | Both grips + left **Y** + right **B** | Event 16: toggle the Y/B latch between WBC arm disable and VR pause/resume |
 
-Grip + same-hand trigger switches that trigger’s gripper between percent and open/close. Pressing left **Y** and right **B** together (no grips) is scale-align (turns mirror off and returns to `STORAGE`). Both sticks together toggle chassis teleop ↔ end-effector control.
+Grip + same-hand trigger switches that trigger’s gripper between percent and open/close. Pressing left **Y** and right **B** together (no grips) is scale-align (turns mirror off and returns to `STORAGE`). Both sticks together toggle chassis teleop ↔ end-effector control. For the complete `/teleop/controller_state` integer event code table (including reserved and upstream data-collection codes), see {ref}`teleop-event-codes`.
 
 (stop-one-arm-vs-stop-sending-vr-commands)=
 ### 8.1 Stop one arm vs stop sending VR commands
