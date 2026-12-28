@@ -140,7 +140,69 @@ The fa-py-libraries `./run.sh vr-record` bag records the headset pose, button, s
 
 Optical wrist presets also publish `/teleop/optical_r0_caps`, `/teleop/optical_r0_request`, `/teleop/optical_r0_ready`, and `/teleop/mirror_mode`. The handshake is in [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md). The dexterous-hand joint command on that path is `q_des` ([xr_hand_retarget README](https://github.com/fiveages-sim/xr_hand_retarget/blob/main/README.md)). Launch and the headset panel: {ref}`Hand tracking <vr-hand-tracking>`.
 
-## 6. Related
+(teleop-event-codes)=
+## 6. VR teleop event codes (`/teleop/controller_state`)
+
+`xr_target_node` publishes a single `std_msgs/Int32` event code per frame on `/teleop/controller_state` (`0` when no button edge fires). Codes `2`, `3`, `4`, `5`, `6`, and `7` fire on release (falling edge) and are suppressed if the key participated in a combo during the same press cycle.
+
+### 6.1 Base keys and single-button events (`0`–`12`)
+
+| Code | VR input | Edge | Motion control (`arms_target_manager`) |
+|------|----------|------|----------------------------------------|
+| `0` | None | Every frame | No event (idle frame) |
+| `1` | — | — | **Reserved** (legacy compatibility, unused) |
+| `2` | Left grip | Release (unconsumed) | Toggle left stick plane (`XY` ↔ `Z+Yaw`); toggles waist stick plane when body is in follow mode |
+| `3` | Left **Y** | Release (unconsumed) | Left-arm pause/resume (split-body or pause semantics) or left-arm WBC enable/disable (full-body default); acts on the opposite side when mirrored |
+| `4` | Right stick click | Release (unconsumed) | Normal mode: toggle `UPDATE` / `STORAGE`; whole-body mode: toggle full tracking on/off (also rebases DexCap virtual pose) |
+| `5` | Right grip | Release (unconsumed) | Toggle right stick plane (`XY` ↔ `Z+Yaw`) |
+| `6` | Right **B** | Release (unconsumed) | Right-arm pause/resume or right-arm WBC enable/disable; acts on the opposite side when mirrored |
+| `7` | Left stick click | Release (unconsumed) | Toggle mirror mode on/off |
+| `8` | — | — | **Reserved** (legacy compatibility, unused) |
+| `9` | Left trigger | Press | Left gripper open/close toggle (switch mode only; ignored in proportional mode) |
+| `10` | Right trigger | Press | Right gripper open/close toggle (switch mode only; ignored in proportional mode) |
+| `11` | Right **A** | Press | FSM forward (`HOME` → `HOLD` → `OCS2`) |
+| `12` | Left **X** | Press | FSM back (`OCS2`/`MOVEJ` → `HOLD` → `HOME`; in `HOME`, sends `100` to cycle preset poses) |
+
+### 6.2 Multi-key combos (`13`–`30`)
+
+| Code | VR input | Edge | Motion control (`arms_target_manager`) |
+|------|----------|------|----------------------------------------|
+| `13` | Left grip + left trigger | Press | Toggle left gripper mode: proportional ↔ open/close (500 ms debounce) |
+| `14` | Right grip + right trigger | Press | Toggle right gripper mode: proportional ↔ open/close (500 ms debounce) |
+| `15` | Left **Y** + right **B** | Press | Toggle **Y**/**B** semantics (`VR pause` ↔ `WBC single-arm disable`); yields to `16` when both grips are held |
+| `16` | Both grips + left **Y** + right **B** | Press | Toggle **Y**/**B** semantics (`VR pause` ↔ `WBC single-arm disable`); takes priority over `15`, `51`, and `53` |
+| `20` | Both sticks clicked together | Press | Toggle chassis teleop ↔ end-effector control |
+| `21` | Left grip + left stick **up** | Hysteresis (`≥0.7` / `≤0.3`) | Body mode → upright (`BODY_RELATIVE`) |
+| `22` | Left grip + left stick **down** | Hysteresis (`≥0.7` / `≤0.3`) | Body mode → locked (`BODY_LOCK`) |
+| `23` | Left grip + left stick **left** | Hysteresis (`≥0.7` / `≤0.3`) | Body mode → follow (`BODY_TRACKING`) |
+| `24` | Left grip + left stick **right** | Hysteresis (`≥0.7` / `≤0.3`) | Body mode → custom lock (`BODY_CUSTOM_LOCK`) |
+| `25` | Right grip + right stick **up** | Hysteresis (`≥0.7` / `≤0.3`) | Toggle dual-arm coupling (WBC) |
+| `26` | Right grip + right stick **down** | Hysteresis (`≥0.7` / `≤0.3`) | Normal mode: chassis lock ↔ follow; whole-body mode: chassis lock ↔ track |
+| `27` | Right grip + right stick **left** | Hysteresis (`≥0.7` / `≤0.3`) | **Reserved for upstream development** (emitted by `xr_target_node` and consumes right grip; ignored by `arms_target_manager`) |
+| `28` | Right grip + right stick **right** | Hysteresis (`≥0.7` / `≤0.3`) | Toggle reference-joint tracking (WBC; ignored if unsupported) |
+| `29` | Left grip held + left stick click | Sequential press | Toggle mirror profile A / B (ignored when mirror is off) |
+| `30` | Both grips + right stick click | Press | Toggle whole-body skeleton teleop on/off (takes priority over `52`) |
+
+### 6.3 Upstream application / data-collection events (`50`–`53`)
+
+These codes are emitted by `xr_target_node` and ignored by `arms_target_manager`, so upstream nodes (such as data-collection or task-recording pipelines) can subscribe to `/teleop/controller_state` directly:
+
+| Code | VR input | Edge | Typical upstream convention |
+|------|----------|------|-----------------------------|
+| `50` | Right grip + right **A** | Press | Start recording / start episode |
+| `51` | Right grip + right **B** | Press | Stop recording / end episode (yields to `16` when both grips are held) |
+| `52` | Right grip + right stick click | Press | Mark human intervention (yields to `30` when both grips are held) |
+| `53` | Left grip + left **Y** | Press | Delete / discard current episode (yields to `16` when both grips are held) |
+
+### 6.4 Same-frame priority
+
+When multiple conditions hold in the same frame, `xr_target_node` emits one code in descending priority order:
+
+:::{code-block} none
+16 > 15 > 30 > 50/51/52/53 > 29 > 20 > 13/14 > 21–24 > 25–28 > 9/10 > 11/12 > 7 > 3 > 4 > 6 > 2 > 5 > 0
+:::
+
+## 7. Related
 
 - [VR Teleoperation](../../2-how_to/5-teleoperation/6-vr_teleop.md)
 - [DexCap Teleoperation](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)
