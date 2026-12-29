@@ -47,7 +47,7 @@ robot_descriptions/
 | ARX Robots | `manipulator/ARX` | [robot-descriptions-arx](https://github.com/fiveages-sim/robot-descriptions-arx) |
 | Galbot Robots | `humanoid/Galbot` | [robot-descriptions-galbot](https://github.com/fiveages-sim/robot-descriptions-galbot) |
 | Gento | `humanoid/Gento` | [robot-descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-gento) (public; `feature/agilex` gitlink) |
-| Fairino ART7 | `manipulator/Fairino` | `robot-descriptions-fairino` (private; `feature/agilex` table) |
+| Fairino ART7 | `manipulator/Fairino` | `robot-descriptions-fairino` (private) |
 | Agibot G2 | `humanoid/Agibot/agibot_g2_description` | `agibot-g2-description` (private) |
 | Panthera HT | `manipulator/HighTorque/panthera_ht_description` | [panthera_ht_description](https://github.com/fiveages-sim/panthera_ht_description) |
 

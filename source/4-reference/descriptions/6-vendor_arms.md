@@ -15,7 +15,7 @@ In [`open-deploy-ws` `submodules_visibility.conf`](https://github.com/fiveages-s
 ```{admonition} Source of truth
 :class: important
 
-- Paths: [robot_descriptions README (`main`)](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md), [`.gitmodules` on `main`](https://github.com/fiveages-sim/robot_descriptions/blob/main/.gitmodules) (Tianji / Rokae under `manipulator/`), and the [README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/README.md) / [`.gitmodules` on `feature/agilex`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.gitmodules) (Gento at `humanoid/Gento`; Fairino; Rokae INEX)
+- Paths: [robot_descriptions README (`main`)](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md), [`.gitmodules` on `main`](https://github.com/fiveages-sim/robot_descriptions/blob/main/.gitmodules) (Tianji / Rokae under `manipulator/`), and the [README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/README.md) / [`.gitmodules` on `feature/agilex`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.gitmodules) (Gento at `humanoid/Gento`; Rokae INEX)
 - Public package lists: [robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji), [robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae), [robot-descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-gento)
 - Launch / EEF: [robot_common_launch](2-common.md)
 - How to add a package: [Add a Robot](../../2-how_to/6-deployment/10-add_a_robot.md)
@@ -26,7 +26,7 @@ In [`open-deploy-ws` `submodules_visibility.conf`](https://github.com/fiveages-s
 | Tianji | `manipulator/Tianji` | [robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji) | Public (`main` `.gitmodules`) |
 | Rokae | `manipulator/Rokae` | [robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae) | Public (`main` `.gitmodules`) |
 | Gento | `humanoid/Gento` | [robot-descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-gento) | Public (`feature/agilex` `.gitmodules`) |
-| Fairino ART7 | `manipulator/Fairino` | `robot-descriptions-fairino` | Private (`feature/agilex` table) |
+| Fairino ART7 | `manipulator/Fairino` | `robot-descriptions-fairino` | Private |
 | Agibot G2 | `humanoid/Agibot/agibot_g2_description` | `agibot-g2-description` | Private |
 | Rokae INEX | `humanoid/Rokae/rokae_inex_description` | [robot_descriptions (`feature/agilex`)](https://github.com/fiveages-sim/robot_descriptions/tree/feature/agilex) | In-tree on `feature/agilex` |
 
