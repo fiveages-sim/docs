@@ -5,13 +5,13 @@ Finite-state machines in this stack live in [arms_ros2_control](https://github.c
 ```{admonition} Source of truth
 :class: important
 
-`/fsm_command` is **`std_msgs/Int32`**, not `String`, and not wheeled-arm strings such as `stand` / `walk` / `arm_teleop`.
+`/fsm_command` takes **`std_msgs/Int32`** values (see the table below). Wheeled-arm commands such as `stand` / `walk` / `arm_teleop` are strings.
 
 `/fsm_state` is also **`std_msgs/Int32`** (latched) — [ros2_robot_interface API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) and the [panthera-ht README](https://github.com/fiveages-sim/open-deploy-ws/blob/panthera-ht/README.EN.md).
 
-`/mode_command` is **`std_msgs/String`** on the WBC stack (`send_mode_command` in ros2_robot_interface: `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`, …). It is **not** an FSM String and not a stand-in for `/fsm_command`.
+`/mode_command` takes **`std_msgs/String`** mode names on the WBC stack (`send_mode_command` in ros2_robot_interface: `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`, …). FSM state changes go through `/fsm_command`.
 
-Cartesian EE goals are `/left_target`, `/left_target/stamped`, `/left_target/twist`, and `/left_target/relative` (and the right / dual counterparts), not a stack-wide `/target_pose`. Per-controller extras: the controller pages and package READMEs. Python mapping: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md).
+Cartesian EE goals go to `/left_target`, `/left_target/stamped`, `/left_target/twist`, and `/left_target/relative` (and the right / dual counterparts). Per-controller extras: the controller pages and package READMEs. Python mapping: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md).
 ```
 
 ## `/fsm_command` (`std_msgs/Int32`)
@@ -99,21 +99,22 @@ Publish to the `/body_target*` topics to control the torso in Cartesian space on
 
 - **Python helpers**: `send_body_target*` and `send_body_relative` automatically publish `BODY_TRACKING` to `/mode_command` (skipped if already in `BODY_TRACKING`).
 - **Combined dual-arm target**: On WBC, `/dual_target/stamped` can carry an optional **third** pose for the body. In `MOVEJ`, dual-arm sends ignore that third pose.
-- **Split-body contrast**: **Split-body** (`split_body.launch.py`) does not use these Cartesian topics. Control the waist through [basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md) joint topics (such as `/body_joint_controller/target_joint_position`) instead.
+- **Split-body waist**: Under **split-body** control (`split_body.launch.py`), control the waist through the [basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md) joint topics (such as `/body_joint_controller/target_joint_position`).
 
 :::{admonition} Whole-body (WBC) prerequisites
 :class: warning
 
-- **Controller package**: `/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` (`/ocs2_wbc_controller/current_state`) require **`ocs2_wbc_controller`** (type `ocs2_wbc_controller/Ocs2WbcController`), available from the `ros-jazzy-arms-ros2-control` `.deb` package or a source checkout. Extra FSM states stay in the source README.
-- **Whole-body launch**: Start the robot with `full_body.launch.py`. Default mock demos (`demo.launch.py`) and split-body launches (`split_body.launch.py`) do **not** provide WBC features.
+- **Controller package**: `/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` (`/ocs2_wbc_controller/current_state`) require **`ocs2_wbc_controller`** (type `ocs2_wbc_controller/Ocs2WbcController`), available from the `ros-jazzy-arms-ros2-control` `.deb` package or a source checkout. Extra FSM states are listed in the source README.
+- **Whole-body launch**: These topics are available after starting the robot with the whole-body launch (`full_body.launch.py`) and `ocs2_wbc_controller` installed.
 - **Robot capabilities**: Active constraints depend on the robot's `WbcCapability` flags (mobile base, body relative, head 6D, midpoint gaze; see the [msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)).
 :::
 
 :::{admonition} Robot-specific notes: Taku
 :class: note
 
-- **Public mock vs. WBC**: Public Taku mock runs `split_body.launch.py robot:=taku` (arm MPC + body/head `basic_joint_controller` + `adaptive_gripper_controller`), which is not WBC. Running `full_body.launch.py robot:=taku` requires `ocs2_wbc_controller` from `ros-jazzy-arms-ros2-control` or source; shipping `config/ocs2/fixed_base_tcp.info` in the public description package alone is not enough.
-- **Default head behavior**: When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false` so the head follows OCS2 rather than a joint-space marker. Split-body still teleoperates the head via `head_joint_controller`. Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`.
+- **Public mock**: Public Taku mock runs the split-body launch `split_body.launch.py robot:=taku` (arm MPC + body/head `basic_joint_controller` + `adaptive_gripper_controller`).
+- **Whole-body setup**: For whole-body control, run `full_body.launch.py robot:=taku` with `ocs2_wbc_controller` installed from `ros-jazzy-arms-ros2-control` or source, together with `config/ocs2/fixed_base_tcp.info` from the public description package.
+- **Default head behavior**: When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2. Split-body still teleoperates the head via `head_joint_controller`. Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`.
 - **Body-relative rest pose**: Taku rests around `x ≈ −0.21` (unlike Bot2 at `[0, 0.25]`).
 :::
 
@@ -128,7 +129,7 @@ Switch the WBC head mode to `HEAD_TRACKING` in **OCS2** and publish to `/head_ta
 | `/head_current_target` | `geometry_msgs/PoseStamped` | Read back the final head target (`arms_target_manager` subscribes to this echo only) |
 
 - **RViz 6D marker**: `arms_target_manager` shows the 6D head marker only while the FSM is **OCS2** and `WbcCurrentState.head_state` is **`HEAD_TRACKING`** (valid `head_state` constants: `HEAD_DISABLED`, `HEAD_TRACKING`, `HEAD_GAZE`, `HEAD_FORWARD`). Leaving `HEAD_TRACKING`—including switching to `HEAD_GAZE` (midpoint gaze)—removes the marker.
-- **Split-body and joint control**: `split_body` never activates this 6D marker. Command split-body head joints on `/head_joint_controller/target_joint_position` (or via Python `send_head_joint_positions`, which drives head joints rather than `/head_target`).
+- **Split-body head joints**: Under split-body control (`split_body`), command the head joints on `/head_joint_controller/target_joint_position` (or via Python `send_head_joint_positions`, which drives the head joints).
 
 ### MOVEJ + stamped → IK MoveL
 
@@ -212,7 +213,7 @@ Python wrappers: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_
 (wbc-mode-command)=
 ## Switch whole-body modes (`/mode_command`)
 
-Publish mode strings (`std_msgs/String`) to `/mode_command` to switch tasks and constraints on the **whole-body / WBC** stack (`ocs2_wbc_controller`). Read `/ocs2_wbc_controller/current_state` to confirm mode changes, and use `/fsm_command` (`std_msgs/msg/Int32`) to switch the main FSM. Default mock demos and split-body launches do not run `ocs2_wbc_controller`.
+Publish mode strings (`std_msgs/String`) to `/mode_command` to switch tasks and constraints on the **whole-body / WBC** stack (`ocs2_wbc_controller`). Switch the main FSM with `/fsm_command` (`std_msgs/msg/Int32`), and read `/ocs2_wbc_controller/current_state` to confirm mode changes.
 
 Follow this sequence to switch modes (adjust topic prefixes if the controller runs in a namespace):
 
@@ -292,14 +293,14 @@ Enable or disable individual arms only while the arms are independent; `LEFT_ARM
 | `HOME_JOINT_ON` | `home_joint_reference_enabled` = `true` |
 | `HOME_JOINT_OFF` | `home_joint_reference_enabled` = `false` |
 
-- **Constraint switch**: `HOME_JOINT_ON` and `HOME_JOINT_OFF` toggle the HOME joint-reference constraint (not the FSM `HOME` state). Confirm changes on `home_joint_reference_enabled`. You can toggle it in **HOLD**, **MOVEJ**, or **OCS2**, though entering **OCS2** first is standard.
+- **Constraint switch**: `HOME_JOINT_ON` and `HOME_JOINT_OFF` toggle the HOME joint-reference constraint. Confirm changes on `home_joint_reference_enabled`. You can toggle it in **HOLD**, **MOVEJ**, or **OCS2**, though entering **OCS2** first is standard.
 - **Capability and limits**: Requires `has_home_joint_reference` (`homeJointReference` section); if `false`, the controller ignores the command. If `HOME_JOINT_ON` is rejected (for example, when the current home reference lies outside URDF joint limits), `home_joint_reference_enabled` stays `false`.
 - **Body presets**: The controller also accepts `PRESET:HM_*` strings, which set body, arms, and base modes together while leaving the head mode unchanged. Verify preset results on `current_state` (the Python helpers cover the individual mode strings in the tables above).
 
 (wbc-current-state)=
 ## Read the current WBC modes (`current_state`)
 
-Subscribe to `/ocs2_wbc_controller/current_state` (`arms_ros2_control_msgs/msg/WbcCurrentState`) to monitor active WBC modes and constraints. These fields are separate from `/fsm_state` and do not report joint positions or motion completion.
+Subscribe to `/ocs2_wbc_controller/current_state` (`arms_ros2_control_msgs/msg/WbcCurrentState`) to monitor active WBC modes and constraints. The FSM state is reported on `/fsm_state`.
 
 With the whole-body controller running and the workspace sourced, inspect the live topic and message definition (adjusting for namespaces if needed):
 
@@ -317,7 +318,7 @@ The table below matches the current [`WbcCurrentState.msg` definition](https://g
 | `bimanual_state` | `uint8` | Arm coordination: `0` = `BIMANUAL_INDEPENDENT` (independent); `1` = `BIMANUAL_COUPLED` (coupled). |
 | `left_arm_state` | `uint8` | Left arm in WBC: `0` = `ARM_DISABLED` (disabled); `1` = `ARM_ENABLED` (enabled). |
 | `right_arm_state` | `uint8` | Right arm in WBC: `0` = `ARM_DISABLED` (disabled); `1` = `ARM_ENABLED` (enabled). |
-| `home_joint_reference_enabled` | `bool` | HOME joint-reference constraint switch: `true` = on; `false` = off (does not indicate FSM `HOME`). |
+| `home_joint_reference_enabled` | `bool` | HOME joint-reference constraint switch: `true` = on; `false` = off. |
 | `head_state` | `uint8` | Head mode: `0` = `HEAD_DISABLED` (disabled); `1` = `HEAD_TRACKING` (6D pose tracking); `2` = `HEAD_GAZE` (gaze at the midpoint between the two end effectors); `3` = `HEAD_FORWARD` (former lock-head head/waist coupling and waist constraints). |
 | `head_midpoint_gaze_active` | `bool` | Midpoint-gaze task status: `true` only while `HEAD_GAZE` is active, regardless of `body_state`. Does not guarantee target alignment or reachability. |
 
@@ -325,7 +326,7 @@ The table below matches the current [`WbcCurrentState.msg` definition](https://g
 
 - **Read `head_state` and `body_state` together**: In `HEAD_FORWARD`, `body_state` continues to report your selected body mode while the former lock-head constraints temporarily override it. Leaving `HEAD_FORWARD` restores that body selection.
 - **Capability vs. active state**: `WbcCapability` tells you whether a feature is configured, whereas `WbcCurrentState` tells you whether it is active right now (for example, `head_midpoint_gaze_enabled` vs. `head_midpoint_gaze_active`, and `has_home_joint_reference` vs. `home_joint_reference_enabled`).
-- **Verify command acceptance**: Always check `current_state` after publishing `/mode_command` instead of assuming a request took effect. Keep in mind that `base_state: 0` reports a locked base, and `head_state: 2` with `head_midpoint_gaze_active: true` reports an active gaze task—not that the head has finished aligning.
+- **Verify command acceptance**: After publishing `/mode_command`, check `current_state` to confirm the request took effect. For example, `base_state: 0` reports a locked base, and `head_state: 2` with `head_midpoint_gaze_active: true` reports that the gaze task is active.
 - **Message version mismatches**: If your installed message differs from this table, check the `arms_ros2_control_msgs` version. After upgrading messages, rebuild dependent source packages, source the updated workspace, and restart all publishers and subscribers.
 
 ## Actions

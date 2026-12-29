@@ -5,9 +5,9 @@ Whole-body MPC — **whole-body control** (`ocs2_wbc_controller`) — for wheele
 ```{admonition} Run from deb, or clone the source to edit
 :class: note
 
-- **Run directly (deb)**: Install `ocs2_wbc_controller` without opening the private repository via the GitHub Release package `ros-jazzy-arms-ros2-control`, which ships together with `ocs2_humanoid` and `lina_planning` ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)). In `open-deploy-ws` or `fa-deploy-ws`, choose `d` for arms in `./init_repo.sh`, or run `./scripts/install_core_debs.sh --only arms`.
+- **Run directly (deb)**: Install `ocs2_wbc_controller` from the GitHub Release package `ros-jazzy-arms-ros2-control`, which ships together with `ocs2_humanoid` and `lina_planning` ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)). In `open-deploy-ws` or `fa-deploy-ws`, choose `d` for arms in `./init_repo.sh`, or run `./scripts/install_core_debs.sh --only arms`.
 - **Read or edit source**: Clone the private repository [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller) under `controller/ocs2_wbc_controller` in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control). Additional topics and FSM values are documented in that repository's README.
-- **Package notes**: The install script installs the standard package, not `ros-jazzy-arms-ros2-control-full`. The package is not on Ubuntu or ROS apt. The public loader is `full_body.launch.py`.
+- **Package notes**: The install script installs the standard package `ros-jazzy-arms-ros2-control` from the GitHub Release; for `ros-jazzy-arms-ros2-control-full`, see the [arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md). The standard package is not on Ubuntu or ROS apt. The public loader is `full_body.launch.py`.
 ```
 
 ## Role
@@ -19,13 +19,13 @@ Contrast with **split-body control**: [OCS2 Arm Controller](2-ocs2_arm_controlle
 
 ## Launch (from `ocs2_arm_controller`)
 
-There is no public README listing a `ros2 launch ocs2_wbc_controller …` entry point. The in-tree path that loads this controller is:
+Load this controller with:
 
 :::{code-block} bash
 ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>
 :::
 
-- **Controller spawning**: `full_body.launch.py` (`launch_mode` `full_body`) spawns `ocs2_wbc_controller` when the robot’s `controller_manager` type is `ocs2_wbc_controller/Ocs2WbcController`. (For split-body control, use `split_body.launch.py` instead.)
+- **Controller spawning**: `full_body.launch.py` (`launch_mode` `full_body`) spawns `ocs2_wbc_controller` when the robot’s `controller_manager` type is `ocs2_wbc_controller/Ocs2WbcController`. Split-body control uses `split_body.launch.py`.
 - **Profile & end-effector arguments**: Declares `type` and `create_robot_profile_launch_arguments()` (`left_type` / `right_type`, `use_profile_eef`). For end-effector details, see [OCS2 Arm Controller](2-ocs2_arm_controller.md) and [robot_common_launch](../descriptions/2-common.md).
 - **Planning URDF**: Uses the same xacro path (`planning_urdf_path`); static `urdf/{robot}_{robot_type}.urdf` lookup was removed.
 
@@ -45,8 +45,7 @@ Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_
 :::{admonition} Whole-body (WBC) availability
 :class: warning
 
-- **Required setup**: These interfaces are only active when `ocs2_wbc_controller` is installed and launched with the robot's whole-body launch and config (`full_body.launch.py`).
-- **Not started in demo or split-body modes**: `demo.launch.py` and split-body control (`split_body.launch.py`) do not start these topics.
+- **Required setup**: These interfaces are available after starting the robot's whole-body launch (`full_body.launch.py`) with `ocs2_wbc_controller` installed.
 - **Robot-dependent capabilities**: Capability bits (`WbcCapability`) depend on the specific robot configuration.
 :::
 
@@ -54,9 +53,9 @@ Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_
 :class: note
 
 - **Split-body mock**: Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers).
-- **Whole-body requirements**: Running `full_body.launch.py robot:=taku` requires `ocs2_wbc_controller` from the `ros-jazzy-arms-ros2-control` deb or a source checkout; shipping `config/ocs2/fixed_base_tcp.info` alone is not enough.
+- **Whole-body requirements**: For whole-body control, run `full_body.launch.py robot:=taku` with `ocs2_wbc_controller` installed from the `ros-jazzy-arms-ros2-control` deb or a source checkout, together with `config/ocs2/fixed_base_tcp.info`.
 - **Head modes**: With that config and the controller installed, Taku full-body default `headMode` is `HEAD_GAZE` (gaze on `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`. Head 6D tracking (`HEAD_TRACKING`) is available when `head_tracking_ee_enabled` is true.
-- **Rest position**: Taku’s body-relative rest is around x≈−0.21, not Bot2 `[0, 0.25]`.
+- **Rest position**: Taku’s body-relative rest is around x≈−0.21; Bot2 uses `[0, 0.25]`.
 :::
 
 ## Related
