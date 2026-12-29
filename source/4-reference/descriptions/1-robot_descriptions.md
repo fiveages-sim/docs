@@ -30,7 +30,7 @@ robot_descriptions/
 │   ├── ARX/                             # robot-descriptions-arx
 │   ├── Tianji/                          # robot-descriptions-tianji (public remote)
 │   ├── Rokae/                           # robot-descriptions-rokae (public remote)
-│   ├── Fairino/                         # robot-descriptions-fairino (private; feature/agilex gitlink)
+│   ├── Fairino/                         # robot-descriptions-fairino (private)
 │   └── HighTorque/panthera_ht_description
 └── … in-tree packages (see README tables)
 :::
