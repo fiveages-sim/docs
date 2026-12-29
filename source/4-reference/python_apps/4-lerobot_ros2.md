@@ -119,15 +119,9 @@ More examples are under `examples/`. `lerobot_robot_ros2` depends on the local `
 
 Shared steps: [`examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md). That README still lists Isaac Sim 6.0. FaSim `config/fa_sim.conf` is the version menu for this stack (fallback `6.2.0` / `6.1.0` / `6.0.1`).
 
-`motion-generation` runs in any directory that contains `robots/` or a project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project directory can be that workspace when you can open the repository, `LEROBOT_ROOT` points at this checkout, and `robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`. The public example in that README is:
+`motion-generation` runs in any directory that contains `robots/` or a project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project directory can be that workspace when you can open the repository, `LEROBOT_ROOT` points at this checkout, and `robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`.
 
-:::{code-block} bash
-export LEROBOT_ROOT=/path/to/lerobot_ros2
-cd "/path/to/fa-project-usd/Aimbo/2026-04 Bosch German&Poland POC"
-motion-generation --robot fiveages_w2 --task-key poc_port4_bimanual_carry
-:::
-
-`ros2-stack`, `check-robot-status`, and `record_datasets.py --workspace <project>` take the same directory. Orchestration files beside those scenes (`robot.yaml`, `task_configs/`, `maps/` or `map/`) are on `fa-project-usd` branch `feature/sinopec-test-tube-picking`, which is ahead of that repo’s `main`.
+`ros2-stack`, `check-robot-status`, and `record_datasets.py --workspace <project>` take the same directory.
 
 The public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml) sets `ee_target_frame` to `{arm}_eef` and `ee_command_frame` to `{arm}_tcp`. It has no `ee_tip`. `ros2_stack.motion.required` is `false`, and `args.hardware` is `isaac`, because the scene USD already starts in-process control when you press Play. That YAML value `hardware: isaac` is the composer stack preset. It is not the in-process plugin name `isaac_sim`. If you leave `required: true`, a second controller manager starts.
 

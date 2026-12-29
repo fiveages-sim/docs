@@ -20,7 +20,7 @@ Workspace layout, Kit extensions, and in-process 运控: [FaSim-Isaac](../../4-r
 |------|------|-----------|
 | `robots/` → [robot_usds](https://github.com/fiveages-sim/robot_usds) | Robot USD, including FiveAges Gen1/Gen2 gitlinks and in-tree models such as Taku | [robot_usds](../../4-reference/simulation/3-robot_usds.md) |
 | `environment/fiveages_env/` → [fiveages-env-usds](https://github.com/fiveages-sim/fiveages-env-usds) | Public scenes (`static/`, `moveable/`, `articulation/`, `background/`, `tasks/`) | [Environment assets](../../4-reference/simulation/5-env_assets.md) |
-| `environment/fa-project-usd/` → [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) | Private project scenes. `robot.yaml` / `task_configs/` / maps are on branch `feature/sinopec-test-tube-picking`, not on `main` | [fa-project-usd](../../4-reference/simulation/5-env_assets.md#fa-project-usd) |
+| `environment/fa-project-usd/` → [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) | Private project scenes. | [fa-project-usd](../../4-reference/simulation/5-env_assets.md#fa-project-usd) |
 
 If you use robot_usds **outside** FaSim, put `environment/fiveages_env` next to `robots/` so scene USDs can reference it. `fa-project-usd` is a project scene tree, not a public robot model. Product names on this page follow the public robot_usds gallery text. Keep camera rigs in the scene USD.
 
