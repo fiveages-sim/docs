@@ -2,13 +2,13 @@
 
 LeRobot ↔ ROS 2 integration monorepo. LeRobot talks to the robot over ROS 2 topics.
 
-**Repository:** [fiveages-sim/lerobot_ros2](https://github.com/fiveages-sim/lerobot_ros2) `main` (`f750af76`). Simulation grasp datagen is on this branch ([#10](https://github.com/fiveages-sim/lerobot_ros2/pull/10), `147ea78d`, 2026-10-23). There is no separate `feature/sim-grasp-datagen` branch to check out.
+**Repository:** [fiveages-sim/lerobot_ros2](https://github.com/fiveages-sim/lerobot_ros2) `main` branch.
 
 **README:** [README.md](https://github.com/fiveages-sim/lerobot_ros2/blob/main/README.md)
 
 ## Purpose
 
-This checkout is a monorepo, not a single `pip install -e .` package. It wires:
+This monorepo bundles the ROS 2 interface, motion orchestration, and LeRobot plugins:
 
 - `submodules/ros2_robot_interface` — ROS 2 robot interface
 - `submodules/robot_action_composer` — task-queue YAML and motion generation (see [robot_action_composer](5-robot_action_composer.md))
@@ -25,7 +25,7 @@ The LeRobot core library is installed from PyPI. The default pin is `lerobot==0.
 
 ## Installation
 
-Clone with submodules, then use `init.sh`. Do **not** treat `pip install -e .` at the repo root as the install path.
+Clone with submodules, then run `init.sh` to set up the environment and subpackages.
 
 :::{code-block} bash
 git clone --recursive git@github.com:fiveages-sim/lerobot_ros2.git
@@ -49,9 +49,15 @@ source .venv/bin/activate   # default backend=uv
 | `./init.sh all` | Submodules + env + orchestration + LeRobot plugins (NumPy 2) |
 | `./init.sh set-backend uv` | Write `backend` in `.fa-env.toml` (`uv` or `conda`) |
 
-Keep orchestration and dexterous grasp in one environment on NumPy 1.x. That matches the OpenCV and `cv_bridge` that come with ROS 2. Recording and policy inference use NumPy 2 because `lerobot` 0.5 does. Put that step in a second environment. If you run `./init.sh install-lerobot` inside the grasp environment, NumPy moves to 2 and head-camera frames through `cv_bridge` no longer match the system build. Dexterous grasp is optional. The reference robot for it is FiveAges W2 with Wuji Hand2. A robot that has no grasp config still uses `all-motion`.
+Use separate environments for motion/grasp (NumPy 1.x) and LeRobot recording/inference (NumPy 2):
 
-Optional submodules in [`.gitmodules`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/.gitmodules): [HUG](https://github.com/fiveages-sim/HUG) (private; Python 3.10 env under `submodules/hug/.venv`), [wuji-retargeting](https://github.com/fiveages-sim/wuji-retargeting), [internnav_w2](https://github.com/fiveages-sim/internnav_w2), [internnav_arx_lift2s](https://github.com/fiveages-sim/internnav_arx_lift2s), [LightNav-0_W2](https://github.com/fiveages-sim/LightNav-0_W2). `internnav_w2` and `LightNav-0_W2` need access. Runtime retargeting installs PyPI `wuji-sdk` (`./init.sh install-grasp`); do not recurse into the nested MuJoCo repos inside `wuji-retargeting`.
+- **Orchestration and dexterous grasp** (`all-motion` / `all-grasp`): keep NumPy 1.x, which matches the OpenCV and `cv_bridge` that come with ROS 2. Dexterous grasp is optional; its reference robot is FiveAges W2 with Wuji Hand2. A robot without a grasp config uses `all-motion`.
+- **Recording and policy inference** (`install-lerobot`): installs `lerobot` 0.5, which upgrades NumPy to 2. Run it in a second environment. Running it inside the grasp environment moves NumPy to 2, and head-camera frames through `cv_bridge` then no longer match the system build.
+
+Optional submodules declared in [`.gitmodules`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/.gitmodules):
+
+- **Grasp and retargeting:** [HUG](https://github.com/fiveages-sim/HUG) (private; separate Python 3.10 environment under `submodules/hug/.venv`) and [wuji-retargeting](https://github.com/fiveages-sim/wuji-retargeting). For runtime retargeting, `./init.sh install-grasp` installs `wuji-sdk` from PyPI. The nested MuJoCo repositories inside `wuji-retargeting` are only needed to tune the open-source algorithm.
+- **Navigation:** [internnav_w2](https://github.com/fiveages-sim/internnav_w2), [internnav_arx_lift2s](https://github.com/fiveages-sim/internnav_arx_lift2s), and [LightNav-0_W2](https://github.com/fiveages-sim/LightNav-0_W2) (private).
 
 Runtime config lives in local `.fa-env.toml` (gitignored; copied from the example). Keys documented in the README:
 
@@ -85,7 +91,7 @@ uv pip install "lerobot==0.5.1"
 uv pip install -e submodules/ros2_robot_interface --no-deps
 uv pip install numpy pyyaml
 uv pip install -e submodules/robot_action_composer --no-deps
-uv pip install "viser>=0.2"   # optional grasp-generation UI (PyPI viser, not ros2-viser launch)
+uv pip install "viser>=0.2"   # optional grasp-generation UI (PyPI viser)
 uv pip install -e lerobot_robot_ros2 --no-deps
 uv pip install -e lerobot_camera_ros2 --no-deps
 :::
@@ -93,7 +99,7 @@ uv pip install -e lerobot_camera_ros2 --no-deps
 
 ## Usage: `ROS2Robot`
 
-The public robot plugin is `lerobot_robot_ros2`, not a root package named `lerobot_ros2`. Example from the README:
+Import the robot plugin from `lerobot_robot_ros2`. Example from the README:
 
 :::{code-block} python
 from lerobot_robot_ros2 import ROS2Robot, ROS2RobotConfig, ROS2RobotInterfaceConfig
@@ -117,13 +123,16 @@ More examples are under `examples/`. `lerobot_robot_ros2` depends on the local `
 
 ## Isaac workspace
 
-Shared steps: [`examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md). That README still lists Isaac Sim 6.0. FaSim `config/fa_sim.conf` is the version menu for this stack (fallback `6.2.0` / `6.1.0` / `6.0.1`).
+Shared steps: [`examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md). Supported versions follow FaSim `config/fa_sim.conf` (`6.2.0` / `6.1.0` / `6.0.1`).
 
 `motion-generation` runs in any directory that contains `robots/` or a project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project directory can be that workspace when you can open the repository, `LEROBOT_ROOT` points at this checkout, and `robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`.
 
 `ros2-stack`, `check-robot-status`, and `record_datasets.py --workspace <project>` take the same directory.
 
-The public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml) sets `ee_target_frame` to `{arm}_eef` and `ee_command_frame` to `{arm}_tcp`. It has no `ee_tip`. `ros2_stack.motion.required` is `false`, and `args.hardware` is `isaac`, because the scene USD already starts in-process control when you press Play. That YAML value `hardware: isaac` is the composer stack preset. It is not the in-process plugin name `isaac_sim`. If you leave `required: true`, a second controller manager starts.
+In the public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml):
+
+- **End-effector frames:** `ee_target_frame` is `{arm}_eef` and `ee_command_frame` is `{arm}_tcp`. See [End-effector frames](5-robot_action_composer.md#end-effector-frames).
+- **In-process Isaac control:** `ros2_stack.motion.required` is `false` and `args.hardware` is `isaac` (the composer stack preset), because the scene USD already starts in-process control when you press Play. Keeping `required: false` prevents a second controller manager from starting.
 
 ## Camera plugin
 
@@ -133,7 +142,7 @@ The public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https
 export LEROBOT_ROS2_DISABLE_CV_BRIDGE=1
 :::
 
-The uv path also expects system `ffmpeg` (for example `sudo apt install ffmpeg`). `install-plugins` additionally installs `scipy>=1.14` so `--system-site-packages` does not pick up a system SciPy that is incompatible with numpy 2.x.
+The uv path also expects system `ffmpeg` (for example `sudo apt install ffmpeg`). `./init.sh install-lerobot` (also available as `./init.sh install-plugins`) additionally installs `scipy>=1.14` so `--system-site-packages` does not pick up a system SciPy that is incompatible with numpy 2.x.
 
 ## In-repo docs (`main`)
 
@@ -150,6 +159,6 @@ Sim-grasp handoff / EE-align notes also live under `docs/SIM_GRASP_*.md`. Nav de
 
 - [ros2_robot_interface](1-ros2_robot_interface.md)
 - [robot_action_composer](5-robot_action_composer.md)
-- [Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md) — record/export only (no training)
+- [Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md) — dataset recording and export
 - [HUG](6-hug.md)
 - [wuji-retargeting](7-wuji_retargeting.md)

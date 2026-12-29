@@ -1,12 +1,12 @@
 # robot_action_composer
 
-Motion generation and **task_queue** YAML orchestration: a skill registry turns YAML blocks into **`StageTarget`** sequences and runs them through **`ROS2RobotInterface`**. Optional LeRobot dataset recording is an extra, not the core path.
+Motion generation and **task_queue** YAML orchestration: a skill registry turns YAML blocks into **`StageTarget`** sequences and runs them through **`ROS2RobotInterface`**. LeRobot dataset recording is available as an optional `[recording]` extra.
 
-**Repository:** [fiveages-sim/robot_action_composer](https://github.com/fiveages-sim/robot_action_composer) `main` (`5c94cc08`). Follow `main`. There is no `feature/dex-grasp-generator` branch.
+**Repository:** [fiveages-sim/robot_action_composer](https://github.com/fiveages-sim/robot_action_composer) `main` branch.
 
 **README:** [README.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/README.md)
 
-There is no `ActionSequence` / `actions.MoveJ` / `CustomAction` API. Skills are **registered names** in YAML (`task_queue` → `skill`). Full parameter docs: [docs/SKILLS_REFERENCE.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md).
+Tasks are defined in YAML by referencing **registered skill names** (`task_queue` → `skill`). Full parameter docs: [docs/SKILLS_REFERENCE.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md).
 
 ## Purpose
 
@@ -16,7 +16,7 @@ In the [lerobot_ros2](4-lerobot_ros2.md) monorepo this package:
 - **Orchestration layer (`task_runtime`)** — runs a `task_queue` (YAML block list) through the skill registry and runtime context; merges `skill_defaults` / `skill_params`.
 - **Around the edges** — Isaac Sim entity poses, sim reset, optional LeRobot recording.
 
-It does **not** implement OCS2 / MPC or the Nav2 servers themselves; those stay behind existing ROS 2 interfaces. Pure motion/queue paths depend on `ROS2RobotInterface` (`ctx.interface`), not the LeRobot `ROS2Robot` class.
+Low-level control and navigation run in the OCS2 / MPC controllers and Nav2 servers, which the package reaches over ROS 2 through `ROS2RobotInterface` (`ctx.interface`).
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Typical path is from a **lerobot_ros2** checkout (composer is `submodules/robot_
 # recording / inference, separate env:  ./init.sh install-lerobot
 :::
 
-`./init.sh all-motion` creates the env and installs the two local packages. Optional extras named in composer `pyproject.toml`: `[recording]` (LeRobot / `lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` for grasp-generation UI). That extra is not the fa-py-libraries `./run.sh viser` launcher.
+`./init.sh all-motion` creates the env and installs the two local packages. Optional extras named in composer `pyproject.toml`: `[recording]` (LeRobot / `lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` for grasp-generation UI). The `[grasp]` extra installs the upstream PyPI `viser` library for the `grasp-generation` UI.
 
 Console scripts after install: `motion-generation`, `ros2-stack`, `grasp-generation`, `check-isaac-pose`, `check-robot-status`.
 
@@ -68,7 +68,7 @@ YAML discovery scans `task_configs/**/*.yaml` and `robots/*/` (optional vendor g
 
 ## Skills (registered names)
 
-YAML blocks set `skill:` to a **registered name** (not a Python `MoveJ` / `GripperOpen` action class). Categories (examples from the README index; parameters live in SKILLS_REFERENCE):
+YAML blocks set `skill:` to a **registered name**. Categories (examples from the README index; parameters live in SKILLS_REFERENCE):
 
 | Category | Example skills |
 |----------|----------------|
@@ -97,7 +97,7 @@ ros2-stack status --robot fiveages_w2
 ros2-stack logs --robot fiveages_w2 -f
 ros2-stack stop --robot fiveages_w2
 
-# Grasp generation UI (does not replace the two CLIs above)
+# Interactive grasp-generation UI
 grasp-generation serve --robot fiveages_w2 --workspace .
 
 # Isaac Sim entity pose (needs /get_entity_state)
