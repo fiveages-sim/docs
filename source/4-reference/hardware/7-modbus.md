@@ -1,6 +1,6 @@
 # Modbus
 
-RS485 / Modbus RTU hardware interface plugins for 夹爪, 灵巧手, and KWR75.
+RS485 / Modbus RTU hardware interface plugins for grippers, dexterous hands, and the KWR75 force-torque sensor.
 
 **Repository:** [fiveages-sim/modbus-ros2-control](https://github.com/fiveages-sim/modbus-ros2-control) · [README](https://github.com/fiveages-sim/modbus-ros2-control/blob/main/README.md) §4
 
@@ -10,7 +10,7 @@ Default **Startup only** except the tool-scale rows with `on_set_parameters`. Ho
 
 ## `modbus_ros2_control/ModbusHardware`
 
-夹爪: `changingtek` (variants `90c` / `90d`) or `jodell`.
+Grippers: `changingtek` (variants `90c` / `90d`) or `jodell`.
 
 All rows in this table are **Startup only**.
 
@@ -19,10 +19,13 @@ All rows in this table are **Startup only**.
 | `gripper_type` | string / `"changingtek"` | `changingtek` or `jodell` |
 | `variant` | string / `"90c"` | Changingtek `90c` / `90d` |
 | `serial_port` | string / `"/dev/ttyUSB0"` | USB-RS485 |
-| `slave_id` | int / `1` (Jodell source default `0x09`) | Modbus slave |
+| `slave_id` | int / `1` (Jodell default `0x09`) | Modbus slave |
 | `baudrate` | uint / `115200` | Serial baud rate |
-| `parity` / `data_bits` / `stop_bits` | source (not in README §4) | Serial format; README: 8N1 |
-| `response_timeout_ms` / `byte_timeout_ms` | source | Transaction timeouts |
+| `parity` | char / `N` | Parity: `N` none, `E` even, `O` odd |
+| `data_bits` | int / `8` | Data bits |
+| `stop_bits` | int / `1` | Stop bits |
+| `response_timeout_ms` | int / `100` | Transaction response timeout (ms) |
+| `byte_timeout_ms` | int / `50` | Inter-byte timeout (ms) |
 
 ## `modbus_ros2_control/DexterousHandHardware`
 
@@ -40,8 +43,6 @@ LinkerHand O6/L6/O7 over Modbus. `hand_type` containing `INSPIRE` / `RH56` is re
 
 ## `modbus_ros2_control/InspireHandHardware`
 
-README §4 plus `on_init` extras.
-
 All rows in this table are **Startup only**.
 
 | Parameter | Type / default | Meaning |
@@ -51,9 +52,10 @@ All rows in this table are **Startup only**.
 | `slave_id` | string / `"auto"` | Modbus slave id |
 | `baudrate` | int / `115200` | Serial baud rate |
 | `read_feedback` | bool / `true` | Read device feedback |
-| `background_period_ms` | int (source; not in README §4) | IO period |
-| `command_deadband_raw` | int (source) | Command deadband |
-| `default_speed` / `default_force` | int (source) | Default speed; Default force |
+| `background_period_ms` | int / `20` | Background I/O period (ms) |
+| `command_deadband_raw` | int / `1` | Command deadband (raw units) |
+| `default_speed` | int / `4000` | Default speed register |
+| `default_force` | int / `6000` | Default force register |
 
 ## `modbus_ros2_control/FreedomRS485Hardware`
 
@@ -64,12 +66,14 @@ All rows in this table are **Startup only**.
 | `protocol_version` | string / `"auto"` | `freedomv1` / `freedomv2` |
 | `serial_port` | string / `"/dev/ttyUSB0"` | Serial port |
 | `hand_side` | string | Left or right |
-| `baudrate` | int / `115200` (source) | Serial baud rate |
-| `slave_id` | `"auto"` (source) | Modbus slave id |
+| `baudrate` | int / `115200` | Serial baud rate |
+| `slave_id` | string / `"auto"` | Modbus slave id |
 | `command_speed` | int / `100` | Command speed |
-| `current_limit` | int (source) | Current limit |
-| `command_deadband_deg` | (source) | Command deadband (deg) |
-| `feedback_timeout_ms` / `background_period_ms` / `read_feedback` | source | Feedback timeout (ms); Read device feedback |
+| `current_limit` | int / `100` | Current limit |
+| `command_deadband_deg` | int / `0` | Command deadband (deg) |
+| `feedback_timeout_ms` | int / `20` | Feedback timeout (ms) |
+| `background_period_ms` | int / `20` | Background I/O period (ms) |
+| `read_feedback` | bool / `true` | Read device feedback |
 
 ## `modbus_ros2_control/XHand1RS485Hardware`
 
@@ -82,7 +86,11 @@ All rows in this table are **Startup only**.
 | `torque_limit` | int / `300` | **Startup only** | Base torque cap |
 | `tool_torque` | double / `0.8` | **Runtime** | Ratio `[0,1]` |
 | `tool_velocity` | double / `0.0` | **Runtime** | `≤0` unlimited; `(0,1]` scaled |
-| `control_mode` / `command_deadband_rad` / `feedback_timeout_ms` / `read_feedback` / `require_initial_feedback` | source | **Startup only** | Feedback timeout (ms); Read device feedback |
+| `control_mode` | int / `3` | **Startup only** | Control mode sent in each frame (`3`: position) |
+| `command_deadband_rad` | double / `0.001` | **Startup only** | Command deadband (rad) |
+| `feedback_timeout_ms` | int / `50` | **Startup only** | Feedback timeout (ms) |
+| `read_feedback` | bool / `true` | **Startup only** | Read device feedback |
+| `require_initial_feedback` | bool / `true` | **Startup only** | Suppress position commands until startup feedback is received |
 
 ## `modbus_ros2_control/TheoHandModbusHardware`
 
@@ -94,11 +102,14 @@ All rows in this table are **Startup only**.
 | `baudrate` | int / `115200` | Serial baud rate |
 | `slave_id` | int / left `2`, right `1` | Modbus slave id |
 | `read_feedback` | bool / `true` | Read device feedback |
-| `background_period_ms` / `command_deadband_raw` / `command_settle_ms` / `feedback_quiet_after_write_ms` | source | Command deadband |
+| `background_period_ms` | int / `200` | Background I/O period (ms) |
+| `command_deadband_raw` | int / `1` | Command deadband (raw units) |
+| `command_settle_ms` | int / `100` | Minimum gap after the previous Modbus request before sending a command (ms) |
+| `feedback_quiet_after_write_ms` | int / `500` | Pause feedback reads after a write (ms) |
 
 ## `modbus_ros2_control/Kwr75ForceTorqueSensor`
 
-`SensorInterface`. README §4 default baudrate is `115200` (matches source).
+`SensorInterface`. Default baud rate is `115200`.
 
 All rows in this table are **Startup only**.
 
@@ -111,7 +122,7 @@ All rows in this table are **Startup only**.
 | `response_timeout_ms` | int / `50` | Response timeout (ms) |
 | `startup_delay_ms` | int / `50` | Startup delay (ms) |
 | `warmup_attempts` | int / `20` | Warmup attempts |
-| `wrench_topic` / `frame_id` | string / `""` / `"ft_sensor"` (source) | Optional `WrenchStamped` |
-| `gravity` | double / `9.80665` (source) | Gravity (m/s²) |
-| `read_timeout_ms` | int / `3` (source) | Read timeout (ms) |
-| `max_read_failures` | int / `3` (source) | Max consecutive read failures |
+| `wrench_topic` / `frame_id` | string / `""` / `"ft_sensor"` | Optional `WrenchStamped` |
+| `gravity` | double / `9.80665` | Gravity (m/s²) |
+| `read_timeout_ms` | int / `3` | Read timeout (ms) |
+| `max_read_failures` | int / `3` | Max consecutive read failures |

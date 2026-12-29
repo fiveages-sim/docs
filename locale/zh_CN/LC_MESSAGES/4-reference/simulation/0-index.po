@@ -34,14 +34,16 @@ msgid ""
 msgstr "这一节是仿真后端和 USD 资产的参考：每块是什么、怎么拼在一起，以及当前树里的参数和布局。逐步启动、launch 和第一次检查写在 How-To 页面。"
 
 #: ../../source/4-reference/simulation/0-index.md:5
-#: 9ac12d5763ca4a998d6934bf0efc1857
+#: 66897d96b956452f9d0f300622c61b90
 msgid ""
-"**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 运控 stack used on the "
-"real robot, so motion can match hardware while the sim supplies ground "
-"truth. FaSim-Isaac is more than a place to open a USD: it also installs "
-"the OmniGraph extensions that start 运控 inside Sim and that drive a swerve"
-" chassis."
-msgstr "**FaSim** 是 NVIDIA Isaac Sim，再加上真机同一套 ROS 2 运控，所以运动可以跟硬件对齐，同时仿真还能给出真值。FaSim-Isaac 不只是用来打开一份 USD：它还会安装 OmniGraph 扩展，在 Sim 里启动运控，并驱动舵轮底盘。"
+"**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 motion control stack "
+"used on the real robot, so motion can match hardware while the sim "
+"supplies ground truth. FaSim-Isaac provides the USD workspace and "
+"installs the OmniGraph extensions that start motion control inside Sim "
+"and drive a swerve chassis."
+msgstr ""
+"**FaSim** 是 NVIDIA Isaac Sim，再加上真机同一套 ROS 2 运控，所以运动可以跟硬件对齐，同时仿真还能给出真值"
+"。FaSim-Isaac 提供 USD 工作区，并安装在 Sim 里启动运控、驱动舵轮底盘的 OmniGraph 扩展。"
 
 #: ../../source/4-reference/simulation/0-index.md:7
 #: 3114c584722148739f7cd1992c16a86d
@@ -49,11 +51,11 @@ msgid "Isaac Sim reading order"
 msgstr "Isaac Sim 阅读顺序"
 
 #: ../../source/4-reference/simulation/0-index.md:9
-#: 8a4774766fba48f2a9d0febd47ad4bbb
+#: be77852547654d82a4104139253cc338
 msgid ""
-"Use the pages in this order. Each one points at a specific section when "
-"you need more detail; they do not repeat the full mechanism."
-msgstr "按这个顺序读。需要细节时，各页会链到具体小节，而不是把整套机制再讲一遍。"
+"Use the pages in this order. Each page covers one layer and links to the "
+"detailed sections."
+msgstr "按这个顺序读。每一页讲一层，并链接到详细小节。"
 
 #: ../../source/4-reference/simulation/0-index.md:11
 #: 8c91bb12d269422a95e638f5e8f7efef
@@ -80,20 +82,26 @@ msgid ""
 msgstr "**FaSim 扩展** — [FaSim-Isaac](2-fasim_isaac.md)：`isaac` / `isaac_sim` 硬件键和 Kit 扩展有何不同，然后是 [ROS 2 Control 扩展](2-fasim_isaac.md#ros-2-control-extension) 和 [舵轮扩展](2-fasim_isaac.md#swerve-extension)。"
 
 #: ../../source/4-reference/simulation/0-index.md:14
-#: 3d9803df1b2a42c2af8ee053f5836cfe
+#: edff53e6053644eeab35f497b483508f
 msgid ""
 "**Scenes and project layout** — [Environment assets](5-env_assets.md): "
-"public scenes, ArtVIP / LabUtopia components, and private project USD "
-"(including where `robot.yaml` currently lives)."
-msgstr "**场景与项目布局** — [环境资产](5-env_assets.md)：公开场景、ArtVIP / LabUtopia 组件，以及私有项目 USD（包括 `robot.yaml` 目前在哪）。"
+"public scenes, ArtVIP / LabUtopia components, and private project USD."
+msgstr ""
+"**场景与项目布局** — [环境资产](5-env_assets.md)：公开场景、ArtVIP / LabUtopia 组件，以及私有项目 "
+"USD。"
 
 #: ../../source/4-reference/simulation/0-index.md:15
-#: 6a8a27368e844cffaec5d205bcf7fcc0
+#: 5451b47be111446d95ff8d14c0b77ca3
+#, python-brace-format
 msgid ""
 "**Run, check, and debug** — [When it "
-"fails](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails) on the "
-"How-To page. Clock and TF details stay in [Clock](2-fasim_isaac.md#clock) and [TF](2-fasim_isaac.md#tf)."
-msgstr "**运行、检查和排障** — How-To 页的 [出了问题](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails)。时钟和 TF 的细节仍在 [时钟](2-fasim_isaac.md#clock) 和 [TF](2-fasim_isaac.md#tf)。"
+"fails](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails) on the How-"
+"To page. For Clock and TF, see {ref}`Clock <fasim-clock>` and {ref}`TF "
+"<fasim-tf>` in the FaSim-Isaac reference."
+msgstr ""
+"**运行、检查和排障** — How-To 页的 [出了问题](../../2-how_to/2-simulation/4-isaac_sim.md"
+"#when-it-fails)。Clock 和 TF 见 FaSim-Isaac 参考页的 {ref}`Clock <fasim-clock>` 和 "
+"{ref}`TF <fasim-tf>`。"
 
 #: ../../source/4-reference/simulation/0-index.md:17
 #: 800fb9353c1844a7b9d702099c6a8e5a
@@ -104,13 +112,13 @@ msgid ""
 msgstr "推荐使用 Isaac Sim。Gazebo 仍可作为备选：[Gazebo](1-gazebo.md)，步骤见 [Gazebo 仿真](../../2-how_to/2-simulation/3-gazebo_sim.md)。"
 
 #: ../../source/4-reference/simulation/0-index.md:19
-#: 715fb438e8bf4fbf811ec6dfd1fd2088
+#: ab47bc5aaf8b4aada2a96077e520345a
 msgid ""
-"Isaac **datagen** (USD → orchestration → LeRobot export, not Gazebo): "
-"[Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md)."
+"Isaac Sim **datagen** (USD → orchestration → LeRobot export): [Synthetic "
+"Data](../../2-how_to/7-synthetic_data/0-index.md)."
 msgstr ""
-"Isaac **数据采集**（USD → 编排 → LeRobot 导出，不含 "
-"Gazebo）：[合成数据](../../2-how_to/7-synthetic_data/0-index.md)。"
+"Isaac Sim **数据采集**（USD → 编排 → LeRobot "
+"导出）：[合成数据](../../2-how_to/7-synthetic_data/0-index.md)。"
 
 #: ../../source/4-reference/simulation/0-index.md:21
 #: 92915c6d79404eddbc9823a4fff28866
@@ -122,11 +130,12 @@ msgstr "本节内容"
 msgid "Quick Comparison"
 msgstr "快速对比"
 
-#: ../../source/4-reference/simulation/0-index.md
+#: ../../source/4-reference/simulation/0-index.md:34
+#: d8621a629a3f4b6b91f990a54dc43aef
 msgid ""
-"Isaac Sim is the recommended path. The table still lists Mock and Gazebo "
-"so you can compare backends; it does not change what each one supports."
-msgstr "推荐路径是 Isaac Sim。表中仍列出 Mock 和 Gazebo，方便对比各后端；这并不改变它们各自的支持范围。"
+"Isaac Sim is the recommended path. The table below compares Isaac Sim "
+"with the Mock and Gazebo backends."
+msgstr "推荐路径是 Isaac Sim。下表对比 Isaac Sim 与 Mock、Gazebo 后端。"
 
 #: ../../source/4-reference/simulation/0-index.md:23
 #: d5bb9f35442646e4adfa036a3c04a684
@@ -318,4 +327,12 @@ msgstr ""
 
 #~ msgid "Yes (PhysX)"
 #~ msgstr "是（PhysX）"
+
+
+#~ msgid ""
+#~ "Use the pages in this order. Each"
+#~ " one points at a specific section "
+#~ "when you need more detail; they do"
+#~ " not repeat the full mechanism."
+#~ msgstr "按这个顺序读。需要细节时，各页会链到具体小节，而不是把整套机制再讲一遍。"
 

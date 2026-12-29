@@ -1,6 +1,6 @@
 # ros2-viser
 
-ROS 2 3D visualization library built on Viser. **Launch it from fa-py-libraries**, not as a standalone product entry and not from lerobot_ros2.
+ROS 2 3D visualization library built on Viser. Launch it from **fa-py-libraries** (`./run.sh viser`).
 
 **Repository:** [fiveages-sim/ros2-viser](https://github.com/fiveages-sim/ros2-viser)
 
@@ -26,22 +26,22 @@ cd fa-py-libraries
 
 `./run.sh` with no arguments opens a menu; item 1 is `ros2-viser launch`. See [fa-py-libraries](2-fa_py_libraries.md).
 
-lerobot_ros2 / robot_action_composer may list a PyPI extra `viser>=0.2` for grasp-generation UI. That is a **library dependency**, not the ros2-viser launcher.
+lerobot_ros2 and robot_action_composer declare an optional PyPI dependency `viser>=0.2`, which installs the upstream `viser` library for the grasp-generation UI. Run ros2-viser itself with `./run.sh viser` from fa-py-libraries.
 
 ## Library install (package development)
 
-When you are working on the `ros2_viser` tree itself (from the README):
+When you are working on the `ros2-viser` tree itself (from the README):
 
 ```bash
-cd ros2_viser
+cd ros2-viser
 pip install -e .
 ```
 
-Requires `ros2-robot-interface`. The stack entry is the deploy workspace / `fa-py-libraries`, not `pip install ros2-viser` from an arbitrary venv.
+Requires `ros2-robot-interface` in the same environment. For normal use, run ros2-viser from the deploy workspace or fa-py-libraries.
 
 ## Embedding (README API)
 
-Class names below match the package README (`ROS2ViserVisualizer` / `ROS2ViserConfig`). There is no `ViserVisualizer` class in this repo.
+Embed the visualizer with `ROS2ViserVisualizer` and `ROS2ViserConfig`:
 
 ```python
 from ros2_viser import ROS2ViserVisualizer, ROS2ViserConfig

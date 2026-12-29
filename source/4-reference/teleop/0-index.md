@@ -11,15 +11,15 @@ The stack supports several teleoperation inputs. Each one has its own role: some
 | VR | Headset (Pico Enterprise / consumer, Meta Quest), controllers or optical hand tracking | Controller path (`./run.sh vr`, `./run.sh vr-xrt`): end-effector pose, triggers, FSM and pause buttons. Hand tracking (`./run.sh vr-xrt wrist`, `./run.sh vr-hand`): optical-wrist 6DoF and bare-hand gestures — {ref}`Hand tracking <vr-hand-tracking>`. |
 | Game controller | Joystick / gamepad (`arms_teleop`) | Arm velocity via `control_input` → twist; chassis `/cmd_vel` in chassis mode |
 | Isomorphic | Master–slave (HighTorque Panthera HT) | Joint-space following |
-| DexCap (internal) | Exoskeleton + gloves | Waist/arm joints from the exoskeleton; finger joints from the gloves. Arm FK poses: {ref}`teleop-pose-stream` |
-| Wuji gloves (internal) | Gloves, optional Vive Tracker | Finger / hand joints; optional arm pose from Vive Tracker |
-| Vive Tracker (internal) | SteamVR Vive Tracker (`vive_tracker_teleop`) | Arm end-effector pose. The package and these docs call it **Vive Tracker**. |
+| DexCap (private) | Exoskeleton + gloves | Waist/arm joints from the exoskeleton; finger joints from the gloves. Arm FK poses: {ref}`teleop-pose-stream` |
+| Wuji gloves (private) | Gloves, optional Vive Tracker | Finger / hand joints; optional arm pose from Vive Tracker |
+| Vive Tracker (private) | SteamVR Vive Tracker (`vive_tracker_teleop`) | Arm end-effector pose |
 | Foot pedal | USB pedal (`arms_teleop`, SayoDevice CM6K) | Assist only: events on relative `teleop/controller_state`. Current mode is `teleop/mode_state`. |
 
 ```{admonition} VR Headset Recommendation
 :class: tip
 
-For VR teleoperation, **Pico** and **Meta Quest** are the primary tested headsets. Both can use **WebXR** (`./run.sh vr`) and **XRoboToolkit** (`./run.sh vr-xrt`). **Pico Enterprise** is the preferred Pico SKU: it supports **USB shared networking (USB 网络共享)** and uses a **different headset App** from Pico consumer.
+For VR teleoperation, **Pico** and **Meta Quest** are the primary tested headsets. Both can use **WebXR** (`./run.sh vr`) and **XRoboToolkit** (`./run.sh vr-xrt`). **Pico Enterprise** is the preferred Pico SKU: it supports **USB tethering** (`USB 网络共享` in the headset UI) and uses its own headset app, separate from the Pico consumer app.
 ```
 
 ## In This Section

@@ -81,18 +81,18 @@ msgid "Configuration"
 msgstr "配置"
 
 #: ../../source/4-reference/teleop/7-wuji_hand_hi.md:25
-#: 9ffc70e8ada54a93a64e9fe7ad0fbdc3
+#: a68fc6a872f84118bfee279715840207
 msgid ""
 "<ros2_control name=\"WujiHand\" type=\"system\">\n"
 "  <hardware>\n"
-"    <plugin>wuji_ros2_control/WujiHardwareInterface</plugin>\n"
+"    <plugin>wuji_ros2_control/WujiHand2Hardware</plugin>\n"
 "    <param name=\"hand_side\">left</param>\n"
 "  </hardware>\n"
 "</ros2_control>\n"
 msgstr ""
 "<ros2_control name=\"WujiHand\" type=\"system\">\n"
 "  <hardware>\n"
-"    <plugin>wuji_ros2_control/WujiHardwareInterface</plugin>\n"
+"    <plugin>wuji_ros2_control/WujiHand2Hardware</plugin>\n"
 "    <param name=\"hand_side\">left</param>\n"
 "  </hardware>\n"
 "</ros2_control>\n"
@@ -148,44 +148,42 @@ msgid "Side assignment"
 msgstr "左右手分配"
 
 #: ../../source/4-reference/teleop/7-wuji_hand_hi.md:47
-#: 900e433d7cda4c8e8f4b2586d64be7df
-msgid "Topics"
-msgstr "主题"
+#: 6c38c750e5724e7599d7298886ded6a3
+msgid "Interfaces"
+msgstr "接口"
 
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: 35de08e4129c471d9094ab4b5e79b37c
-msgid "Topic"
-msgstr "话题"
+#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:49
+#: f6a44209bff54475837f2c74d67525fd
+msgid ""
+"The plugin is a `ros2_control` system interface. It has no command or state "
+"topics of its own."
+msgstr "该插件是 `ros2_control` 系统接口，本身没有命令或状态话题。"
 
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: 8a90963f73474d1793d2921b2c4e1ebc
-msgid "Type"
-msgstr "类型"
+#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:51
+#: 4264ab7712f94e54a1133bbbf9c82041
+msgid "20 joints, ordered from thumb to little finger."
+msgstr "20 个关节，从拇指到小指排列。"
 
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: 3fef656883554d7c9719945274cb1d33
-msgid "`/wuji_hand/joint_states`"
-msgstr "`/wuji_hand/joint_states`"
+#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:52
+#: a269e9ad7d674be3b92a650ed8f1b558
+msgid "Command interface: `position` (rad)."
+msgstr "命令接口：`position`（rad）。"
 
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: 1bc0ccd86e834a1793bb9659d5cb07f7 e1ed9784b5104af49059faeaf5cac7ea
-msgid "`JointState`"
-msgstr "`JointState`"
+#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:53
+#: 8c7645d91b474be6ab6406496fb7bf67
+msgid "State interfaces: `position` (rad), `velocity` (rad/s), and `effort`."
+msgstr "状态接口：`position`（rad）、`velocity`（rad/s）和 `effort`。"
 
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: b53e21f51ed14cd4a39ad3bb72a9072b
-msgid "Current finger positions"
-msgstr "当前手指位置"
-
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: d4ecabf05d9248d1a53f7cfabf98ad70
-msgid "`/wuji_hand/joint_commands`"
-msgstr "`/wuji_hand/joint_commands`"
-
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:5
-#: 0cb4562741c84092ae20c769a000a197
-msgid "Target positions"
-msgstr "目标位置"
+#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:55
+#: e1e9bacec5574727af4995337d673a3e
+#, python-brace-format
+msgid ""
+"Finger commands reach the hand through a joint controller. "
+"[wuji_glove_teleop](5-wuji_glove.md) publishes them on "
+"`/{side}_hand_controller/target_joint_position`."
+msgstr ""
+"手指命令通过关节控制器到达灵巧手。[wuji_glove_teleop](5-wuji_glove.md) 将它们发布在 "
+"`/{side}_hand_controller/target_joint_position` 上。"
 
 #: ../../source/4-reference/teleop/7-wuji_hand_hi.md:54
 #: b044943d27304d218e240c2cb31ec17e
@@ -197,10 +195,32 @@ msgstr "相关内容"
 msgid "[wuji_glove_teleop](5-wuji_glove.md)"
 msgstr "[wuji_glove_teleop](5-wuji_glove.md)"
 
-#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:57
-#: a71c515e58934e52939e89e96f326a0e
-msgid ""
-"[Hardware Interfaces](../hardware/0-index.md) — private names on the "
-"landing"
-msgstr "[驱动层](../hardware/0-index.md) — 导览页上的私有名称"
+#: ../../source/4-reference/teleop/7-wuji_hand_hi.md:60
+#: 47542a5dd9974472b8af4eaeb522e394
+msgid "[Hardware Interfaces](../hardware/0-index.md)"
+msgstr "[硬件接口](../hardware/0-index.md)"
+
+#~ msgid "Topics"
+#~ msgstr "主题"
+
+#~ msgid "Topic"
+#~ msgstr "话题"
+
+#~ msgid "Type"
+#~ msgstr "类型"
+
+#~ msgid "`/wuji_hand/joint_states`"
+#~ msgstr "`/wuji_hand/joint_states`"
+
+#~ msgid "`JointState`"
+#~ msgstr "`JointState`"
+
+#~ msgid "Current finger positions"
+#~ msgstr "当前手指位置"
+
+#~ msgid "`/wuji_hand/joint_commands`"
+#~ msgstr "`/wuji_hand/joint_commands`"
+
+#~ msgid "Target positions"
+#~ msgstr "目标位置"
 

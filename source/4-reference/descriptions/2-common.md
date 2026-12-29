@@ -10,10 +10,10 @@ Shared grippers, dexterous hands, sensor models, and **`robot_common_launch`**. 
 - Repo inventory / xacro include / launch file list: [README.md](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.md)
 - Launch args / profile merge / `hardware:=`: [`robot_common_launch/README.md`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/README.md)
 - GitHub Release `.deb`: [README.deb.md](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.deb.md)
-- **No** `.cursor/skills` on `main`. Package names are the folders in that README / repo tree.
+- Package names are the folder names in the repository tree.
 ```
 
-There is no `gripper:=` launch argument. Attach an end-effector with `type` / `left_type` / `right_type` (below).
+Attach an end-effector with the `type`, `left_type`, and `right_type` launch arguments (see below).
 
 ## Layout
 
@@ -24,7 +24,7 @@ common/                          # umbrella checkout path
 ├── gripper/                     # one ROS package per brand
 ├── dexhands/
 ├── sensor_models/               # single package: meshes + URDF
-├── component_models/            # single package: meshes + xacro (not tabulated in the README)
+├── component_models/            # single package: shared component meshes + xacro
 └── robot_common_launch/
     ├── config/                  # RViz, Nav2, …
     ├── launch/
@@ -32,7 +32,7 @@ common/                          # umbrella checkout path
     └── xacro/
 :::
 
-README package-structure tree also lists `xhand1_description` under `dexhands/` (not in the Dexterous Hands table).
+The `dexhands/` directory also contains `xhand1_description` and `ruiyan_description`.
 
 ## Grippers (`gripper/`)
 
@@ -158,7 +158,7 @@ Not controlled by `use_profile_eef`.
 
 Profile `defaults.ft.type`: `none` \| `kwr75_485` \| `kwr75_usb` (or left / right). `end_effectors` / `ft` / `tcp_offset` all accept a symmetric key that expands to both sides; a missing side falls back to the symmetric value.
 
-TCP strings are evaluated **before** xacro (`${PI/2}`, `pi/2`, `radians(90)`, numbers). Failed evaluation errors; they are not written silently. Virtual tip also needs `left_ee_frame` / `right_ee_frame` in `control.patch` (or controller params), e.g. `left_tcp_offset`.
+TCP strings (`${PI/2}`, `pi/2`, `radians(90)`, numbers) are evaluated **before** xacro. An expression that fails to evaluate raises an error. Virtual tip also needs `left_ee_frame` / `right_ee_frame` in `control.patch` (or controller params), e.g. `left_tcp_offset`.
 
 :::{code-block} bash
 ros2 launch robot_common_launch humanoid.launch.py robot:=<robot_name> \
@@ -200,34 +200,39 @@ common.yaml
   → control.patch (profile)
 :::
 
-Hardware overlay runs **after** end-effector compose ([robot-descriptions-common #41](https://github.com/fiveages-sim/robot-descriptions-common/pull/41)), so a later compose pass does not drop gripper keys that `{hardware}.yaml` added.
+The `{hardware}.yaml` overlay is applied **after** end-effector composition, so gripper keys that `{hardware}.yaml` adds are kept.
 
-How `<type>.yaml` is chosen (`resolve_compose_type_key` / `_generate_progressive_type_candidates`):
+How `<type>.yaml` is chosen:
 
-- **Symmetric** EEF (`type` only, or `left_type` equals `right_type`): progressive match by stripping `_` suffixes. Helper docstring example: `ccs_left_rg75` → `ccs_left` → `ccs`. First existing `{candidate}.yaml` wins; otherwise `ros2_controllers.yaml`.
-- **Asymmetric** (`left_type` ≠ `right_type`): skip progressive type YAML. Base file is `ros2_controllers.yaml`, then **EEF compose** from [`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/config/eef_control_registry.yaml) plus per-side templates (`control_compose.py`).
+- **Symmetric** EEF (`type` only, or `left_type` equals `right_type`): `<type>.yaml` is used when that file exists; otherwise `ros2_controllers.yaml`.
+- **Asymmetric** (`left_type` ≠ `right_type`): the base file is `ros2_controllers.yaml`, then **EEF compose** from [`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/config/eef_control_registry.yaml) plus per-side templates (`control_compose.py`).
 
-`hardware:=` values in that README: `mock_components` / `gz` / `isaac` / `isaac_sim` / `real`. `isaac_sim` is the in-process Isaac hardware interface ([`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)); FaSim sets it from `ROS2ControlLaunch`, not from `demo.launch.py`. Overlay YAML is merged **only if the file exists**. `isaac_sim` can reuse `isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`). Profile YAML `hardware:` (serial, `arm_ctrl_mode`) is a different layer and applies only when `hardware:=real`. `use_sim_time` defaults true for `gz`, `isaac`, and `isaac_sim` ([#42](https://github.com/fiveages-sim/robot-descriptions-common/pull/42)).
+`hardware:=` selects the ros2_control hardware plugin through [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro). The values are `mock_components`, `gz`, `isaac`, `isaac_sim`, `motrix_sim`, and `real`:
+
+| `hardware:=` | Plugin |
+|--------------|--------|
+| `mock_components` | `mock_components/GenericSystem` |
+| `gz` | `gz_ros2_control/GazeboSimSystem` |
+| `isaac` | `topic_based_ros2_control/TopicBasedSystem` (topic bridge `/isaac/joint_*`) |
+| `isaac_sim` | `isaacsim_ros2_control/IsaacSimSystem` (in-process) |
+| `motrix_sim` | `motrix_ros2_control/MotrixSystem` (in-process MotrixSim) |
+| `real` | The robot's own real-hardware block |
+
+- **`isaac_sim`:** FaSim sets it from `ROS2ControlLaunch`. It can reuse `isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`).
+- **Simulation time:** `use_sim_time` defaults to `true` for `gz`, `isaac`, `isaac_sim`, and `motrix_sim`.
+- **Overlays:** `{hardware}.yaml` is merged when the file exists.
+- **Profile `hardware:` block:** serial, `arm_ctrl_mode`, and similar keys in a machine profile are a separate layer and apply when `hardware:=real`.
 
 ### Launch entries
 
-From the repo README (paths under `robot_common_launch/launch/`):
+Launch files under `robot_common_launch/launch/`:
 
-| Kind | Files the README names |
-|------|------------------------|
-| Visualization | `visualize/gripper.launch.py`, `visualize/hand.launch.py`, `visualize/manipulator.launch.py`, `visualize/humanoid.launch.py` |
-| Control | `control/controller_manager.launch.py`, `control/diff_drive.launch.py`, `control/hardware_visualize.launch.py` |
-| Manipulation | `manipulation/manipulator_ocs2.launch.py` |
-| Navigation | `navigation/navigation.launch.py`, `navigation/cartographer.launch.py`, `navigation/navigation_slam.launch.py`, `navigation/amr_rctk.launch.py` |
-
-Also on `main` under `launch/` (not named in that README table):
-
-| Kind | Extra files |
-|------|-------------|
-| Visualization | `visualize/visualize.launch.py`, `visualize/component.launch.py` (named in the `robot_common_launch` README invoke table) |
-| Control | `control/cartesian_controller.launch.py` |
-| Manipulation | `manipulation/humanoid_ocs2.launch.py` |
-| Navigation | `navigation/navigation_cartographer.launch.py`, `navigation/navigation_isaac_gt.launch.py` |
+| Purpose | Launch files |
+|---------|--------------|
+| Visualization | `visualize/visualize.launch.py`, `visualize/humanoid.launch.py`, `visualize/manipulator.launch.py`, `visualize/gripper.launch.py`, `visualize/hand.launch.py`, `visualize/component.launch.py` |
+| Control | `control/controller_manager.launch.py`, `control/diff_drive.launch.py`, `control/cartesian_controller.launch.py`, `control/hardware_visualize.launch.py` |
+| Manipulation | `manipulation/manipulator_ocs2.launch.py`, `manipulation/humanoid_ocs2.launch.py` |
+| Navigation | `navigation/navigation.launch.py`, `navigation/cartographer.launch.py`, `navigation/navigation_cartographer.launch.py`, `navigation/navigation_slam.launch.py`, `navigation/navigation_isaac_gt.launch.py`, `navigation/amr_rctk.launch.py` |
 
 `navigation_isaac_gt.launch.py` is the default Nav2 launch cited by [robot_action_composer ROS2_STACK.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROS2_STACK.md).
 
@@ -258,7 +263,7 @@ OCS2 `demo` / `split_body` / `full_body` also declare the first-class EEF / prof
 
 ## GitHub Release `.deb`
 
-`ros-jazzy-robot-descriptions-common` is **not** on Debian / ROS apt. Workflow: [`.github/workflows/build-common-deb.yml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/.github/workflows/build-common-deb.yml). Rules: [README.deb.md](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.deb.md).
+`ros-jazzy-robot-descriptions-common` is distributed as a GitHub Release `.deb`. Workflow: [`.github/workflows/build-common-deb.yml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/.github/workflows/build-common-deb.yml). Rules: [README.deb.md](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.deb.md).
 
 **Primary path:** in `open-deploy-ws` / `fa-deploy-ws`, run `./init_repo.sh` and choose `d` for common, or `./scripts/install_core_debs.sh --only common`.
 

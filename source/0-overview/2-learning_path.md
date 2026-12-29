@@ -148,7 +148,7 @@ Do not copy the rest of the Python API here. Full Viser UI: [ros2-viser](../4-re
 
 **Goal:** Run physics simulation in Isaac Sim (FaSim), instead of mock hardware. This is the default simulation path.
 
-**FaSim** pairs NVIDIA Isaac Sim with the same ROS 2 运控 stack as the real robot. Follow [Isaac Sim](../2-how_to/2-simulation/4-isaac_sim.md): clone [FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac), run `./init.sh`, then `./run.sh`, and connect with **one** of the two paths on that page (`hardware:=isaac`, or Play on a `ROS2ControlLaunch` payload). Default Isaac path is `ISAACSIM_DIR` (`~/isaacsim`); override in `config/fa_sim.local.conf`.
+**FaSim** pairs NVIDIA Isaac Sim with the same ROS 2 motion control stack as the real robot. Follow [Isaac Sim](../2-how_to/2-simulation/4-isaac_sim.md): clone [FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac), run `./init.sh`, then `./run.sh`, and connect with **one** of the two paths on that page (`hardware:=isaac`, or Play on a `ROS2ControlLaunch` payload). Default Isaac path is `ISAACSIM_DIR` (`~/isaacsim`); override in `config/fa_sim.local.conf`.
 
 Start Viser the way you did on Day 3, after the Isaac / ROS 2 stack is up, so you can view and control the robot in the browser: [Start Viser](../2-how_to/3-programming/5-python_interface.md#start-viser).
 
@@ -166,7 +166,7 @@ What the two connections and the Kit extensions do: [FaSim-Isaac](../4-reference
 
 **Primary sources:** [FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac), [robot_usds](https://github.com/fiveages-sim/robot_usds)
 
-**Outcome:** You can start FaSim and see the robot move in Isaac Sim with the same ROS 2 运控 as the real robot, plus simulation ground truth.
+**Outcome:** You can start FaSim and see the robot move in Isaac Sim with the same ROS 2 motion control as the real robot, plus simulation ground truth.
 
 ### Gazebo (alternative)
 
@@ -190,7 +190,7 @@ Inputs in this stack have different jobs: **end-effector pose** (VR controllers,
 
 ### Start here: VR
 
-**What it is for.** Drive the arms from the headset controllers’ end-effector pose. Triggers operate the gripper or hand. Buttons handle FSM, pause, and — on 全身 — some arm enable/disable assists. Use this path when you have a Pico or Quest headset.
+**What it is for.** Drive the arms from the headset controllers’ end-effector pose. Triggers operate the gripper or hand. Buttons handle FSM, pause, and — on full body — some arm enable/disable assists. Use this path when you have a Pico or Quest headset.
 
 **Minimum steps.** Follow [VR Teleoperation](../2-how_to/5-teleoperation/6-vr_teleop.md). You need fa-py-libraries from Day 3, `enable_vr: true` in the description’s `config/ocs2/target_manager.yaml` (most robots default off), and a network to the headset. Then:
 
@@ -221,7 +221,7 @@ Joystick control starts disabled; press the right stick to enable it (package RE
 
 These are additional ways to supply pose, finger, or assist signals. Setup for each one is on the linked page.
 
-- **Isomorphic teleop** (同构遥操作) — Master–slave joint following on HighTorque Panthera HT. On the `panthera-ht` branch, real-robot teleop is `./teleop_start.sh`: [HighTorque Panthera HT](../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md), [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
+- **Isomorphic teleop** — Master–slave joint following on HighTorque Panthera HT. On the `panthera-ht` branch, real-robot teleop is `./teleop_start.sh`: [HighTorque Panthera HT](../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md), [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
 - **DexCap exoskeleton and gloves** (internal) — The exoskeleton measures waist and arm joints; the gloves measure finger joints. Combined arm + hand teleop: [DexCap Teleoperation](../2-how_to/5-teleoperation/8-dexcap_teleop.md).
 - **VR gesture / hand tracking** — Optical wrist and bare-hand gestures: `./run.sh vr-xrt wrist` or `./run.sh vr-hand` on {ref}`Hand tracking <vr-hand-tracking>`. Controller mode stays `./run.sh vr` / `./run.sh vr-xrt`.
 - **Wuji gloves** (internal) — Finger and hand joint teleop, with optional Vive Tracker for arm pose: [wuji_glove_teleop](../4-reference/teleop/5-wuji_glove.md).
@@ -330,7 +330,7 @@ Follow [Synthetic Data](../2-how_to/7-synthetic_data/0-index.md) on [lerobot_ros
 
 ## After the beginner path
 
-Continue by **role** in [More applications](../6-more_applications/0-index.md): field commissioning (现场调试), classical algorithm (传统方案算法工程师), VLA collect / train / deploy (VLA 采训推), simulation (仿真工程师).
+Continue by **role** in [More applications](../6-more_applications/0-index.md): field commissioning, classical algorithm engineer, VLA collect / train / deploy, simulation engineer.
 
 ## Tips for Success
 

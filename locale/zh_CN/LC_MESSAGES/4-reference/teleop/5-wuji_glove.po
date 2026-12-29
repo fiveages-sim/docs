@@ -26,9 +26,13 @@ msgid "wuji_glove_teleop"
 msgstr "wuji_glove_teleop"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:3
-#: 9ca681348a2f4a0eac4fbf6a4379165f
-msgid "Wuji glove teleoperation with optional Vive tracking."
-msgstr "Wuji 手套遥操作，可选配合 Vive 追踪。"
+#: fbdfb34cccdb4312928bf7fccd09b060
+msgid ""
+"Wuji glove teleoperation. Arm poses from Vive trackers come from the "
+"separate [vive_tracker_teleop](6-vive_tracker.md) package."
+msgstr ""
+"舞肌手套遥操作。Vive Tracker 的手臂位姿由单独的 [vive_tracker_teleop](6-vive_tracker.md) "
+"软件包提供。"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
 #: c686247c5de743129cce9d1c03ddadab
@@ -52,24 +56,74 @@ msgid "Purpose"
 msgstr "用途"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:15
-#: 65112c65f3ed4b0abf35d7e51b8ade27
-msgid "Teleop using Wuji gloves:"
-msgstr "使用 Wuji 手套进行遥操作："
+#: b6f54c8f19a94939ac793f56b9479a4f
+msgid "Maps Wuji glove skeletons to dexterous-hand joint commands:"
+msgstr "将舞肌手套骨架映射为灵巧手关节命令："
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:16
-#: 71180a474c784e1a900d2e9e1a2c30ec
-msgid "Hand joint tracking"
-msgstr "手部关节追踪"
+#: ffb08232df2d4d0db9ef7532c4218a23
+msgid "Glove skeleton input for one or both hands"
+msgstr "单手或双手的手套骨架输入"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:17
-#: 0d4b887aace243f1b17b5c9ebb6fb4e5
-msgid "Optional arm tracking via Vive"
-msgstr "可选的 Vive 手臂追踪"
+#: 398adda5e9ff40289ddccf74cf8e3b8c
+msgid "Retargeting to the selected hand model"
+msgstr "重定向到所选的手型"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:18
-#: f36d1ba9209149d2a6d224e327860340
-msgid "Hand2 hand control"
-msgstr "Hand2 灵巧手控制"
+#: 6234424117f047938b6d439e40506a06
+msgid "Gating by FSM state and teleop events"
+msgstr "按 FSM 状态和遥操作事件门控"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:20
+#: 0ba9bacef03d48eeaa263e0d3e35bde3
+msgid "Supported hand models (`hand_model`):"
+msgstr "支持的手型（`hand_model`）："
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 7efe62e7bcd64653a18739cd8596ae5c
+msgid "`hand_model`"
+msgstr "`hand_model`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 895f95354b53452fa15e6391f95de8cc
+msgid "DOF"
+msgstr "自由度"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 40b7093e5d6749bb9cc460cbb662b596
+msgid "`wuji_hand2`"
+msgstr "`wuji_hand2`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 178a8cce3014454aa7d09eba9e72c8f0
+msgid "20"
+msgstr "20"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 51eae53d89d64520b0cd918e7bb36043
+msgid "`linkerhand_o6` / `o6`"
+msgstr "`linkerhand_o6` / `o6`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 83937b202bb24a07a49e54eee74f057d 9817633ead3a42eb909ef0ecc90a3fb8
+msgid "6"
+msgstr "6"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: ee0de67cd6aa4b1fb7bdb58f18169756
+msgid "`linkerhand_l6` / `l6`"
+msgstr "`linkerhand_l6` / `l6`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: b0a11977820f448c935787a738b1d1e0
+msgid "`linkerhand_o7` / `o7`"
+msgstr "`linkerhand_o7` / `o7`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 9868e6db0d3c4098a177231987f3b1b5
+msgid "7"
+msgstr "7"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:20
 #: 7e19ad8b5ade440c8609bddd702b37bf
@@ -82,61 +136,48 @@ msgid "Component"
 msgstr "组件"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: c0db382c0fe9464a863c526614298fcc
-msgid "Glove driver"
-msgstr "手套驱动"
+#: 6fe9c17e995b417bbdd36cb1e1a034e7
+msgid "`glove_adapter`"
+msgstr "`glove_adapter`"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: c67b7494c6f4445a98a94496f5f04aff
-msgid "Read glove sensors"
-msgstr "读取手套传感器"
+#: b60e123a228f4e46b75317cdb43e380f
+msgid "Reads the glove and publishes the hand skeleton"
+msgstr "读取手套并发布手部骨架"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: cf04ca1d877245f1bc9421499c1a2a47
-msgid "Retargeting"
-msgstr "重定向"
+#: 7a93b375af8c4ef6a30d3e61bc9cc99b
+msgid "`hand_command_sink`"
+msgstr "`hand_command_sink`"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: b32418bb9bdc4b7494cab1bffab6ceaa
-msgid "Map to robot hand"
-msgstr "映射到机器人手"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: 4527859c1afc49f7880841b84f0291a1
-msgid "Vive integration"
-msgstr "Vive 集成"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: ce9d62c62f10409f80ad2d31f7368a43
-msgid "Arm position (optional)"
-msgstr "手臂位置（可选）"
+#: 8d50ca709538459fb72733fd03647cff
+msgid "Retargets the skeleton and publishes hand joint commands"
+msgstr "重定向骨架并发布手部关节命令"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:28
 #: f43d3abb5aa64b8c9e145260b7a7600d
 msgid "Usage"
 msgstr "使用方法"
 
-#: ../../source/4-reference/teleop/5-wuji_glove.md:30
-#: a9cd170b25c544ffaef05dd2964e5259
-msgid "Glove Only"
-msgstr "仅手套"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:32
-#: c9eb6bb4289c482ba3dd99c978cba5fd
-msgid "ros2 launch wuji_glove_teleop glove.launch.py\n"
-msgstr ""
-"ros2 launch wuji_glove_teleop glove.launch.py\n"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:36
-#: 4bd169a7523a4663a85781bb25141139
-msgid "With Vive Arm Tracking"
-msgstr "结合 Vive 手臂追踪"
-
 #: ../../source/4-reference/teleop/5-wuji_glove.md:38
-#: adfc2398798b4ccfa964d78736bf9d71
-msgid "ros2 launch wuji_glove_teleop full_teleop.launch.py\n"
+#: d13349ac12af4c5c8a9b94bdbb192773
+msgid "Start the dexterous-hand controllers first, then the gloves:"
+msgstr "先启动灵巧手控制器，再启动手套："
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:40
+#: 1f319ff094664b608630b4a88d2d4782
+msgid ""
+"./quick_start.sh launch glove_only   # one glove\n"
+"./quick_start.sh launch dual_glove   # both gloves\n"
 msgstr ""
-"ros2 launch wuji_glove_teleop full_teleop.launch.py\n"
+"./quick_start.sh launch glove_only   # 单只手套\n"
+"./quick_start.sh launch dual_glove   # 两只手套\n"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:45
+#: 7c129250a38941979f339acb66325a7e
+msgid "Both entries start `wuji_glove_teleop_bringup` `teleop.launch.py`."
+msgstr "两个入口都启动 `wuji_glove_teleop_bringup` 的 `teleop.launch.py`。"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:42
 #: 0c5ad2a269a240fa9f871e517bc3bb0c
@@ -154,64 +195,136 @@ msgid "Type"
 msgstr "类型"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: dae8ea7f81c54fd7aae77623ce5ad21b
+msgid "Direction"
+msgstr "方向"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
 #: 0f529b312327481c8393909b144fd0d3
 msgid "Description"
 msgstr "描述"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: 2f36c4d9bffe411892b1157a6034b3eb
-msgid "`/wuji/hand_joints`"
-msgstr "`/wuji/hand_joints`"
+#: e457591cf48c40ac88e70c97fda3d284
+#, python-brace-format
+msgid "`/wuji_glove/{side}/hand_skeleton`"
+msgstr "`/wuji_glove/{side}/hand_skeleton`"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: a36f8a6c3f8c4a35a78e7b31957d83d1 bf0af8e3754a442abcbba373ee616e36
-msgid "`JointState`"
-msgstr "`JointState`"
+#: c178b2b57fc44ef8a45146dec8bf7a4f
+msgid "`wuji_glove_msgs/msg/HandSkeleton`"
+msgstr "`wuji_glove_msgs/msg/HandSkeleton`"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: 3e34e859f9954dd9880ba17a4a8dbfd2
-msgid "Glove joint angles"
-msgstr "手套关节角"
+#: a6f8ecf926384684934ae4c6c08ffc06
+msgid "Published by `glove_adapter`"
+msgstr "由 `glove_adapter` 发布"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: 130c77e06b9f4e83a4a5351ea6b409fd
-msgid "`/wuji/target_hand`"
-msgstr "`/wuji/target_hand`"
+#: e10cddd2401741dd84734fdbdd0b9e53
+msgid "Glove skeleton for `left` or `right`"
+msgstr "`left` 或 `right` 侧的手套骨架"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:5
-#: 46f025db18d0406582118b17454565cb
-msgid "Robot hand targets"
-msgstr "机器人手部目标"
+#: fb9932fdbfb54ae98ff8be3969fa7b83
+#, python-brace-format
+msgid "`/{side}_hand_controller/target_joint_position`"
+msgstr "`/{side}_hand_controller/target_joint_position`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: ba234a2590f44b9d976d498590e33174
+msgid "`std_msgs/msg/Float64MultiArray`"
+msgstr "`std_msgs/msg/Float64MultiArray`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: f6204487f4654edbb6fb28e89a35ac14
+msgid "Published by `hand_command_sink`"
+msgstr "由 `hand_command_sink` 发布"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 014bed7eb96d40b88b779ba79b81b224
+msgid "Hand joint commands (`hand_command_topic`)"
+msgstr "手部关节命令（`hand_command_topic`）"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 741c04f36b1843d481cdfe838230c0a2
+msgid "`/teleop/controller_state`"
+msgstr "`/teleop/controller_state`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: a78cd5f7e42c4d7c8f8b875409d4296e cda8eaca905d4accb0ec947d55ea3c46
+msgid "`std_msgs/msg/Int32`"
+msgstr "`std_msgs/msg/Int32`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 62a726190404481bab829a3000fda85b 746d263979094d1e9e5cba385cda129c
+#: 8233c55e45414ace849d38ae40c40801 d587ed65d1a540f8ab89d84a7082022f
+msgid "Subscribed"
+msgstr "订阅"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: e08f20cbd41242cf925a2cbcf66cd24a
+msgid "Teleop event codes. Event `7` toggles mirror"
+msgstr "遥操作事件码。事件 `7` 切换镜像"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 14a8000488594345a33915f2c4bd8603
+msgid "`/teleop/mirror_mode`"
+msgstr "`/teleop/mirror_mode`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 8f0cd461c69e4ec79245986c9a2b1c62 bbe493ca02e84f15b2e627dc230d7534
+msgid "`std_msgs/msg/Bool`"
+msgstr "`std_msgs/msg/Bool`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: d7c7c5d71bf34ef3be469a69f3889f9c
+msgid "Mirror on or off"
+msgstr "镜像开启或关闭"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 4829fee9225c4d1eaa70f82018d7d2eb
+#, python-brace-format
+msgid "`/teleop/{side}/hand_enable`"
+msgstr "`/teleop/{side}/hand_enable`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 2af79830f6fc4018b46e7cda6c34508b
+msgid "Debug enable for that hand"
+msgstr "该侧手的调试使能"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: a1ab1437cada4a7884495865192dd9fc
+msgid "`/fsm_state`"
+msgstr "`/fsm_state`"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:5
+#: 768bc865c8dd4d2680366a0a8e57c4b2
+msgid "FSM state. Fingers publish in OCS2 (`3`) and MoveJ (`4`)"
+msgstr "FSM 状态。手指在 OCS2（`3`）和 MoveJ（`4`）时发布"
+
+#: ../../source/4-reference/teleop/5-wuji_glove.md:58
+#: 1688c76fc97e4cc9bb0228bd0c559ce6
+msgid ""
+"When mirror is on, `hand_command_sink` publishes to the other side's command"
+" topic."
+msgstr "镜像开启时，`hand_command_sink` 发布到另一侧的命令话题。"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:49
 #: bd67a354ab2e4557a46551dfb6871279
 msgid "Configuration"
 msgstr "配置"
 
-#: ../../source/4-reference/teleop/5-wuji_glove.md:51
-#: 287dfb08c5ab411587deb7aa4f678fea
-msgid "Complex gating logic for:"
-msgstr "复杂的门控逻辑用于："
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:52
-#: 2350cf06f5b84c009903228cdd108acd
-msgid "Grasp detection"
-msgstr "抓取检测"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:53
-#: e50cb3f5933c41779f322ff419bd69aa
-msgid "Motion filtering"
-msgstr "运动滤波"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:54
-#: b74a5d26a3d94b6c808202c3e49ac524
-msgid "Safety limits"
-msgstr "安全限位"
-
-#: ../../source/4-reference/teleop/5-wuji_glove.md:56
-#: 745bc490cf8f4b81a1ea173d7d0e7d1e
-msgid "See repository documentation for detailed configuration."
-msgstr "详细配置请参阅仓库文档。"
+#: ../../source/4-reference/teleop/5-wuji_glove.md:62
+#: 8761d2394691429eaa553f5d409874d4
+msgid ""
+"Device and calibration settings are in `teleop_devices.yaml`. The gloves are"
+" found by scanning and matched by left/right side. The calibration user is "
+"`sdk_user_name` or `sdk_user_id`; `sdk_user_id` takes priority when both are"
+" set."
+msgstr ""
+"设备和标定设置在 `teleop_devices.yaml` 中。手套通过扫描发现，并按左右侧匹配。标定用户为 `sdk_user_name` 或 "
+"`sdk_user_id`；两者都设置时以 `sdk_user_id` 为准。"
 
 #: ../../source/4-reference/teleop/5-wuji_glove.md:58
 #: 107ff904bd3c461e9ccc3345bcea42d9
@@ -228,6 +341,88 @@ msgstr "[wuji-ros2-control](7-wuji_hand_hi.md)"
 msgid "[Vive Tracker](6-vive_tracker.md)"
 msgstr "[Vive 追踪器](6-vive_tracker.md)"
 
+#: ../../source/4-reference/teleop/5-wuji_glove.md:68
+#: 9bcd932f57324efebb9cee4e8ccaa9d4
 #, python-brace-format
-msgid "When a Wuji hand follows a VR session, mirror and per-arm pause come from `teleop/mode_state` (`TeleopModeState`) in the robot namespace. Open/close and percent commands stay on `*/target_command` and `*/target_percent`. {ref}`teleop-mode-status`."
-msgstr "舞肌手跟随 VR 会话时，镜像和单臂暂停来自机器人命名空间下的 `teleop/mode_state`（`TeleopModeState`）。开合与比例命令仍走 `*/target_command` 和 `*/target_percent`。{ref}`teleop-mode-status`。"
+msgid "{ref}`Teleop topics and data <teleop-topics-and-data>`"
+msgstr "{ref}`遥操作话题与数据 <teleop-topics-and-data>`"
+
+#~ msgid "Wuji glove teleoperation with optional Vive tracking."
+#~ msgstr "Wuji 手套遥操作，可选配合 Vive 追踪。"
+
+#~ msgid "Teleop using Wuji gloves:"
+#~ msgstr "使用 Wuji 手套进行遥操作："
+
+#~ msgid "Hand joint tracking"
+#~ msgstr "手部关节追踪"
+
+#~ msgid "Optional arm tracking via Vive"
+#~ msgstr "可选的 Vive 手臂追踪"
+
+#~ msgid "Hand2 hand control"
+#~ msgstr "Hand2 灵巧手控制"
+
+#~ msgid "Glove driver"
+#~ msgstr "手套驱动"
+
+#~ msgid "Read glove sensors"
+#~ msgstr "读取手套传感器"
+
+#~ msgid "Retargeting"
+#~ msgstr "重定向"
+
+#~ msgid "Map to robot hand"
+#~ msgstr "映射到机器人手"
+
+#~ msgid "Vive integration"
+#~ msgstr "Vive 集成"
+
+#~ msgid "Arm position (optional)"
+#~ msgstr "手臂位置（可选）"
+
+#~ msgid "Glove Only"
+#~ msgstr "仅手套"
+
+#~ msgid "ros2 launch wuji_glove_teleop glove.launch.py\n"
+#~ msgstr "ros2 launch wuji_glove_teleop glove.launch.py\n"
+
+#~ msgid "With Vive Arm Tracking"
+#~ msgstr "结合 Vive 手臂追踪"
+
+#~ msgid "`/wuji/hand_joints`"
+#~ msgstr "`/wuji/hand_joints`"
+
+#~ msgid "`JointState`"
+#~ msgstr "`JointState`"
+
+#~ msgid "Glove joint angles"
+#~ msgstr "手套关节角"
+
+#~ msgid "Robot hand targets"
+#~ msgstr "机器人手部目标"
+
+#~ msgid "Complex gating logic for:"
+#~ msgstr "复杂的门控逻辑用于："
+
+#~ msgid "Grasp detection"
+#~ msgstr "抓取检测"
+
+#~ msgid "Motion filtering"
+#~ msgstr "运动滤波"
+
+#~ msgid "Safety limits"
+#~ msgstr "安全限位"
+
+#~ msgid "See repository documentation for detailed configuration."
+#~ msgstr "详细配置请参阅仓库文档。"
+
+#~ msgid ""
+#~ "When a Wuji hand follows a VR session, mirror and per-arm pause come from "
+#~ "`teleop/mode_state` (`TeleopModeState`) in the robot namespace. Open/close "
+#~ "and percent commands stay on `*/target_command` and `*/target_percent`. "
+#~ "{ref}`teleop-mode-status`."
+#~ msgstr ""
+#~ "舞肌手跟随 VR 会话时，镜像和单臂暂停来自机器人命名空间下的 "
+#~ "`teleop/mode_state`（`TeleopModeState`）。开合与比例命令仍走 `*/target_command` 和 "
+#~ "`*/target_percent`。{ref}`teleop-mode-status`。"
+

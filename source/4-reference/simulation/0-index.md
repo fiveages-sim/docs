@@ -2,21 +2,21 @@
 
 This section is the reference for the simulation backends and their USD assets. It explains what each piece is, how the pieces fit, and which parameters or layouts are in the current trees. Step-by-step start, launch, and first checks live in the How-To pages.
 
-**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 运控 stack used on the real robot, so motion can match hardware while the sim supplies ground truth. FaSim-Isaac is more than a place to open a USD: it also installs the OmniGraph extensions that start 运控 inside Sim and that drive a swerve chassis.
+**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 motion control stack used on the real robot, so motion can match hardware while the sim supplies ground truth. FaSim-Isaac provides the USD workspace and installs the OmniGraph extensions that start motion control inside Sim and drive a swerve chassis.
 
 ## Isaac Sim reading order
 
-Use the pages in this order. Each one points at a specific section when you need more detail; they do not repeat the full mechanism.
+Use the pages in this order. Each page covers one layer and links to the detailed sections.
 
 1. **Prepare the machine and start Sim** — [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md): `./init.sh`, `./run.sh`, and the first ROS 2 connection.
 2. **Robot USD assets** — [robot_usds](3-robot_usds.md): the `robots/` tree, its git submodules, and public versus private checkout.
 3. **FaSim extensions** — [FaSim-Isaac](2-fasim_isaac.md): how the `isaac` / `isaac_sim` hardware keys differ from the Kit extensions, then the [ROS 2 Control extension](2-fasim_isaac.md#ros-2-control-extension) and the [swerve extension](2-fasim_isaac.md#swerve-extension).
-4. **Scenes and project layout** — [Environment assets](5-env_assets.md): public scenes, ArtVIP / LabUtopia components, and private project USD (including where `robot.yaml` currently lives).
-5. **Run, check, and debug** — [When it fails](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails) on the How-To page. Clock and TF details stay in [Clock](2-fasim_isaac.md#clock) and [TF](2-fasim_isaac.md#tf).
+4. **Scenes and project layout** — [Environment assets](5-env_assets.md): public scenes, ArtVIP / LabUtopia components, and private project USD.
+5. **Run, check, and debug** — [When it fails](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails) on the How-To page. For Clock and TF, see {ref}`Clock <fasim-clock>` and {ref}`TF <fasim-tf>` in the FaSim-Isaac reference.
 
 Isaac Sim is the recommended backend. Gazebo remains available as an alternative: [Gazebo](1-gazebo.md), with steps in [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md).
 
-Isaac **datagen** (USD → orchestration → LeRobot export, not Gazebo): [Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md).
+Isaac Sim **datagen** (USD → orchestration → LeRobot export): [Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md).
 
 ## In This Section
 
@@ -31,7 +31,7 @@ Isaac **datagen** (USD → orchestration → LeRobot export, not Gazebo): [Synth
 
 ## Quick Comparison
 
-Isaac Sim is the recommended path. The table still lists Mock and Gazebo so you can compare backends; it does not change what each one supports.
+Isaac Sim is the recommended path. The table below compares Isaac Sim with the Mock and Gazebo backends.
 
 | Aspect | Mock | Gazebo | Isaac |
 |--------|------|--------|-------|

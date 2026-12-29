@@ -193,15 +193,20 @@ msgstr "`connect()` 看到 `/right_current_pose` 后，双臂模式下才有 `ri
 msgid "Start Viser"
 msgstr "启动 Viser"
 
-#: ../../source/2-how_to/3-programming/5-python_interface.md:71
-#: 17db0b5dd5034bd8950db72cab7b44d4
+#: ../../source/2-how_to/3-programming/5-python_interface.md:73
+#: d200dcfea6934c609fb35cdff121d366
 msgid ""
-"Launch Viser from **fa-py-libraries** (`./run.sh viser`). That is the "
-"primary entry; do not start it from lerobot_ros2 or treat `pip install "
-"ros2-viser` as the product launcher."
+"Viser is the browser 3D view and control page from "
+"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md). Start the "
+"robot control stack first (`/robot_description` must be available), then "
+"launch Viser from **fa-py-libraries**. That is the primary entry; do not "
+"start it from lerobot_ros2 or treat `pip install ros2-viser` as the "
+"product launcher."
 msgstr ""
-"从 **fa-py-libraries** 启动 Viser（`./run.sh viser`）。这是主入口；不要从 lerobot_ros2 "
-"启动，也不要把 `pip install ros2-viser` 当成产品启动方式。"
+"Viser 是 [ros2-viser](../../4-reference/python_apps/3-ros2_viser.md) "
+"提供的浏览器三维查看与控制页面。先启动机器人运控（`/robot_description` 必须已经可用），再从 **fa-py-"
+"libraries** 启动 Viser。这是主要入口；不要从 lerobot_ros2 启动，也不要把 `pip install "
+"ros2-viser` 当成产品启动方式。"
 
 #: ../../source/2-how_to/3-programming/5-python_interface.md:73
 #: b61fc19a6df04ba8b6c722c451b99fb4
@@ -212,15 +217,48 @@ msgstr ""
 "cd ~/fa-py-libraries\n"
 "./run.sh viser"
 
-#: ../../source/2-how_to/3-programming/5-python_interface.md:78
-#: c077aeda7fc24852830da1353f40e534
+#: ../../source/2-how_to/3-programming/5-python_interface.md:80
+#: e3e4cface8344082acf8ddacaf1f8295
 msgid ""
-"`ros2_viser` is a library dependency of that command. Embedding "
-"`ROS2ViserVisualizer` in your own script is covered on "
-"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md)."
+"`./run.sh` with no arguments opens a menu; item 1 is `ros2-viser launch`. "
+"The command runs `ros2-viser/launch.py`. In a browser, open the URL "
+"printed in the terminal (`访问 URL`). The same output shows the host and "
+"port; this launch has no separate host/port flag. You can also scan the QR"
+" code it prints."
 msgstr ""
-"`ros2_viser` 是该命令的库依赖。在自己的脚本里嵌入 `ROS2ViserVisualizer` 见 "
-"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md)。"
+"不带参数运行 `./run.sh` 会打开菜单；第 1 项是 `ros2-viser launch`。这条命令会执行 "
+"`ros2-viser/launch.py`。在浏览器里打开终端打印的地址（`访问 "
+"URL`）。同一段输出里有主机和端口；这次启动没有单独的主机/端口参数。也可以扫描它打印的二维码。"
+
+#: ../../source/2-how_to/3-programming/5-python_interface.md:82
+#: 1317f2df27df4a4091d86f2b3ed48b9a
+msgid ""
+"The page starts as an empty scene. If only one robot is present, it loads "
+"automatically. If there are several, pick one under “选择命名空间”. If the robot"
+" comes up later, click “刷新命名空间列表”. Then confirm the model is visible. For "
+"a first control check: use HOME / HOLD on the state panel; switch to OCS2 "
+"and drag the end-effector handles; or switch to MOVEJ, move the joint "
+"sliders, and send the target. On a mobile base such as G1-D, `launch.py` "
+"sets the visualization frame to `world`; you can also choose `map` or "
+"`odom` on the page so the model and the handles share the same ground."
+msgstr ""
+"页面一开始是空场景。如果当时只有一台机器人，会自动加载。如果有多台，在「选择命名空间」里选一个。如果机器人是后来才起来的，点「刷新命名空间列表」。然后确认模型已经可见。第一次检查控制时：在状态面板用"
+" HOME / HOLD；切到 OCS2，拖动末端手柄；或者切到 MOVEJ，拉动关节滑条再发送目标。像 G1-D "
+"这样的移动底盘，`launch.py` 会把可视化坐标系设为 `world`；也可以在页面上改成 `map` 或 "
+"`odom`，让模型和手柄落在同一地面上。"
+
+#: ../../source/2-how_to/3-programming/5-python_interface.md:84
+#: 3034d27fa8fb4d3d84af48abedeba2e4
+msgid ""
+"`ros2_viser` is a library dependency of that command. The full UI and "
+"embedding `ROS2ViserVisualizer` in your own script are on "
+"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md). Use this page"
+" before you rely on Viser while running [Isaac "
+"Sim](../2-simulation/4-isaac_sim.md)."
+msgstr ""
+"`ros2_viser` 是这条命令的库依赖。完整界面，以及在自己的脚本里嵌入 `ROS2ViserVisualizer`，见 "
+"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md)。在跑 [Isaac "
+"Sim](../2-simulation/4-isaac_sim.md) 时要靠 Viser 查看之前，先看完这一页。"
 
 #: ../../source/2-how_to/3-programming/5-python_interface.md:80
 #: 77abd42b86d745dfb2124a47141f5a0b
@@ -241,15 +279,18 @@ msgstr ""
 "COMPLIANCE）。取值与合法转换取决于正在运行的控制器。见 "
 "[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
 
-#: ../../source/2-how_to/3-programming/5-python_interface.md:84
-#: 9724c5ce79024d439b7feea0b10973a0
+#: ../../source/2-how_to/3-programming/5-python_interface.md:90
+#: 5b01384bf7b0426f8fdef30b27a092fe
 #, #
 msgid ""
-"WBC body / arm / base strings go to `/mode_command` via "
-"`send_mode_command`, which is a different topic from `/fsm_command`. That"
-" path needs `ocs2_wbc_controller` and 全身 launch/config — default mock / "
-"分体 demos do not imply it."
-msgstr "WBC 的身体 / 手臂 / 底盘字符串经 `send_mode_command` 发到 `/mode_command`，与 `/fsm_command` 不是同一条话题。该路径需要 `ocs2_wbc_controller` 以及全身启动/配置——默认 mock / 分体演示并不表示它可用。"
+"WBC body / arm / base strings go to `/mode_command` via `send_mode_command`,"
+" which is a different topic from `/fsm_command`. That path needs "
+"`ocs2_wbc_controller` and full body launch/config — default mock / split "
+"body demos do not imply it."
+msgstr ""
+"WBC 的身体 / 手臂 / 底盘字符串经 `send_mode_command` 发到 `/mode_command`，与 "
+"`/fsm_command` 不是同一条话题。该路径需要 `ocs2_wbc_controller` 以及全身启动/配置——默认 mock / "
+"分体演示并不表示它可用。"
 
 #: ../../source/2-how_to/3-programming/5-python_interface.md:86
 #: 51bfb379025c4163af0452f64e657661
@@ -349,64 +390,6 @@ msgid ""
 msgstr ""
 "cd ~/fa-py-libraries\n"
 "./init.sh all"
-
-#: ../../source/2-how_to/3-programming/5-python_interface.md:73
-#: d200dcfea6934c609fb35cdff121d366
-msgid ""
-"Viser is the browser 3D view and control page from "
-"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md). Start the "
-"robot control stack first (`/robot_description` must be available), then "
-"launch Viser from **fa-py-libraries**. That is the primary entry; do not "
-"start it from lerobot_ros2 or treat `pip install ros2-viser` as the "
-"product launcher."
-msgstr ""
-"Viser 是 [ros2-viser](../../4-reference/python_apps/3-ros2_viser.md) "
-"提供的浏览器三维查看与控制页面。先启动机器人运控（`/robot_description` 必须已经可用），再从 **fa-py-"
-"libraries** 启动 Viser。这是主要入口；不要从 lerobot_ros2 启动，也不要把 `pip install "
-"ros2-viser` 当成产品启动方式。"
-
-#: ../../source/2-how_to/3-programming/5-python_interface.md:80
-#: e3e4cface8344082acf8ddacaf1f8295
-msgid ""
-"`./run.sh` with no arguments opens a menu; item 1 is `ros2-viser launch`. "
-"The command runs `ros2-viser/launch.py`. In a browser, open the URL "
-"printed in the terminal (`访问 URL`). The same output shows the host and "
-"port; this launch has no separate host/port flag. You can also scan the QR"
-" code it prints."
-msgstr ""
-"不带参数运行 `./run.sh` 会打开菜单；第 1 项是 `ros2-viser launch`。这条命令会执行 "
-"`ros2-viser/launch.py`。在浏览器里打开终端打印的地址（`访问 "
-"URL`）。同一段输出里有主机和端口；这次启动没有单独的主机/端口参数。也可以扫描它打印的二维码。"
-
-#: ../../source/2-how_to/3-programming/5-python_interface.md:82
-#: 1317f2df27df4a4091d86f2b3ed48b9a
-msgid ""
-"The page starts as an empty scene. If only one robot is present, it loads "
-"automatically. If there are several, pick one under “选择命名空间”. If the robot"
-" comes up later, click “刷新命名空间列表”. Then confirm the model is visible. For "
-"a first control check: use HOME / HOLD on the state panel; switch to OCS2 "
-"and drag the end-effector handles; or switch to MOVEJ, move the joint "
-"sliders, and send the target. On a mobile base such as G1-D, `launch.py` "
-"sets the visualization frame to `world`; you can also choose `map` or "
-"`odom` on the page so the model and the handles share the same ground."
-msgstr ""
-"页面一开始是空场景。如果当时只有一台机器人，会自动加载。如果有多台，在「选择命名空间」里选一个。如果机器人是后来才起来的，点「刷新命名空间列表」。然后确认模型已经可见。第一次检查控制时：在状态面板用"
-" HOME / HOLD；切到 OCS2，拖动末端手柄；或者切到 MOVEJ，拉动关节滑条再发送目标。像 G1-D "
-"这样的移动底盘，`launch.py` 会把可视化坐标系设为 `world`；也可以在页面上改成 `map` 或 "
-"`odom`，让模型和手柄落在同一地面上。"
-
-#: ../../source/2-how_to/3-programming/5-python_interface.md:84
-#: 3034d27fa8fb4d3d84af48abedeba2e4
-msgid ""
-"`ros2_viser` is a library dependency of that command. The full UI and "
-"embedding `ROS2ViserVisualizer` in your own script are on "
-"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md). Use this page"
-" before you rely on Viser while running [Isaac "
-"Sim](../2-simulation/4-isaac_sim.md)."
-msgstr ""
-"`ros2_viser` 是这条命令的库依赖。完整界面，以及在自己的脚本里嵌入 `ROS2ViserVisualizer`，见 "
-"[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md)。在跑 [Isaac "
-"Sim](../2-simulation/4-isaac_sim.md) 时要靠 Viser 查看之前，先看完这一页。"
 
 #~ msgid "Python 3.10+"
 #~ msgstr "Python 3.10+"
@@ -747,3 +730,21 @@ msgstr ""
 #~ "[ros2_robot_interface](../../4-reference/python_apps/1-ros2_robot_interface.md)"
 #~ " (Topic ↔ API map)."
 #~ msgstr ""
+
+
+#~ msgid ""
+#~ "Launch Viser from **fa-py-libraries** (`./run.sh viser`). That is the "
+#~ "primary entry; do not start it from lerobot_ros2 or treat `pip install "
+#~ "ros2-viser` as the product launcher."
+#~ msgstr ""
+#~ "从 **fa-py-libraries** 启动 Viser（`./run.sh viser`）。这是主入口；不要从 lerobot_ros2 "
+#~ "启动，也不要把 `pip install ros2-viser` 当成产品启动方式。"
+
+#~ msgid ""
+#~ "`ros2_viser` is a library dependency of that command. Embedding "
+#~ "`ROS2ViserVisualizer` in your own script is covered on "
+#~ "[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md)."
+#~ msgstr ""
+#~ "`ros2_viser` 是该命令的库依赖。在自己的脚本里嵌入 `ROS2ViserVisualizer` 见 "
+#~ "[ros2-viser](../../4-reference/python_apps/3-ros2_viser.md)。"
+

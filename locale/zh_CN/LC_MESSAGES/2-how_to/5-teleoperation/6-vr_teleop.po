@@ -132,9 +132,14 @@ msgid "Pico Recommended"
 msgstr "推荐 Pico"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:27
-#: 557506f43e774947bc3bb795dc7073b3
-msgid "**Pico Enterprise** is the preferred Pico SKU for VR teleop (USB 网络共享, matching Enterprise App, lower-latency tracking / 更跟手). Consumer Pico and Meta Quest use the same WebXR and XRoboToolkit choices in the `./run.sh` menu."
-msgstr "**Pico 企业版**是 VR 遥操作首选的 Pico 型号（USB 网络共享、匹配的企业版 App、更低延迟追踪 / 更跟手）。消费版 Pico 和 Meta Quest 在 `./run.sh` 菜单里选同一组 WebXR 和 XRoboToolkit。"
+#: dc72d27fbcbb4bfe929dfc88a372178f
+msgid ""
+"**Pico Enterprise** is the preferred Pico SKU for VR teleop (USB 网络共享, "
+"matching Enterprise App, lower-latency tracking). Consumer Pico and Meta "
+"Quest use the same WebXR and XRoboToolkit choices in the `./run.sh` menu."
+msgstr ""
+"**Pico 企业版**是 VR 遥操作首选的 Pico 型号（USB 网络共享、匹配的企业版 App、更低延迟追踪 / 更跟手）。消费版 Pico 和"
+" Meta Quest 在 `./run.sh` 菜单里选同一组 WebXR 和 XRoboToolkit。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:30
 #: 29745ef8e29a4f27a2d0d2d6bb43ec5f
@@ -438,8 +443,8 @@ msgstr ""
 "</video>"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:122
-#: 40559c17ec4e4e5aa8e55241238d6f07
-msgid "6. Hand tracking (手势)"
+#: 2df1eb82c5334a9f81857b510d4565bb
+msgid "6. Hand tracking"
 msgstr "​6. 手部追踪（手势）"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:124
@@ -544,14 +549,19 @@ msgstr ""
 "  right_arm: \"any_controller\"\n"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:170
-#: 29bcc26483bb43fda283338263d1f3e2
-msgid "8. Controller buttons (分体 vs 全身)"
+#: f9b920a604784ff2be944142709b0de8
+msgid "8. Controller buttons (split body vs full body)"
 msgstr "​8. 手柄按键（分体 vs 全身）"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:172
-#: a51b3f7ff76c4e16a34ad98ece63eddb
-msgid "Bindings depend on whether the robot is running **分体** (`split_body.launch.py`) or **全身** (`full_body.launch.py`). Shared on both:"
-msgstr "按键取决于当前跑的是 **分体**（`split_body.launch.py`）还是 **全身**（`full_body.launch.py`）。两种模式共用："
+#: 6c6b7023ab5244feb0877b6071801b44
+msgid ""
+"Bindings depend on whether the robot is running **split body** "
+"(`split_body.launch.py`) or **full body** (`full_body.launch.py`). Shared on"
+" both:"
+msgstr ""
+"按键取决于当前跑的是 **分体**（`split_body.launch.py`）还是 "
+"**全身**（`full_body.launch.py`）。两种模式共用："
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:142
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
@@ -621,13 +631,22 @@ msgid "Left **Y** / right **B**"
 msgstr "左 **Y** / 右 **B**"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:142
-#: fbf0f63562874e29ade9740ada09017a
-msgid "Per-arm: **分体** = VR pause/resume (停发指令). **全身** default = that arm’s WBC ENABLE/DISABLE (停单臂); after event 16, same pause/resume. See [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands)."
-msgstr "按臂：**分体** = VR 暂停/恢复（停发指令）。**全身** 默认 = 该臂 WBC `ENABLE`/`DISABLE`（停单臂）；事件 16 之后变为同样的暂停/恢复。见 [停单臂 vs 停发指令](#stop-one-arm-vs-stop-sending-vr-commands)。"
+#: 4cf10cc6ebf14e4ea4b091aeb5439f33
+msgid ""
+"Per-arm: **split body** = VR pause/resume. **Full body** default = that "
+"arm’s WBC ENABLE/DISABLE; after event 15 or 16, same pause/resume. See [Stop"
+" one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-"
+"commands)."
+msgstr ""
+"按臂：**分体** = VR 暂停/恢复（停发指令）。**全身** 默认 = 该臂 WBC `ENABLE`/`DISABLE`（停单臂）；事件 15 "
+"或 16 之后变为同样的暂停/恢复。见 [停单臂 vs 停发指令](#stop-one-arm-vs-stop-sending-vr-"
+"commands)。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:183
-#: cd3fa1c2ecb8456eae8cc83a2a6a4b80
-msgid "**全身** adds grip + stick (ignored in 分体; FSM must already be **OCS2**):"
+#: 4884bd62165d4768b8b0a713caefd59d
+msgid ""
+"**Full body** adds grip + stick (ignored in split body; FSM must already be "
+"**OCS2**):"
 msgstr "**全身** 额外提供握把 + 摇杆（分体下忽略；FSM 须已在 **OCS2**）："
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:142
@@ -661,10 +680,20 @@ msgid "Event 16: toggle the Y/B latch between WBC arm disable and VR pause/resum
 msgstr "事件 16：把 **Y**/**B** 锁存在 WBC 停单臂与 VR 停发指令之间切换"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:191
-#: be7eeaf742c94659801a1c5eca14526e
+#: 733e0204c8234eafabadf720911f86a0
 #, python-brace-format
-msgid "Grip + same-hand trigger switches that trigger’s gripper between percent and open/close. Pressing left **Y** and right **B** together (no grips) is scale-align (turns mirror off and returns to `STORAGE`). Both sticks together toggle chassis teleop ↔ end-effector control. For the complete `/teleop/controller_state` integer event code table (including reserved and upstream data-collection codes), see {ref}`teleop-event-codes`."
-msgstr "握把加同侧扳机在该侧夹爪的比例模式与开关模式之间切换。同时按下左 **Y** 与右 **B**（不按握把）执行尺度对齐（关闭镜像并回到 `STORAGE`）。左右摇杆同时按下切换底盘遥控与末端控制。完整的 `/teleop/controller_state` 事件码表（含预留码与上游数采业务码）见 {ref}`teleop-event-codes`。"
+msgid ""
+"Grip + same-hand trigger switches that trigger’s gripper between percent and"
+" open/close. Pressing left **Y** and right **B** together (no grips) sends "
+"event 15, which toggles the Y/B latch on full-body topologies, the same as "
+"event 16. Both sticks together toggle chassis teleop ↔ end-effector control."
+" For the complete `/teleop/controller_state` integer event code table "
+"(including reserved and upstream data-collection codes), see {ref}`teleop-"
+"event-codes`."
+msgstr ""
+"握把加同侧扳机在该侧夹爪的比例模式与开关模式之间切换。同时按下左 **Y** 与右 **B**（不按握把）发送事件 15；在全身拓扑上，它与事件 16 "
+"一样切换 Y/B 锁存。左右摇杆同时按下切换底盘遥控与末端控制。完整的 `/teleop/controller_state` "
+"事件码表（含预留码与上游数采业务码）见 {ref}`teleop-event-codes`。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:194
 #: 07ccd5b1396b4bc69030cbd2b7c5004d
@@ -672,19 +701,34 @@ msgid "8.1 Stop one arm vs stop sending VR commands"
 msgstr "8.1 停单臂 vs 停发指令"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
-#: 9f7ea9bd5bc44ff3a61700329d3c035a
-msgid "停单臂 vs 停发指令"
-msgstr "停单臂 vs 停发指令"
+#: 3ae6bea143634a018ec981bad51e5171
+msgid "Stop one arm vs stop sending VR commands"
+msgstr "8.1 停单臂 vs 停发指令"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:199
-#: 055595dcdda34eb6bdc714b2ea032af7
-msgid "On **全身**, default left **Y** / right **B** requests that arm’s WBC ENABLE/DISABLE (**停单臂**). Teleop pause (**停发指令**) is the other meaning of those buttons. Event 16 flips which meaning **Y** / **B** uses."
-msgstr "在**全身**下，默认左 **Y** / 右 **B** 向 WBC 请求该臂 `ENABLE`/`DISABLE`（**停单臂**）。这两个键的另一种含义是遥操暂停（**停发指令**）。事件 16 切换 **Y** / **B** 当前用哪一种。"
+#: 4e40d5b461e9436aabf1860739317588
+msgid ""
+"On **full body**, default left **Y** / right **B** requests that arm’s WBC "
+"ENABLE/DISABLE. Teleop pause is the other meaning of those buttons. Events "
+"15 and 16 flip which meaning **Y** / **B** uses."
+msgstr ""
+"在**全身**下，默认左 **Y** / 右 **B** 向 WBC 请求该臂 "
+"`ENABLE`/`DISABLE`（**停单臂**）。这两个键的另一种含义是遥操暂停（**停发指令**）。事件 15 和 16 切换 **Y** / "
+"**B** 当前用哪一种。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:202
-#: 3a18aecb4bdc4d39a9fd7dca88809789
-msgid "Y/B disable and event 16 apply when **全身** is active (`ocs2_wbc_controller`), VR is enabled, and FSM is **OCS2**. Implementation: [VRInputHandler README](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_target_manager/VR_INPUT_HANDLER_README.md) (「单臂启用 / 禁用与 Y/B 语义锁存」)."
-msgstr "**Y**/**B** 停单臂与事件 16 仅在**全身**已激活（`ocs2_wbc_controller`）、已启用 VR、且 FSM 为 **OCS2** 时生效。实现见 [VRInputHandler README](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_target_manager/VR_INPUT_HANDLER_README.md)（「单臂启用 / 禁用与 **Y**/**B** 语义锁存」）。"
+#: 2961b9e57f0f460a97b7ea36b831f36f
+msgid ""
+"Y/B disable and events 15 and 16 apply when **full body** is active "
+"(`ocs2_wbc_controller`), VR is enabled, and FSM is **OCS2**. Implementation:"
+" [VRInputHandler README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/main/command/arms_target_manager/VR_INPUT_HANDLER_README.md)"
+" (「单臂启用 / 禁用与 Y/B 语义锁存」)."
+msgstr ""
+"**Y**/**B** 停单臂与事件 15、16 仅在**全身**已激活（`ocs2_wbc_controller`）、已启用 VR、且 FSM 为 "
+"**OCS2** 时生效。实现见 [VRInputHandler README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/main/command/arms_target_manager/VR_INPUT_HANDLER_README.md)（「单臂启用"
+" / 禁用与 **Y**/**B** 语义锁存」）。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
 #: 89dde9800f6641be81d00fe4d7cb172c
@@ -697,8 +741,8 @@ msgid "Result"
 msgstr "结果"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
-#: d104b097358447cb82095adf0c21ddcf
-msgid "**Stop one arm** (停单臂)"
+#: 76c2fa1f23a24593bca937f3a5f29437
+msgid "**Stop one arm**"
 msgstr "**停单臂**"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
@@ -712,14 +756,14 @@ msgid "Request that arm’s WBC ENABLE/DISABLE. After WBC confirms `ARM_DISABLED
 msgstr "向 WBC 请求该臂 `ENABLE`/`DISABLE`。WBC 确认 `ARM_DISABLED` 后，VR 停止向该臂发布位姿，也不再累积该臂摇杆偏移。另一臂仍可控制。重新启用时从当前机器人位姿和当前头显/手柄位姿重新对齐基准，并清零该臂摇杆偏移。`UPDATE` 和 `STORAGE` 下都可以用。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
-#: f78d89fbf89c4194a164a4750e3b6515
-msgid "**Stop sending VR commands** (停发指令)"
+#: 37972ab3ba164c059f343fc73913dd26
+msgid "**Stop sending VR commands**"
 msgstr "**停发指令**"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
-#: 033d8177c68b4c60afaf2c19c0e92a0d
-msgid "After event 16, same left **Y** / right **B**"
-msgstr "事件 16 之后，仍是左 **Y** / 右 **B**"
+#: 13dcefdaa86643dc90ed9ebe1e359c31
+msgid "After event 15 or 16, same left **Y** / right **B**"
+msgstr "事件 15 或 16 之后，仍是左 **Y** / 右 **B**"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
 #: cbf25475b28c4a9192d9bd0f4963566b
@@ -732,9 +776,11 @@ msgid "Switch Y/B meaning"
 msgstr "切换 **Y**/**B** 含义"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
-#: e34e20b0f5814d94a692e6ce493193cd
-msgid "Event 16: both grips + left **Y** + right **B**"
-msgstr "事件 16：双手握把 + 左 **Y** + 右 **B**"
+#: b309e3925b3b423e915080aef8d9c329
+msgid ""
+"Event 15: left **Y** + right **B** (no grips); event 16: both grips + left "
+"**Y** + right **B**"
+msgstr "事件 15：左 **Y** + 右 **B**（不按握把）；事件 16：双手握把 + 左 **Y** + 右 **B**"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:196
 #: b06cc4b0962c4657bc62fe99798aaf34
@@ -742,9 +788,11 @@ msgid "Latch toggles between “WBC arm disable” and “VR pause/resume”."
 msgstr "锁存在「WBC 停单臂」与「VR 停发指令」之间切换。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:210
-#: f70f2076e57b478ab8eda7404faba228
-msgid "**分体** ignores event 16. Left **Y** / right **B** stay VR pause/resume."
-msgstr "**分体**忽略事件 16。左 **Y** / 右 **B** 始终是 VR 停发指令（暂停/恢复）。"
+#: 9792aab9c5584536b5c6350087803e7d
+msgid ""
+"**Split body** ignores events 15 and 16. Left **Y** / right **B** stay VR "
+"pause/resume."
+msgstr "**分体**忽略事件 15 和 16。左 **Y** / 右 **B** 始终是 VR 停发指令（暂停/恢复）。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:212
 #: 541046c374a2469cb88c8d54c404635b
@@ -752,13 +800,21 @@ msgid "Mirror swaps which physical button maps to which arm. WBC enabled/disable
 msgstr "镜像只交换物理按键到机械臂的映射。WBC 启用/禁用状态与重新对齐始终按实际机械臂保存。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:214
-#: ab705f4544504b78ad7fd3bbd43c2b71
-msgid "When event 16 switches to pause and that arm is already `ARM_DISABLED`, the handler requests ENABLE, rebases, then freezes as paused. When it switches back to disable and that arm is already VR-paused, it requests DISABLE, then clears pause after WBC confirms. Under pause semantics, the right-stick click into `UPDATE` leaves the pause set."
-msgstr "事件 16 切到停发指令且该臂已是 `ARM_DISABLED` 时，处理程序会请求 ENABLE，重新对齐，再冻结为暂停。切回停单臂且该臂已处于 VR 暂停时，会请求 DISABLE，WBC 确认后再清除暂停。处于停发指令语义时，右摇杆点进 `UPDATE` 会保留这次暂停。"
+#: 85e9c59855974ada8dfafc08b7b9dc0a
+msgid ""
+"When event 15 or 16 switches to pause and that arm is already "
+"`ARM_DISABLED`, the handler requests ENABLE, rebases, then freezes as "
+"paused. When it switches back to disable and that arm is already VR-paused, "
+"it requests DISABLE, then clears pause after WBC confirms. Under pause "
+"semantics, the right-stick click into `UPDATE` leaves the pause set."
+msgstr ""
+"事件 15 或 16 切到停发指令且该臂已是 `ARM_DISABLED` 时，处理程序会请求 "
+"ENABLE，重新对齐，再冻结为暂停。切回停单臂且该臂已处于 VR 暂停时，会请求 DISABLE，WBC "
+"确认后再清除暂停。处于停发指令语义时，右摇杆点进 `UPDATE` 会保留这次暂停。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:216
-#: 26474446ac1847d8b3f080745d920cdc
-msgid "Constraints on **全身**:"
+#: ac22e0a91849428483c2e85dc0f6fcbf
+msgid "Constraints on **full body**:"
 msgstr "**全身**约束："
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:218
@@ -772,18 +828,24 @@ msgid "You cannot enable couple while any arm is disabled."
 msgstr "任一臂处于禁用时，不能开启双臂耦合。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:220
-#: d09bd16ffe5c41df980a67082f27df60
-msgid "While coupled, event 16 cannot switch the latch from pause back to disable (the latch stays)."
-msgstr "耦合期间，事件 16 不能把锁存从停发指令切回停单臂（锁存不变）。"
+#: 81385f5b9bbf41899c36e52cb5e7f4e8
+msgid ""
+"While coupled, events 15 and 16 cannot switch the latch from pause back to "
+"disable (the latch stays)."
+msgstr "耦合期间，事件 15 和 16 不能把锁存从停发指令切回停单臂（锁存不变）。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:221
-#: 6000f34c41fe40b5aab2da99053fc9e7
-msgid "While a WBC switch or an event-16 conversion is still pending, event 16 and Y/B are ignored."
-msgstr "WBC 开关或事件 16 转换仍在等待确认时，事件 16 与 **Y**/**B** 均被忽略。"
+#: 5cc7cfcfbc594387ad432726502ee75b
+msgid ""
+"While a WBC switch or an event-16 conversion is still pending, events 15 and"
+" 16 and Y/B are ignored."
+msgstr "WBC 开关或事件 16 转换仍在等待确认时，事件 15、16 与 **Y**/**B** 均被忽略。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:222
-#: 203bbac1d6b14480968c2279b43b577e
-msgid "If the topology leaves 全身, the latch returns to the default disable meaning."
+#: 2938283da84e4d8da8ebc24e231d3cb1
+msgid ""
+"If the topology leaves full body, the latch returns to the default disable "
+"meaning."
 msgstr "控制拓扑离开全身后，锁存回到默认的停单臂含义。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:224
@@ -813,10 +875,17 @@ msgid "Right-stick click toggles UPDATE and STORAGE while FSM is **OCS2**. In UP
 msgstr "FSM 为 **OCS2** 时，按一下右手柄摇杆，在 UPDATE 和 STORAGE 之间切换。UPDATE 下，扳机写入夹爪。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:235
-#: 6e4973ee03d348c1b6d9357bb54aa312
+#: dc417bd454e0487294a614873ed15ab6
 #, python-brace-format
-msgid "On 全身, `yb_pause_semantics` is the current meaning of left **Y** / right **B**. `false` is WBC single-arm disable (停单臂). `true` is teleop pause (停发指令). The buttons are in [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands). WBC enable is on {ref}`wbc-current-state`."
-msgstr "全身下，`yb_pause_semantics` 是左 **Y** / 右 **B** 当前的含义。`false` 是 WBC 单臂禁用（停单臂）。`true` 是遥操暂停（停发指令）。按键说明见 [停单臂与停发指令](#stop-one-arm-vs-stop-sending-vr-commands)。WBC 使能见 {ref}`wbc-current-state`。"
+msgid ""
+"On full body, `yb_pause_semantics` is the current meaning of left **Y** / "
+"right **B**. `false` is WBC single-arm disable. `true` is teleop pause. The "
+"buttons are in [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-"
+"stop-sending-vr-commands). WBC enable is on {ref}`wbc-current-state`."
+msgstr ""
+"全身下，`yb_pause_semantics` 是左 **Y** / 右 **B** 当前的含义。`false` 是 WBC "
+"单臂禁用（停单臂）。`true` 是遥操暂停（停发指令）。按键说明见 [停单臂与停发指令](#stop-one-arm-vs-stop-sending-"
+"vr-commands)。WBC 使能见 {ref}`wbc-current-state`。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:237
 #: 5c4a12989672404f878ae884605e17cf
@@ -829,9 +898,19 @@ msgid "Add `arms_rviz_control_plugin/TeleopModeDisplay` from Displays → Add. `
 msgstr "在 Displays → Add 里添加 `arms_rviz_control_plugin/TeleopModeDisplay`。`Scale` 范围是 0.5 到 2.0。RViz 与 `arms_target_manager` 放在同一命名空间。任意 FSM 状态下，`teleop/mode_state` 到达且 `enabled` 为 true 时，卡片就会出现。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:241
-#: d5355b0c3ae54e2f8fb6b51a8b4f4cbf
-msgid "The card shows `TELEOP` `ON`/`OFF`, `MIRROR`, and `L`/`R` as `RUN` or `PAUSE`, plus the stick plane, chassis, and gripper mode. A click publishes the same `teleop/controller_state` events as the headset: `4` toggles UPDATE, `7` toggles mirror, and `L`/`R` match left **Y** / right **B**. On 全身, when `yb_pause_semantics` is false, `L`/`R` send event `16` first, wait until that flag becomes true, then send `3` or `6`."
-msgstr "卡片显示 `TELEOP` 的 `ON`/`OFF`、`MIRROR`，以及 `L`/`R` 的 `RUN` 或 `PAUSE`，还有摇杆平面、底盘和夹爪模式。点击会向 `teleop/controller_state` 发与头显相同的事件：`4` 切换 UPDATE，`7` 切换镜像，`L`/`R` 与左 **Y** / 右 **B** 相同。全身下，`yb_pause_semantics` 为 false 时，`L`/`R` 先发事件 `16`，等到该标志变为 true，再发 `3` 或 `6`。"
+#: cb8e43eead15433bb22acd00f698c82a
+msgid ""
+"The card shows `TELEOP` `ON`/`OFF`, `MIRROR`, and `L`/`R` as `RUN` or "
+"`PAUSE`, plus the stick plane, chassis, and gripper mode. A click publishes "
+"the same `teleop/controller_state` events as the headset: `4` toggles "
+"UPDATE, `7` toggles mirror, and `L`/`R` match left **Y** / right **B**. On "
+"full body, when `yb_pause_semantics` is false, `L`/`R` send event `16` "
+"first, wait until that flag becomes true, then send `3` or `6`."
+msgstr ""
+"卡片显示 `TELEOP` 的 `ON`/`OFF`、`MIRROR`，以及 `L`/`R` 的 `RUN` 或 "
+"`PAUSE`，还有摇杆平面、底盘和夹爪模式。点击会向 `teleop/controller_state` 发与头显相同的事件：`4` 切换 "
+"UPDATE，`7` 切换镜像，`L`/`R` 与左 **Y** / 右 **B** 相同。全身下，`yb_pause_semantics` 为 "
+"false 时，`L`/`R` 先发事件 `16`，等到该标志变为 true，再发 `3` 或 `6`。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:243
 #: 81481de8b10a48109cfef91fd9ef9870
@@ -1035,9 +1114,16 @@ msgid "Confirm `update_mode` is true on `teleop/mode_state` (UPDATE / HUD `TELEO
 msgstr "进入 OCS2 后，确认 `teleop/mode_state` 上 `update_mode` 为 true（UPDATE / HUD 上为 `TELEOP ON`）。STORAGE 下，手臂目标和 VR 夹爪等到下一次 UPDATE。"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:309
-#: cadaf23da2ae40efba219a5caa4f8448
-msgid "On **全身**, that arm’s `WbcCurrentState` is `ARM_ENABLED`, and `left_arm_paused` / `right_arm_paused` is false when you expect the arm to follow — [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands)"
-msgstr "**全身**下，期望手臂跟随时，该臂的 `WbcCurrentState` 是 `ARM_ENABLED`，并且 `left_arm_paused` / `right_arm_paused` 为 false — [停单臂 vs 停发指令](#stop-one-arm-vs-stop-sending-vr-commands)"
+#: 761d2164b0f047919ccf7bc1859eadbf
+msgid ""
+"On **full body**, that arm’s `WbcCurrentState` is `ARM_ENABLED`, and "
+"`left_arm_paused` / `right_arm_paused` is false when you expect the arm to "
+"follow — [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-"
+"sending-vr-commands)"
+msgstr ""
+"**全身**下，期望手臂跟随时，该臂的 `WbcCurrentState` 是 `ARM_ENABLED`，并且 `left_arm_paused` /"
+" `right_arm_paused` 为 false — [停单臂 vs 停发指令](#stop-one-arm-vs-stop-sending-"
+"vr-commands)"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:310
 #: 9f3f41ad78704f43ba34cc81cc241af0
@@ -1050,8 +1136,8 @@ msgid "Ensure no safety limits are triggered"
 msgstr "确认没有触发安全限位"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:313
-#: 010776fcfea74aa089b91b0cc5e0a56f
-msgid "13.4 `base_footprint` missing (全身 / FULL_BODY)"
+#: 08811c84a9cc4919b3ec6e422e981e5e
+msgid "13.4 `base_footprint` missing (full body / FULL_BODY)"
 msgstr "13.4 `base_footprint` 缺失（全身 / FULL_BODY）"
 
 #: ../../source/2-how_to/5-teleoperation/6-vr_teleop.md:315
@@ -1101,4 +1187,7 @@ msgstr "[vr_pose_publisher](../../4-reference/teleop/1-vr_pose_publisher.md) —
 
 #~ msgid "Different headset App from Enterprise; no USB-tether path documented here"
 #~ msgstr "头显 App 与企业版不同；本文不记录 USB 网络共享路径"
+
+#~ msgid "停单臂 vs 停发指令"
+#~ msgstr "停单臂 vs 停发指令"
 

@@ -25,16 +25,15 @@ msgid "FaSim-Isaac"
 msgstr "FaSim-Isaac"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:3
-#: eca74de4c03e4b6784dc0c4cc67723e6
+#: fd49ae93b032460ba6e0696d2982c652
 msgid ""
 "FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and"
 " scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and "
-"installs two OmniGraph extensions: one starts 运控 inside Sim, and one "
-"computes swerve (舵轮) commands for a chassis. It is not only a launcher "
-"for opening a USD."
+"installs two OmniGraph extensions: one starts motion control inside Sim, "
+"and one computes swerve commands for a chassis."
 msgstr ""
-"FaSim-Isaac 是 Isaac Sim 工作区：机器人和场景 USD、可选的 Isaac ROS 2 Jazzy 叠加，以及在 Sim "
-"里启动运控的扩展。"
+"FaSim-Isaac 是这套栈的 Isaac Sim 工作区。它存放机器人和场景 USD，可以安装可选的 Isaac ROS 2 Jazzy "
+"叠加，并安装两个 OmniGraph 扩展：一个在 Sim 里启动运控，一个为底盘计算舵轮指令。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:5
 #: 969385b269184abd95f59253ef6a9f7c
@@ -46,20 +45,15 @@ msgid ""
 msgstr "安装、启动 Sim、选择 launch 和第一次检查，请看 [Isaac Sim 操作说明](../../2-how_to/2-simulation/4-isaac_sim.md)。本页说明硬件键、两个 Kit 扩展，以及关节话题、时钟或 TF 边为什么会是现在这样。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:7
-#: 7d0b00b451674b6389bf2645353c05d0
+#: f0c0cef2164a41b080c9b65bc66257bc
 msgid ""
 "**Repository:** [fiveages-sim/FaSim-Isaac](https://github.com/fiveages-"
-"sim/FaSim-Isaac) `main` (`3606dc89`, 2026-11-13). In-process ros2_control"
-" is on `main` ([#7](https://github.com/fiveages-sim/FaSim-Isaac/pull/7), "
-"`1a4193a3`). The swerve extension is also on `main`. Replicator capture "
-"(`exts/fasim.replicator.sdg`) is on `feature/ros2-control-node`, not on "
-"`main`."
+"sim/FaSim-Isaac) `main` branch. It includes in-process ros2_control, the "
+"swerve extension, and replicator capture (`exts/fasim.replicator.sdg`)."
 msgstr ""
 "**仓库：** [fiveages-sim/FaSim-Isaac](https://github.com/fiveages-sim/FaSim-"
-"Isaac) 的 `main`（`3606dc89`，2026-11-13）。进程内 ros2_control 在 `main` "
-"上（[#7](https://github.com/fiveages-sim/FaSim-"
-"Isaac/pull/7)，`1a4193a3`）。Replicator 采集（`exts/fasim.replicator.sdg`）在 "
-"`feature/ros2-control-node`，不在 `main`。"
+"Isaac) 的 `main` 分支。其中包含进程内 ros2_control、舵轮扩展和 Replicator "
+"采集（`exts/fasim.replicator.sdg`）。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:9
 #: df98c599037c4b2a9f328dc6cd02a487
@@ -84,12 +78,14 @@ msgid ""
 msgstr "这些键是机器人描述 xacro 里的 ros2_control 硬件接口。FaSim Kit 扩展在下一节。一个舞台使用其中一个键。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:17
-#: f097dcb8f4984da385bdab4f3a720775
+#: b93c46c0b6e148b893516c4e56a579a9
 msgid ""
-"`isaac` is the topic bridge you pass on a ROS 2 launch. `isaac_sim` is "
-"set inside Isaac when Play starts the in-process node. Pass it through "
-"that in-process launch, not as `hardware:=` on `demo.launch.py`."
-msgstr "`isaac` 是你在 ROS 2 launch 上传的话题桥。`isaac_sim` 是 Play 启动进程内节点时在 Isaac 里设置的。通过那次进程内 launch 传入；`demo.launch.py` 的 `hardware:=` 走的是另一条入口。"
+"`isaac` is the topic bridge, selected with `hardware:=isaac` on a ROS 2 "
+"launch. `isaac_sim` is set inside Isaac when Play starts the in-process "
+"node `ROS2ControlLaunch`."
+msgstr ""
+"`isaac` 是话题桥，在 ROS 2 launch 上用 `hardware:=isaac` 选择。`isaac_sim` 在 Play "
+"启动进程内节点 `ROS2ControlLaunch` 时由 Isaac 内部设置。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md
 #: 4e04dc593c8f40309dee3f6b3919f5c9
@@ -330,26 +326,35 @@ msgid "ROS 2 Control extension"
 msgstr "ROS 2 Control 扩展"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:53
-#: 10c024494a6f4f4da5e4eb8728e1547b
+#: e010654d6f0c4557892bac1239a02668
 msgid ""
-"`fasim.ros2.nodes` is the in-process 运控 entry. After Play, "
-"`OgnROS2ControlLaunch` ([`OgnROS2ControlLaunch.ogn`](https://github.com"
-"/fiveages-sim/FaSim-"
+"`fasim.ros2.nodes` is the in-process motion control entry. After Play, "
+"`OgnROS2ControlLaunch` "
+"([`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-"
 "Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn))"
-" runs once and calls `emit_control`. That path sets `hardware=isaac_sim`,"
-" passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s "
-"ControllerManager in the same process. Examples on this path include G1D,"
-" G1, and W2. W2’s in-process payload is "
-"[`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim"
-"/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)."
-msgstr "`fasim.ros2.nodes` 是进程内运控的入口。Play 之后，`OgnROS2ControlLaunch`（[`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)）运行一次并调用 `emit_control`。这条路径会设置 `hardware=isaac_sim`，把 ArticulationRoot 作为 `isaac_prim_path` 传入，并在同一进程里启动 Isaac 的 ControllerManager。走这条路径的例子包括 G1D、G1 和 W2。W2 的进程内 payload 是 [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)。"
+" runs once and calls `emit_control`. That path sets `hardware=isaac_sim`, "
+"passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s "
+"ControllerManager in the same process. Examples on this path include G1D, "
+"G1, and W2. W2’s in-process payload is "
+"[`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-"
+"gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)."
+msgstr ""
+"`fasim.ros2.nodes` 是进程内运控的入口。Play "
+"之后，`OgnROS2ControlLaunch`（[`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-"
+"sim/FaSim-"
+"Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)）运行一次并调用"
+" `emit_control`。这条路径会设置 `hardware=isaac_sim`，把 ArticulationRoot 作为 "
+"`isaac_prim_path` 传入，并在同一进程里启动 Isaac 的 ControllerManager。走这条路径的例子包括 G1D、G1 和"
+" W2。W2 的进程内 payload 是 "
+"[`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-"
+"gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:55
-#: aa6e0bacb47742cabe5e4d80abbd5ad4
+#: 6a6d0d73a18b47c0bffcd686dff21383
 msgid ""
-"This is not the topic-bridge path. A stage that only uses "
-"`hardware:=isaac` does not go through this node."
-msgstr "这不是话题桥路径。只使用 `hardware:=isaac` 的舞台不会经过这个节点。"
+"The topic-bridge path (`hardware:=isaac`) runs the controller manager in "
+"a separate ROS 2 launch."
+msgstr "话题桥路径（`hardware:=isaac`）在单独的 ROS 2 launch 里运行控制器管理器。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:57
 #: 6791346df3e147ca9e4410ecb457cadb
@@ -503,21 +508,31 @@ msgid "`robot_common_launch` arms xacro key. Empty keeps the description default
 msgstr "OCS2 `.info` 的文件名。为空则保留描述包默认值"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:75
-#: d93143e748484bb7ac4bacd02be8b121
+#: 988158a331fe43cea74772d8f9158c25
 msgid ""
 "`emit_control` builds one xacro URDF and points both the controller "
-"manager and `/robot_description` at it. `Ros2ControlManager.setup` is "
-"called with `publish_robot_description=False`, so the manager does not "
-"publish that topic a second time. `robot_state_publisher` on the host "
-"publishes `/robot_description` and the URDF TF tree. If that process does"
-" not start, a latched `fasim_robot_description` publisher is the "
-"fallback. The resource manager therefore loads the description once."
+"manager and `/robot_description` at it:"
+msgstr "`emit_control` 生成一份 xacro URDF，控制器管理器和 `/robot_description` 都指向它："
+
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:77
+#: 3cebec32bbe04144b8a8ef46e7667bac
+msgid ""
+"**Controller manager:** `Ros2ControlManager.setup` is called with "
+"`publish_robot_description=False`, so the manager loads the description "
+"once."
 msgstr ""
-"`emit_control` 生成一份 xacro URDF，并让控制器管理器和 `/robot_description` "
-"都指向它。`Ros2ControlManager.setup` 以 `publish_robot_description=False` "
-"调用，所以管理器不会再发一次这个话题。主机上的 `robot_state_publisher` 发布 `/robot_description` 和"
-" URDF 的 TF 树。这个进程没起来时，锁存的 `fasim_robot_description` "
-"发布者作为后备。资源管理器因此只加载一次描述。"
+"**控制器管理器：** 调用 `Ros2ControlManager.setup` 时传入 "
+"`publish_robot_description=False`，因此管理器只加载一次描述。"
+
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:78
+#: bc630a22fa454f8c9b7498f53f70ad7d
+msgid ""
+"**Description and TF:** `robot_state_publisher` on the host publishes "
+"`/robot_description` and the URDF TF tree. If that process fails to "
+"start, a latched `fasim_robot_description` publisher takes over."
+msgstr ""
+"**描述与 TF：** 宿主机上的 `robot_state_publisher` 发布 `/robot_description` 和 URDF "
+"TF 树。如果该进程启动失败，由锁存的 `fasim_robot_description` 发布者接手。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:77
 #: e0940c7fc3c740f3b39f7810f34ef886
@@ -565,11 +580,11 @@ msgstr ""
 "`emit_control`，所以保留控制器默认值。除非这台机器人的 info 或 YAML 已经写成 false，否则默认仍是 true。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:85
-#: c58ffa2498944925ad9562d0540035e6
+#: 0b51ceb944774a52b56720d81ea64e14
 msgid ""
-"A simulated robot that runs 运控 inside Isaac starts faster for two "
-"reasons: the node reuses the description xacro, and it reuses this CppAD "
-"cache."
+"A simulated robot that runs motion control inside Isaac starts faster for "
+"two reasons: the node reuses the description xacro, and it reuses this CppAD"
+" cache."
 msgstr "仿真机器人在 Isaac 里跑运控时，启动更快有两个原因：节点复用描述 xacro，并且复用这份 CppAD 缓存。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:87
@@ -601,24 +616,37 @@ msgstr ""
 "`basePlan=0`，运行时的 `BASE_LOCK` 没有东西可约束，手臂使能会停在 "
 "`WAITING_FOR_ENABLE_POLICY`。锁底盘用 `mobile_base_tcp` 和 `BASE_LOCK`。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:93
-#: fbeaf3f339bb4c00ad1e45f8bc4f55de
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:96
+#: 5a448e1d9f2641b4bbfadd400d4e8547
 msgid ""
-"`full_body` loads `ocs2_wbc_controller` from the GitHub Release package "
-"`ros-jazzy-arms-ros2-control` (`./init_repo.sh` with arms set to `d`, or "
-"`./scripts/install_core_debs.sh --only arms`). The same package contains "
-"`ocs2_humanoid` and `lina_planning`. It is not an apt package, and it is "
-"not `ros-jazzy-arms-ros2-control-full`. Open [ocs2-wbc-"
-"controller](https://github.com/fiveages-sim/ocs2-wbc-controller) when you"
-" need to read or change the source. You can run the controller from the "
-"deb without that private source checkout."
+"`full_body` loads `ocs2_wbc_controller`, the OCS2 whole-body controller. "
+"It coordinates dual-arm end-effector tracking, torso constraints, and "
+"base motion in one `ros2_control` plugin, and on differential or "
+"omnidirectional bases it publishes the planned base velocity on "
+"`/cmd_vel`. Details: [OCS2 WBC Controller](../controllers/3-ocs2_wbc.md)."
 msgstr ""
-"`full_body` 从 GitHub Release 包 `ros-jazzy-arms-ros2-control` 加载 "
-"`ocs2_wbc_controller`（`./init_repo.sh` 里 arms 选 `d`，或 "
-"`./scripts/install_core_debs.sh --only arms`）。同一个包里还有 `ocs2_humanoid` 和 "
-"`lina_planning`。它不是 apt 包，也不是 `ros-jazzy-arms-ros2-control-"
-"full`。要读源码或改源码时再打开 [ocs2-wbc-controller](https://github.com/fiveages-"
-"sim/ocs2-wbc-controller)。"
+"`full_body` 加载 `ocs2_wbc_controller`，即 OCS2 全身控制器。它在一个 `ros2_control` "
+"插件里协调双臂末端跟踪、躯干约束和底盘运动；在差速或全向底盘上，它把规划出的底盘速度发布到 `/cmd_vel`。详见 [OCS2 WBC "
+"Controller](../controllers/3-ocs2_wbc.md)。"
+
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:98
+#: 196af7ffc30d47079eaa83c663a8538b
+msgid ""
+"The controller ships in the GitHub Release package `ros-jazzy-arms-"
+"ros2-control`, together with `ocs2_humanoid` and `lina_planning`. Install"
+" it with `./init_repo.sh` (arms set to `d`) or "
+"`./scripts/install_core_debs.sh --only arms`. The package is a GitHub "
+"Release `.deb`, separate from the apt package `ros-jazzy-arms-ros2"
+"-control-full`. The [ocs2-wbc-controller](https://github.com/fiveages-"
+"sim/ocs2-wbc-controller) source is private; the deb runs the controller "
+"without that checkout."
+msgstr ""
+"该控制器随 GitHub Release 包 `ros-jazzy-arms-ros2-control` 发布，同一个包里还有 "
+"`ocs2_humanoid` 和 `lina_planning`。安装方式：`./init_repo.sh`（arms 选 `d`），或 "
+"`./scripts/install_core_debs.sh --only arms`。这个包是 GitHub Release 的 "
+"`.deb`，与 apt 包 `ros-jazzy-arms-ros2-control-full` 不同。 [ocs2-wbc-"
+"controller](https://github.com/fiveages-sim/ocs2-wbc-controller) 源码是私有的；用"
+" deb 即可运行该控制器，无需检出源码。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:95
 #: 49d25293272c4a63936d33224fae5a98
@@ -642,12 +670,12 @@ msgid ""
 "and `mode`."
 msgstr "USD 里有一个 ArticulationRoot，以及包含 `ROS2ControlLaunch` 的 payload。设置 `targetPrim`、`robot` 或 `Robot` 变体，以及 `mode`。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:99
-#: 3f1e37fe34784c8ea1909b8e60e09055
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:104
+#: d5c8bcf7f561494b8cf94be5498b423c
 msgid ""
-"Operation 5 is installed and Isaac was restarted. The ROS variant on the "
-"stage is the in-process payload, not the topic-bridge payload."
-msgstr "已完成操作 5，并且重启过 Isaac。舞台上的 `ROS` 变体是进程内 payload，不是话题桥 payload。"
+"Operation 5 is installed and Isaac was restarted. Select the in-process "
+"ROS payload on the stage."
+msgstr "已完成操作 5，并且重启过 Isaac。在舞台上选择进程内 ROS payload。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:100
 #: 9e1fb9bd5a1742c5970ace8182ee82a2
@@ -663,16 +691,18 @@ msgstr "按 Play，然后按 [How-To](../../2-how_to/2-simulation/4-isaac_sim.md
 msgid "What you should see"
 msgstr "你应该看到什么"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:104
-#: c5c45f45519743e8aee3294140cb93db
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:109
+#: 4939c62db14441c68b71f9e214f9590a
 msgid ""
 "`ros2 control list_controllers` lists the controllers for that `mode`. "
-"`/joint_states` is the controller’s `joint_state_broadcaster`, not the "
-"topic-bridge `/isaac/joint_*` pair. `/clock` ticks near the physics rate "
-"(see [Clock](#clock)). A command moves the articulation in the "
-"viewport. Arm degrees of freedom are not also bridged on "
-"`/isaac/joint_command`."
-msgstr "`ros2 control list_controllers` 会列出该 `mode` 下的控制器。这里的 `/joint_states` 来自控制器的 `joint_state_broadcaster`，不是话题桥的 `/isaac/joint_*`。`/clock` 的频率应接近物理步（见 [时钟](#clock)）。一条指令能在视口里带动 articulation。手臂自由度不会再走 `/isaac/joint_command` 桥接。"
+"`/joint_states` comes from the controller’s `joint_state_broadcaster`. "
+"`/clock` ticks near the physics rate (see [Clock](#clock)). A command "
+"moves the articulation in the viewport. The controller manager owns the "
+"arm joints."
+msgstr ""
+"`ros2 control list_controllers` 会列出该 `mode` 下的控制器。`/joint_states` 来自控制器的 "
+"`joint_state_broadcaster`。`/clock` 的频率接近物理步（见 [时钟](#clock)）。一条指令能在视口里带动 "
+"articulation。手臂关节由控制器管理器管理。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:106
 #: 64cfc481cf5e4ce9bdd83a839bd50348
@@ -690,19 +720,23 @@ msgstr ""
 msgid "Swerve extension"
 msgstr "舵轮扩展"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:110
-#: 2da0e7befbf44989aa2ea9e10847021b
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:117
+#: a30b4f04206e4551822814116a8e20bb
 msgid ""
 "`fasim.steering.nodes` provides `fasim.steering.nodes.SwerveController` "
 "([`OgnSwerveController.ogn`](https://github.com/fiveages-sim/FaSim-"
 "Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/ogn/python/nodes/OgnSwerveController.ogn),"
 " kinematics in [`swerve.py`](https://github.com/fiveages-sim/FaSim-"
 "Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py))."
-" It is an OmniGraph node, not a ros2_control hardware interface. A "
-"ScriptNode used to hold the same kinematics in module globals, which made"
-" Isaac disable every Action Graph until the user opted in. This node "
-"keeps state on the instance instead."
-msgstr "`fasim.steering.nodes` 提供 `fasim.steering.nodes.SwerveController`（[`OgnSwerveController.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/ogn/python/nodes/OgnSwerveController.ogn)，运动学在 [`swerve.py`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py)）。它是 OmniGraph 节点，不是 ros2_control 硬件接口。以前用 ScriptNode 把同一套运动学放在模块全局变量里，Isaac 会因此关掉所有 Action Graph，直到用户授权。现在状态保存在实例上。"
+" It is an OmniGraph node that keeps its state on the node instance."
+msgstr ""
+"`fasim.steering.nodes` 提供 "
+"`fasim.steering.nodes.SwerveController`（[`OgnSwerveController.ogn`](https://github.com"
+"/fiveages-sim/FaSim-"
+"Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/ogn/python/nodes/OgnSwerveController.ogn)，运动学在"
+" [`swerve.py`](https://github.com/fiveages-sim/FaSim-"
+"Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py)）。它是"
+" OmniGraph 节点，状态保存在节点实例上。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:112
 #: 0ecd99179bdb480da6a794727f9020c9
@@ -754,12 +788,14 @@ msgid ""
 "graph connections still resolve."
 msgstr "`linearGain` 在逆运动学之后缩放轮速。`angularGain` 在逆运动学之前缩放偏航角速度。`flipVelocityScale`（限制在 `[0, 1]`）在等效转向解翻转符号的那一帧缩放轮速。`simTime` 未被使用，保留它是为了让现有 Taku 图上的连接仍然能解析。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:123
-#: 2e56a206147841959acded8735e1e2a4
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:130
+#: 7337f1299133448eb789432f0f44b5e6
 msgid ""
-"The node accepts only two profiles. An unknown `profile` raises "
-"`ValueError`. There is no separate profile YAML."
-msgstr "节点只接受两种 profile。未知的 `profile` 会抛出 `ValueError`。没有单独的 profile YAML。"
+"The node supports two profiles, `linkhou_s2_v1` and `taku`, defined in "
+"`swerve.py`. An unknown `profile` raises `ValueError`."
+msgstr ""
+"该节点支持两个 profile：`linkhou_s2_v1` 和 `taku`，都定义在 `swerve.py` 里。未知的 `profile`"
+" 会抛出 `ValueError`。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md
 #: a62dbf402c93462586d77382ddbc782e
@@ -905,11 +941,10 @@ msgstr "如果图没有设置这些值，OGN 默认是 `linearGain` 50、`angula
 msgid "Add a swerve chassis"
 msgstr "接入一套舵轮底盘"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:141
-#: df0a32f8fb25455489a7523d543637c2
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:148
+#: 0624d80b363b40c196a8329ad4a2ad90
 msgid ""
-"A new chassis is not configured by pointing `profile` at a file. Add a "
-"profile in [`swerve.py`](https://github.com/fiveages-sim/FaSim-"
+"Add a profile in [`swerve.py`](https://github.com/fiveages-sim/FaSim-"
 "Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py):"
 " wheel `(x, y)`, steer and drive joint names, and the stop behaviour that"
 " chassis needs. List the token in the OGN `allowedTokens`. Copy a graph "
@@ -919,7 +954,14 @@ msgid ""
 "the node outputs, must match the USD and the profile, in `fl`, `rl`, "
 "`rr`, `fr` order. Install operation 5 and restart Isaac so "
 "`SwerveController` is available."
-msgstr "新底盘不是靠把 `profile` 指到某个文件来配置的。要在 [`swerve.py`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py) 里增加 profile：轮位 `(x, y)`、转向和驱动关节名，以及这套底盘需要的停车行为。把该 token 写进 OGN 的 `allowedTokens`。从图上仿 Linkhou S2 或 Taku：订阅 twist，设置 `profile`，再把转向位置和轮速接到 ArticulationRoot 上的两个 `IsaacArticulationController`。这些控制器上的关节名，或节点输出的关节名，必须与 USD 和 profile 一致，顺序是 `fl`、`rl`、`rr`、`fr`。安装操作 5 并重启 Isaac，`SwerveController` 才会可用。"
+msgstr ""
+"在 [`swerve.py`](https://github.com/fiveages-sim/FaSim-"
+"Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py)"
+" 里增加 profile：轮位 `(x, y)`、转向和驱动关节名，以及这套底盘需要的停车行为。把该 token 写进 OGN 的 "
+"`allowedTokens`。照 Linkhou S2 或 Taku 复制一张图：订阅 twist，设置 "
+"`profile`，再把转向位置和轮速接到 ArticulationRoot 上的两个 `IsaacArticulationController`"
+" 节点。这些控制器上的关节名，或节点输出的关节名，必须与 USD 和 profile 一致，顺序是 "
+"`fl`、`rl`、`rr`、`fr`。安装操作 5 并重启 Isaac，`SwerveController` 才会可用。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:145
 #: 048c1ad99d2c4eb685c4482d3ffed402
@@ -971,44 +1013,52 @@ msgstr ""
 "-robot-usds/blob/main/W2/payloads/ROS/ros2.usda)）仍从 `OnPlaybackTick` 驱动 "
 "`PublishClock`，并把 `resetOnStop` 设为 0。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:155
-#: 7407de67a5e44de483381efecfc38a29
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:162
+#: aca4500abed545128535e5ef38527359
 msgid ""
 "`/clock` is the controller’s time base when `use_sim_time` is true. A "
 "clock that ticks once per rendered frame jumps several physics steps, so "
-"a timed move finishes early. Use the physics-step clock. Changing joint "
-"gains does not fix that. New in-process payloads follow the same "
-"`ROS_Clock` pattern. This page checks it on W2. Odometry graphs keep "
-"their own `ReadSimTime` (`resetOnStop=1`) so `odom` stamps stay valid. "
-"Put cameras on the scene payload, not on this clock graph."
+"a timed move finishes early. Drive `PublishClock` from `OnPhysicsStep`, "
+"as in the `ROS_Clock` pattern on in-process W2 and on new in-process "
+"payloads."
 msgstr ""
 "`use_sim_time` 为 true 时，`/clock` "
-"是控制器的时间基准。每渲染一帧跳一次的时钟会一次跨过好几个物理步，定时动作就会提前结束。改用按物理步走的时钟。改关节增益修不好。新的进程内载荷沿用同一套"
-" `ROS_Clock`。本页在 W2 上核对过。里程计图保留自己的 `ReadSimTime`（`resetOnStop=1`），这样 "
-"`odom` 的时间戳仍然有效。相机放在场景载荷上，不要放在这个时钟图上。"
+"是控制器的时间基准。每个渲染帧只走一次的时钟会一次跳过多个物理步，定时运动因此提前结束。请像进程内 W2 和新的进程内 payload 上的 "
+"`ROS_Clock` 那样，由 `OnPhysicsStep` 驱动 `PublishClock`。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:157
-#: 95e74d26df7b4484852fc731cabc3e45
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:164
+#: cc7f1cda60e4453da429d601e484da16
+msgid ""
+"Keep sensor and odometry graphs separate from `ROS_Clock`: odometry "
+"graphs use their own `ReadSimTime` (`resetOnStop=1`) so `odom` stamps "
+"stay valid, and camera graphs belong on the scene payload."
+msgstr ""
+"传感器图和里程计图与 `ROS_Clock` 分开：里程计图使用自己的 `ReadSimTime`（`resetOnStop=1`），保证 "
+"`odom` 时间戳有效；相机图放在场景 payload 上。"
+
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:166
+#: 2d527273c0e143e692aa9e7dc737457a
 msgid ""
 "`arms_target_manager`, when the node spawns it, is a host process with "
-"`use_sim_time:=false` so markers are not tied to the physics step."
-msgstr "节点若拉起 `arms_target_manager`，它是宿主机进程，`use_sim_time:=false`，标记不跟物理步绑定。"
+"`use_sim_time:=false`, so its markers follow wall-clock time."
+msgstr "节点若拉起 `arms_target_manager`，它是宿主机进程，`use_sim_time:=false`，因此标记跟随墙上时钟。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:161
 #: 11a973191e7247ff8a7449f6dd9c051f
 msgid "TF"
 msgstr "TF"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:163
-#: 79ae53ca3a2d4bdc91a1d49cf47d73bf
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:172
+#: f247f13d93d941d9b7e2e3f978f1fce4
 msgid ""
-"Isaac’s odometry graph publishes `world → odom → base_*` and `/odom`. It "
-"does not publish the whole URDF tree. `robot_state_publisher` publishes "
-"`base_footprint → base_link` (when both links exist) and the arm tree, "
-"including fixed frames such as `right_eef`."
+"Isaac’s odometry graph publishes `world → odom → base_*` and `/odom`. "
+"`robot_state_publisher` publishes the rest of the URDF tree. "
+"`robot_state_publisher` publishes `base_footprint → base_link` (when both"
+" links exist) and the arm tree, including fixed frames such as "
+"`right_eef`."
 msgstr ""
-"Isaac 的里程计图发布 `world → odom → base_*` 和 `/odom`。它不发布整棵 URDF "
-"树。`robot_state_publisher` 发布 `base_footprint → "
+"Isaac 的里程计图发布 `world → odom → base_*` 和 `/odom`。URDF 树的其余部分由 "
+"`robot_state_publisher` 发布。`robot_state_publisher` 发布 `base_footprint → "
 "base_link`（两个连杆都存在时）以及手臂树，包括 `right_eef` 这类固定帧。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:165
@@ -1046,18 +1096,18 @@ msgstr ""
 "`namespace` 加上相对话题名（`cmd_vel`、`fsm_command`、`robot_description`）。`/clock`"
 " 保持全局。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:171
-#: 8bf1889882974bee893ce696dfaae377
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:180
+#: 92b4e71b67ca44af9afbd58e26ce900d
 msgid ""
-"A ROS namespace remaps topics (`/<ns>/tf`, `/<ns>/tf_static`). It does "
-"not prefix `frame_id`. Each tree still has frames named `world`, `odom`, "
+"A ROS namespace remaps topics (`/<ns>/tf`, `/<ns>/tf_static`) and leaves "
+"`frame_id` unchanged. Each tree still has frames named `world`, `odom`, "
 "and `base_link`. `world → odom` is that robot’s latched spawn pose on "
 "**its** `/<ns>/tf`, not a rewritten frame called `g1d/world`. RViz "
 "listens to `/tf` unless you remap it, for example:"
 msgstr ""
-"ROS 命名空间会重映射话题（`/<ns>/tf`、`/<ns>/tf_static`）。它不会给 `frame_id` "
-"加前缀。每棵树里的帧名仍是 `world`、`odom` 和 `base_link`。`world → odom` 是这台机器人在**自己的** "
-"`/<ns>/tf` 上锁存的出生位姿，不是改名为 `g1d/world` 的帧。RViz 默认听 `/tf`，需要时再重映射，例如："
+"ROS 命名空间会重映射话题（`/<ns>/tf`、`/<ns>/tf_static`），`frame_id` 保持不变。每棵树里的帧名仍是 "
+"`world`、`odom` 和 `base_link`。`world → odom` 是这台机器人在**自己的** `/<ns>/tf` "
+"上锁存的出生位姿，不是改名为 `g1d/world` 的帧。RViz 默认听 `/tf`，需要时再重映射，例如："
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:173
 #: 7117ec6d344441bfaaaad93969c6219b
@@ -1068,15 +1118,10 @@ msgstr ""
 "ros2 run tf2_ros tf2_echo world base_link --ros-args \\\n"
 "  -r /tf:=/<ns>/tf -r /tf_static:=/<ns>/tf_static"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:178
-#: 9a2b6beb8d8e42d78cb90d7814472057
-msgid ""
-"`<ns>` is the string on that graph’s `namespace` input, not a "
-"`demo.launch.py` argument. A stage with one graph and one controller "
-"manager per robot has been run."
-msgstr ""
-"`<ns>` 是该图 `namespace` 输入上的字符串，不是 `demo.launch.py` "
-"的参数。一个舞台、每台机器人一张图和一个控制器管理器，已经跑通过。"
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:187
+#: b74ad062f8fa417b87b99de2443cc570
+msgid "`<ns>` is the string on that graph’s `namespace` input."
+msgstr "`<ns>` 是该图 `namespace` 输入上的字符串。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:182
 #: 88d84caa017a4401a1d3a8c95c37c13c
@@ -1099,37 +1144,36 @@ msgstr ""
 " `enabled` 为 true 时，于播放后启动 `ros2 launch robot_common_launch "
 "navigation_isaac_gt.launch.py`。W2 的 fiveages 图把 `enabled` 留为 false。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:186
-#: 1d6eff2023894524aadb0c95e7a3d564
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:195
+#: 5547317d9d25474facff75d5fc34def6
 msgid ""
-"`map` and `paramsFile` are paths relative to the opened stage root, so an"
-" `env/` layer can point at `../../maps/<name>/map.yaml` stored in the "
-"same [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) "
-"project. The node does not call composer `ros2-stack`. Default "
-"`nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map drawn"
-" in USD world). `publishMapOdomTf` defaults false because odometry comes "
-"from Isaac."
+"`map` and `paramsFile` are paths relative to the opened stage root, so an "
+"`env/` layer can point at `../../maps/<name>/map.yaml` stored in the same "
+"[fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project. "
+"Default `nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map "
+"drawn in USD world). `publishMapOdomTf` defaults false because odometry "
+"comes from Isaac."
 msgstr ""
 "`map` 和 `paramsFile` 相对已打开的舞台根解析，因此 `env/` 层可以指向同一 [fa-project-"
 "usd](https://github.com/fiveages-sim/fa-project-usd) 项目里的 "
-"`../../maps/<name>/map.yaml`。该节点不调用编排器的 `ros2-stack`。默认 `nav2Profile` 是 "
-"`map_only`。`publishMapWorldTf` 默认 true（地图画在 USD 世界里）。`publishMapOdomTf` "
-"默认 false，因为里程计来自 Isaac。"
+"`../../maps/<name>/map.yaml`。默认 `nav2Profile` 是 "
+"`map_only`。`publishMapWorldTf` 默认 true（地图画在 USD 世界里）。`publishMapOdomTf` 默认 "
+"false，因为里程计来自 Isaac。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:188
-#: a43ee2f5f2074ebea6ab35b7b24f04a8
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:197
+#: 7f3e3a1ef34b4ff486a8b0b2abf8d547
 msgid ""
-"Where those map files and `robot.yaml` currently live: [Environment "
-"assets](5-env_assets.md#fa-project-usd)."
-msgstr "这些地图文件和 `robot.yaml` 目前在：[环境资产](5-env_assets.md#fa-project-usd)。"
+"Project scenes and their layout: [Environment assets](5-env_assets.md#fa-"
+"project-usd)."
+msgstr "项目场景及其布局见 [环境资产](5-env_assets.md#fa-project-usd)。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:192
 #: d1787a6146a6474092fa428cd0592170
 msgid "Layout"
 msgstr "Layout"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:194
-#: d5c2cb703e4f4410ab7fa68497c5b0a9
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:203
+#: 70d150b01582462c9a3c783772b2b3a8
 msgid ""
 "FaSim-Isaac/\n"
 "├── init.sh\n"
@@ -1137,15 +1181,14 @@ msgid ""
 "├── run_headless.sh\n"
 "├── config/                         # fa_sim.conf + optional "
 "fa_sim.local.conf\n"
-"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch"
-"\n"
+"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch\n"
 "├── exts/fasim.steering.nodes/      # SwerveController\n"
 "├── tools/audit_mimic_joint_drives.py\n"
 "├── robots/                         # → robot_usds\n"
 "└── environment/\n"
 "    ├── fiveages_env/\n"
 "    ├── fa-project-usd/             # private\n"
-"    ├── artvip-usd/\n"
+"    ├── artvip-usd/              # private\n"
 "    └── labutopia-usd/              # private"
 msgstr ""
 "FaSim-Isaac/\n"
@@ -1154,15 +1197,14 @@ msgstr ""
 "├── run_headless.sh\n"
 "├── config/                         # fa_sim.conf + optional "
 "fa_sim.local.conf\n"
-"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch"
-"\n"
+"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch\n"
 "├── exts/fasim.steering.nodes/      # swerve graph node\n"
 "├── tools/audit_mimic_joint_drives.py\n"
 "├── robots/                         # → robot_usds\n"
 "└── environment/\n"
 "    ├── fiveages_env/\n"
 "    ├── fa-project-usd/             # private\n"
-"    ├── artvip-usd/\n"
+"    ├── artvip-usd/              # private\n"
 "    └── labutopia-usd/"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:211
@@ -1730,3 +1772,68 @@ msgstr "[lerobot_ros2](../python_apps/4-lerobot_ros2.md)"
 #~ "这两个扩展的入口不同。不要把 `SwerveController` 图当成 ros2_control"
 #~ " 硬件键，也不要把 `ROS2ControlLaunch` 当成 "
 #~ "`hardware:=isaac`。"
+
+#~ msgid ""
+#~ "This is not the topic-bridge path."
+#~ " A stage that only uses "
+#~ "`hardware:=isaac` does not go through "
+#~ "this node."
+#~ msgstr "这不是话题桥路径。只使用 `hardware:=isaac` 的舞台不会经过这个节点。"
+
+#~ msgid ""
+#~ "`emit_control` builds one xacro URDF and"
+#~ " points both the controller manager "
+#~ "and `/robot_description` at it. "
+#~ "`Ros2ControlManager.setup` is called with "
+#~ "`publish_robot_description=False`, so the manager"
+#~ " does not publish that topic a "
+#~ "second time. `robot_state_publisher` on the"
+#~ " host publishes `/robot_description` and "
+#~ "the URDF TF tree. If that process"
+#~ " does not start, a latched "
+#~ "`fasim_robot_description` publisher is the "
+#~ "fallback. The resource manager therefore "
+#~ "loads the description once."
+#~ msgstr ""
+#~ "`emit_control` 生成一份 xacro URDF，并让控制器管理器和 "
+#~ "`/robot_description` 都指向它。`Ros2ControlManager.setup` 以 "
+#~ "`publish_robot_description=False` 调用，所以管理器不会再发一次这个话题。主机上的 "
+#~ "`robot_state_publisher` 发布 `/robot_description` 和"
+#~ " URDF 的 TF 树。这个进程没起来时，锁存的 "
+#~ "`fasim_robot_description` 发布者作为后备。资源管理器因此只加载一次描述。"
+
+#~ msgid ""
+#~ "The node accepts only two profiles. "
+#~ "An unknown `profile` raises `ValueError`. "
+#~ "There is no separate profile YAML."
+#~ msgstr "节点只接受两种 profile。未知的 `profile` 会抛出 `ValueError`。没有单独的 profile YAML。"
+
+#~ msgid ""
+#~ "`/clock` is the controller’s time base"
+#~ " when `use_sim_time` is true. A clock"
+#~ " that ticks once per rendered frame"
+#~ " jumps several physics steps, so a"
+#~ " timed move finishes early. Use the"
+#~ " physics-step clock. Changing joint "
+#~ "gains does not fix that. New "
+#~ "in-process payloads follow the same "
+#~ "`ROS_Clock` pattern. This page checks it"
+#~ " on W2. Odometry graphs keep their"
+#~ " own `ReadSimTime` (`resetOnStop=1`) so "
+#~ "`odom` stamps stay valid. Put cameras"
+#~ " on the scene payload, not on "
+#~ "this clock graph."
+#~ msgstr ""
+#~ "`use_sim_time` 为 true 时，`/clock` "
+#~ "是控制器的时间基准。每渲染一帧跳一次的时钟会一次跨过好几个物理步，定时动作就会提前结束。改用按物理步走的时钟。改关节增益修不好。新的进程内载荷沿用同一套"
+#~ " `ROS_Clock`。本页在 W2 上核对过。里程计图保留自己的 "
+#~ "`ReadSimTime`（`resetOnStop=1`），这样 `odom` "
+#~ "的时间戳仍然有效。相机放在场景载荷上，不要放在这个时钟图上。"
+
+
+#~ msgid ""
+#~ "`<ns>` is the string on that graph’s"
+#~ " `namespace` input. A stage with one "
+#~ "graph and one controller manager per "
+#~ "robot has been run."
+#~ msgstr "`<ns>` 是该图 `namespace` 输入上的字符串。一个舞台、每台机器人一张图和一个控制器管理器，已经跑通过。"

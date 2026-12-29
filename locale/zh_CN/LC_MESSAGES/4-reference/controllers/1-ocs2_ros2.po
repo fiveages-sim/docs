@@ -9,29 +9,29 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 16:52+0000\n"
+"POT-Creation-Date: 2026-12-29 15:24+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: zh_CN <LL@li.org>\n"
 "Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.18.0\n"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:1
-#: 5cabce0a38cc473b8e24e9854a5dbe66
+#: 47dada8b35344b4b8d02443a87fd264d
 msgid "ocs2_ros2"
 msgstr "ocs2_ros2"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:3
-#: 6dd47aa3237f431188c3480417e21c18
+#: c5622d851349428c95845b4de9d183c3
 msgid "OCS2 (Optimal Control for Switched Systems) ROS 2 port."
 msgstr "OCS2（Optimal Control for Switched Systems，切换系统最优控制）的 ROS 2 移植。"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:5
-#: f619d74662bd4bf7945b0c15a655e087
+#: 12870a8821f94c759bdab1206d40d552
 msgid ""
 "**Repository:** [legubiao/ocs2_ros2](https://github.com/legubiao/ocs2_ros2) "
 "(branch: `ros2`)"
@@ -41,44 +41,45 @@ msgstr ""
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:7
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: a147f3c978b342bdb102c9efde592e7a b2f20d0b04a3457bbda4c15a8256bab2
+#: 131acea7be944d49862d862258b43d7c 5edf3c5a5aa44a30bfd47d7420564ea2
 msgid "Purpose"
 msgstr "用途"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:9
-#: 26f9d6c368284246b08128b74b83971f
+#: b4b432e4d7b34643a3af0568851fc22a
 msgid "OCS2 is a Model Predictive Control (MPC) library providing:"
 msgstr "OCS2 是一个模型预测控制（MPC）库，提供："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:10
-#: 8d7c123c5ab54e398aa83f9bb9333ead
+#: 8b6c916d5d9a4ce08a5d9a03a418d7d6
 msgid "Real-time trajectory optimization"
 msgstr "实时轨迹优化"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:11
-#: 6cd4bd6410ae480d9838d41b33f2bf5b
+#: 0ee585f62b674ab0ab6562725e471ae3
 msgid "Constraint handling"
 msgstr "约束处理"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:12
-#: bea8662c93c84052ba659658fa21679c
+#: 6be58f2554a34d59852389f2788117a8
 msgid "Multiple robot support (arms, mobile bases, quadrupeds)"
 msgstr "支持多种机器人（机械臂、移动底盘、四足机器人）"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:14
-#: 54ebe56b90f6471380bb56a0ea05ce8d
+#: b93c66ec0534411baa5fafaa95e2b05a
 msgid "Installation"
 msgstr "安装"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:16
-#: fd87f39c52064bb983f0fe131363e9e5
+#: 149f76197a7d4f19b4dfff0a4fd1481a
 msgid ""
-"OCS2 is **not** in the ROS apt index. Install (or switch source ↔ deb) "
-"through the deploy workspace:"
-msgstr "OCS2 **不在** ROS apt 索引中。通过部署工作空间安装（或在源码 ↔ deb 之间切换）："
+"Install OCS2 (or switch between source and deb) through the deploy "
+"workspace. OCS2 is distributed through GitHub Releases; the ROS apt index"
+" does not carry it."
+msgstr "通过部署工作区安装 OCS2（或在源码与 deb 之间切换）。OCS2 通过 GitHub Releases 分发；ROS apt 索引中没有它。"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:18
-#: 86db8d027d4c41ec87c1e8367d6e60b6
+#: dadb3a7cfcfd40a3bc2271f3869b1211
 msgid ""
 "cd ~/open-deploy-ws   # or fa-deploy-ws\n"
 "./init_repo.sh\n"
@@ -95,21 +96,21 @@ msgstr ""
 "# 4) ./scripts/uninstall_core_debs.sh --only ocs2"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:27
-#: 522c0cf4d6d74ef1b3d54346f8913fa7
+#: c53832df4f184db58854ca3e05e68c7d
 msgid ""
-"Default in `open-deploy-ws` is OCS2=`d` (GitHub Release `.deb` via "
-"`scripts/install_core_debs.sh`). Then `colcon build`."
+"In `open-deploy-ws`, OCS2 defaults to `d` (GitHub Release `.deb` via "
+"`scripts/install_core_debs.sh`). Then run `colcon build`."
 msgstr ""
-"`open-deploy-ws` 默认 OCS2=`d`（经 `scripts/install_core_debs.sh` 的 GitHub "
-"Release `.deb`）。然后 `colcon build`。"
+"在 `open-deploy-ws` 中，OCS2 默认为 `d`（经 `scripts/install_core_debs.sh` 安装 "
+"GitHub Release `.deb`）。然后运行 `colcon build`。"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: b349d7ca482a42b29ec594ef69d2cc09
+#: 1a387c52d0c94e8aa3f0f059bcf4919e
 msgid "Manual fallback"
 msgstr "手动回退"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:32
-#: 6d22a56b67b740e4a5fa06d4796268b7
+#: ae25defe4504459180ec0d622241c263
 msgid ""
 "Without a deploy workspace: download `ros-jazzy-ocs2_*_<arch>.deb` from "
 "[ocs2_ros2 Releases](https://github.com/legubiao/ocs2_ros2/releases) and "
@@ -122,24 +123,24 @@ msgstr ""
 " --packages-up-to ocs2`。"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:35
-#: 4f17b2c9ea9941de8f0ac0e418770862
+#: ae8160d23b25473782d5f2454adb7e20
 msgid "Usage"
 msgstr "使用方法"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:37
-#: ed7375fb463545519ceea2e9abfbbf5e
+#: 992db865291c4556b83d049552e40b2a
 msgid ""
 "OCS2 is typically used through higher-level controllers like "
 "`ocs2_arm_controller`. Direct usage:"
 msgstr "OCS2 通常通过更高层的控制器（如 `ocs2_arm_controller`）使用。直接使用方式："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:39
-#: 33f9037eb55743e6810ff19d5b5d3d41
+#: 6e6ce02045a845bf8a5ad5f6c7863b5c
 msgid "Include in Package"
 msgstr "在软件包中引入"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:41
-#: 6b9a02e823aa4a918f92593dde43c386
+#: 4ecb5c9a171a40a19176c0799716e823
 msgid ""
 "find_package(ocs2_core REQUIRED)\n"
 "find_package(ocs2_mpc REQUIRED)\n"
@@ -160,271 +161,299 @@ msgstr ""
 ")\n"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:52
-#: f1947a89b97347118816e5849ea50c39
+#: 64fcc7dc817d4655ba703ddcbaf3837d
 msgid "Examples"
 msgstr "示例"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:54
-#: 97509f462518447e86c25be0218dd74c
+#: 50a77b91fc4c4caf9268dd4576531831
 msgid "The repository includes example packages:"
 msgstr "该仓库包含以下示例软件包："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 2bcf4aa61cd34d149b5874992f215ea4
+#: 27dba24e66c543e5856c675b28f97d45
 msgid "Example"
 msgstr "示例"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: b30018d8f870401e94dc3fb07f13bd13
+#: 72d45a0472c145f69a438e91c81cec3f
 msgid "Description"
 msgstr "描述"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: c3b53e5bf1bd47a6abf8e4c02c75cf14
+#: d21c65eba1ab4a4db2ec871f8f0810b7
 msgid "`ocs2_double_integrator`"
 msgstr "`ocs2_double_integrator`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 79631bb5926a4f87927a37d626ccffc5
+#: 78eda921f86c4c90b191e9763e4109cc
 msgid "Simple 1D system"
 msgstr "简单一维系统"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: bc62034b796847d68fcf4816b8c133e3
+#: 09d2467033a34861851376958cb0e388
 msgid "`ocs2_cartpole`"
 msgstr "`ocs2_cartpole`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 24277fb6f22d434d80f568d92de42b03
+#: a518a24334cf4415857e616c272b0f6a
 msgid "Classic control example"
 msgstr "经典控制示例"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: e5d170df04f6449b9ccbaeac00025691
+#: 78ea737207e0411389ccdeecfad4af5f
 msgid "`ocs2_ballbot`"
 msgstr "`ocs2_ballbot`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 498b59ee59f649f4a5f02ab7de41bd2d
+#: 547b1527c0634bc79e315c87a32047eb
 msgid "Mobile robot example"
 msgstr "移动机器人示例"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 29435903096045b39f125148e031d1af
+#: 7382c602581646f4a1d400ff6d9ef315
 msgid "`ocs2_mobile_manipulator`"
 msgstr "`ocs2_mobile_manipulator`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: cc34a24a552c445a99163801f51392d5
+#: 2ae3ed21f2e941da836fa3b29df521e5
 msgid "Arm + base"
 msgstr "机械臂 + 底盘"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: b2c2d2e952bf4f80b48de806dc3279d5
+#: 39eb946375844df49491deb5a8119053
 msgid "`ocs2_legged_robot`"
 msgstr "`ocs2_legged_robot`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: cb419480787c4cd394b490779275a05e
+#: 4cc1e38cf8c94bf68b491737fcb686c8
 msgid "Quadruped"
 msgstr "四足机器人"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:64
-#: 73ae5ac5d1f04097847c06924801dde3
+#: 284b474d49424042a050567bcefb6e6f
 msgid "Run Double Integrator Example"
 msgstr "运行双积分器示例"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:66
-#: d5b15fc4734442278dc6418fc080d68d
+#: 2c132603c23f4039a8eb7f086fd247eb
 msgid "ros2 launch ocs2_double_integrator double_integrator.launch.py\n"
 msgstr "ros2 launch ocs2_double_integrator double_integrator.launch.py\n"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:70
-#: 2c8329c87b2a4e7f823edcf6e1984704
+#: 5a2ad5826e42455caa9ea244c39a3351
 msgid "Key Concepts"
 msgstr "核心概念"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:72
-#: 57a24c42ab0d4da9a823d1236cdfd760
+#: 7cdace40a5f145d1a804210dfc86d28e
 msgid "MPC Problem"
 msgstr "MPC 问题"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:74
-#: b836584bce244c8f9165e6cc8f601b8b
+#: b76ed3d4a4814d189573c795e10bbbb8
 msgid "OCS2 solves optimal control problems:"
 msgstr "OCS2 求解最优控制问题："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:76
-#: 1ab3363b05eb4ac0857a37730dfa34d4
+#: 221e352205d6413aa3955fbf32bf1420
 msgid "**State**: Robot configuration (positions, velocities)"
 msgstr "**状态**：机器人构型（位置、速度）"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:77
-#: 5bcca5e14ccf4d6cb12e8c8ad1b2c23f
+#: 52feaa27dacd44d1819bbc71325029f7
 msgid "**Input**: Control commands"
 msgstr "**输入**：控制指令"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:78
-#: 0b264b885c264b23bce7f27c1db38d6d
+#: 721af61b347349158800d91bf0e60298
 msgid "**Cost**: Tracking error + control effort"
 msgstr "**代价**：跟踪误差 + 控制输入"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:79
-#: fcc748b7ceac49ad8b78c3ca18dd59d8
+#: 98d4e6ac1e7047569b9fdfca79d7e86a
 msgid "**Constraints**: Joint limits, collision avoidance"
 msgstr "**约束**：关节限位、碰撞避免"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:81
-#: f4559354a83d4b6586a8de200c04f71a
+#: 9abdbec0177a4fe49f8e9f6094fa8048
 msgid "DDP Solver"
 msgstr "DDP 求解器"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:83
-#: 4e7d5c8ba2494fc791097ec4b37b53f2
+#: 9aeee1095db146f28346fddaccdcd8b9
 msgid "Uses Differential Dynamic Programming:"
 msgstr "使用微分动态规划（Differential Dynamic Programming）："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:84
-#: 2afe3ae8ca264c27ba213d6eb10502bc
+#: 980de85c164744c0aa2e7207f8f62777
 msgid "Forward pass: Simulate trajectory"
 msgstr "前向传递：仿真轨迹"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:85
-#: f62bbeb8cbd441bc82c92e2c6cdbd051
+#: f56821510c2d42cfb5d24fc3f4661d7f
 msgid "Backward pass: Compute optimal gains"
 msgstr "反向传递：计算最优增益"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:86
-#: 65972cbdafb14e9097154d6b6e865664
+#: 104075f346e2456097df8d4dc502cf59
 msgid "Iterate until convergence"
 msgstr "迭代直至收敛"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:88
-#: 998574a1446b40239a0b018fe3e284dd
+#: 93b371e9bb8a4d09a1c4ccf6311afb84
 msgid "Real-time Operation"
 msgstr "实时运行"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:90
-#: 9cf5229482264fa3b7024c162fd73a9e
+#: 0c2a48f1e020450891fa163228a535c8
 msgid "The MPC runs in a separate thread:"
 msgstr "MPC 在独立线程中运行："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:91
-#: 426a0dbbaaf44a889fd6b914a77cf34e
+#: 03a1ab9f7a6c4a82965facc18efe61a7
 msgid "Configurable update rate"
 msgstr "可配置的更新频率"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:92
-#: 544b0dfcf68d43d595e57966eb702431
+#: 25cb878ca565455c85a48d4e46d6412f
 msgid "Latest solution always available"
 msgstr "始终可获取最新解"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:93
-#: 10bde649923546b5b84469fd52b0b89e
+#: 82e20b5e8ce543418523bce122f60228
 msgid "Handles timing variations"
 msgstr "能够应对时序波动"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:95
-#: 7a95db67c05346e1830567fe80447da4
+#: 57e46f38c1414c2a90a6ab2becb1a7fc
 msgid "Configuration"
 msgstr "配置"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:97
-#: 3b5d73867f1e42119f8e66dcd8221dce
-msgid "MPC Parameters"
-msgstr "MPC 参数"
+#: f9ce972c21b44045ada0b06cdccc622e
+#, python-brace-format
+msgid ""
+"In `arms_ros2_control`, robots configure OCS2 through Boost INFO files "
+"such as `{robot_name}_description/config/ocs2/task.info` (see [OCS2 Arm "
+"Controller](2-ocs2_arm_controller.md)). The excerpt below is from the "
+"`ocs2_wheel_humanoid` `config/task.info`:"
+msgstr ""
+"在 `arms_ros2_control` 中，机器人通过 Boost INFO 文件配置 OCS2，例如 "
+"`{robot_name}_description/config/ocs2/task.info`（见 [OCS2 Arm "
+"Controller](2-ocs2_arm_controller.md)）。下面的片段摘自 `ocs2_wheel_humanoid` 的 "
+"`config/task.info`："
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:99
-#: 8e50fac6f3e64465a86d33f45fe1fed9
+#: e50993b10b21448f98f83d3c2f944993
+#, python-brace-format
 msgid ""
-"mpc:\n"
-"  dt: 0.01           # MPC timestep\n"
-"  horizon: 1.0       # Prediction horizon (seconds)\n"
-"  iterations: 1      # DDP iterations per update\n"
+"mpc\n"
+"{\n"
+"    timeHorizon                     1.0\n"
+"    solutionTimeWindow              -1\n"
+"    coldStart                       false\n"
+"\n"
+"    debugPrint                      false\n"
+"\n"
+"    mpcDesiredFrequency             100\n"
+"    mrtDesiredFrequency             400\n"
+"}\n"
+"\n"
+"rollout\n"
+"{\n"
+"    AbsTolODE                       1e-5\n"
+"    RelTolODE                       1e-3\n"
+"    timeStep                        0.01\n"
+"    integratorType                  ODE45\n"
+"    maxNumStepsPerSecond            10000\n"
+"    checkNumericalStability         false\n"
+"}\n"
 msgstr ""
-"mpc:\n"
-"  dt: 0.01           # MPC timestep\n"
-"  horizon: 1.0       # Prediction horizon (seconds)\n"
-"  iterations: 1      # DDP iterations per update\n"
+"mpc\n"
+"{\n"
+"    timeHorizon                     1.0\n"
+"    solutionTimeWindow              -1\n"
+"    coldStart                       false\n"
+"\n"
+"    debugPrint                      false\n"
+"\n"
+"    mpcDesiredFrequency             100\n"
+"    mrtDesiredFrequency             400\n"
+"}\n"
+"\n"
+"rollout\n"
+"{\n"
+"    AbsTolODE                       1e-5\n"
+"    RelTolODE                       1e-3\n"
+"    timeStep                        0.01\n"
+"    integratorType                  ODE45\n"
+"    maxNumStepsPerSecond            10000\n"
+"    checkNumericalStability         false\n"
+"}\n"
 
-#: ../../source/4-reference/controllers/1-ocs2_ros2.md:106
-#: f58428286eae4577a82e398bac93bafd
-msgid "Task Configuration"
-msgstr "任务配置"
-
-#: ../../source/4-reference/controllers/1-ocs2_ros2.md:108
-#: 5394011e434a48fd8c33b8fb9804298a
-msgid ""
-"task:\n"
-"  targetTrackingWeight: [100, 100, 100, 10, 10, 10]  # Position, orientation\n"
-"  inputWeight: [1, 1, 1, 1, 1, 1]                     # Control effort\n"
-msgstr ""
-"task:\n"
-"  targetTrackingWeight: [100, 100, 100, 10, 10, 10]  # Position, orientation\n"
-"  inputWeight: [1, 1, 1, 1, 1, 1]                     # Control effort\n"
-
-#: ../../source/4-reference/controllers/1-ocs2_ros2.md:114
-#: 3de09bab2c1245498e7323c87c16892c
+#: ../../source/4-reference/controllers/1-ocs2_ros2.md:123
+#: 0f66aea7409945f0996e5414dd6a350b
 msgid "Related Packages"
 msgstr "相关软件包"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: a2dac62b73674ea0924237795b3e2a68
+#: 5c60e7780eee482facc8549cc4a03faa
 msgid "Package"
 msgstr "软件包"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 7be219ddcb7c450d8720841bb98a3744
+#: da25173d2bbc4b389eeb035b6403a2bc
 msgid "`ocs2_core`"
 msgstr "`ocs2_core`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 26e22d701adc4590bc57d6cf04df0821
+#: 4fa1d57838d54fdab60bd87eef64ac75
 msgid "Core algorithms"
 msgstr "核心算法"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 5c3ca34c9b3042e3b7ce5edd6f954b27
+#: 824a3b6091884739ac2ca0cd40141f87
 msgid "`ocs2_mpc`"
 msgstr "`ocs2_mpc`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 5316ef259a4e495285aab6d0e17df409
+#: 62b0df04623c42149cc1309ce2139d56
 msgid "MPC implementation"
 msgstr "MPC 实现"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 4420e3db7ee04ef19193ee116f3f874f
+#: 47fc25e6220e49f795cdfd1e0869baee
 msgid "`ocs2_robotic_tools`"
 msgstr "`ocs2_robotic_tools`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: aca228763fc546599552f530bc41faef
+#: 681289baba55413ca29181e5a07094a8
 msgid "Robot utilities"
 msgstr "机器人工具"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 1f79b6f5fb2f4b0299951776f481fe46
+#: a1c73de655bc4facaf6361ccf33a0554
 msgid "`ocs2_pinocchio_interface`"
 msgstr "`ocs2_pinocchio_interface`"
 
 #: ../../source/4-reference/controllers/1-ocs2_ros2.md:29
-#: 524a0fcdcc854eb6a285117cf54f479a
+#: eee3bdd466354d779c2122ca6ef7396b
 msgid "Pinocchio integration"
 msgstr "Pinocchio 集成"
 
-#: ../../source/4-reference/controllers/1-ocs2_ros2.md:123
-#: 88b60e73ad7a41809c0e96bcebae630e
+#: ../../source/4-reference/controllers/1-ocs2_ros2.md:132
+#: 6d1bfd4b98e8411ba5c3d48d4837dabb
 msgid "References"
 msgstr "参考资料"
 
-#: ../../source/4-reference/controllers/1-ocs2_ros2.md:125
-#: 9462efde42ee4f319a5a4fb8b48dbb96
+#: ../../source/4-reference/controllers/1-ocs2_ros2.md:134
+#: c0811b924a3e40758bae4a73c48c31a1
 msgid "[OCS2 Documentation](https://leggedrobotics.github.io/ocs2/)"
 msgstr "[OCS2 文档](https://leggedrobotics.github.io/ocs2/)"
 
-#: ../../source/4-reference/controllers/1-ocs2_ros2.md:126
-#: e4bc8e087f494dab95424c44f673f3a6
+#: ../../source/4-reference/controllers/1-ocs2_ros2.md:135
+#: 938da365f3614865932cfaee03b65b9f
 msgid "[Original OCS2 Repository](https://github.com/leggedrobotics/ocs2)"
 msgstr "[OCS2 原始仓库](https://github.com/leggedrobotics/ocs2)"
 
@@ -438,27 +467,34 @@ msgstr "[OCS2 原始仓库](https://github.com/leggedrobotics/ocs2)"
 #~ msgstr "GitHub Release `.deb`（推荐）"
 
 #~ msgid ""
-#~ "OCS2 is **not** in the ROS apt index. The package name is `ros-jazzy-ocs2`; "
-#~ "install the prebuilt `.deb` from GitHub Releases."
+#~ "OCS2 is **not** in the ROS apt "
+#~ "index. The package name is `ros-"
+#~ "jazzy-ocs2`; install the prebuilt `.deb`"
+#~ " from GitHub Releases."
 #~ msgstr ""
-#~ "OCS2 **不在** ROS apt 索引中。包名仍是 `ros-jazzy-ocs2`；请从 GitHub Releases 安装预编译 "
+#~ "OCS2 **不在** ROS apt 索引中。包名仍是 `ros-"
+#~ "jazzy-ocs2`；请从 GitHub Releases 安装预编译 "
 #~ "`.deb`。"
 
 #~ msgid ""
-#~ "**Most users:** run `./init_repo.sh` in `open-deploy-ws` / `fa-deploy-ws` "
-#~ "and choose `d` for OCS2 (`scripts/install_core_debs.sh`)."
+#~ "**Most users:** run `./init_repo.sh` in "
+#~ "`open-deploy-ws` / `fa-deploy-ws` "
+#~ "and choose `d` for OCS2 "
+#~ "(`scripts/install_core_debs.sh`)."
 #~ msgstr ""
-#~ "**大多数用户：** 在 `open-deploy-ws` / `fa-deploy-ws` 中运行 `./init_repo.sh`，并为 OCS2 "
-#~ "选择 `d`（`scripts/install_core_debs.sh`）。"
+#~ "**大多数用户：** 在 `open-deploy-ws` / "
+#~ "`fa-deploy-ws` 中运行 `./init_repo.sh`，并为 OCS2"
+#~ " 选择 `d`（`scripts/install_core_debs.sh`）。"
 
 #~ msgid ""
-#~ "**Manual install:** download the matching asset for your architecture and "
-#~ "ROS distro from [ocs2_ros2 "
+#~ "**Manual install:** download the matching "
+#~ "asset for your architecture and ROS "
+#~ "distro from [ocs2_ros2 "
 #~ "Releases](https://github.com/legubiao/ocs2_ros2/releases), then:"
 #~ msgstr ""
 #~ "**手动安装：** 从 [ocs2_ros2 "
-#~ "Releases](https://github.com/legubiao/ocs2_ros2/releases) 下载匹配你架构和 ROS "
-#~ "发行版的资源文件，然后："
+#~ "Releases](https://github.com/legubiao/ocs2_ros2/releases) "
+#~ "下载匹配你架构和 ROS 发行版的资源文件，然后："
 
 #~ msgid ""
 #~ "sudo dpkg -i ros-jazzy-ocs2_*.deb\n"
@@ -480,3 +516,41 @@ msgstr "[OCS2 原始仓库](https://github.com/leggedrobotics/ocs2)"
 #~ "git clone -b ros2 https://github.com/legubiao/ocs2_ros2.git\n"
 #~ "cd ..\n"
 #~ "colcon build --packages-up-to ocs2\n"
+
+#~ msgid ""
+#~ "OCS2 is **not** in the ROS apt "
+#~ "index. Install (or switch source ↔ "
+#~ "deb) through the deploy workspace:"
+#~ msgstr "OCS2 **不在** ROS apt 索引中。通过部署工作空间安装（或在源码 ↔ deb 之间切换）："
+
+#~ msgid "MPC Parameters"
+#~ msgstr "MPC 参数"
+
+#~ msgid ""
+#~ "mpc:\n"
+#~ "  dt: 0.01           # MPC timestep\n"
+#~ "  horizon: 1.0       # Prediction horizon (seconds)\n"
+#~ "  iterations: 1      # DDP iterations per update\n"
+#~ msgstr ""
+#~ "mpc:\n"
+#~ "  dt: 0.01           # MPC timestep\n"
+#~ "  horizon: 1.0       # Prediction horizon (seconds)\n"
+#~ "  iterations: 1      # DDP iterations per update\n"
+
+#~ msgid "Task Configuration"
+#~ msgstr "任务配置"
+
+#~ msgid ""
+#~ "task:\n"
+#~ "  targetTrackingWeight: [100, 100, 100, "
+#~ "10, 10, 10]  # Position, orientation"
+#~ "\n"
+#~ "  inputWeight: [1, 1, 1, 1, 1, "
+#~ "1]                     # Control effort\n"
+#~ msgstr ""
+#~ "task:\n"
+#~ "  targetTrackingWeight: [100, 100, 100, "
+#~ "10, 10, 10]  # Position, orientation"
+#~ "\n"
+#~ "  inputWeight: [1, 1, 1, 1, 1, "
+#~ "1]                     # Control effort\n"

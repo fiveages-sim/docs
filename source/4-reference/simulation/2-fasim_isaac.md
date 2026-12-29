@@ -1,10 +1,10 @@
 # FaSim-Isaac
 
-FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and installs two OmniGraph extensions: one starts 运控 inside Sim, and one computes swerve (舵轮) commands for a chassis. It is not only a launcher for opening a USD.
+FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and installs two OmniGraph extensions: one starts motion control inside Sim, and one computes swerve commands for a chassis.
 
 Use the [Isaac Sim How-To](../../2-how_to/2-simulation/4-isaac_sim.md) to install, start Sim, pick a launch, and run the first checks. This page explains the hardware keys, the two Kit extensions, and why a joint topic, a clock, or a TF edge behaves the way it does.
 
-**Repository:** [fiveages-sim/FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac) `main` (`3606dc89`, 2026-11-13). In-process ros2_control is on `main` ([#7](https://github.com/fiveages-sim/FaSim-Isaac/pull/7), `1a4193a3`). The swerve extension is also on `main`. Replicator capture (`exts/fasim.replicator.sdg`) is on `feature/ros2-control-node`, not on `main`.
+**Repository:** [fiveages-sim/FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac) `main` branch. It includes in-process ros2_control, the swerve extension, and replicator capture (`exts/fasim.replicator.sdg`).
 
 **README:** [README.md](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/README.md)
 
@@ -14,7 +14,7 @@ Use the [Isaac Sim How-To](../../2-how_to/2-simulation/4-isaac_sim.md) to instal
 
 These keys are ros2_control hardware interfaces in the robot description xacro. The FaSim Kit extensions are in the next section. One stage uses one of these keys.
 
-`isaac` is the topic bridge you pass on a ROS 2 launch. `isaac_sim` is set inside Isaac when Play starts the in-process node. Pass it through that in-process launch, not as `hardware:=` on `demo.launch.py`.
+`isaac` is the topic bridge, selected with `hardware:=isaac` on a ROS 2 launch. `isaac_sim` is set inside Isaac when Play starts the in-process node `ROS2ControlLaunch`.
 
 | Key | Where it is set | Plugin | Joint I/O |
 |-----|-----------------|--------|-----------|
@@ -50,9 +50,9 @@ The two extensions have different entry points. `SwerveController` is the swerve
 
 ## ROS 2 Control extension
 
-`fasim.ros2.nodes` is the in-process 运控 entry. After Play, `OgnROS2ControlLaunch` ([`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)) runs once and calls `emit_control`. That path sets `hardware=isaac_sim`, passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s ControllerManager in the same process. Examples on this path include G1D, G1, and W2. W2’s in-process payload is [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda).
+`fasim.ros2.nodes` is the in-process motion control entry. After Play, `OgnROS2ControlLaunch` ([`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)) runs once and calls `emit_control`. That path sets `hardware=isaac_sim`, passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s ControllerManager in the same process. Examples on this path include G1D, G1, and W2. W2’s in-process payload is [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda).
 
-This is not the topic-bridge path. A stage that only uses `hardware:=isaac` does not go through this node.
+The topic-bridge path (`hardware:=isaac`) runs the controller manager in a separate ROS 2 launch.
 
 ### `ROS2ControlLaunch` inputs
 
@@ -72,7 +72,10 @@ This is not the topic-bridge path. A stage that only uses `hardware:=isaac` does
 | `enableArmsTargetManager` | Spawn `arms_target_manager` as a host process (default true) |
 | `arms` | `robot_common_launch` arms xacro key. Empty keeps the description default |
 
-`emit_control` builds one xacro URDF and points both the controller manager and `/robot_description` at it. `Ros2ControlManager.setup` is called with `publish_robot_description=False`, so the manager does not publish that topic a second time. `robot_state_publisher` on the host publishes `/robot_description` and the URDF TF tree. If that process does not start, a latched `fasim_robot_description` publisher is the fallback. The resource manager therefore loads the description once.
+`emit_control` builds one xacro URDF and points both the controller manager and `/robot_description` at it:
+
+- **Controller manager:** `Ros2ControlManager.setup` is called with `publish_robot_description=False`, so the manager loads the description once.
+- **Description and TF:** `robot_state_publisher` on the host publishes `/robot_description` and the URDF TF tree. If that process fails to start, a latched `fasim_robot_description` publisher takes over.
 
 Play does not rebuild a URDF from the stage on every start. The node reuses the description xacro, and it falls back to synthesizing a URDF from the USD only for an unexpected prim.
 
@@ -82,7 +85,7 @@ Play does not rebuild a URDF from the stage on every start. The node reuses the 
 
 On the in-process path, `emit_control` then sets `recompile_libraries: false` on the main controller only: `ocs2_arm_controller` for `demo` and `split_body`, `ocs2_wbc_controller` for `full_body`. A topic-bridge launch (`hardware:=isaac`) does not run `emit_control`, so it keeps the controller default. That default stays true unless that robot’s info file or YAML already says false.
 
-A simulated robot that runs 运控 inside Isaac starts faster for two reasons: the node reuses the description xacro, and it reuses this CppAD cache.
+A simulated robot that runs motion control inside Isaac starts faster for two reasons: the node reuses the description xacro, and it reuses this CppAD cache.
 
 ### `infoFile` and `BASE_LOCK`
 
@@ -90,18 +93,20 @@ A simulated robot that runs 运控 inside Isaac starts faster for two reasons: t
 
 `emit_control` warns when `mode` is `full_body` and the override name contains `fixed_base`. The planner then has `basePlan=0`, so a runtime `BASE_LOCK` has nothing to constrain, and arm enable can stay in `WAITING_FOR_ENABLE_POLICY`. Lock the base with `mobile_base_tcp` and `BASE_LOCK`.
 
-`full_body` loads `ocs2_wbc_controller` from the GitHub Release package `ros-jazzy-arms-ros2-control` (`./init_repo.sh` with arms set to `d`, or `./scripts/install_core_debs.sh --only arms`). The same package contains `ocs2_humanoid` and `lina_planning`. It is not an apt package, and it is not `ros-jazzy-arms-ros2-control-full`. Open [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller) when you need to read or change the source. You can run the controller from the deb without that private source checkout.
+`full_body` loads `ocs2_wbc_controller`, the OCS2 whole-body controller. It coordinates dual-arm end-effector tracking, torso constraints, and base motion in one `ros2_control` plugin, and on differential or omnidirectional bases it publishes the planned base velocity on `/cmd_vel`. Details: [OCS2 WBC Controller](../controllers/3-ocs2_wbc.md).
+
+The controller ships in the GitHub Release package `ros-jazzy-arms-ros2-control`, together with `ocs2_humanoid` and `lina_planning`. Install it with `./init_repo.sh` (arms set to `d`) or `./scripts/install_core_debs.sh --only arms`. The package is a GitHub Release `.deb`, separate from the apt package `ros-jazzy-arms-ros2-control-full`. The [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller) source is private; the deb runs the controller without that checkout.
 
 ### Add a robot to the in-process path
 
 1. The `{robot}_description` xacro includes `simulation_hardware_plugin` for `isaac_sim`, or lists `isaac_sim` in `validated_hardware_type` if that robot uses a whitelist.
 2. The USD has one ArticulationRoot and a payload that contains `ROS2ControlLaunch`. Set `targetPrim`, `robot` or the `Robot` variant, and `mode`.
-3. Operation 5 is installed and Isaac was restarted. The ROS variant on the stage is the in-process payload, not the topic-bridge payload.
+3. Operation 5 is installed and Isaac was restarted. Select the in-process ROS payload on the stage.
 4. Press Play, then check as in the [How-To](../../2-how_to/2-simulation/4-isaac_sim.md#in-process-hardware-interface-isaac_sim).
 
 ### What you should see
 
-`ros2 control list_controllers` lists the controllers for that `mode`. `/joint_states` is the controller’s `joint_state_broadcaster`, not the topic-bridge `/isaac/joint_*` pair. `/clock` ticks near the physics rate (see [Clock](#clock)). A command moves the articulation in the viewport. Arm degrees of freedom are not also bridged on `/isaac/joint_command`.
+`ros2 control list_controllers` lists the controllers for that `mode`. `/joint_states` comes from the controller’s `joint_state_broadcaster`. `/clock` ticks near the physics rate (see [Clock](#clock)). A command moves the articulation in the viewport. The controller manager owns the arm joints.
 
 A G1-D demonstration of full-body control and chassis motion in Isaac Sim is on the [How-To](../../2-how_to/2-simulation/4-isaac_sim.md#g1-d-full-body-control-and-chassis-motion).
 
@@ -109,7 +114,7 @@ A G1-D demonstration of full-body control and chassis motion in Isaac Sim is on 
 
 ## Swerve extension
 
-`fasim.steering.nodes` provides `fasim.steering.nodes.SwerveController` ([`OgnSwerveController.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/ogn/python/nodes/OgnSwerveController.ogn), kinematics in [`swerve.py`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py)). It is an OmniGraph node, not a ros2_control hardware interface. A ScriptNode used to hold the same kinematics in module globals, which made Isaac disable every Action Graph until the user opted in. This node keeps state on the instance instead.
+`fasim.steering.nodes` provides `fasim.steering.nodes.SwerveController` ([`OgnSwerveController.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/ogn/python/nodes/OgnSwerveController.ogn), kinematics in [`swerve.py`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py)). It is an OmniGraph node that keeps its state on the node instance.
 
 It reads a planar twist in the body frame and writes two arrays, in the same wheel order: front-left, rear-left, rear-right, front-right (`fl`, `rl`, `rr`, `fr`).
 
@@ -122,7 +127,7 @@ The two command types go to two `isaacsim.core.nodes.IsaacArticulationController
 
 `linearGain` scales wheel speed after the inverse kinematics. `angularGain` scales yaw rate before it. `flipVelocityScale` (clamped to `[0, 1]`) scales wheel speed for one frame when the equivalent steer solution flips sign. `simTime` is unused; it remains so existing Taku graph connections still resolve.
 
-The node accepts only two profiles. An unknown `profile` raises `ValueError`. There is no separate profile YAML.
+The node supports two profiles, `linkhou_s2_v1` and `taku`, defined in `swerve.py`. An unknown `profile` raises `ValueError`.
 
 | `profile` | Steer joints | Drive (wheel) joints | Wheel `(x, y)` (m) | Stop and command behaviour |
 |-----------|----------------|----------------------|--------------------|----------------------------|
@@ -140,7 +145,7 @@ OGN defaults, if a graph leaves them unset, are `linearGain` 50, `angularGain` 1
 
 ### Add a swerve chassis
 
-A new chassis is not configured by pointing `profile` at a file. Add a profile in [`swerve.py`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py): wheel `(x, y)`, steer and drive joint names, and the stop behaviour that chassis needs. List the token in the OGN `allowedTokens`. Copy a graph from Linkhou S2 or Taku: subscribe a twist, set `profile`, and connect steer positions and wheel velocities to two `IsaacArticulationController` nodes on the ArticulationRoot. Joint names on those controllers, or on the node outputs, must match the USD and the profile, in `fl`, `rl`, `rr`, `fr` order. Install operation 5 and restart Isaac so `SwerveController` is available.
+Add a profile in [`swerve.py`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.steering.nodes/fasim/steering/nodes/swerve.py): wheel `(x, y)`, steer and drive joint names, and the stop behaviour that chassis needs. List the token in the OGN `allowedTokens`. Copy a graph from Linkhou S2 or Taku: subscribe a twist, set `profile`, and connect steer positions and wheel velocities to two `IsaacArticulationController` nodes on the ArticulationRoot. Joint names on those controllers, or on the node outputs, must match the USD and the profile, in `fl`, `rl`, `rr`, `fr` order. Install operation 5 and restart Isaac so `SwerveController` is available.
 
 ### What you should see
 
@@ -154,15 +159,17 @@ In-process W2 publishes `/clock` from a separate on-demand graph `ROS_Clock`: `e
 
 The topic-bridge payload on the same robot ([`ros2.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/ros2.usda)) still drives `PublishClock` from `OnPlaybackTick` and sets `resetOnStop=0`.
 
-`/clock` is the controller’s time base when `use_sim_time` is true. A clock that ticks once per rendered frame jumps several physics steps, so a timed move finishes early. Use the physics-step clock. Changing joint gains does not fix that. New in-process payloads follow the same `ROS_Clock` pattern. This page checks it on W2. Odometry graphs keep their own `ReadSimTime` (`resetOnStop=1`) so `odom` stamps stay valid. Put cameras on the scene payload, not on this clock graph.
+`/clock` is the controller’s time base when `use_sim_time` is true. A clock that ticks once per rendered frame jumps several physics steps, so a timed move finishes early. Drive `PublishClock` from `OnPhysicsStep`, as in the `ROS_Clock` pattern on in-process W2 and on new in-process payloads.
 
-`arms_target_manager`, when the node spawns it, is a host process with `use_sim_time:=false` so markers are not tied to the physics step.
+Keep sensor and odometry graphs separate from `ROS_Clock`: odometry graphs use their own `ReadSimTime` (`resetOnStop=1`) so `odom` stamps stay valid, and camera graphs belong on the scene payload.
+
+`arms_target_manager`, when the node spawns it, is a host process with `use_sim_time:=false`, so its markers follow wall-clock time.
 
 (fasim-tf)=
 
 ## TF
 
-Isaac’s odometry graph publishes `world → odom → base_*` and `/odom`. It does not publish the whole URDF tree. `robot_state_publisher` publishes `base_footprint → base_link` (when both links exist) and the arm tree, including fixed frames such as `right_eef`.
+Isaac’s odometry graph publishes `world → odom → base_*` and `/odom`. `robot_state_publisher` publishes the rest of the URDF tree. `robot_state_publisher` publishes `base_footprint → base_link` (when both links exist) and the arm tree, including fixed frames such as `right_eef`.
 
 On in-process W2 the ArticulationRoot is `base_link` (`/FiveAges_W2/base_link`). That payload’s odometry chain is `world → odom → base_footprint`, and `robot_state_publisher` publishes `base_footprint → base_link`. OCS2 `baseFrame` is the link named in that planner’s `task.info`. `base_footprint` sits on the ground. `base_link` can sit above it. Two publishers on one edge fight. A standing model with no `base_footprint` uses `base_link` for that chain. Read the link names in the robot’s USD and `task.info` before you copy the W2 names.
 
@@ -170,14 +177,14 @@ On in-process W2 the ArticulationRoot is `base_link` (`/FiveAges_W2/base_link`).
 
 One ArticulationRoot, one `ROS2ControlLaunch`, and one controller manager per robot. Isolation is the graph `namespace` plus relative topic names (`cmd_vel`, `fsm_command`, `robot_description`). `/clock` stays global.
 
-A ROS namespace remaps topics (`/<ns>/tf`, `/<ns>/tf_static`). It does not prefix `frame_id`. Each tree still has frames named `world`, `odom`, and `base_link`. `world → odom` is that robot’s latched spawn pose on **its** `/<ns>/tf`, not a rewritten frame called `g1d/world`. RViz listens to `/tf` unless you remap it, for example:
+A ROS namespace remaps topics (`/<ns>/tf`, `/<ns>/tf_static`) and leaves `frame_id` unchanged. Each tree still has frames named `world`, `odom`, and `base_link`. `world → odom` is that robot’s latched spawn pose on **its** `/<ns>/tf`, not a rewritten frame called `g1d/world`. RViz listens to `/tf` unless you remap it, for example:
 
 :::{code-block} bash
 ros2 run tf2_ros tf2_echo world base_link --ros-args \
   -r /tf:=/<ns>/tf -r /tf_static:=/<ns>/tf_static
 :::
 
-`<ns>` is the string on that graph’s `namespace` input, not a `demo.launch.py` argument. A stage with one graph and one controller manager per robot has been run.
+`<ns>` is the string on that graph’s `namespace` input.
 
 (fasim-navigation)=
 
@@ -185,9 +192,9 @@ ros2 run tf2_ros tf2_echo world base_link --ros-args \
 
 `NavigationLaunch` ([`OgnNavigationLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnNavigationLaunch.ogn)) starts `ros2 launch robot_common_launch navigation_isaac_gt.launch.py` on Play when `enabled` is true. W2’s fiveages graph leaves `enabled` false.
 
-`map` and `paramsFile` are paths relative to the opened stage root, so an `env/` layer can point at `../../maps/<name>/map.yaml` stored in the same [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project. The node does not call composer `ros2-stack`. Default `nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map drawn in USD world). `publishMapOdomTf` defaults false because odometry comes from Isaac.
+`map` and `paramsFile` are paths relative to the opened stage root, so an `env/` layer can point at `../../maps/<name>/map.yaml` stored in the same [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project. Default `nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map drawn in USD world). `publishMapOdomTf` defaults false because odometry comes from Isaac.
 
-Where those map files and `robot.yaml` currently live: [Environment assets](5-env_assets.md#fa-project-usd).
+Project scenes and their layout: [Environment assets](5-env_assets.md#fa-project-usd).
 
 (fasim-layout)=
 
@@ -206,7 +213,7 @@ FaSim-Isaac/
 └── environment/
     ├── fiveages_env/
     ├── fa-project-usd/             # private
-    ├── artvip-usd/
+    ├── artvip-usd/              # private
     └── labutopia-usd/              # private
 :::
 

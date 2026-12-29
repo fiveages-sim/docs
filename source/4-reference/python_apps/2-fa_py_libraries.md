@@ -8,7 +8,7 @@ Python utilities umbrella for FiveAges Sim.
 
 Aggregates Python utilities:
 - ros2_robot_interface
-- ros2-viser (Viser 3D visualization)
+- ros2-viser (Viser 3D visualization; Python package `ros2_viser`)
 - VR pose publisher
 - xr_hand_retarget (optical hand → dexterous-hand joints)
 
@@ -34,7 +34,7 @@ Switch backend with `./init.sh set-backend uv`. Personal overrides: `.fa-env.loc
 ./run.sh
 :::
 
-What `./run.sh` does: activate the env (and source `[ros2].workspace` if set), then the README menu: viser, VR (Vuer / XRoboToolkit), VR bag record/playback, interface joint record/playback, versions.
+`./run.sh` activates the environment (and sources `[ros2].workspace` if set), then opens an interactive menu: Viser, VR teleop (Vuer / XRoboToolkit), VR bag record/playback, interface joint record/playback, and library versions.
 
 ### Direct Commands
 
@@ -54,7 +54,7 @@ Commands from the fa-py-libraries README:
 ```{admonition} Pico Enterprise vs consumer
 :class: note
 
-Headset SKU notes and the hand-tracking steps live on [VR Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking <vr-hand-tracking>`). Pico **Enterprise** supports USB shared networking (USB 网络共享) and uses a **different App** from Pico **consumer**. This page lists the fa-py-libraries README commands. It does not name store listings, package names, or ADB steps.
+Headset SKU notes and the hand-tracking steps live on [VR Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking <vr-hand-tracking>`). Pico **Enterprise** supports USB shared networking (USB 网络共享) and uses a **different App** from Pico **consumer**.
 ```
 
 ## Structure
@@ -67,7 +67,7 @@ fa-py-libraries/
 ├── .fa-env.toml
 ├── scripts/                 # fa-env.sh, vr-bag.sh
 ├── ros2_robot_interface/
-├── ros2_viser/
+├── ros2-viser/
 ├── vr_pose_publisher/
 └── xr_hand_retarget/
 :::
@@ -77,7 +77,7 @@ fa-py-libraries/
 | Package | Purpose |
 |---------|---------|
 | ros2_robot_interface | Robot control API |
-| ros2_viser | Viser library (start with `./run.sh viser`) |
+| ros2-viser | Viser library (start with `./run.sh viser`) |
 | vr_pose_publisher | VR tracking bridge |
 | xr_hand_retarget | Optical hand landmarks → dexterous-hand `q_des` |
 

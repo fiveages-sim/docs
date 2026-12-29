@@ -112,20 +112,15 @@ msgid "Quick start"
 msgstr "快速开始"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:29
-#: 8f02e5bf456b465cafe58c529c70af6c
+#: 86c53720d7724143bfa78e28234df5c5
 msgid ""
-"The following example is the package README “Basic Example”, pinned at "
-"commit [`200ea42`](https://github.com/fiveages-"
+"The following example is the package README “Basic Example”, pinned at commit"
+" [`200ea42`](https://github.com/fiveages-"
 "sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md)."
-" How to refresh the pin (and recompute `:start-line:` / `:end-line:`): "
-"[Documentation Build](../../5-developer/2-docs_build.md#vendored-"
-"upstream-readme)."
 msgstr ""
 "下面的示例是软件包 README 的「Basic Example」，钉在提交 [`200ea42`](https://github.com"
 "/fiveages-"
-"sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md)。如何刷新钉选（并重算"
-" `:start-line:` / `:end-line:`）：[文档构建](../../5-developer/2-docs_build.md"
-"#vendored-upstream-readme)。"
+"sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md)。"
 
 #: ../../source/_vendored/ros2_robot_interface/README.md:32
 #: 8c2c1b3ab4c740f8ad1d9c0aa7eab8cd
@@ -222,18 +217,17 @@ msgstr ""
 "interface.disconnect()\n"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:36
-#: 7f3b6d9c57ea4aa6b7509205787a59ed
+#: a821089ab55f4e65853da357de98b5c0
 msgid ""
-"`connect()` auto-detects dual-arm pose topics, gripper / hand "
-"controllers, and split vs whole-body joint topics when they are already "
-"in the ROS graph. `is_connected` is a **property**. Cartesian and joint "
-"sends go through handlers (`left_arm_handler`, `right_arm_handler`, "
-"`left_gripper_handler`, …), not a `move_j` / `move_l` wrapper."
+"`connect()` auto-detects dual-arm pose topics, gripper / hand controllers, "
+"and split vs whole-body joint topics when they are already in the ROS graph. "
+"`is_connected` is a **property**. Send Cartesian and joint commands through "
+"the arm and gripper handlers (`left_arm_handler`, `right_arm_handler`, "
+"`left_gripper_handler`, and so on)."
 msgstr ""
 "当这些话题已在 ROS 图中时，`connect()` 会自动检测双臂位姿话题、夹爪 / 手控制器，以及分体 vs "
-"全身关节话题。`is_connected` 是**属性**。笛卡尔与关节下发走 "
-"handler（`left_arm_handler`、`right_arm_handler`、`left_gripper_handler` "
-"等），不是 `move_j` / `move_l` 封装。"
+"全身关节话题。`is_connected` 是**属性**。笛卡尔与关节指令通过手臂和夹爪 handler "
+"下发（`left_arm_handler`、`right_arm_handler`、`left_gripper_handler` 等）。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:38
 #: 01ff6d2941b34160bb21004ccc529772
@@ -251,18 +245,17 @@ msgid "Topic ↔ API map"
 msgstr "话题 ↔ API 对照"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:42
-#: 54f5a39da22741609c9b70694d7d3d51
+#: dc2c296a1fc14dd99256d2ce26b704b7
 msgid ""
-"Operator-facing topics on a running OCS2 / `basic_joint_controller` "
-"stack, and the Python calls that publish or read them. Rows below are "
-"those [API_REFERENCE.md](https://github.com/fiveages-"
-"sim/ros2_robot_interface/blob/main/API_REFERENCE.md) names. Split (分体) vs"
-" whole-body (全身) prefixes: [分体控制 vs "
-"全身控制](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and "
-"Topics](../../3-concepts/4-fsm_and_topics.md)."
+"The table below lists operator-facing topics on a running control stack and "
+"the Python methods that publish or read them. Method details: "
+"[API_REFERENCE.md](https://github.com/fiveages-"
+"sim/ros2_robot_interface/blob/main/API_REFERENCE.md). Split body vs full body"
+" prefixes: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md). "
+"Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)."
 msgstr ""
-"运行中的 OCS2 / `basic_joint_controller` 栈上操作员面对的话题，以及发布或读取它们的 Python "
-"调用。下表行名来自 [API_REFERENCE.md](https://github.com/fiveages-"
+"下表列出运行中的控制栈上面向操作员的话题，以及发布或读取这些话题的 Python 方法。方法细节见 "
+"[API_REFERENCE.md](https://github.com/fiveages-"
 "sim/ros2_robot_interface/blob/main/API_REFERENCE.md)。分体 vs 全身前缀：[分体控制 vs "
 "全身控制](../../3-concepts/7-split_vs_wbc.md)。Int32 FSM "
 "取值：[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
@@ -408,6 +401,47 @@ msgstr "WBC 约束快照；确认 `/mode_command`"
 msgid "Whole-body (WBC) availability"
 msgstr "全身控制（WBC）可用性"
 
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:58
+#: 06c52eb3a40c4bb78eff2dd23cd5c7a7
+msgid ""
+"`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` are "
+"available when **`ocs2_wbc_controller`** runs with that robot’s full body "
+"launch and config. The controller ships in the `ros-jazzy-arms-ros2-control` "
+"deb and can also be built from source. Which features are active depends on "
+"the robot (`WbcCapability`)."
+msgstr ""
+"当 **`ocs2_wbc_controller`** 以该机器人的全身 launch "
+"和配置运行时，`/body_target*`、`/head_target*`、`/mode_command` 和 `WbcCurrentState` "
+"可用。该控制器随 `ros-jazzy-arms-ros2-control` deb "
+"提供，也可以从源码构建。具体启用哪些功能取决于机器人（`WbcCapability`）。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:60
+#: 772a30da619246b0ad9e3cb0d696f4fd
+msgid ""
+"**Split body** (`split_body.launch.py`) and the default mock demos "
+"(`demo.launch.py`) run arm MPC with `basic_joint_controller` for the body and"
+" head, plus the grippers. The public Taku mock uses `split_body.launch.py "
+"robot:=taku`."
+msgstr ""
+"**分体**（`split_body.launch.py`）和默认 mock 演示（`demo.launch.py`）运行手臂 MPC，躯干和头部使用 "
+"`basic_joint_controller`，并带夹爪。公开的 Taku mock 使用 `split_body.launch.py "
+"robot:=taku`。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:61
+#: 8794c82d5aa849ebaf90c9b226c45917
+msgid ""
+"**Full body** (`full_body.launch.py robot:=taku`) needs both "
+"`ocs2_wbc_controller` and the robot’s `config/ocs2/fixed_base_tcp.info`. With"
+" both installed, the Taku full body default `headMode` is `HEAD_GAZE`."
+msgstr ""
+"**全身**（`full_body.launch.py robot:=taku`）需要同时具备 `ocs2_wbc_controller` 和该机器人的 "
+"`config/ocs2/fixed_base_tcp.info`。两者都安装后，Taku 全身默认 `headMode` 为 `HEAD_GAZE`。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:63
+#: 16eb12a778f644bcb2807ba3835ba049
+msgid "Details: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)."
+msgstr "详见：[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
+
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:61
 #: 61db6b77cda24f8a94534078c5d60c01
 msgid "FSM and WBC mode"
@@ -429,13 +463,9 @@ msgid "`send_fsm_command(command)`"
 msgstr "`send_fsm_command(command)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d82d521e0cdf471089948b6df278764b
-msgid ""
-"`1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE (`FSM_*` "
-"constants). Not strings such as `stand` / `walk`."
-msgstr ""
-"`1` HOME、`2` HOLD、`3` OCS2、`4` MOVEJ、`5` COMPLIANCE（`FSM_*` 常量）。不是 "
-"`stand` / `walk` 这类字符串。"
+#: 31c166b4cc304da0b5b82424f9f2ec24
+msgid "`1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE (`FSM_*` constants)."
+msgstr "`1` HOME、`2` HOLD、`3` OCS2、`4` MOVEJ、`5` COMPLIANCE（`FSM_*` 常量）。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: e5a3765ea4824e60a9ee3fa6f94c86da
@@ -468,38 +498,62 @@ msgid "`send_mode_command(command)`"
 msgstr "`send_mode_command(command)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 91a74903b50f43ac9c093691455cc64e
+#: 85b451ac2df84d2e93637169e03bce2e
 #, #
 msgid ""
-"WBC strings such as `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`. Confirm"
-" with `wait_until_mode_commands_applied`. API_REFERENCE maps `BODY_*` / "
-"`ARMS_*` / `BASE_*` only — not `HEAD_*` via this method."
+"WBC strings such as `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`. Confirm "
+"with `wait_until_mode_commands_applied`. Accepted strings cover body "
+"(`BODY_*`), arms (`ARMS_COUPLED` / `ARMS_INDEPENDENT`), head (`HEAD_DISABLE`,"
+" `HEAD_TRACKING`, `HEAD_GAZE`, `HEAD_FORWARD`), and base (`BASE_LOCK` / "
+"`BASE_UNLOCK`)."
 msgstr ""
 "WBC 字符串，例如 `BODY_TRACKING`、`ARMS_COUPLED`、`BASE_LOCK`。用 "
-"`wait_until_mode_commands_applied` 确认。API_REFERENCE 只映射 `BODY_*` / "
-"`ARMS_*` / `BASE_*` —— 不能经此方法发 `HEAD_*`。"
+"`wait_until_mode_commands_applied` 确认。可用字符串包括躯干（`BODY_*`）、双臂（`ARMS_COUPLED` /"
+" "
+"`ARMS_INDEPENDENT`）、头部（`HEAD_DISABLE`、`HEAD_TRACKING`、`HEAD_GAZE`、`HEAD_FORWARD`）和底盘（`BASE_LOCK`"
+" / `BASE_UNLOCK`）。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:69
 #: 2769712305bf470da81161300437a340
 msgid "Cartesian targets (OCS2)"
 msgstr "笛卡尔目标（OCS2）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:71
-#: 7256ae014d9347beb180e7ee9f01df23
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:76
+#: 426d86c400f64fc899a1df3e890b124b
 msgid ""
-"Unstamped `/left_target` replaces the current EE goal with **one** pose "
-"(typical for VR / high-rate teleop). Stamped `/left_target/stamped` runs "
-"TF into the controller frame and interpolates a **MoveL** sequence "
-"(typical for vision pick). Far unstamped jumps can jerk. `send_relative` "
-"is a **one-shot increment**, not an absolute pose in that frame. "
-"`send_velocity` is a **latched velocity stream**: the controller "
-"integrates each Twist; **0.2 s without a new message stops**; keep "
-"publishing at ≥5 Hz to move continuously."
+"**Unstamped** (`/left_target`): replaces the current EE goal with **one** "
+"pose in `base_frame` (typical for VR / high-rate teleop). Large unstamped "
+"jumps can jerk."
 msgstr ""
-"不带 stamp 的 `/left_target` 用**一个**位姿替换当前末端目标（典型于 VR / 高频率遥操作）。带 stamp 的 "
-"`/left_target/stamped` 会经 TF 变换到控制器坐标系并插值成 **MoveL** 序列（典型于视觉抓取）。未 stamp "
-"的远距离跳变可能产生冲击。`send_relative` 是**一次性增量**，不是该坐标系下的绝对位姿。`send_velocity` "
-"是**锁存速度流**：控制器对每条 Twist 积分；**0.2 秒内没有新消息会停止**；持续运动需以 ≥5 Hz 循环发布。"
+"**不带时间戳**（`/left_target`）：用 `base_frame` 下的**一个**位姿替换当前末端目标（常用于 VR / "
+"高频遥操作）。不带时间戳的大幅跳变可能引起抖动。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:77
+#: 2c123da8eb3b4eb7a9a1933d15fccf99
+msgid ""
+"**Stamped** (`/left_target/stamped`): transforms the pose into the controller"
+" frame with TF and interpolates a **MoveL** sequence (typical for vision "
+"pick)."
+msgstr ""
+"**带时间戳**（`/left_target/stamped`）：用 TF 把位姿变换到控制器坐标系，并插值出一段 **MoveL** "
+"序列（常用于视觉抓取）。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:78
+#: 5f1b2b50d3514e30a3de2baea5a942b4
+msgid ""
+"**Relative** (`send_relative`): applies a **one-shot increment** in the given"
+" frame, with MoveL interpolation."
+msgstr "**相对**（`send_relative`）：在给定坐标系中施加**一次性增量**，并做 MoveL 插值。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:79
+#: 6f8d0126ddb44a7e88646f48672bf550
+msgid ""
+"**Velocity** (`send_velocity`): streams a **latched velocity**. The "
+"controller integrates each Twist. Motion stops after **0.2 s without a new "
+"message**; publish at ≥5 Hz to move continuously."
+msgstr ""
+"**速度**（`send_velocity`）：持续发送**锁存速度**，由控制器对每个 Twist 积分。**0.2 s "
+"内没有新消息**时运动停止；要连续运动，请以 ≥5 Hz 发布。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:73
 #: 4e198cf5f6894188929707d2dab91762
@@ -593,13 +647,11 @@ msgid "`left_arm_handler.send_velocity(linear, angular)`"
 msgstr "`left_arm_handler.send_velocity(linear, angular)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 83f4aa53d9b949a7b8420112c25cbbdb
+#: f2022b19b5eb41e4bc5df7f3824095a9
 msgid ""
-"Velocity `(vx,vy,vz)` m/s and `(wx,wy,wz)` rad/s in `base_frame`. Zero "
-"Twist stops. Not `send_cartesian_velocity` (that method is unimplemented)"
-msgstr ""
-"`base_frame` 下的速度 `(vx,vy,vz)` m/s 与 `(wx,wy,wz)` rad/s。全零 Twist 停止。不是 "
-"`send_cartesian_velocity`（该方法未实现）"
+"Velocity `(vx,vy,vz)` m/s and `(wx,wy,wz)` rad/s in `base_frame`. Send a zero"
+" Twist to stop."
+msgstr "`base_frame` 下的速度 `(vx,vy,vz)` m/s 与 `(wx,wy,wz)` rad/s。发送全零 Twist 即停止。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: 438f835733514632a3583ff12155432e
@@ -703,13 +755,13 @@ msgid "—"
 msgstr "—"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 97042c6a1a1e47e7a81d9038c3224b0a
+#: 10920ff96a8744f281ecfb10c8c71f70
 msgid ""
-"WBC Head 6D on `arms_target_manager`. API_REFERENCE maps head **joints** "
-"(`send_head_joint_positions`), not these Cartesian topics"
+"WBC Head 6D on `arms_target_manager`. The Python API controls the head "
+"through joint commands (`send_head_joint_positions`)"
 msgstr ""
-"WBC 头部 6D 在 `arms_target_manager` 上。API_REFERENCE "
-"映射的是头部**关节**（`send_head_joint_positions`），不是这些笛卡尔话题"
+"WBC 头部 6D 在 `arms_target_manager` 上。Python API "
+"通过关节指令（`send_head_joint_positions`）控制头部"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:88
 #: e218743bf60f49f9927cf3c0c20911fc
@@ -739,8 +791,8 @@ msgid "`left_arm_handler.send_joint_positions(...)`"
 msgstr "`left_arm_handler.send_joint_positions(...)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: ba25221e6c7c4be48a4a9ed38ecfdded
-msgid "全身 / `full_body.launch.py`"
+#: 2a29f87336804fcfa2fbff4b938e3e59
+msgid "full body / `full_body.launch.py`"
 msgstr "全身 / `full_body.launch.py`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
@@ -754,8 +806,8 @@ msgid "same handler"
 msgstr "同一 handler"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: eaa1b92d60e545aba797b001064fc182
-msgid "分体 / `split_body.launch.py`"
+#: 41ccf213d3c149caa2b741fbda96fd65
+msgid "split body / `split_body.launch.py`"
 msgstr "分体 / `split_body.launch.py`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
@@ -799,9 +851,9 @@ msgid "`send_body_joint_positions(...)`"
 msgstr "`send_body_joint_positions(...)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 577a6d9686e44df08cdf6fe9511c4ee1
-msgid "全身 waist / body"
-msgstr "全身 waist / body"
+#: 50b238d760f4448ca8398b0bfffc7683
+msgid "full body waist / body"
+msgstr "全身腰部 / 躯干"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: 2dac3865933e4368aa721cc9db982577
@@ -809,9 +861,9 @@ msgid "`/body_joint_controller/target_joint_position`"
 msgstr "`/body_joint_controller/target_joint_position`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: fd783eec5be64707af2948d02f62fc10
-msgid "分体 waist (`basic_joint_controller`)"
-msgstr "分体 waist (`basic_joint_controller`)"
+#: 8b87748f94e44b14a2fbd82cb0ebdd8d
+msgid "split body waist (`basic_joint_controller`)"
+msgstr "分体腰部（`basic_joint_controller`）"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: 236a647b73fc446caeec6dcc31f47ba1
@@ -824,9 +876,9 @@ msgid "`send_head_joint_positions(...)`"
 msgstr "`send_head_joint_positions(...)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 4569dcf2c3b749fca8ea1d74ab24a8ca
-msgid "全身 head"
-msgstr "全身 head"
+#: 43351c43554444ad9c328dbfe1e98582
+msgid "full body head"
+msgstr "全身头部"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: 83b61490ed3a48b6afbf64babebf9098
@@ -834,9 +886,9 @@ msgid "`/head_joint_controller/target_joint_position`"
 msgstr "`/head_joint_controller/target_joint_position`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e745d569890d4472a5c25e7f7e3f50e6
-msgid "分体 / always-on head `basic_joint_controller`"
-msgstr "分体 / always-on head `basic_joint_controller`"
+#: 585ef29e49164bb89b6c092b83cd8401
+msgid "split body / always-on head `basic_joint_controller`"
+msgstr "分体 / 常开头部 `basic_joint_controller`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: b1729c226cf14607b62f730a5918fbb7
@@ -867,10 +919,10 @@ msgid "`send_body_joint_trajectory(...)`"
 msgstr "`send_body_joint_trajectory(...)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 581d319547c9473caac27478164f9c3b
+#: 9ec337e3ca974a35a85a0ded0a06235d
 msgid ""
-"分体 waist trajectory. WBC: same `send_joint_trajectory` with body joint "
-"names"
+"split body waist trajectory. WBC: same `send_joint_trajectory` with body "
+"joint names"
 msgstr "分体腰部轨迹。WBC：同样用 `send_joint_trajectory`，关节名选躯干"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
@@ -884,8 +936,8 @@ msgid "`send_head_joint_trajectory(...)`"
 msgstr "`send_head_joint_trajectory(...)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 127a5852b50241cca17d13e92b326674
-msgid "分体 head trajectory"
+#: e286dbb4b946467681eccb91816b2f63
+msgid "split body head trajectory"
 msgstr "分体头部轨迹"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:106
@@ -962,14 +1014,11 @@ msgid "`left_gripper_handler.send_joint_positions(position)`"
 msgstr "`left_gripper_handler.send_joint_positions(position)`"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: a7059668c09546d28c113d40e095fcc8
+#: bc9ecec0ee3e4b799abeede2624a9c86
 msgid ""
-"Stroke in hardware units, **not** a 0–1 percent. Clamp with "
-"`gripper_min_position` / `gripper_max_position`. No adaptive force "
-"feedback"
-msgstr ""
-"硬件单位行程，**不是** 0–1 百分比。用 `gripper_min_position` / `gripper_max_position` "
-"限幅。无自适应力反馈"
+"Stroke in hardware units. Clamp with `gripper_min_position` / "
+"`gripper_max_position`. No adaptive force feedback"
+msgstr "硬件单位行程。用 `gripper_min_position` / `gripper_max_position` 限幅。无自适应力反馈"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
 #: 9ddfeef4b84440ff8cfaa3d040dbebb4
@@ -1162,13 +1211,12 @@ msgstr "转向速度系数 `[-1, 1]`"
 msgid "Action ↔ API map"
 msgstr "Action ↔ API 对照"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:135
-#: 421df1b4dccd4b9191524c695055797e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:143
+#: 2bd3b0b312b94353b659f2c3a03e7945
 msgid ""
-"These wait for an action result (or timeout). They are not the topic rows"
-" above. Default **arm** names on `ROS2RobotInterfaceConfig` point at "
-"`ocs2_arm_controller`; override the config if the controller is "
-"namespaced. Waist action name is auto-detected "
+"Action calls wait for a result or a timeout. Default **arm** names on "
+"`ROS2RobotInterfaceConfig` point at `ocs2_arm_controller`; override the "
+"config if the controller is namespaced. Waist action name is auto-detected "
 "(`/ocs2_wbc_controller/waist_lifting_pose` or "
 "`/body_joint_controller/waist_lifting_pose`). Type definitions: "
 "[`arms_ros2_control_msgs` README](https://github.com/fiveages-"
@@ -1176,11 +1224,11 @@ msgid ""
 " Topic vs Action vs Service: [FSM and "
 "Topics](../../3-concepts/4-fsm_and_topics.md)."
 msgstr ""
-"这些会等待 Action 结果（或超时）。不是上面的话题行。`ROS2RobotInterfaceConfig` 上默认的**手臂**名指向 "
+"Action 调用会等待结果或超时。`ROS2RobotInterfaceConfig` 上默认的**手臂**名指向 "
 "`ocs2_arm_controller`；控制器带命名空间时请覆盖配置。腰部 Action "
 "名会自动检测（`/ocs2_wbc_controller/waist_lifting_pose` 或 "
-"`/body_joint_controller/waist_lifting_pose`）。类型定义：[`arms_ros2_control_msgs`"
-" README](https://github.com/fiveages-"
+"`/body_joint_controller/waist_lifting_pose`）。类型定义：[`arms_ros2_control_msgs` "
+"README](https://github.com/fiveages-"
 "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)。话题"
 " vs Action vs Service：[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)。"
 
@@ -1358,18 +1406,17 @@ msgstr ""
 "左右臂 `nav_msgs/Path` + `trajectory_duration`；隐式 FSM → OCS2。取代已弃用的 "
 "`/target_path`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:154
-#: 7491c669dd814527a129c2c436b44cf6
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:162
+#: fdc721783bac4882aa2979bd9f96c9f8
 msgid ""
 "The msgs README also defines srv `ExecuteLinear`, `ExecuteCircle`, "
-"`MovecUseIK`, `JointTrajectory`, `CartesianPath`, and "
-"`KinematicsService`. Those have **no** `ros2_robot_interface` method — "
-"call them with ROS 2 clients if the running controller advertises them."
+"`MovecUseIK`, `JointTrajectory`, `CartesianPath`, and `KinematicsService`. "
+"Call those services with your own ROS 2 service clients when the running "
+"controller advertises them."
 msgstr ""
 "msgs README 还定义了 srv "
 "`ExecuteLinear`、`ExecuteCircle`、`MovecUseIK`、`JointTrajectory`、`CartesianPath`"
-" 和 `KinematicsService`。它们**没有** `ros2_robot_interface` 方法——若正在运行的控制器 "
-"advertise 了它们，请用 ROS 2 客户端直接调用。"
+" 和 `KinematicsService`。当正在运行的控制器提供这些服务时，可以用自己的 ROS 2 服务客户端调用。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:156
 #: e4c20d6179a64d349da10c62335d1b8c
@@ -1419,9 +1466,9 @@ msgstr "[Python 接口操作指南](../../2-how_to/3-programming/5-python_interf
 msgid "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 msgstr "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:168
-#: 263842f88eb2410288ac05f85f913ff5
-msgid "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:176
+#: db20329cb0d64b0780295516ae325047
+msgid "[Split body vs full body](../../3-concepts/7-split_vs_wbc.md)"
 msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:169
@@ -1703,30 +1750,66 @@ msgstr ""
 #~ msgid "Center of Mass"
 #~ msgstr ""
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:58
-#: 8e622b1e98e641d8992a791e61a836c7
-msgid ""
-"`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` "
-"need **`ocs2_wbc_controller`** and that robot’s 全身 launch/config. Default"
-" mock demos (`demo.launch.py`) and 分体 (`split_body.launch.py`) do **not**"
-" imply these features are present. The controller runs from the `ros-"
-"jazzy-arms-ros2-control` deb. Capability bits depend on the robot "
-"(`WbcCapability`). Public Taku mock uses `split_body.launch.py "
-"robot:=taku` (arm MPC, body and head basic controllers, and grippers). "
-"That is not WBC. `full_body.launch.py robot:=taku` needs "
-"`ocs2_wbc_controller` from that deb or from a source checkout. Shipping "
-"`config/ocs2/fixed_base_tcp.info` is not enough. When that config and the"
-" controller are installed, Taku full-body default `headMode` is "
-"`HEAD_GAZE`. Details: [FSM and "
-"Topics](../../3-concepts/4-fsm_and_topics.md)."
-msgstr ""
-"`/body_target*`、`/head_target*`、`/mode_command` 和 `WbcCurrentState` 需要 "
-"**`ocs2_wbc_controller`**，以及这台机器人的全身 launch 和配置。默认 "
-"mock（`demo.launch.py`）和分体（`split_body.launch.py`）不会带上这些功能。控制器从 `ros-"
-"jazzy-arms-ros2-control` 这个 deb 运行。能力位取决于这台机器人（`WbcCapability`）。公开的 Taku "
-"mock 用 `split_body.launch.py robot:=taku`（手臂 MPC、身体和头部的基础控制器，以及夹爪）。那不是 "
-"WBC。`full_body.launch.py robot:=taku` 需要这个 deb 里的 "
-"`ocs2_wbc_controller`，或一份源码检出。只带 `config/ocs2/fixed_base_tcp.info` "
-"不够。配置和控制器都装上之后，Taku 全身模式默认 `headMode` 是 `HEAD_GAZE`。细节见 [FSM "
-"与话题](../../3-concepts/4-fsm_and_topics.md)。"
+#~ msgid ""
+#~ "Unstamped `/left_target` replaces the current "
+#~ "EE goal with **one** pose (typical for"
+#~ " VR / high-rate teleop). Stamped "
+#~ "`/left_target/stamped` runs TF into the "
+#~ "controller frame and interpolates a "
+#~ "**MoveL** sequence (typical for vision "
+#~ "pick). Far unstamped jumps can jerk. "
+#~ "`send_relative` is a **one-shot increment**,"
+#~ " not an absolute pose in that "
+#~ "frame. `send_velocity` is a **latched "
+#~ "velocity stream**: the controller integrates "
+#~ "each Twist; **0.2 s without a new "
+#~ "message stops**; keep publishing at ≥5 "
+#~ "Hz to move continuously."
+#~ msgstr ""
+#~ "不带 stamp 的 `/left_target` 用**一个**位姿替换当前末端目标（典型于"
+#~ " VR / 高频率遥操作）。带 stamp 的 "
+#~ "`/left_target/stamped` 会经 TF 变换到控制器坐标系并插值成 "
+#~ "**MoveL** 序列（典型于视觉抓取）。未 stamp "
+#~ "的远距离跳变可能产生冲击。`send_relative` 是**一次性增量**，不是该坐标系下的绝对位姿。`send_velocity`"
+#~ " 是**锁存速度流**：控制器对每条 Twist 积分；**0.2 秒内没有新消息会停止**；持续运动需以"
+#~ " ≥5 Hz 循环发布。"
+
+#~ msgid "全身 head"
+#~ msgstr "全身 head"
+
+#~ msgid ""
+#~ "`/body_target*`, `/head_target*`, `/mode_command`, and"
+#~ " `WbcCurrentState` need **`ocs2_wbc_controller`** and"
+#~ " that robot’s 全身 launch/config. Default "
+#~ "mock demos (`demo.launch.py`) and 分体 "
+#~ "(`split_body.launch.py`) do **not** imply these"
+#~ " features are present. The controller "
+#~ "runs from the `ros-jazzy-arms-"
+#~ "ros2-control` deb. Capability bits depend on"
+#~ " the robot (`WbcCapability`). Public Taku "
+#~ "mock uses `split_body.launch.py robot:=taku` (arm"
+#~ " MPC, body and head basic controllers,"
+#~ " and grippers). That is not WBC. "
+#~ "`full_body.launch.py robot:=taku` needs "
+#~ "`ocs2_wbc_controller` from that deb or from"
+#~ " a source checkout. Shipping "
+#~ "`config/ocs2/fixed_base_tcp.info` is not enough. "
+#~ "When that config and the controller "
+#~ "are installed, Taku full-body default "
+#~ "`headMode` is `HEAD_GAZE`. Details: [FSM and"
+#~ " Topics](../../3-concepts/4-fsm_and_topics.md)."
+#~ msgstr ""
+#~ "`/body_target*`、`/head_target*`、`/mode_command` 和 "
+#~ "`WbcCurrentState` 需要 **`ocs2_wbc_controller`**，以及这台机器人的全身 "
+#~ "launch 和配置。默认 "
+#~ "mock（`demo.launch.py`）和分体（`split_body.launch.py`）不会带上这些功能。控制器从 "
+#~ "`ros-jazzy-arms-ros2-control` 这个 deb "
+#~ "运行。能力位取决于这台机器人（`WbcCapability`）。公开的 Taku mock 用 "
+#~ "`split_body.launch.py robot:=taku`（手臂 "
+#~ "MPC、身体和头部的基础控制器，以及夹爪）。那不是 WBC。`full_body.launch.py "
+#~ "robot:=taku` 需要这个 deb 里的 "
+#~ "`ocs2_wbc_controller`，或一份源码检出。只带 `config/ocs2/fixed_base_tcp.info`"
+#~ " 不够。配置和控制器都装上之后，Taku 全身模式默认 `headMode` 是 "
+#~ "`HEAD_GAZE`。细节见 [FSM "
+#~ "与话题](../../3-concepts/4-fsm_and_topics.md)。"
 

@@ -1,6 +1,6 @@
 # Isomorphic teleop (`drag_teleop_controller`)
 
-Master–slave **isomorphic teleop** (同构遥操作) for **HighTorque Panthera HT** dual-arm. The ROS package is still named `drag_teleop_controller`; that is **not** drag teaching.
+Master–slave **isomorphic teleop** for the **HighTorque Panthera HT** dual arm, implemented in the `drag_teleop_controller` package.
 
 **Repository:** [fiveages-sim/drag_teleop_controller](https://github.com/fiveages-sim/drag_teleop_controller)
 
@@ -17,7 +17,7 @@ Joint mapping (and effort mapping under power conservation) is applied **before*
 
 ## Launch
 
-Launch file: `drag_teleop_controller.launch.py` (not `drag_teleop.launch.py`).
+Start the master and slave instances with `drag_teleop_controller.launch.py`:
 
 ```bash
 # Mock

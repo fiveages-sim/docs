@@ -57,9 +57,9 @@ msgid "ros2_robot_interface"
 msgstr "ros2_robot_interface"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:11
-#: 089f8c4598db4a92923dfae195a59438
-msgid "ros2-viser (Viser 3D visualization)"
-msgstr "ros2-viser（Viser 三维可视化）"
+#: 064bfe16c61e4e4a8cdb81fa7c80ca3e
+msgid "ros2-viser (Viser 3D visualization; Python package `ros2_viser`)"
+msgstr "ros2-viser（Viser 三维可视化；Python 包 `ros2_viser`）"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:12
 #: 3e7c5a39913f426a861316fe38d18114
@@ -128,14 +128,14 @@ msgid "./run.sh"
 msgstr "./run.sh"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:37
-#: c29b83c0c76f4ac4997949104c0990f3
+#: 92ec6d0f431649f8874951195e0d5ed5
 msgid ""
-"What `./run.sh` does: activate the env (and source `[ros2].workspace` if "
-"set), then the README menu: viser, VR (Vuer / XRoboToolkit), VR bag "
-"record/playback, interface joint record/playback, versions."
+"`./run.sh` activates the environment (and sources `[ros2].workspace` if set),"
+" then opens an interactive menu: Viser, VR teleop (Vuer / XRoboToolkit), VR "
+"bag record/playback, interface joint record/playback, and library versions."
 msgstr ""
-"`./run.sh` 做什么：激活环境（若配置了 `[ros2].workspace` 会 source），然后是 README "
-"菜单：viser、VR（Vuer / XRoboToolkit）、VR bag 录放、interface 关节录放、版本号。"
+"`./run.sh` 会激活环境（若配置了 `[ros2].workspace` 会 source），然后打开交互菜单：Viser、VR 遥操作（Vuer"
+" / XRoboToolkit）、VR bag 录制/回放、interface 关节录制/回放，以及各库版本号。"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:39
 #: 75eaf437f81140618cf39f936e7b2fa4
@@ -243,16 +243,17 @@ msgid "Pico Enterprise vs consumer"
 msgstr "Pico 企业版与消费版"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:57
-#: 6d98de889b184b9a87c967f2a902cdc9
+#: 2ace1aa235c448fa98d1afb89d593460
 #, python-brace-format
 msgid ""
 "Headset SKU notes and the hand-tracking steps live on [VR "
-"Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand "
-"tracking <vr-hand-tracking>`). Pico **Enterprise** supports USB shared "
-"networking (USB 网络共享) and uses a **different App** from Pico "
-"**consumer**. This page lists the fa-py-libraries README commands. It "
-"does not name store listings, package names, or ADB steps."
-msgstr "头显规格和手部追踪步骤见 [VR 遥操作](../../2-how_to/5-teleoperation/6-vr_teleop.md)（{ref}`手部追踪 <vr-hand-tracking>`）。Pico **企业版** 支持 USB 网络共享，并使用与 Pico **消费版** 不同的 App。本页列出 fa-py-libraries README 里的命令。商店条目、软件包名和 ADB 步骤不在本页。"
+"Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking "
+"<vr-hand-tracking>`). Pico **Enterprise** supports USB shared networking (USB"
+" 网络共享) and uses a **different App** from Pico **consumer**."
+msgstr ""
+"头显规格和手部追踪步骤见 [VR "
+"遥操作](../../2-how_to/5-teleoperation/6-vr_teleop.md)（{ref}`手部追踪 <vr-hand-"
+"tracking>`）。Pico **企业版** 支持 USB 网络共享，并使用与 Pico **消费版** 不同的 App。"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:60
 #: 491ab426ea934327aef37475cccb0dec
@@ -260,7 +261,7 @@ msgid "Structure"
 msgstr "结构"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:62
-#: c2078cb8d07a47deb8defdb5fb215544
+#: d24645673b604c3c88f07de6fbe2744b
 msgid ""
 "fa-py-libraries/\n"
 "├── init.sh\n"
@@ -269,10 +270,20 @@ msgid ""
 "├── .fa-env.toml\n"
 "├── scripts/                 # fa-env.sh, vr-bag.sh\n"
 "├── ros2_robot_interface/\n"
-"├── ros2_viser/\n"
+"├── ros2-viser/\n"
 "├── vr_pose_publisher/\n"
 "└── xr_hand_retarget/"
-msgstr "fa-py-libraries/\n├── init.sh\n├── run.sh\n├── release.sh\n├── .fa-env.toml\n├── scripts/                 # fa-env.sh, vr-bag.sh\n├── ros2_robot_interface/\n├── ros2_viser/\n├── vr_pose_publisher/\n└── xr_hand_retarget/"
+msgstr ""
+"fa-py-libraries/\n"
+"├── init.sh\n"
+"├── run.sh\n"
+"├── release.sh\n"
+"├── .fa-env.toml\n"
+"├── scripts/                 # fa-env.sh, vr-bag.sh\n"
+"├── ros2_robot_interface/\n"
+"├── ros2-viser/\n"
+"├── vr_pose_publisher/\n"
+"└── xr_hand_retarget/"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:75
 #: 4541a8933072476cb4c94365263c8118
@@ -290,9 +301,9 @@ msgid "Robot control API"
 msgstr "机器人控制 API"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:62
-#: 250b23127f9745769c651831376f305f
-msgid "ros2_viser"
-msgstr "ros2_viser"
+#: 4e25fe3c91934c8fab44fe20bb634a00
+msgid "ros2-viser"
+msgstr "ros2-viser"
 
 #: ../../source/4-reference/python_apps/2-fa_py_libraries.md:62
 #: 5e219ca8ba624f99a436423ee35877ba

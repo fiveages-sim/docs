@@ -25,7 +25,7 @@ Ethernet hardware interface plugin for Wuji Hand2 dexterous hands.
 ```xml
 <ros2_control name="WujiHand" type="system">
   <hardware>
-    <plugin>wuji_ros2_control/WujiHardwareInterface</plugin>
+    <plugin>wuji_ros2_control/WujiHand2Hardware</plugin>
     <param name="hand_side">left</param>
   </hardware>
 </ros2_control>
@@ -44,14 +44,17 @@ Hands are discovered via network scan. Configuration involves:
 2. Hand discovery
 3. Side assignment
 
-## Topics
+## Interfaces
 
-| Topic | Type | Description |
-|-------|------|-------------|
-| `/wuji_hand/joint_states` | `JointState` | Current finger positions |
-| `/wuji_hand/joint_commands` | `JointState` | Target positions |
+The plugin is a `ros2_control` system interface. It has no command or state topics of its own.
+
+- 20 joints, ordered from thumb to little finger.
+- Command interface: `position` (rad).
+- State interfaces: `position` (rad), `velocity` (rad/s), and `effort`.
+
+Finger commands reach the hand through a joint controller. [wuji_glove_teleop](5-wuji_glove.md) publishes them on `/{side}_hand_controller/target_joint_position`.
 
 ## Related
 
 - [wuji_glove_teleop](5-wuji_glove.md)
-- [Hardware Interfaces](../hardware/0-index.md) — private names on the landing
+- [Hardware Interfaces](../hardware/0-index.md)

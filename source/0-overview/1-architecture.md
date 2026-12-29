@@ -90,12 +90,12 @@ Robot descriptions define the URDF/xacro models, visual meshes, and ros2_control
 
 ### L2: Hardware Interfaces
 
-ROS 2 **hardware interfaces** that communicate with physical or simulated hardware (Chinese: **驱动层**):
+ROS 2 **hardware interfaces** that communicate with physical or simulated hardware:
 
 - Public: `arx-ros2-control`, `dobot-cr-ros2-control`, `unitree-ros2-control`, etc.
 - Private: `rokae-ros2-control`, `eyou-ros2-control`, `wuji-ros2-control`, etc.
 
-Controller vs hardware interface vs 分体/全身: [Terminology](../3-concepts/8-terminology.md), [ros2_control here](../3-concepts/1-ros2_control_here.md), [Hardware Interfaces](../4-reference/hardware/0-index.md), [分体控制 vs 全身控制](../3-concepts/7-split_vs_wbc.md).
+Controller vs hardware interface vs split body/full body: [Terminology](../3-concepts/8-terminology.md), [ros2_control here](../3-concepts/1-ros2_control_here.md), [Hardware Interfaces](../4-reference/hardware/0-index.md), [Split body vs full body](../3-concepts/7-split_vs_wbc.md).
 
 ### L3: Controllers + MPC
 
@@ -103,7 +103,7 @@ Motion planning and control algorithms:
 
 - **arms_ros2_control** — **Basic Joint Controller**, **OCS2 Arm Controller**, **Adaptive Gripper Controller**, teleop command nodes
 - **ocs2_ros2** — OCS2 MPC library (GitHub Release `.deb`: `ros-jazzy-ocs2`)
-- **OCS2 WBC Controller** (`ocs2-wbc-controller`) — 全身控制 for wheeled-arm humanoids (private)
+- **OCS2 WBC Controller** (`ocs2-wbc-controller`) — full-body control for wheeled-arm humanoids (private)
 - **ocs2-humanoid** — Wheeled-arm humanoid specific library (private)
 
 ### L4: Simulation
@@ -111,7 +111,7 @@ Motion planning and control algorithms:
 Simulation backends and assets:
 
 - **Gazebo Harmonic** — Integrated via launch files in `arms_ros2_control`
-- **FaSim** — Isaac Sim high-fidelity + the same ROS 2 运控 as the real robot, plus simulation ground truth. One-click workspace: [FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac)
+- **FaSim** — Isaac Sim high-fidelity + the same ROS 2 motion control as the real robot, plus simulation ground truth. One-click workspace: [FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac)
 - **robot_usds** — USD assets for Isaac Sim (Gen1/2/3, Galbot, Ubtech)
 - **FaSim environments** — Scene assets via `fiveages-env-usds` and `fa-project-usd`
 
