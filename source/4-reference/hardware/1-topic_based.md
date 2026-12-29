@@ -7,7 +7,7 @@ The plugin defaults to `/robot_joint_commands` and `/robot_joint_states`. Robot 
 - The shared macro [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro) sets `/isaac/joint_command` and `/isaac/joint_states`. Acone uses this macro.
 - W2’s topic-bridge USD uses `/joint_command` and `/joint_states`.
 
-Set the xacro `<param>` to the same topic as the OmniGraph `topicName`. In-process Isaac (`hardware=isaac_sim`) uses a different plugin.
+Set the xacro `<param>` to the same topic as the OmniGraph `topicName`. In-process Isaac (`hardware:=isaac_sim`) uses `isaacsim_ros2_control/IsaacSimSystem`; see [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
 
 **Plugin:** `topic_based_ros2_control/TopicBasedSystem`. All parameters apply at startup only.
 

@@ -39,12 +39,12 @@ Cross-robot keys under `hardware:` in `config/robot.local.yaml`; arm-specific ke
 | `cart_type` | Cartesian impedance type enum integer in Marvin SDK | xacro / ROS param | Startup / Runtime |
 | `pd_k_gains` / `pd_d_gains` | Per-joint stiffness and damping in PD mode (7 values) | xacro | Startup |
 | `pd_control_period_ms` | Command period for PD velocity feedforward (ms, 0–20; below 1 disables feedforward) | xacro | Startup |
-| `drag_mode` | Gravity-compensated drag teaching: `-1` unchanged, `0` off, `1` joint space, `2` Cartesian space | ROS param | Runtime |
+| `drag_mode` | Gravity-compensated drag teaching: `-1` unchanged, `0` off, `1` joint space, `2` Cartesian space | xacro / ROS param | Startup / Runtime |
 | `max_joint_speed` / `max_joint_acceleration` | Maximum joint speed and acceleration limits (Marvin SDK scale) | `robot.local.yaml` / xacro / ROS param | Startup / Runtime |
 | `left_dyn_param` / `right_dyn_param` | 10-D tool dynamics `[m, mx, my, mz, ixx, ixy, ixz, iyy, iyz, izz]` (generate with the payload identification wizard) | `robot.local.yaml` / ROS param | Startup / Runtime |
 | `left_kine_param` / `right_kine_param` | 6-D tool kinematics (flange-to-TCP position and orientation offset) | xacro / ROS param | Startup / Runtime |
-| `left_tool_torque` / `left_tool_velocity` (and right counterparts) | Internal end-effector torque and velocity ratio (normalized 0–1) | ROS param | Runtime |
-| `left_brake_release` / `right_brake_release` | Manual brake release switch (allowed only in `POWER_OFF` with hardware `inactive`) | ROS param | Runtime |
+| `left_tool_torque` / `left_tool_velocity` (and right counterparts) | Internal end-effector torque and velocity ratio (normalized 0–1) | xacro / ROS param | Startup / Runtime |
+| `left_brake_release` / `right_brake_release` | Manual brake release switch (allowed only in `POWER_OFF` with hardware `inactive`) | xacro / ROS param | Startup / Runtime |
 
 ### 2.2 Rokae AR5 (Rokae driver, `rokae_ros2_control`)
 
@@ -171,8 +171,8 @@ Cross-robot keys under `hardware:` in `config/robot.local.yaml`; arm-specific ke
 | `hand_side` / `hand_type` | Left/right side (affects default slave ID) and hand model (O6 / L6 / O7) | xacro | Startup |
 | `response_timeout_ms` / `byte_timeout_ms` | Modbus frame response timeout and inter-byte timeout (ms) | xacro | Startup |
 | `read_feedback` | Poll end-effector state feedback (disable to save bus bandwidth) | xacro | Startup |
-| `left_tool_torque` / `right_tool_torque` (or `tool_torque`) | Dexterous hand grasp torque ratio (normalized 0–1) | ROS param | Runtime |
-| `left_tool_velocity` / `right_tool_velocity` (or `tool_velocity`) | Dexterous hand motion velocity ratio (normalized 0–1) | ROS param | Runtime |
+| `left_tool_torque` / `right_tool_torque` (or `tool_torque`) | Dexterous hand grasp torque ratio (normalized 0–1) | xacro / ROS param | Startup / Runtime |
+| `left_tool_velocity` / `right_tool_velocity` (or `tool_velocity`) | Dexterous hand motion velocity ratio (normalized 0–1) | xacro / ROS param | Startup / Runtime |
 | `kp` / `ki` / `kd`, `torque_limit` | XHand1 dexterous hand PID gains and torque limit | xacro | Startup |
 
 ### 4.2 CAN end-effectors (`can_ros2_control`, SocketCAN / CAN FD)
@@ -185,8 +185,8 @@ Cross-robot keys under `hardware:` in `config/robot.local.yaml`; arm-specific ke
 | `read_feedback` | Read end-effector joint state feedback | xacro | Startup |
 | `read_tactile` | Read and publish five-finger tactile topics | `robot.local.yaml` (`left_read_tactile` / `right_read_tactile`) / xacro | Startup |
 | `tactile_period_ms` / `tactile_timeout_ms` | Tactile polling interval and timeout (ms) | xacro | Startup |
-| `left_tool_torque` / `right_tool_torque` | LinkerHand grasp torque ratio (normalized 0–1) | ROS param | Runtime |
-| `left_tool_velocity` / `right_tool_velocity` | LinkerHand motion velocity ratio (normalized 0–1) | ROS param | Runtime |
+| `left_tool_torque` / `right_tool_torque` | LinkerHand grasp torque ratio (normalized 0–1) | xacro / ROS param | Startup / Runtime |
+| `left_tool_velocity` / `right_tool_velocity` | LinkerHand motion velocity ratio (normalized 0–1) | xacro / ROS param | Startup / Runtime |
 
 ---
 

@@ -20,8 +20,8 @@ How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 | `usb_select` | string / `"auto"` | **Startup only** | Control-box USB path, or `auto` (exactly one box) |
 | `control_mode` | string / `"mit"` | **Startup only** | `mit` (old name `full_control`) / `effort` / `position` |
 | `gripper_rad_to_m` | double / `0.025` | **Startup only** | Gripper rad↔m |
-| `max_torques` | CSV, 7 per arm | **Startup only** | Torque limits; source fallback `[21, 36, 36, 21, 10, 10, 0.5]` |
-| `max_velocities` | CSV, 7 per arm | **Startup only** | Velocity limits; source fallback `[4.2, 5.0, 5.0, 4.2, 3.7, 3.7, 0.3]` |
+| `max_torques` | CSV, 7 per arm | **Startup only** | Torque limits; default `[21, 36, 36, 21, 10, 10, 0.5]` |
+| `max_velocities` | CSV, 7 per arm | **Startup only** | Velocity limits; default `[4.2, 5.0, 5.0, 4.2, 3.7, 3.7, 0.3]` |
 | `joint_kp` | CSV, 6 per arm / `[20, 30, 40, 20, 20, 20]` | **Runtime** | Arm kp |
 | `joint_kd` | CSV, 6 per arm / `[0.2, 0.3, 0.4, 0.2, 0.2, 0.2]` | **Runtime** | Arm kd |
 | `gripper_kp` | double / `5.0` | **Runtime** | Gripper kp |

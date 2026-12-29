@@ -32,7 +32,7 @@ All rows in this table are **Startup only**.
 | Parameter | Type / default | Meaning |
 |---|---|---|
 | `can_interface` | string / `"can0"` | SocketCAN / CAN FD interface |
-| `device_id` | int / `0` | 0–31 (`slave_id` alias in source) |
+| `device_id` | int / `0` | 0–31 (`slave_id` is an alias) |
 | `read_feedback` | bool / `true` | Read device feedback |
 | `feedback_timeout_ms` | int / `1` | Feedback timeout (ms) |
 | `command_deadband_deg` | `0` | Command deadband (deg) |

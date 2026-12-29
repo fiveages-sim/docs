@@ -6,9 +6,9 @@ Marvin SDK hardware interface plugin (M6 and related). Command interfaces are jo
 
 **Plugin:** `marvin_ros2_control/MarvinHardware`. URDF `<param>` entries are also declared as ROS 2 node parameters. The parameters listed under **Runtime** below can be changed while the driver is running with `ros2 param set`.
 
-Tianji control SDK (`TJ_FX_ROBOT_CONTRL_SDK`, private submodule) is a pre-built library linked when this hardware interface compiles; it is not redistributed separately.
+Building `marvin_ros2_control` from source needs access to the private Tianji control SDK submodule (`TJ_FX_ROBOT_CONTRL_SDK`). The `ros-jazzy-arms-ros2-control-full` deb already includes the SDK libraries (`libMarvinSDK.so` and `libKine.so`).
 
-`left_ee_channel` / `right_ee_channel`: `1` = CAN/CAN FD, `2` = COM1 RS485 (source `COM1_CHANNEL`).
+`left_ee_channel` / `right_ee_channel`: `1` = CAN/CAN FD, `2` = COM1 RS485.
 
 Tool-dynamics (payload identification) wizard: `ros2 run marvin_ros2_control tool_dyn_identify_wizard`. This wizard, and MIT-mode force control on Panthera HT / ARX: [How to use impedance control](../../2-how_to/4-controllers/13-force_control.md).
 
@@ -46,8 +46,8 @@ How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 | `cart_k_gains` / `cart_d_gains` | double[7] / `[1800,1800,1800,40,40,40,20]` / `[0.6,0.6,0.6,0.4,0.4,0.4,0.4]` | Cartesian impedance |
 | `cart_type` | int / `2` | Cartesian impedance type |
 | `drag_mode` | int / `-1` | `-1` no update, `0` off, `1` joint drag, `2` cartesian drag |
-| `max_joint_speed` | double / `10.0` | Joint speed limit (README XML example uses `50`) |
-| `max_joint_acceleration` | double / `10.0` | Joint acc limit (README XML example uses `30`) |
+| `max_joint_speed` | double / `10.0` | Joint speed limit |
+| `max_joint_acceleration` | double / `10.0` | Joint acceleration limit |
 | `left_dyn_param` / `right_dyn_param` | double[10] / zeros | Tool dynamics |
 | `left_kine_param` / `right_kine_param` | double[6] / zeros | Tool kinematics |
 | `left_tool_torque` / `left_tool_velocity` | double / `1.0` | Left tool scale `[0,1]` |

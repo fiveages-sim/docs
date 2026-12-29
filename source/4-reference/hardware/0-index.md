@@ -47,7 +47,7 @@ These are URDF / xacro `<param>` entries under `<ros2_control><hardware>`, loade
 
 Each table shows whether a parameter applies at **Startup only** or at **Runtime**, using a **When** column, a section heading, or a note above the table.
 
-| Tag | Evidence |
+| Tag | Meaning |
 |-----|----------|
 | **Startup only** | Read in `on_init`. Change the xacro and restart the hardware / `controller_manager`. |
 | **Runtime** | The plugin applies `ros2 param set` / rqt changes while it is running (HighTorque re-reads its kp/kd values about every 200 ms). |
@@ -65,6 +65,7 @@ How to inspect: [Configure ROS 2 controller parameters](../../2-how_to/4-control
 | `mock_components` | `mock_components/GenericSystem` | ros2_control; Acone xacro |
 | `gz` | `gz_ros2_control/GazeboSimSystem` | `ros-jazzy-gz-ros2-control` |
 | `isaac` | `topic_based_ros2_control/TopicBasedSystem` | in-tree under `hardwares/topic_based_ros2_control` |
+| `isaac_sim` | `isaacsim_ros2_control/IsaacSimSystem` | FaSim-Isaac in-process path; see [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md) |
 
 How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md). Joint layout and topic names come from that robot’s `xacro/ros2_control/*.xacro`. Isaac topic `<param>` table: [topic_based_ros2_control](1-topic_based.md).
 
@@ -89,7 +90,7 @@ How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac
 
 | Package | Bus | Plugins / robots |
 |---------|-----|------------------|
-| [topic_based_ros2_control](1-topic_based.md) | ROS 2 topics | Isaac topic bridge (`hardware:=isaac`). In-process `isaac_sim` is a different plugin |
+| [topic_based_ros2_control](1-topic_based.md) | ROS 2 topics | Isaac topic bridge (`hardware:=isaac`). In-process Isaac (`hardware:=isaac_sim`) uses `isaacsim_ros2_control/IsaacSimSystem`; see [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md) |
 | [unitree-ros2-control](2-unitree.md) | unitree_sdk2 | Unitree G1 / quadruped |
 | [dobot-cr-ros2-control](3-dobot.md) | TCP | Dobot CR |
 | [arx-ros2-control](4-arx.md) | CAN | ARX X5, Acone (dual-arm), Lift 2S |
@@ -106,12 +107,12 @@ The source of these packages is in private repositories. `inex_ros2_control`, `e
 
 | Package | Bus | Robots |
 |---------|-----|--------|
-| eyou-ros2-control | CANopen | Eyou harmonic drives |
-| eyou_canfd_ros2_control | CAN FD | PHU CSP |
-| inex-ros2-control | Custom | iNexus + LinkerHand |
-| [wuji-ros2-control](../teleop/7-wuji_hand_hi.md) | Ethernet | Wuji Hand2 |
-| [dexcap-ros2-control](../../2-how_to/5-teleoperation/8-dexcap_teleop.md) | Custom | DexCap V4 |
-| fairino-ros2-control | ART SDK | Fairino arms |
+| `eyou_ros2_control` | CANopen | Eyou harmonic drives |
+| `eyou_canfd_ros2_control` | CAN FD | PHU CSP |
+| `inex_ros2_control` | Custom | iNexus + LinkerHand |
+| [`wuji_ros2_control`](../teleop/7-wuji_hand_hi.md) | Ethernet | Wuji Hand 2 |
+| [`dexcap_ros2_control`](../../2-how_to/5-teleoperation/8-dexcap_teleop.md) | Custom | DexCap V4 |
+| `fairino_ros2_control` | ART SDK | Fairino arms |
 
 ### iNex (`inex_ros2_control`)
 
