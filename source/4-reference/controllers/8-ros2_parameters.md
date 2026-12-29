@@ -22,7 +22,7 @@ Three columns: **Parameter**, **Type / default**, **Meaning** (the **When** tag 
 
 ## Shared FSM parameters
 
-**Basic Joint Controller** and **OCS2 Arm Controller** both use `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`). This section indexes those shared ROS 2 names. Package-specific keys, and a second copy of the Hold rows, stay in the controller sections below. Fuller prose: [Shared mechanisms](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms).
+**Basic Joint Controller** and **OCS2 Arm Controller** both use `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`). This section indexes those shared ROS 2 names. Package-specific keys stay in the controller sections below, and the controller Hold sections link to the shared Hold table. Fuller prose: [Shared mechanisms](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms).
 
 Separate lists on this page: [framework-common parameters](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters) (`joints`, `update_rate`, `command_interfaces`, `state_interfaces`, optional `command_prefix`); [Adaptive Gripper Controller](#adaptive-gripper-controller) (`joint` and the force keys); [arms_target_manager](#arms-target-manager) (command node). [OCS2 WBC Controller](#ocs2-wbc-controller) names are the private `ocs2-wbc-controller` README after access. At pin [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/tree/9a1da3ba3747b3042866422c2269c1d49bb02f48) the public tree’s Home / Hold `auto_declare` calls are in Basic Joint and OCS2 Arm, so this index stops at those two controllers. Waist keys stay in each controller section (only `waist_lifting_duration` is **Runtime**).
 
@@ -41,9 +41,10 @@ Both controllers pass `auto_declare` into `StateHome::init`, which reads `home_1
 | `home_max_jerk` | double / `20.0` | Jerk limit. **Runtime**. |
 | `switch_command_base` | integer / `100` | HOME config switching. **Startup only** (constructor). |
 
+(shared-state-hold)=
 ### Hold (`StateHold`)
 
-Both controllers `auto_declare` these keys (default `0.1`) and use `arms_controller_common::StateHold`. The same rows: [Basic Joint Hold](#basic-joint-hold) and [OCS2 Arm Hold](#ocs2-arm-hold). Enter and each HOLD `run`: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). MIX HOLD impedance (`default_gains`) stays on the OCS2 Arm table.
+Both controllers `auto_declare` these keys (default `0.1`) and use `arms_controller_common::StateHold`. Enter and each HOLD `run`: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). MIX HOLD impedance (`default_gains`) stays on the OCS2 Arm table.
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -119,10 +120,8 @@ Lift 2S example (`body_joint_controller`): `waist_lifting_enabled: true`, `waist
 
 `arms_controller_common::StateHold` keys. Fuller prose and enter/`run` behavior: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold).
 
-| Parameter | Type / default | Meaning |
-|-----------|----------------|---------|
-| `hold_first_check_position_threshold` | double / `0.1` | First HOLD check after enter (measured vs hold targets). If any joint exceeds this, retarget hold to current measured positions to avoid a startup jump, then mark the first check passed. `≤ 0` skips the first check. **Runtime**. |
-| `hold_position_threshold` | double / `0.1` | After the first check has passed, if measured vs hold target exceeds this, retarget hold to current measured positions. `≤ 0` disables automatic adjustment. **Runtime**. |
+Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `arms_controller_common::StateHold`. See the {ref}`Shared Hold parameter table <shared-state-hold>` and [shared Hold behavior](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold).
+
 
 (adaptive-gripper-controller)=
 ## Adaptive Gripper Controller
@@ -143,7 +142,7 @@ Uses `joint` (singular), not `joints`. `update_rate` and ControllerInterface com
 
 Plugin `ocs2_arm_controller/Ocs2ArmController`. Also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters), the [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome) names, and the [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold) keys. README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/ocs2_arm_controller/README.md). FSM / launch: [OCS2 Arm Controller](2-ocs2_arm_controller.md). Public YAML: [`cr5_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot-descriptions-dobot/blob/main/cr5_description/config/ros2_control/ros2_controllers.yaml). Optional dual-arm overlay on `robot_descriptions` **`feature/agilex` only**: [`taku_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/config/ros2_control/ros2_controllers.yaml).
 
-README FSM is **HOME / HOLD / OCS2** (`3` = OCS2). Source also constructs `StateMoveJ` for canonical `/fsm_command` `4` (and IK MoveL when `lina_planning` is present). **Do not copy the Basic Joint MoveJ table here.** Declare-time deltas vs Basic Joint: `movej_interpolation_type` default `"linear"`, `movej_trajectory_blend_ratio` `0.2`. Waist keys, when `waist_lifting_enabled`, follow the Basic Joint waist table (only `waist_lifting_duration` is Runtime).
+README FSM is **HOME / HOLD / OCS2** (`3` = OCS2). Source also constructs `StateMoveJ` for canonical `/fsm_command` `4` (and IK MoveL when `lina_planning` is present). MoveJ uses the [Basic Joint → MoveJ](#basic-joint-movej) parameters. The declared defaults match Basic Joint except `movej_trajectory_blend_ratio`, which defaults to `0.2` here (`0.0` on Basic Joint). Both controllers declare `movej_interpolation_type` as `"linear"`; the Basic Joint README YAML example uses `"tanh"`. Waist keys, when `waist_lifting_enabled`, follow the Basic Joint waist table (only `waist_lifting_duration` is Runtime).
 
 Older README names that are **not** parameters at this pin: `zero_pos` (use `rest_pos`), `robot_pkg` (use `robot_name`), `force_gains` (use `default_gains` / `pd_gains`).
 
@@ -154,31 +153,27 @@ Older README names that are **not** parameters at this pin: `zero_pos` (use `res
 | `robot_name` | string / `"cr5"` | Selects `{robot_name}_description` and OCS2 files. **Startup only**. |
 | `default_gains` | double[] | HOME / HOLD impedance `[kp, kd]` when MIX interfaces are present. **Startup only**. |
 | `pd_gains` | double[] | OCS2-state impedance `[kp, kd]`. **Startup only**. |
-| `base_frame` | `task.info` `baseFrame` | Model / reference base. **Startup only** — not hot like `movel_duration`; change tip → restart. |
-| `left_ee_frame` | `task.info` `eeFrame` | Left tip (YAML may set `left_tcp`). **Startup only**. |
-| `right_ee_frame` | `task.info` `eeFrame1` | Right tip. **Startup only**. |
-| `movel_duration` | `2.0` (CR5 YAML `0.5`) | MoveL duration (s). **Runtime** (next interpolating / stamped command). |
-| `movel_trajectory_duration` | `2.0` | MoveL trajectory duration. **Runtime**. |
-| `movel_sample_interval` | `0.04` | Sample interval. **Runtime**. |
-| `movel_max_linear_velocity` | `0.3` | Linear vel limit. **Runtime**. |
-| `movel_max_linear_acceleration` | `1.0` | Linear acc limit. **Runtime**. |
-| `movel_max_linear_jerk` | `2.0` | Linear jerk limit. **Runtime**. |
-| `movel_max_angular_velocity` | `1.0` | Angular vel limit. **Runtime**. |
-| `movel_max_angular_acceleration` | `2.0` | Angular acc limit. **Runtime**. |
-| `movel_max_angular_jerk` | `4.0` | Angular jerk limit. **Runtime**. |
-| `movel_auto_extend_duration` | `true` | Extend MoveL duration when limits require it. **Runtime**. |
+| `base_frame` | string / `task.info` `baseFrame` | Model / reference base. **Startup only**; change tip → restart. |
+| `left_ee_frame` | string / `task.info` `eeFrame` | Left tip (YAML may set `left_tcp`). **Startup only**. |
+| `right_ee_frame` | string / `task.info` `eeFrame1` | Right tip. **Startup only**. |
+| `movel_duration` | double / `2.0` (CR5 YAML `0.5`) | MoveL duration (s). **Runtime** (next interpolating / stamped command). |
+| `movel_trajectory_duration` | double / `2.0` | MoveL trajectory duration. **Runtime**. |
+| `movel_sample_interval` | double / `0.04` | Sample interval. **Runtime**. |
+| `movel_max_linear_velocity` | double / `0.3` | Linear vel limit. **Runtime**. |
+| `movel_max_linear_acceleration` | double / `1.0` | Linear acc limit. **Runtime**. |
+| `movel_max_linear_jerk` | double / `2.0` | Linear jerk limit. **Runtime**. |
+| `movel_max_angular_velocity` | double / `1.0` | Angular vel limit. **Runtime**. |
+| `movel_max_angular_acceleration` | double / `2.0` | Angular acc limit. **Runtime**. |
+| `movel_max_angular_jerk` | double / `4.0` | Angular jerk limit. **Runtime**. |
+| `movel_auto_extend_duration` | bool / `true` | Extend MoveL duration when limits require it. **Runtime**. |
 
 YAML frame overrides are injected in memory at Interface construction.
 
 (ocs2-arm-hold)=
 ### Hold
 
-Same `StateHold` keys as Basic Joint. Fuller prose: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). MIX HOLD impedance (`default_gains`) stays in the table above.
+Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `arms_controller_common::StateHold`. See the {ref}`Shared Hold parameter table <shared-state-hold>`. For MIX-mode HOLD impedance, configure `default_gains` in the table above.
 
-| Parameter | Type / default | Meaning |
-|-----------|----------------|---------|
-| `hold_first_check_position_threshold` | double / `0.1` | First HOLD check after enter (measured vs hold targets). If any joint exceeds this, retarget hold to current measured positions to avoid a startup jump, then mark the first check passed. `≤ 0` skips the first check. **Runtime**. |
-| `hold_position_threshold` | double / `0.1` | After the first check has passed, if measured vs hold target exceeds this, retarget hold to current measured positions. `≤ 0` disables automatic adjustment. **Runtime**. |
 
 (arms-target-manager)=
 ## arms_target_manager
@@ -189,28 +184,44 @@ YAML: package [`config/default.yaml`](https://github.com/fiveages-sim/arms_ros2_
 
 `declare_parameter` in `main` then values go into constructors. No `on_set_parameters` callback and no later `get_parameter`. Every row below is **Startup only**. Controller frames (`base_frame`, `left_ee_frame`, `right_ee_frame`, WBC `body_frame`) belong to the **controller** node — **Startup only** there.
 
-| Parameter | Default | Meaning |
+| Parameter | Type / default | Meaning |
 |-----------|---------|---------|
-| `dual_arm_mode` | launch / task.info; C++ `false` | Dual-arm markers. **Startup only**. |
-| `control_base_frame` | launch / task.info; C++ `"world"` | Control base. **Startup only**. |
-| `hand_controllers` | launch / task.info; C++ `[]` | Hand controller names. **Startup only**. |
-| `marker_fixed_frame` | `"base_link"` | RViz marker fixed frame. **Startup only**. |
-| `enable_movej_cartesian_markers` | `true` if `lina_planning`, else `false`; `full_body.launch.py` sets `false` under WBC | MOVEJ arm markers → stamped IK MoveL. **Startup only**. |
-| `enable_head_control` | `false` | Legacy head RPY-to-joint marker (`/head_joint_controller/target_joint_position`). **Startup only**. |
-| `enable_wbc_head_tracking_marker` | `false` | WBC Head 6D marker; still needs FSM=OCS2 and `HEAD_TRACKING`. **Startup only**. |
-| `linear_scale` | `0.1` | Full-stick linear twist (m/s). **Startup only**. |
-| `angular_scale` | `0.25` | Full-stick angular twist (rad/s). **Startup only**. |
-| `control_input_rate` | `50.0` | Typical `control_input` Hz (feel only). **Startup only**. |
-| `vr_thumbstick_linear_scale` | `0.005` | VR stick linear step (m/step). **Startup only**. |
-| `vr_thumbstick_angular_scale` | `0.05` | VR stick angular step (rad/step). **Startup only**. |
-| `enable_vr` | `false` in `default.yaml`; C++ declare `true` | Enable VR handler. Launch YAML overrides the C++ default. **Startup only**. |
+| `dual_arm_mode` | bool / launch or `task.info`; C++ `false` | Dual-arm markers. **Startup only**. |
+| `control_base_frame` | string / launch or `task.info`; C++ `"world"` | Control base. **Startup only**. |
+| `hand_controllers` | string[] / launch or `task.info`; C++ `[]` | Hand controller names. **Startup only**. |
+| `marker_fixed_frame` | string / `"base_link"` | RViz marker fixed frame. **Startup only**. |
+| `enable_movej_cartesian_markers` | bool / `true` if `lina_planning`, else `false`; `full_body.launch.py` sets `false` under WBC | MOVEJ arm markers → stamped IK MoveL. **Startup only**. |
+| `enable_head_control` | bool / `false` | Legacy head RPY-to-joint marker (`/head_joint_controller/target_joint_position`). **Startup only**. |
+| `enable_wbc_head_tracking_marker` | bool / `false` | WBC Head 6D marker; still needs FSM=OCS2 and `HEAD_TRACKING`. **Startup only**. |
+| `linear_scale` | double / `0.1` | Full-stick linear twist (m/s). **Startup only**. |
+| `angular_scale` | double / `0.25` | Full-stick angular twist (rad/s). **Startup only**. |
+| `control_input_rate` | double / `50.0` | Typical `control_input` Hz (feel only). **Startup only**. |
+| `vr_thumbstick_linear_scale` | double / `0.005` | VR stick linear step (m/step). **Startup only**. |
+| `vr_thumbstick_angular_scale` | double / `0.05` | VR stick angular step (rad/step). **Startup only**. |
+| `enable_vr` | bool / `false` in `default.yaml`; C++ declare `true` | Enable VR handler. Launch YAML overrides the C++ default. **Startup only**. |
 
 (ocs2-wbc-controller)=
 ## OCS2 WBC Controller
 
-`ocs2_wbc_controller` runs from the `ros-jazzy-arms-ros2-control` deb. Parameter names that are only in the source README stay in [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller). Public launch: `ros2 launch ocs2_arm_controller full_body.launch.py` — [OCS2 WBC Controller](3-ocs2_wbc.md). Extra frame `body_frame` is **Startup only** per the target-manager notes in #120.
+`ocs2_wbc_controller` runs from the `ros-jazzy-arms-ros2-control` deb. Public launch: `ros2 launch ocs2_arm_controller full_body.launch.py` — [OCS2 WBC Controller](3-ocs2_wbc.md). Extra frame `body_frame` is **Startup only** per the target-manager notes in #120.
 
-Public YAML may still list an `ocs2_wbc_controller:` block (Lift 2S `home_3` / `home_4`; Taku on `feature/agilex`). Treat those keys as machine overlays; the private README is the parameter list.
+Public YAML may still list an `ocs2_wbc_controller:` block (Lift 2S `home_3` / `home_4`; Taku on `feature/agilex`). Treat those keys as machine overlays.
+
+| Parameter | Type / default | Meaning |
+|-----------|----------------|---------|
+| `robot_name` | string / `"fiveages_w2"` | Robot description package name → `{robot_name}_description`. |
+| `info_file_name` | string / `"fixed_base"` | OCS2 configuration file → `config/ocs2/<info_file_name>.info`. |
+| `mpc_frequency` | integer / `0` | MPC solve frequency (Hz). |
+| `home_pos` | double[] | HOME joint positions. |
+| `rest_pos` | double[] | REST joint positions. |
+| `fsm_default_humanoid_mode` | string / `""` | When non-empty, overrides the body / arms / base part of the default mode from the `.info` file. |
+| `fsm_default_head_mode` | string / `""` | When non-empty, overrides the head mode of the default mode from the `.info` file. |
+| `humanoid_mode_topic` | string / `"mode_command"` | Topic name for mode commands. |
+| `body_pose_from_current_state` | bool / `true` | Read the body pose reference from the current state. |
+| `head_frame` | string / `task.info` `model_information.headFrame` | Head 6D tracking frame. |
+| `waist_lifting_enabled` | bool / `false` | Enable the waist topics and the `waist_lifting_pose` action. |
+
+The controller also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters) such as `joints` and `update_rate`.
 
 ## Related
 

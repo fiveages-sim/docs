@@ -25,7 +25,7 @@ README states:
 
 The controller starts in **HOLD**. OCS2 can only return to HOLD.
 
-README integers (package README still lists them as received on `/control_input`):
+README integers (the package README lists them as received on `/control_input`):
 
 | Command | Transition |
 |---------|------------|
@@ -33,9 +33,11 @@ README integers (package README still lists them as received on `/control_input`
 | `2` | HOME → HOLD, or OCS2 → HOLD |
 | `3` | HOLD → OCS2 |
 
-Operators and `ros2_robot_interface` send those same integers on **`/fsm_command`** (`std_msgs/Int32`). That is the stack-wide FSM topic — [FSM and Topics](../../3-concepts/4-fsm_and_topics.md). Joystick `control_input` (`arms_ros2_control_msgs/Inputs`) on `arms_target_manager` is a different message, scaled into `/left_target/twist`.
+- **FSM topic**: Operators and `ros2_robot_interface` send those same integers on **`/fsm_command`** (`std_msgs/Int32`), the stack-wide FSM topic — [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+- **Joystick input**: Joystick `control_input` (`arms_ros2_control_msgs/Inputs`) on `arms_target_manager` is scaled into `/left_target/twist`.
 
-`arms_controller_common` also implements **MoveJ** (`StateMoveJ`) and `FSMCommandPublisher`, which publishes **`std_msgs/Int32`** on `/fsm_command` (values in that header: `1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ). On mixed OCS2/WBC stacks, **Basic Joint Controller** treats `3` and `4` as MOVEJ, while this controller treats `3` as **OCS2** and `4` as MOVEJ — see [Basic Joint Controller](7-basic_joint_controller.md).
+- **MoveJ and command values**: `arms_controller_common` also implements **MoveJ** (`StateMoveJ`) and `FSMCommandPublisher`, which publishes **`std_msgs/Int32`** on `/fsm_command` (values in that header: `1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ).
+- **Mixed stacks**: On mixed OCS2/WBC stacks, **Basic Joint Controller** treats `3` and `4` as MOVEJ, while this controller treats `3` as **OCS2** and `4` as MOVEJ — see [Basic Joint Controller](7-basic_joint_controller.md).
 
 ## Split-body launch (分体控制)
 
@@ -53,9 +55,11 @@ The same package also has `full_body.launch.py` (`launch_mode` `full_body`), whi
 
 ## Cartesian topics (`arms_target_manager`)
 
-EE goals are **not** listed as a full topic table in this controller’s README. They live in [`arms_target_manager`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md) (`PoseBasedReferenceManager`): `/left_target`, `/left_target/stamped`, `/left_target/twist`, `/left_target/relative`, plus right / dual counterparts and `/left_current_target`.
+End-effector Cartesian topics are managed by [`arms_target_manager`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md) (`PoseBasedReferenceManager`): `/left_target`, `/left_target/stamped`, `/left_target/twist`, `/left_target/relative`, plus right / dual counterparts and `/left_current_target`.
 
-On this controller, MOVEJ + `/left_target/stamped` (and right / dual) can run IK **MoveL** via [lina_planning](5-lina_planning.md) (`StateMoveJ.startLinearTrajectory`). Without that library the MOVEJ Cartesian side is a no-op. **`ocs2_wbc_controller` MOVEJ has no IK MoveL** (joint arrays only); `full_body.launch.py` sets `enable_movej_cartesian_markers:=false`. Body / head Cartesian (`/body_target…`, `/head_target…`) are WBC-only — 分体 uses `basic_joint_controller` for those joints.
+- **IK MoveL in MOVEJ**: On this controller, MOVEJ + `/left_target/stamped` (and right / dual) can run IK **MoveL** via [lina_planning](5-lina_planning.md) (`StateMoveJ.startLinearTrajectory`). Without that library the MOVEJ Cartesian side is a no-op. MoveL limits and durations are the `movel_*` parameters in [Controller ROS 2 parameters](8-ros2_parameters.md#ocs2-arm-controller).
+- **全身控制**: `ocs2_wbc_controller` MOVEJ accepts joint arrays only; `full_body.launch.py` sets `enable_movej_cartesian_markers:=false`.
+- **Body and head**: 分体控制 uses `basic_joint_controller` for the body and head joints; Cartesian `/body_target…` and `/head_target…` are used on 全身控制.
 
 Full tables: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md). Parameterized **MoveL / MoveC / MoveJ** also exist as actions (`ExecuteLinear`, `MovecUseIK`, `JointTrajectory`) on this controller; Python: [ros2_robot_interface](../python_apps/1-ros2_robot_interface.md). Types: [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md).
 
@@ -72,9 +76,9 @@ Build (README): `colcon build --packages-up-to ocs2_arm_controller --symlink-ins
 
 ## End-effectors (`type` / `left_type` / `right_type`)
 
-`demo.launch.py`, `split_body.launch.py`, and `full_body.launch.py` declare `type` and also call `create_robot_profile_launch_arguments()` from [`robot_common_launch`](../descriptions/2-common.md). That helper adds **`left_type` / `right_type`** (and `use_profile_eef` / `robot_profile`). There is no `gripper:=` argument.
+`demo.launch.py`, `split_body.launch.py`, and `full_body.launch.py` declare `type` and also call `create_robot_profile_launch_arguments()` from [`robot_common_launch`](../descriptions/2-common.md). That helper adds **`left_type` / `right_type`** (and `use_profile_eef` / `robot_profile`). End-effectors, including grippers, are selected with these arguments.
 
-From `create_eef_side_launch_arguments()`: `left_type` is a left EEF key (`rg75`, `ag2f90_c`, `linkerhand_o7`, …). Use with `right_type` for asymmetric setups; **do not pass `type:=`** in that case.
+From `create_eef_side_launch_arguments()`: `left_type` is a left EEF key (`rg75`, `ag2f90_c`, `linkerhand_o7`, …). For asymmetric setups, pass `left_type` together with `right_type`, and leave `type:=` unset.
 
 :::{code-block} bash
 # Symmetric EEF (package README)
@@ -87,16 +91,16 @@ ros2 launch ocs2_arm_controller demo.launch.py \
   left_type:=rg75 right_type:=linkerhand_o7
 :::
 
-`type` may also be arm topology `left` / `right` / `dual` (does **not** expand to `left_type` / `right_type`). Full merge rules: [robot_common_launch](../descriptions/2-common.md).
+`type` may also be the arm topology `left` / `right` / `dual`, which is used as the topology directly. Full merge rules: [robot_common_launch](../descriptions/2-common.md).
 
 ## Configuration (README)
 
-Parameter tables (Startup vs Runtime): [Controller ROS 2 parameters](8-ros2_parameters.md). Machine YAML lives in `{robot}_description/config/ros2_control/ros2_controllers.yaml` (there is no in-tree `config/ocs2_arm_controller.yaml`). README package-specific keys: `home_pos`, `rest_pos`, `robot_name`, `default_gains`, `pd_gains`, frames, `movel_*`. Names that are **not** parameters: `zero_pos`, `robot_pkg`, `force_gains`.
+Parameter tables (Startup vs Runtime): [Controller ROS 2 parameters](8-ros2_parameters.md). Machine YAML lives in `{robot}_description/config/ros2_control/ros2_controllers.yaml`. README package-specific keys: `home_pos`, `rest_pos`, `robot_name`, `default_gains`, `pd_gains`, frames, `movel_*`. Older README names map to current parameters: `zero_pos` → `rest_pos`, `robot_pkg` → `robot_name`, `force_gains` → `default_gains` / `pd_gains`.
 
-OCS2 files (selected via `robot_name` → `{robot_name}_description`; **not** ROS 2 parameters):
+OCS2 files (selected via `robot_name` → `{robot_name}_description`; these are `.info` and model files, separate from the ROS 2 parameters above):
 
 - Task: `{robot_name}_description/config/ocs2/task.info`
-- Planning URDF: xacro via `robot_common_launch` (`planning_urdf_variant:=xacro`, `planning_urdf_path`). Static `urdf/{robot}_{robot_type}.urdf` lookup was removed (`CtrlComponent.cpp`)
+- Planning URDF: xacro via `robot_common_launch` (`planning_urdf_variant:=xacro`, `planning_urdf_path`)
 - Generated library: `{robot_name}_description/config/ocs2/generated`
 
 Control mode is auto-detected from ros2_control command/state interfaces (position-only vs force/`MIX` when `position`, `velocity`, `effort`, `kp`, `kd` are all present).

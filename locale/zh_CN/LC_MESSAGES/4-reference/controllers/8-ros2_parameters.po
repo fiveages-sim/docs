@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:16+0000\n"
+"POT-Creation-Date: 2026-12-29 15:27+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,12 +20,12 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:1
-#: 8b137a4116d94060aa93415617fc58ed
+#: b3877b71df274bfba89a48e4a2583306
 msgid "Controller ROS 2 parameters"
 msgstr "控制器 ROS 2 参数"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:3
-#: 2552d5b7cf7043bd81ff46b5b1907f27
+#: a2ef39f05c0b4e8f94b699e1648804c8
 msgid ""
 "ROS 2 parameters for public controllers in "
 "[arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control). "
@@ -46,12 +46,12 @@ msgstr ""
 "整数见各控制器页面（此处不重复）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5a532501864f404fa4e24fe48433ce33
+#: c20974fa788c47e885dbd435d8a45e6a
 msgid "Source of truth"
 msgstr "权威来源"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:8
-#: c9f7bfb671b54feb8874a021b5ed1553
+#: c60c68d223b843819000cc487ff8eff1
 msgid ""
 "Names, types, and defaults come from the linked README (or `auto_declare`"
 " / `declare_parameter` at the code pin when the README says so). **When**"
@@ -69,34 +69,34 @@ msgstr ""
 "#framework-common-parameters)。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:11
-#: 16a14482fc88423e942611a2975e5737
+#: bcf7cad2fdaa461ea142d92c770e590e
 msgid "How to read the tables"
 msgstr "如何读这些表"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:13
-#: b0b4cfa634424a079b2a96450e14f013
+#: 20a92466e1774c95b319ed203f3e2373
 msgid ""
 "Three columns: **Parameter**, **Type / default**, **Meaning** (the "
 "**When** tag is the last sentence of Meaning)."
 msgstr "三列：**参数**、**类型 / 默认值**、**含义**（**何时生效**写在含义的最后一句）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: ccc9728f5d0d44699b2a901c38cbe578
+#: 6f2560a95761438b9090dc01a20b6105
 msgid "Tag"
 msgstr "标记"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: d9c54a3329024726b4043cde0e4cf1c6
+#: 17d5d53c5e2044a096873476f50a230b
 msgid "Evidence (#120)"
 msgstr "依据（#120）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8b7c124b63ef40cdbc30e4a336b2fc7d
+#: e898b60070ad4a368c8a6e1c0b674a54
 msgid "**Runtime**"
 msgstr "**运行时**"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 6652917481114e7595dc1b8e659904a3
+#: d1a0a1560b6d46709b9748c9dd077178
 msgid ""
 "`get_parameter` on the next HOME enter, MOVEJ enter / joint command, "
 "waist position plan, interpolating MoveL, MOVEJ `cartesian_defaults`, or "
@@ -106,29 +106,30 @@ msgstr ""
 "HOLD / 每个 HOLD `run`（`StateHold::updateParam`）时 `get_parameter`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8cb60fb36be24e6eabd451d346def8cf
+#: 3fc723b1b5a64c809ba378bde4c2c457
 msgid "**Startup only**"
 msgstr "**仅启动**"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4b57a37b8a8a4f7589420ec7a1713232
+#: 4e62bbac6ad7443990279a8a71f52538
 msgid ""
 "Member set in `on_init` / constructor / first waist-planner create; or "
 "README “reload / restart”"
 msgstr "在 `on_init` / 构造函数 / 首次创建腰部规划器时写入成员；或 README 所说的「重新加载 / 重启」"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: ebfe2055fda04e7bb7b047c8d12f8be9
+#: 77210aabed114efa99bdacb0fcca332b
 msgid "**Unverified**"
 msgstr "**未核实**"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b7d03b6044ce45d8893f2f196a339d50
+#: 17b51c96e4b646b3811f909ee38e99c4
 msgid "No documented key in these tables is Unverified in #120"
 msgstr "#120 中这些表里已文档化的键都不是未核实"
 
+#, python-brace-format
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:21
-#: 1c7eebf9c1fa4d5b97643f6572dc09ec
+#: 015711b877fe472c92833285072b08a6
 #, python-brace-format
 msgid ""
 "`config/ocs2/*.info` is **not** the ROS 2 parameter server. `robot_name` "
@@ -139,29 +140,18 @@ msgstr ""
 "`{robot_name}_description`；任务文件是 `{pkg}/config/ocs2/task.info`，除非 launch "
 "YAML 设置了 `info_file_name`。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:24
-#: ef42c3a023364514bb8fb02f2b01fb6f
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:23
+#: f4d8ce56b22a4f5f987bad6983da4ece
 msgid "Shared FSM parameters"
 msgstr "共用 FSM 参数"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:26
-#: d7b7c857d88f41469682e68b6f8bacc9
-msgid ""
-"**Basic Joint Controller** and **OCS2 Arm Controller** both use "
-"`libraries/arms_controller_common/` (`StateHome`, `StateHold`, "
-"`StateMoveJ`). This section indexes those shared ROS 2 names. Package-"
-"specific keys, and a second copy of the Hold rows, stay in the controller"
-" sections below. Fuller prose: [Shared "
-"mechanisms](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-"
-"mechanisms)."
-msgstr ""
-"**Basic Joint Controller** 与 **OCS2 Arm Controller** 都使用 "
-"`libraries/arms_controller_common/`（`StateHome`、`StateHold`、`StateMoveJ`）。本节是这些共用 "
-"ROS 2 参数名的索引。包专有键仍写在下面各控制器小节，Hold 行也会在那里再列一份。更完整的说明：[共用机制](../../2-"
-"how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms)。"
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:25
+#: bdebd50bda984505a9829744576c9542
+msgid "**Basic Joint Controller** and **OCS2 Arm Controller** both use `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`). This section indexes those shared ROS 2 names. Package-specific keys stay in the controller sections below, and the controller Hold sections link to the shared Hold table. Fuller prose: [Shared mechanisms](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms)."
+msgstr "**Basic Joint Controller** 与 **OCS2 Arm Controller** 都使用 `libraries/arms_controller_common/`（`StateHome`、`StateHold`、`StateMoveJ`）。本节是这些共用 ROS 2 参数名的索引。包专有键写在下面各控制器小节，各控制器的 Hold 小节链接到共用 Hold 表。更完整的说明：[共用机制](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms)。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:28
-#: 46bf4c73ec43465184559c464c99cf40
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:27
+#: af1205dc78ed40fab00c1cb8469032a4
 msgid ""
 "Separate lists on this page: [framework-common "
 "parameters](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-"
@@ -189,13 +179,13 @@ msgstr ""
 "Home / Hold 的 `auto_declare` 调用位于 Basic Joint 与 OCS2 Arm，因此本索引只收录这两个控制器。腰部键仍写在各控制器小节（只有 "
 "`waist_lifting_duration` 是**运行时**）。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:30
-#: cc260c92b566486ba49dcf0c034eab5c
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:29
+#: 60f8bbec891f46aa8b7fca4d51cb925a
 msgid "Home (`StateHome`)"
 msgstr "Home（`StateHome`）"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:32
-#: a40b2e45148048d7b04857e1630a25c3
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:31
+#: 2bfab1ed69db42b7adb7708cefe5718f
 msgid ""
 "Both controllers pass `auto_declare` into `StateHome::init`, which reads "
 "`home_1` … `home_10` from YAML overrides and stops at the first missing "
@@ -221,78 +211,78 @@ msgstr ""
 "OCS2 的 `home_pos` / `rest_pos` 写在 [OCS2 Arm Controller](#ocs2-arm-controller) 表中。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 248c5a3e7310481aabab8f94e5aa3777 25584e4032d141d79407189a35d7d5ec
-#: 4fa1716393d04c20b3cf851b7756a42d 5855aeb6b1484db2a13c765d48ae68e6
-#: 6f436774ef7d4f7fa755e22f09fd4e73 a256d994719c4693837aa4734ca64433
-#: a6c7f50453b649f7887da36799a3d034 b3e4201463ad408e915995878669d192
-#: fa188efb62594d38a258e8cb60d1a69d fc6807c420634a4b9841707e7dedfe40
+#: 3ba56acf93e74e6ea08a3bf644d6830a 62b32fd5f4554428b45ee34e1809cbb5
+#: 6916ebd8f2664da4b898c6aa0d2f98ab 84cdaddc5df74c6bad7fda221b910e34
+#: ba478e2193e54b7eb5bfbac17a4263d0 c1d01d5c3d7b477d85a6b400b6adb2be
+#: d2670581899440359d9a89fd5871aeb6 f3e28f997f184c0fb60e94f09b26733c
+#: f5c8154b5a204980a14d176686f6acbe
 msgid "Parameter"
 msgstr "参数"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 40bf0ffcc3e543a8aae2d7c3d01d20e1 4d631408e4d044bbbde065cfeedc2078
-#: 5c807df76bc44a64819fedba05fa6f4d 9665252c70274de8a0038e9d346cf2d1
-#: 9c7d28c25c9e46c183e49275c34a8323 bf576111efb64030b3a94c1ea2afb006
-#: c9f06caf312f40b49f4d9f2223b157af df852154ad5849f09a57343e86d9fb08
-#: e38bd1f803334a0194574897f6084e5c
+#: 07c42bedc5864f7a9d3e98ddf9804587 174580aa241a4c64b181cfd163c9e0d9
+#: 22aa0139e1c8492984f0ed4d534046b6 24a14996a4064067bb50ae5d0c33118d
+#: 5fa40f746f7e4098a4c18f21390cf9ec 6d4e29cb4c7d402a81674b301f4efdd2
+#: 7a7d3a92c0ea4bf486c9d8692cedff5b 928f39c28cf94227a351ef0924431945
+#: f0980dfc46be478f88adf4cb99901ec0
 msgid "Type / default"
 msgstr "类型 / 默认值"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0bd9accffed046a5997c26f67b5950fd 200a25556f77438bb9ad2243f36a4426
-#: 2ab1ad09440b4b998f73c056c2913253 3685d090f2f644ad9258290ec2a6d8d6
-#: 3782659df87a4fd1808fdd3f42771ca9 62548d577543407599deac961cebd35d
-#: aba35e91c9014369a574bec6013e7319 ac91341b68a74e0b9ab36fad15685699
-#: b303fdfa1f3640fe9eac361dca6c8909 fc6a4b5f3089429183c38bf0955af4fe
+#: 31b8bcfcf3c34184bcd92a59bc28ebfb 5789075a4dd9481a8e5255c36d7588b9
+#: 5c47fd94767c4148bef4e4cde720d581 64d574951ab84304893bf089324750e2
+#: 6c409eb157b04605bba24244cbb8cc9e b173d509dabe4ba4988d26e98784db9d
+#: c86016f0c02c492fb34490f7a65bb16e d1c076b36fb1496c81a5785786cafafd
+#: e4f3957ca1b94a1b84ba8c9a67c44fb3
 msgid "Meaning"
 msgstr "含义"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: ad6f9ff25e6b4902afc3998e8e590fae
+#: 76c8d1c2df824195b7a936ee34ef00b4
 msgid "`home_1` … `home_10`"
 msgstr "`home_1` … `home_10`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 40b802d1baf24b2aad8c6194b7122604
+#: ad5051beb2384bb7b7b374b92989b079
 msgid "double[] / from YAML (`home_1` required)"
 msgstr "double[] / 由 YAML 提供（必须有 `home_1`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 35f88649ee434a82a7c0341aa1203236
+#: e3ce151619174e5bba80786eb60edcbd
 msgid "Preset configurations. **Startup only** (`StateHome::init`; not re-read)."
 msgstr "预设构型。**仅启动**（`StateHome::init`；之后不再重读）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b21aa4a289334b26a266961c0ba6828f
+#: 3e0f826141154bf9bee419ad7582d713
 msgid "`home_duration`"
 msgstr "`home_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0c6e64ff2e574a3b98774db4c8d46165 3220085bec984088963fccbfedc68f6a
-#: 93e851d6ec4f4935ae032229cfacb698 a03cfb6f10bd4458b43c9ae8d0366735
-#: acd28bd56492467690c2419a484f41c8 bf0aa34aef1f49d29fe6f2559a0026fc
+#: 174e930b6029493d9d3b2d69444d2fbe 25351af4ac2040518b9afd66a332fed7
+#: a5551d97da36484abdaf7442a4b46bb4 ada4ca457d6b4970942fe379570900f1
+#: cbe6cd2a1604456eb0805cbd1c252162 fbbba48cb09f4e41aa65c1caeaaed093
 msgid "double / `3.0`"
 msgstr "double / `3.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 34aab388768247bc98afdcb87da15fc8
+#: 0734c46566b04c78a669c5535114d6cd
 msgid ""
 "Interpolation duration (s). **Runtime** (next HOME enter or config "
 "switch)."
 msgstr "插值时长（秒）。**运行时**（下次进入 HOME 或切换构型）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 9d1172939d9c457fa53f0c18cec84a71
+#: 4f47e7fffd554d958c4e7a16b62e4275
 msgid "`home_interpolation_type`"
 msgstr "`home_interpolation_type`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: e60f5e0e2f544e49a9b5146bead34bef
+#: 38429579d80d433b8b4377e7e3719aba
 msgid "string / `\"linear\"`"
 msgstr "string / `\"linear\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: c2b853ab37814930964cba0cd9282cde
+#: 3f6dfb2aec474133951e98a8d4fd0b38
 msgid ""
 "`\"tanh\"` | `\"linear\"` | `\"doubles\"` | `\"none\"` (Home has no "
 "`\"servo\"`). **Runtime**."
@@ -301,114 +291,101 @@ msgstr ""
 "`\"servo\"`）。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0b8e48cfdb394481afbb1d6cc2b6264d
+#: 3ab6ca02ffdc42f28b2798d05777559e
 msgid "`home_tanh_scale`"
 msgstr "`home_tanh_scale`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 6e264de2284f440b9fcbd83eccd4bb66 fb0cabdbfc76447e90beb0cd594fd45f
+#: 4c918c76d47a48ec84f7f76cffd9d419 7f7b36e3a9f34c46a23dc34b9c1a99b7
 msgid "tanh scale. **Runtime**."
 msgstr "tanh 尺度。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 83c5e1d6eaee4687a3093583701ee168
+#: b5f75968d5cd42858f62357eaa94f416
 msgid "`home_max_velocity`"
 msgstr "`home_max_velocity`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 34ad701f714741eeaf40fc337f1c9837 59a8228629f14cb5b14bcab7b4f545ab
+#: 075777e9b53f4ebc8f0a8972ec7ee0fb 241e2771865543caae8818f0de4097ba
+#: 2484eaf112e64c4da790f55f54501e9f 49aa573b22654401b98dc03758379d83
+#: 79b795eaadd24bbba7ae48182366478e
 msgid "double / `2.0`"
 msgstr "double / `2.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: eab69265ea82425590d41ee14f4a85fc
+#: 97a4d6757b4a4d9dab4628cfbbbb2f60
 msgid "Speed limit. **Runtime**."
 msgstr "速度上限。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 6db7831d50e54216a57a7dba6355220f
+#: b72808c70ff84ce9ba653461b9824346
 msgid "`home_max_acceleration`"
 msgstr "`home_max_acceleration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 12e07d0e53464ad1b0a1e1f44522b628 4ef21dc6634448c995e75612cba9455a
+#: 98e59f88da844dd3bc6f186908d1ef82 dcd7a3dd70de485aaa4a3405bcce3531
+#: e8c8bfdf9db54fb18742d1bcf8e08be9
 msgid "double / `4.0`"
 msgstr "double / `4.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 01974bc1c8704e89a3c28889805b4dcc
+#: ae34821c8a044dc1b263bcf8c9e6996c
 msgid "Acceleration limit. **Runtime**."
 msgstr "加速度上限。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 2e294e060c194142b450522bac579dc9
+#: d305750ec1054248b51589a4dfda7761
 msgid "`home_max_jerk`"
 msgstr "`home_max_jerk`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 243a6a97568843f1b520ec4283c3b01c 987ed9e2161246c2b27800c47a323d29
+#: 129f6960193142a2aa54040c24d70442 cd9cbb0bbf7e4a9ba78f0beeaad12d83
 msgid "double / `20.0`"
 msgstr "double / `20.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f9bc4c20785f4211a71d27f25b0c3ff0
+#: a2f1e1d3a6c745eca42c863e980452c3
 msgid "Jerk limit. **Runtime**."
 msgstr "jerk 上限。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 31f01d826959443fabfcb3c258611255
+#: 7f1d81b18a5c4dd084b736d2ec075bb9
 msgid "`switch_command_base`"
 msgstr "`switch_command_base`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 639d0527da2448fa9dca4ddb76817c85
+#: d67f107395d54b82a3a91702ce9ea0f1
 msgid "integer / `100`"
 msgstr "integer / `100`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 40cb4f3a9f6c41f491aa96d0c6fb42d8
+#: 894b2820851e4b0e86fb70889253a6f7
 msgid "HOME config switching. **Startup only** (constructor)."
 msgstr "HOME 构型切换。**仅启动**（构造时）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:45
-#: e99ff436945f4b96a4f841a8b5a06abb
+#: 4eaaa931c9ca46f081dec388e94d272c
 msgid "Hold (`StateHold`)"
 msgstr "Hold（`StateHold`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:47
-#: 1ebdb0ef039c484c8bfe1b96a685f01c
-msgid ""
-"Both controllers `auto_declare` these keys (default `0.1`) and use "
-"`arms_controller_common::StateHold`. The same rows: [Basic Joint Hold"
-"](#basic-joint-hold) and [OCS2 Arm Hold](#ocs2-arm-hold). Enter and each "
-"HOLD `run`: [shared "
-"Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)."
-" MIX HOLD impedance (`default_gains`) stays on the OCS2 Arm table."
-msgstr ""
-"两个控制器都 `auto_declare` 这些键（默认 `0.1`），并使用 "
-"`arms_controller_common::StateHold`。同一组行：[Basic Joint "
-"Hold](#basic-joint-hold) 与 [OCS2 Arm Hold](#ocs2-arm-hold)。进入 HOLD 以及每个 "
-"HOLD `run`：[共用 "
-"Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)。MIX "
-"下 HOLD 阻抗（`default_gains`）仍写在 OCS2 Arm 自己的表里。"
+#: ae9369d4263c4d20b2ae04c905c88c81
+msgid "Both controllers `auto_declare` these keys (default `0.1`) and use `arms_controller_common::StateHold`. Enter and each HOLD `run`: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). MIX HOLD impedance (`default_gains`) stays on the OCS2 Arm table."
+msgstr "两个控制器都 `auto_declare` 这些键（默认 `0.1`），并使用 `arms_controller_common::StateHold`。进入 HOLD 以及每个 HOLD `run`：[共用 Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)。MIX 下 HOLD 阻抗（`default_gains`）写在 OCS2 Arm 自己的表里。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 25d89b5d623141d9b69271d7250f66fd cbc7acd199164655b29d4295b09ab6a1
-#: e7e682dafd954fc3b54c4a8b4d4e2cfc
+#: f62a78b6825f4bc5a02ba253d69442b6
 msgid "`hold_first_check_position_threshold`"
 msgstr "`hold_first_check_position_threshold`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 1ac512672899458a8f60c14a54d22f87 1d1b1607d52941db98e4c78a33b9f0c2
-#: 4d0f98bb39cf4acfb555674026a62763 972d149f6d604234bfda4cbf8c13db88
-#: b72b19a37d244e63a4b58a869826e59c eccf8f131afc4d289b3d5d1012830241
-#: ed27c089d24b477d8fc2636e27b4d020
+#: 11fd6c9e2d90455596899f0c7b69d81d 36eda705cd314b72887e7c2455df366d
+#: 430946620507441cbbf05f353f29176b 5e500671cabc472bae0a9cf86a662818
 msgid "double / `0.1`"
 msgstr "double / `0.1`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 1dd418aff95c476b9f4069ce593e6b4c cf33d881a520496890b7e6e6f8a93eaa
-#: ebe3e55b75bd4047b0da2c7a64cc0887
+#: 271539aaf5204febb1d7138eff9faa5f
 msgid ""
 "First HOLD check after enter (measured vs hold targets). If any joint "
 "exceeds this, retarget hold to current measured positions to avoid a "
@@ -419,14 +396,12 @@ msgstr ""
 "0` 跳过首次检查。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 1005573834a54d668f29dd2558862caf a928a41056a14c55accea5ddfbbe94d9
-#: b0225b14de514870a991bf079beef163
+#: bae3b4da7eb4446a87336b6e5fea640e
 msgid "`hold_position_threshold`"
 msgstr "`hold_position_threshold`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 2895b419630e4503a90ea0ba14180802 28a3c735b2e44e0dbbb5412dcdd108d9
-#: c598bc48e0b0466f8033c2103f8a9d3d
+#: dd0798ccadd640d59b154719f60c434e
 msgid ""
 "After the first check has passed, if measured vs hold target exceeds "
 "this, retarget hold to current measured positions. `≤ 0` disables "
@@ -434,12 +409,12 @@ msgid ""
 msgstr "首次检查通过后，若实测位置相对保持目标超过此阈值，把保持目标改成当前实测位置。`≤ 0` 关闭自动调整。**运行时**。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:54
-#: ca19c18a5102463692c6098be437c9dc
+#: eeed9fa7f5b9421093033c0f5557aa8c
 msgid "MoveJ (`StateMoveJ`)"
 msgstr "MoveJ（`StateMoveJ`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:56
-#: 54486e0e56b44fac81e1fa1546fdc639
+#: 6af795dd7709488ebd790ef530452d57
 msgid ""
 "The primary MoveJ parameter table is [Basic Joint → MoveJ](#basic-joint-"
 "movej). **OCS2 Arm Controller** declare-time deltas against that table "
@@ -453,12 +428,12 @@ msgstr ""
 "Controller](#ocs2-arm-controller) 一节。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:59
-#: 4291975401ad4fad9e3265bab1893bbf
+#: 71bf01096be945c2ac9bece2c717d0d0
 msgid "Basic Joint Controller"
 msgstr "Basic Joint Controller"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:61
-#: ae7f0864ae2e4f43b4c27a55637bb1d2
+#: e66a9339c62345cc93a239fe977cee61
 msgid ""
 "Plugin `basic_joint_controller/BasicJointController`. Also declares the "
 "[framework-common "
@@ -489,7 +464,7 @@ msgstr ""
 "Controller](../../2-how_to/4-controllers/11-basic_joint.md)。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:63
-#: 9e13facd58f2471c9d557db661936fc5
+#: f78a17189147437fa8169023d2b094ef
 msgid ""
 "This is the **primary MoveJ parameter table**. 灵巧手 uses "
 "`target_command_*` on this controller (not **Adaptive Gripper "
@@ -499,12 +474,12 @@ msgstr ""
 "Controller**）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:66
-#: a4ce36e0b31147bd98eddf07760b1b5f
+#: 4301e70e15b74004a0dadcfbd1c7e800
 msgid "MoveJ"
 msgstr "MoveJ"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:68
-#: 9deee5f634ec41c9b90e8b05ec42722f
+#: 2c2d799e6aa04a61afa22a04ac9236f7
 msgid ""
 "README defaults below. Shared C++ `auto_declare` on **OCS2 Arm "
 "Controller** uses `movej_interpolation_type` `\"linear\"` and "
@@ -516,29 +491,29 @@ msgstr ""
 "`0.2` — 见该页差值，不要再复制一张 MoveJ 表。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b0c1a97bf8c9403caaae07f55bd19b29
+#: 75d9b41db0a04d5685e1273e3a69ff02
 msgid "`movej_duration`"
 msgstr "`movej_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: c0f322c7864a44df8abe86667e594394
+#: b4265282e07f4e92adadfbe74cf77401
 msgid ""
 "Lower bound for `target_joint_position` (tanh / linear / doubles). "
 "**Runtime**."
 msgstr "`target_joint_position` 的时长下限（tanh / linear / doubles）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a53635cdb8d84e4abc8c134b7f072d85
+#: d99039522a7741559f07b84425364a95
 msgid "`movej_interpolation_type`"
 msgstr "`movej_interpolation_type`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 679bf80c858543e0b266099589b7dc17
+#: 7f9792756c0f4d7d8f93d02fd8ef416a
 msgid "string / `\"tanh\"` (README YAML)"
 msgstr "string / `\"tanh\"`（README YAML）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8c62991c16814b4e9e6bafc4a9e70570
+#: b91bf9218df243cbb6c10203788f23d3
 msgid ""
 "`\"tanh\"` | `\"linear\"` | `\"doubles\"` | `\"none\"` (README_zh also "
 "`\"servo\"`). **Runtime**."
@@ -547,78 +522,79 @@ msgstr ""
 "`\"servo\"`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4f37becc8b0140a79b30a26d9f840a0d
+#: 689b5b3cc99045e8a5ac110bc96a86d1
 msgid "`movej_tanh_scale`"
 msgstr "`movej_tanh_scale`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5b5657c263bf4f2bbc5ea8e664a54261
+#: eec68ba836ab4c6490df29c91692ef06
 msgid "`movej_trajectory_duration`"
 msgstr "`movej_trajectory_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 94c918f48b44481197eef10790005abb
+#: dd8d687e3d974530895a5f335cdc7c8a
 msgid "Multi-waypoint duration. **Runtime**."
 msgstr "多路点时长"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 04a2b024e0b14d779fa2cd280af9930d
+#: a32d66487c8e477aa799122c9a828f6a
 msgid "`movej_trajectory_blend_ratio`"
 msgstr "`movej_trajectory_blend_ratio`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3c943b2672064cdb82510eefd0f6edbb 807184a8ddf7422c946ffee6939798d9
-#: a258d99220a84de8bbc400f3352d7952
+#: a877c894d55a49f0b3d50f0c95caca26 ead6047f91064850948c1edd6ee40a0d
+#: fee30ec5601b4145be7de94e1ba4ceb3
 msgid "double / `0.0`"
 msgstr "double / `0.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 2eb5ae2045ed4770bcd7dae4ad0acd04
+#: 9af5b79fa08e41a79bffe70c996e2ba5
 msgid "Waypoint blend. **Runtime**."
 msgstr "路点融合"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 2ab4266bce2745b0a1b6f5669bbc211d
+#: 7d129633b73d4a258721ac43a62dd92f
 msgid "`movej_max_velocity`"
 msgstr "`movej_max_velocity`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a3800c7cfc68409fa1b82d7a8a13f1ae
+#: ea9ac94b38984d1b8768663367fa9392
 msgid "Peak joint speed; may extend duration. **Runtime**."
 msgstr "关节峰值速度；可能拉长 duration"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: ce5f6315740448279ac3cf90305b5005
+#: d8f51bd93d9c471bb1e5112e0a326a56
 msgid "`movej_max_acceleration`"
 msgstr "`movej_max_acceleration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 07df602af121406aa01d8cd20e26ed73 81565bcbe0f04bd69e0035712ac9fcdb
+#: 40ad4aad6cc046e88847aefd0d2b23c1 c1f2edaeeee44c43b267c866a124eb8f
 msgid "doubles only. **Runtime**."
 msgstr "仅 doubles"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: d984c469829144818e364a55d97842b8
+#: 88cc4be832714900a91d85fa3c1f4bba
 msgid "`movej_max_jerk`"
 msgstr "`movej_max_jerk`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 59d4062595a546b9b3e6cb675dfd68eb
+#: d4cb1eab27744433b4a1600e0754ada6
 msgid "`movej_auto_extend_duration`"
 msgstr "`movej_auto_extend_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 416bda47e0254e839cc12fdc6aa39067 813b64af70fd4ca582265e872421941f
+#: 1f9ada814d13418fafa5406af8e9c666 1fda3bbf6a0c44819f53f3b8d354c99a
+#: 7276a29c652e4c93923efe1b2884b1f2 a80d14ea420247fab1638008e1444f00
 msgid "bool / `true`"
 msgstr "bool / `true`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5e8429996d654405a28fbcd8143b003a
+#: 8fdfc36c6bc440648bf64244bece8ac6
 msgid "`false` keeps a fixed duration. **Runtime**."
 msgstr "`false` 保持固定时长"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:82
-#: cd6192aaf332420c98a0ad4c64b72f43
+#: b1435dcaf4334e51bd592f74543eceac
 msgid ""
 "`none` is not duration-extended. `joint_trajectory_with_para` uses the "
 "same vel/acc/jerk when a waypoint omits those arrays."
@@ -627,7 +603,7 @@ msgstr ""
 "vel/acc/jerk。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:84
-#: 5ed51da971a04edaa22303d26ed249b0
+#: 92a6a11042974fcfad3c681b41abeb95
 msgid ""
 "MOVEJ `cartesian_defaults.*` (IK MoveL when `lina_planning` is present) "
 "are **Runtime** on the next MOVEJ command — [`arms_target_manager` README"
@@ -640,62 +616,64 @@ msgstr ""
 "sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/command/arms_target_manager/README.md)。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:86
-#: f972a203842d4d03aab6abbadba7712d
+#: 35c882803b354ae38c41e4414b9f724d
 msgid "灵巧手 (`target_command`)"
 msgstr "灵巧手（`target_command`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: c948247680084a9484bbdd5c854a467b
+#: 23a8369b0f6d49e8a0b552d7ad727d1a
 msgid "`target_command_enabled`"
 msgstr "`target_command_enabled`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 183fea944cb3439997419c7d2856c669 3f4eb535d0874bb5ac88509b0ada5c9d
+#: 0c382f73042b426083c821948023bb41 171e55473c754f398365d8a3d911de06
+#: 32ae587af0e44ed18697ff3e9e8c2a5e 37969d763ab04432b8727cee5d141a8b
+#: 9d4e18a80a0a45f0aab14e8e89b36b6a
 msgid "bool / `false`"
 msgstr "bool / `false`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4f0179ca95854005af2cd3cb3a492c05
+#: 913340a3c26d4c07ab8373a2d0b325a6
 msgid "Switch/percent topics. **Startup only**."
 msgstr "开关/比例话题"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 016ef5d2c71d4cd4993b13264f0f6b5b
+#: 6c889195bd68413aa212153b06923c3e
 msgid "`target_command_close_config`"
 msgstr "`target_command_close_config`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f092d40d5f3a4659a24b651109dfb84d
+#: 19b489bf455e400fa6dc467dd3434e6b
 msgid "int / `1`"
 msgstr "int / `1`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 78f2ffe2b4204362b6648ab465db1045
+#: f18d5ce6ddf948eb80dba7bb738391f9
 msgid "Close pose index in Home configs (0-based). **Startup only**."
 msgstr "Home 构型中的闭合位索引（从 0 计）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b819bda859034151a461bb72a879e330
+#: e73c67f6da424ab78f46d3d634c87f64
 msgid "`target_command_open_config`"
 msgstr "`target_command_open_config`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: db3016561e1849e18a84e2e6925426d1
+#: deb666bd1c1c43af87449b5a31156540
 msgid "int / `0`"
 msgstr "int / `0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: fae64de9058a446a970608dc7ed2d36f
+#: 9facbc5a425f4674902b0d6d6b5a7282
 msgid "Open pose index. **Startup only**."
 msgstr "张开位索引"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:94
-#: 14413490842545ea8105ce9e6c8307f6
+#: 47edc54ee4cd4f2e867d498db99a7073
 msgid "Waist"
 msgstr "腰部"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:96
-#: efba2f7717e941408727b5a98b0912d9
+#: 35d0c6991c434e2cb5c48c4771088c52
 msgid ""
 "Only `waist_lifting_duration` is **Runtime**. Type, speed triples, "
 "kinematics, and TF frames are **Startup only** (first planner create or "
@@ -705,181 +683,182 @@ msgstr ""
 "**仅启动**（首次创建规划器或 `on_init`）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 386ac605929b4590be7cd44518329eca
+#: 3af902c691c9457fa326ba82cc7ed9a2 97499d853d654af3b27b543ef63a76aa
 msgid "`waist_lifting_enabled`"
 msgstr "`waist_lifting_enabled`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 687bacc405b5450c8c40922442e8602b
+#: 2af4e18b34a64092b0e053207b304767
 msgid "Declares waist params and topics. **Startup only**."
 msgstr "声明腰部参数和话题"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 70ecfc3c8f6a471d86c4f25373cb3a2e
+#: cab4b985cc034ba7bb67cbfa1ba35f42
 msgid "`waist_lifting_type`"
 msgstr "`waist_lifting_type`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: cfa2df2cdc974290b45724451276afcf
+#: 25f8c114aa694931aed8c91270ae2f7d
 msgid "string / `\"three_joint\"`"
 msgstr "string / `\"three_joint\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8661d78242d74cc09201ceadcb0e1cc0
+#: d13c82a346d94022a8c1710fd0221f9e
 msgid "`\"three_joint\"` | `\"single_joint\"`. **Startup only**."
 msgstr "`\"three_joint\"` | `\"single_joint\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 47f90ddfaa4747c79a9980f464b66260
+#: c883509a08464577a622008fa86a2296
 msgid "`waist_lifting_duration`"
 msgstr "`waist_lifting_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 383cf8c8db64441fbe9bb2fe32f8efb2
+#: 531485ffbe65463183c2faf60f572f68
 msgid "Re-read on the next waist position plan. **Runtime**."
 msgstr "下次腰部位置规划时重读"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 104ab1a7fd284757adfdb0d4d2f76dcd
+#: 9e92b499264b442d9d62236b1e357cf1
 msgid "`waist_lifting_default_parameter`"
 msgstr "`waist_lifting_default_parameter`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 6721940575ab41fbb72b0475a185fe72 a98fdc9332a2435d982a4e9a2dabf5f1
+#: 424947d6537f43549aed83bf291435c0 4b68637bad114d85a259116072d57b54
 msgid "double[3] / `[0.25, 1.0, 5.0]`"
 msgstr "double[3] / `[0.25, 1.0, 5.0]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 9fbea974ec314709a0ae74800dbbb350 e8511b87543242dfb9c3a126c86e9273
+#: b3e770bfc76647c190afe9f02e3b1998 c3f336315e3e4cda8f8fa112a89a61e6
 msgid "`[max_speed, accel, decel]`. **Startup only**."
 msgstr "`[max_speed, accel, decel]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 874a2d39b13b4a53a8940fc798c65d3a
+#: e58a6375c3ec4451a5a6782d5adf2ccb
 msgid "`waist_turning_default_parameter`"
 msgstr "`waist_turning_default_parameter`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 43cef86111534c62ab915bd673798d33
+#: b0828a2422f44c4988eacb757a2fad71
 msgid "`waist_absolute_source_frame`"
 msgstr "`waist_absolute_source_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3173576ae2354d80bc02791f728dd2b8
+#: 70f22dc455ba48138f9358f12c9b0732
 msgid "string / `\"base_footprint\"`"
 msgstr "string / `\"base_footprint\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: c5deef9e7f604797864ecf29690eed36
+#: 11f6b2a75a0c4d42b80a3543889ce379
 msgid "Absolute `(x, z)` (W2 default). **Startup only**."
 msgstr "绝对 `(x, z)`（W2 默认）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 94dfbd15cf324468a58d6f045da21319
+#: 68493e6b13d641cbbcf6e52e96ebe1fd
 msgid "`waist_absolute_target_frame`"
 msgstr "`waist_absolute_target_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 7a92195e0ede460299ae4d692ca60abc
+#: 922ebcb4debf454fbe64a73f9787c3c3
 msgid "string / `\"body_base\"`"
 msgstr "string / `\"body_base\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: d52ccc734f264556a8f6746dca408cad
+#: ba24fef04c12407ba0d9da9ad1169caa
 msgid "`phi` / relative planning. **Startup only**."
 msgstr "`phi` / 相对规划"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4c473000cbbf43a8a58fd933e566c1c3
+#: 81fcd38a3a5649af8bb2dc0ce0389642
 msgid "`waist_l1` / `waist_l2`"
 msgstr "`waist_l1` / `waist_l2`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: de32f2d60a19487e86e05244057b4216
+#: ee434d18034d4283a7f6f283a7faf689
 msgid "double / `0.322` / `0.355`"
 msgstr "double / `0.322` / `0.355`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4a0dafe446894afe84b90d731bf1e317 5cc3833648b24b3fb778eea80a0c7ee8
-#: ce41596ac4ed4481b8b258a1d55150a9
+#: 19fae3c78d104407b9bddeb771849c33 1cb80a7488444be3b8b35b3e4481e658
+#: 67cc4800d1f04476ad4f27c44edac5e6
 msgid "three_joint. **Startup only**."
 msgstr "three_joint"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a11fee9e70ca45a2ae4cae88754169a5
+#: 8aef7d7fee674831bd20cc1624c3aad6
 msgid "`waist_rotation_direction`"
 msgstr "`waist_rotation_direction`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 281ce6f7fbad47b98d9561853f317317
+#: 44dcf0bc191a4b56a3335dc28c005263
 msgid "double[3] / `[1, 1, 1]`"
 msgstr "double[3] / `[1, 1, 1]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0db2c703df8c4b1fad65f157316de9ae
+#: e73ae913ae634425b3d3d961c2b4958c
 msgid "`waist_angle_offset`"
 msgstr "`waist_angle_offset`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: c3b84c16f4874b6eaf199cd30c733253
+#: da51d138fba94eb9947df9e11e500802
 msgid "double[3] / `[0, 0, 0]`"
 msgstr "double[3] / `[0, 0, 0]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: db9e507fa6f54f05be17f0beb6f379f2
+#: 3502ffd0cb0c4d7685851f1fc5d0e5c1
 msgid "`waist_single_joint_direction`"
 msgstr "`waist_single_joint_direction`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 04156c29754b456582fd138dd4baf52e a94b5b505fa945108cc15a534e6667d9
+#: 1fef2ce7526748399734d79a0fc2a17f 96ea32e66f7f4fecb7034501f7941d38
+#: d1f2c1fcee6b4da19b41a37cc69da9da ddda1419c7ea477aabb44c71e9dc4d78
 msgid "double / `1.0`"
 msgstr "double / `1.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5316a2ed685843cba2b9a3139f3d736c
+#: d4d73da470af46299d45c61fc364b13d
 msgid "single_joint (ARX Lift / Lift 2S). **Startup only**."
 msgstr "single_joint（ARX Lift / Lift 2S）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 7539801381e44d8496bf6ac3f638a8c9
+#: 2203cfb968384384a7b17bcd1d5194fe
 msgid "`waist_single_joint_offset`"
 msgstr "`waist_single_joint_offset`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0d016f36047f40489bdcec187ddbfe8e 17c763972833479c8a784607de3886fb
-#: a7e2310275954a7fb7ac8d5e42eb44a8
+#: db61e8c0c1e646d9923dbbf3addfa541 db8e67b558e54230b1d0fb1d3b4b24a7
+#: e33d8c3b25114566a32747fd25d7bc0c
 msgid "single_joint. **Startup only**."
 msgstr "single_joint"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5baf98c8136e4fe49db5198f1ab55195
+#: c35f06de2f424a8580c81837a593747e
 msgid "`waist_single_joint_pitch_joint`"
 msgstr "`waist_single_joint_pitch_joint`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4659e3cd4b7649e19c302739b8276299
+#: f1302810aca44874ab221bbcf9b244af
 msgid "string / `\"_no_pitch_\"` (README)"
 msgstr "string / `\"_no_pitch_\"`（README）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: fd585a4dc47a44be870da05192d6b421
+#: 65882bbb0422443e95ecfcfd376c9b55
 msgid ""
 "Name not in `joints` → pitch disabled. Source `auto_declare` default is "
 "`\"body_joint2\"`. **Startup only**."
 msgstr "名称不在 `joints` 中则禁用 pitch。源码 `auto_declare` 默认是 `\"body_joint2\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 642ccfc7bc884f38ba30875224ba4bde
+#: dd15eda1934d4fdfbc26242a662c4ef5
 msgid "`waist_single_joint_pitch_direction`"
 msgstr "`waist_single_joint_pitch_direction`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f8f80352cf064f8eae8c8e1464d3008d
+#: c1ea3dab2a434a258a8307c4061d7e97
 msgid "`waist_single_joint_pitch_offset`"
 msgstr "`waist_single_joint_pitch_offset`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:116
-#: 9c524072e66d4b2aa8005ea8807bc77a
+#: eb5fad904e824055b83311d97c906f35
 msgid ""
 "Lift 2S example (`body_joint_controller`): `waist_lifting_enabled: true`,"
 " `waist_lifting_type: single_joint`, `waist_absolute_source_frame: "
@@ -896,13 +875,13 @@ msgstr ""
 "arx/blob/main/arx_lift2s_description/config/ros2_control/ros2_controllers.yaml)。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:119
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:175
-#: 984df1640d304c2ca5309485225641e8 b513147aa6a34101b77c332e3827557e
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:173
+#: c70855b0618e4599b206337467198d6e e711ae2804d64dd3aa12161df87e7b03
 msgid "Hold"
 msgstr "Hold"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:121
-#: 62da9ba66404464e8c8dc88aeb17cb30
+#: f01ac7b0c4a84ebd839e020d2025879a
 msgid ""
 "`arms_controller_common::StateHold` keys. Fuller prose and enter/`run` "
 "behavior: [shared "
@@ -911,13 +890,19 @@ msgstr ""
 "`arms_controller_common::StateHold` 键。更完整的说明与 enter/`run` 行为：[shared "
 "Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:129
-#: b0d964e73cbb45c5b7eebd9b8e99f97d
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:123
+#: 63097865b73d4d8cb4fdf62a5b3d40ff
+#, python-brace-format
+msgid "Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `arms_controller_common::StateHold`. See the {ref}`Shared Hold parameter table <shared-state-hold>` and [shared Hold behavior](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)."
+msgstr "使用 `arms_controller_common::StateHold` 的 `hold_first_check_position_threshold` 和 `hold_position_threshold`。见 {ref}`共用 Hold 参数表 <shared-state-hold>` 和[共用 Hold 行为](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:127
+#: 42e5fbef067f4150a51a449d74b67586
 msgid "Adaptive Gripper Controller"
 msgstr "Adaptive Gripper Controller"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:131
-#: cd56d87de0d340b0a0fd42f8d437eaae
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:129
+#: 2ba86698c79f4b1b9baadcfdf0f95fa6
 msgid ""
 "夹爪. Plugin `adaptive_gripper_controller/AdaptiveGripperController`. "
 "README [配置参数](https://github.com/fiveages-"
@@ -932,8 +917,8 @@ msgstr ""
 " Gripper Controller](6-gripper_teleop_plugins.md)。开合限位来自 "
 "`/robot_description`。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:133
-#: 71ec92fc4c89455196027856a6d50acc
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:131
+#: 247bdd29fa884c79b66a8df837536320
 msgid ""
 "Uses `joint` (singular), not `joints`. `update_rate` and "
 "ControllerInterface command/state lists are **Startup only** at load. No "
@@ -943,64 +928,64 @@ msgstr ""
 "的命令/状态列表在加载时 **仅启动**。没有 `on_set_parameters` 回调，`update()` 里也不重读。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0b0d6438f7454ffc885abc945483d4a1
+#: dfbe41fe133045d39bd54841ab5560da
 msgid "`joint`"
 msgstr "`joint`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 147a745e6aa24741bcf588e0bae1909c
+#: cb0665a30798465abe864490f9f662f3
 msgid "string / `\"gripper_joint\"`"
 msgstr "string / `\"gripper_joint\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: dc241ec037f54893819b6c2fc396b73b
+#: a2ce54b9e9d7454384d6ddfc044201ab
 msgid "Controlled joint. **Startup only**."
 msgstr "被控关节"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 950eb87b50b04d3e911fcb8c18a9f1ad
+#: f95fcb9e41b5459a949f45b191cbde33
 msgid "`use_effort_interface`"
 msgstr "`use_effort_interface`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: be542b6cf00f4617bf785e4eb114a64a
+#: 8f2cd848cda74ffd9909e7d808d884d1
 msgid "Bind effort state for force feedback. **Startup only**."
 msgstr "绑定 effort 状态以做力反馈"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a55e05f881df4a36b2253cca9236dd2a
+#: 85df444769aa49fb8299e56804202aa9
 msgid "`force_threshold`"
 msgstr "`force_threshold`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 735876d9bd414a39bda335a407c85af8
+#: 924f448141fb41b5b47dc015fca30cb1
 msgid "Effort magnitude that triggers feedback. **Startup only**."
 msgstr "触发反馈的 effort 幅值"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: eb0d1ad311c043408bcf897485827177
+#: dfda409ae25a499cb0ff7cd5fd3b5a3d
 msgid "`force_feedback_ratio`"
 msgstr "`force_feedback_ratio`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b935d4c1634042998fd93dc7dafb8860
+#: d1dc51a79dfa4fd19c2ca7beaa863785
 msgid "double / `0.5`"
 msgstr "double / `0.5`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8caf6e741fbb4f80975730438a1e81e4
+#: 72dec56bf12c4cd9ab9ecbc5b41691fd
 msgid ""
 "After trigger: `0.0` stop here, `1.0` continue to original target. "
 "**Startup only**."
 msgstr "触发后：`0.0` 停在当前位置，`1.0` 继续到原目标"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:143
-#: eff3c8592a7141868f1fb32adf811e41
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:141
+#: 38e250126fbf49c3b9c07ab939e87a8f
 msgid "OCS2 Arm Controller"
 msgstr "OCS2 Arm Controller"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:145
-#: db23af19802f4e15a3be69970002b35e
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:143
+#: f77d3b6d2e5b404caca3f731d26e3387
 msgid ""
 "Plugin `ocs2_arm_controller/Ocs2ArmController`. Also declares the "
 "[framework-common "
@@ -1036,26 +1021,13 @@ msgstr ""
 "/fiveages-"
 "sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/config/ros2_control/ros2_controllers.yaml)。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:147
-#: ff178e709ac74d91b966a6cd4697df6e
-msgid ""
-"README FSM is **HOME / HOLD / OCS2** (`3` = OCS2). Source also constructs"
-" `StateMoveJ` for canonical `/fsm_command` `4` (and IK MoveL when "
-"`lina_planning` is present). **Do not copy the Basic Joint MoveJ table "
-"here.** Declare-time deltas vs Basic Joint: `movej_interpolation_type` "
-"default `\"linear\"`, `movej_trajectory_blend_ratio` `0.2`. Waist keys, "
-"when `waist_lifting_enabled`, follow the Basic Joint waist table (only "
-"`waist_lifting_duration` is Runtime)."
-msgstr ""
-"README 的 FSM 是 **HOME / HOLD / OCS2**（`3` = OCS2）。源码还会为规范 `/fsm_command` "
-"`4` 构造 `StateMoveJ`（有 `lina_planning` 时还有 IK MoveL）。**MoveJ 参数以 Basic "
-"Joint 页为准，此处不重复整表。** 相对 Basic Joint 的声明期差值：`movej_interpolation_type` 默认 "
-"`\"linear\"`，`movej_trajectory_blend_ratio` 为 `0.2`。启用 "
-"`waist_lifting_enabled` 时腰部键沿用 Basic Joint 腰部表（只有 "
-"`waist_lifting_duration` 是运行时）。"
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:145
+#: 6c625b800dd644be86c4399249dc0a3e
+msgid "README FSM is **HOME / HOLD / OCS2** (`3` = OCS2). Source also constructs `StateMoveJ` for canonical `/fsm_command` `4` (and IK MoveL when `lina_planning` is present). MoveJ uses the [Basic Joint → MoveJ](#basic-joint-movej) parameters. The declared defaults match Basic Joint except `movej_trajectory_blend_ratio`, which defaults to `0.2` here (`0.0` on Basic Joint). Both controllers declare `movej_interpolation_type` as `\"linear\"`; the Basic Joint README YAML example uses `\"tanh\"`. Waist keys, when `waist_lifting_enabled`, follow the Basic Joint waist table (only `waist_lifting_duration` is Runtime)."
+msgstr "README 的 FSM 是 **HOME / HOLD / OCS2**（`3` = OCS2）。源码还会为规范 `/fsm_command` `4` 构造 `StateMoveJ`（有 `lina_planning` 时还有 IK MoveL）。MoveJ 使用 [Basic Joint → MoveJ](#basic-joint-movej) 的参数。声明的默认值与 Basic Joint 一致，只有 `movej_trajectory_blend_ratio` 在这里默认为 `0.2`（Basic Joint 为 `0.0`）。两个控制器都把 `movej_interpolation_type` 声明为 `\"linear\"`；Basic Joint README 的 YAML 示例使用 `\"tanh\"`。启用 `waist_lifting_enabled` 时腰部键沿用 Basic Joint 腰部表（只有 `waist_lifting_duration` 是运行时）。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:149
-#: 78f8d8d737654c06926c1487b528a833
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:147
+#: 3ab00e7d227041d4858baee5b26a5e4a
 msgid ""
 "Older README names that are **not** parameters at this pin: `zero_pos` "
 "(use `rest_pos`), `robot_pkg` (use `robot_name`), `force_gains` (use "
@@ -1065,275 +1037,249 @@ msgstr ""
 "`robot_name`）、`force_gains`（改用 `default_gains` / `pd_gains`）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b660d49225204db984c6bf492aea3528
+#: 0578a861141c4d69ae8a1177ded53625 50fb3be4d0184bb29701346dc09a0897
 msgid "`home_pos`"
 msgstr "`home_pos`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 339beff6b47740a9b884bb89df6d6142 8791de58354945e19a77a559aa7a53fa
-#: 9794521fd62842c0a70178793e5a6151 f011a9f892c54b92911277f2249d0cc7
+#: 3c5e0764668c4e35b4c9dde0453e27e4 61f79b967c674cb99ccb9438571bbbe6
+#: 649fb77658e14342b4fb2f071a4eae81 d179071ef8504b8594903227d0e9c137
+#: e6741a38af9f4f06acdf703e46379d97 fc43bc644b8d45998ca7a3d508b3d98f
 msgid "double[]"
 msgstr "double[]"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b36f7d9e2c9e495ca866982a3b3fa842
+#: 0d90d570cf4f4fbca1b47c5899459cec
 msgid "Legacy single Home if `home_1`… are absent. **Startup only**."
 msgstr "没有 `home_1`… 时的遗留单组 Home"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: ceba2675b4c14973b2cc1c5be2af3c5a
+#: 1f682fbfb47c4651bb074812113ec01e 2c3cfdfc637345f883755f9ab8e53d3b
 msgid "`rest_pos`"
 msgstr "`rest_pos`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 496603801b724b94b879c6589e20995c
+#: 104141e539d74149b378b8790ebb834c
 msgid "Extra Home slot when `home_1` is already set. **Startup only**."
 msgstr "已有 `home_1` 时的额外 Home 槽"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5b7f4731b8dd4ce2bca19641509050b8
+#: 0e83df31f6324c108c71c8f4fc6c862f 87b90e91cc4f451f821f8ce726ff6cd7
 msgid "`robot_name`"
 msgstr "`robot_name`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 890b9671af15430abc5caa0569abd93a
+#: a5b84e64070d4d008700e9579c736133
 msgid "string / `\"cr5\"`"
 msgstr "string / `\"cr5\"`"
 
+#, python-brace-format
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: aaf17ecc276c44e7a4d0ae74838482b3
+#: 2afdcd0ae89843e3a0381566413e2974
 #, python-brace-format
 msgid "Selects `{robot_name}_description` and OCS2 files. **Startup only**."
 msgstr "选择 `{robot_name}_description` 和 OCS2 文件"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8118d342929f4db691af844cb826f087
+#: 0deb7aa00ce34ac3971baac8d55a9a0b
 msgid "`default_gains`"
 msgstr "`default_gains`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: fbfbe5b4f0f74135988b2f37cea5c120
+#: 7962cbf9b9304c07b99ca0c55838b153
 msgid ""
 "HOME / HOLD impedance `[kp, kd]` when MIX interfaces are present. "
 "**Startup only**."
 msgstr "存在 MIX 接口时，HOME / HOLD 阻抗 `[kp, kd]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 2f0592b3e780424c89411ea626d04ee7
+#: b2886ed7d0744bae81533ef877d70980
 msgid "`pd_gains`"
 msgstr "`pd_gains`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b488b340758e46c0ad66975c5bd34c57
+#: ccdbb9a410f54d098a35f7b69a519fdb
 msgid "OCS2-state impedance `[kp, kd]`. **Startup only**."
 msgstr "OCS2 状态阻抗 `[kp, kd]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: d87954f9023a47dea82c47ba09c5fe7e
+#: f659c42600254584adff8b06476ea06b
 msgid "`base_frame`"
 msgstr "`base_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a82d899a9f1540c4a86a0fb6f1de7520
-msgid "`task.info` `baseFrame`"
-msgstr "`task.info` `baseFrame`"
+#: 01c0dd989ca047b590ca82476e79773b
+msgid "string / `task.info` `baseFrame`"
+msgstr "string / `task.info` `baseFrame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f561be67aa7d4d6483c1066c8aa56a62
-msgid ""
-"Model / reference base. **Startup only** — not hot like `movel_duration`;"
-" change tip → restart."
-msgstr "模型 / 参考基座"
+#: ff25aafa95cc4c89b4f60b5ba031abae
+msgid "Model / reference base. **Startup only**; change tip → restart."
+msgstr "模型 / 参考基座。**仅启动**；更换末端 → 重启。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: c2e2650816d04e25bc03c4cc23c12630
+#: b61330d136df462ebdb63bf5c67c67e2
 msgid "`left_ee_frame`"
 msgstr "`left_ee_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 608143799eae4d0aaf78054d199d457e
-msgid "`task.info` `eeFrame`"
-msgstr "`task.info` `eeFrame`"
+#: aa06036d08d445cc9ddf6ee57aa55f00
+msgid "string / `task.info` `eeFrame`"
+msgstr "string / `task.info` `eeFrame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 16eff79948084c0083613789895e5c8e
+#: d30cd888a5a24d389bc0bcfebf2db710
 msgid "Left tip (YAML may set `left_tcp`). **Startup only**."
 msgstr "左末端（YAML 可写成 `left_tcp`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 38272aafb4524b2fbac74d17dc81e5e7
+#: 9c5e76407f69497faff323b83f30833d
 msgid "`right_ee_frame`"
 msgstr "`right_ee_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: eb457d7791f64151bd5335aec904a78d
-msgid "`task.info` `eeFrame1`"
-msgstr "`task.info` `eeFrame1`"
+#: 5c2d219e650a496da9c5e3ddd835fba9
+msgid "string / `task.info` `eeFrame1`"
+msgstr "string / `task.info` `eeFrame1`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 71bcb70ba2d14f0eba2b536acf0b82fc
+#: 4b7cf50964594cf590508894d6ba5d7f
 msgid "Right tip. **Startup only**."
 msgstr "右末端"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 7d0efad622cf406fb80c8e31a1d1e8a2
+#: dcc431c2099a4d9aa632d696c3714798
 msgid "`movel_duration`"
 msgstr "`movel_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 67aadd3c8a74417392c6120f60763a5f
-msgid "`2.0` (CR5 YAML `0.5`)"
-msgstr "`2.0` (CR5 YAML `0.5`)"
+#: bee84fb3982c4f06ad52561d7d3793bd
+msgid "double / `2.0` (CR5 YAML `0.5`)"
+msgstr "double / `2.0` (CR5 YAML `0.5`)"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: e4dc78f5f057431dbe8067b4802d52a6
+#: 37348fcd6a704470828da9ebd7dc80f2
 msgid "MoveL duration (s). **Runtime** (next interpolating / stamped command)."
 msgstr "MoveL 时长（秒）。**运行时**（下一条插值 / 带时间戳命令）。"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8e46acdffcff45618322c50033f0158e
+#: 1dedd2ae917a4936b3b6093d6c919506
 msgid "`movel_trajectory_duration`"
 msgstr "`movel_trajectory_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: eec30559d5a6470698cd725202a169a1 f55723fe53dc471b9ba42a70a67e5e27
-#: f5687aa51157432f928a58d52446640d
-msgid "`2.0`"
-msgstr "`2.0`"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 254af7518c9445679e1e3209afa95578
+#: 72e43f64dbfc459b84205a1092f78e4e
 msgid "MoveL trajectory duration. **Runtime**."
 msgstr "MoveL 轨迹时长"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: bc7c9fc30f484c5597b95176c1be0ef5
+#: 85345d1c3b664262b4ce3a6fc979636f
 msgid "`movel_sample_interval`"
 msgstr "`movel_sample_interval`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 64eb82f224ef42c58e3442463b8af7ce
-msgid "`0.04`"
-msgstr "`0.04`"
+#: c9bde8217a47459982d4b9c1720790c4
+msgid "double / `0.04`"
+msgstr "double / `0.04`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 64d779e0f1eb4b949a64504e8d004b49
+#: e618a03699b14ef89a26c467b210b2ca
 msgid "Sample interval. **Runtime**."
 msgstr "采样间隔"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 364ee5dd70ee4452aeecc85cda6cd267
+#: 33e08e4dc0224ae0896c766011043817
 msgid "`movel_max_linear_velocity`"
 msgstr "`movel_max_linear_velocity`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 19b9881764b9497c98edfcc1a9fec792
-msgid "`0.3`"
-msgstr "`0.3`"
+#: 576fc231136a4072a8bc919494e79302
+msgid "double / `0.3`"
+msgstr "double / `0.3`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 9674f76dc50a4bd0b4e5045b95456e42
+#: 3961b280535d4842848ca9b81e1109dc
 msgid "Linear vel limit. **Runtime**."
 msgstr "线速度上限"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 74833b384e0d412c9fa62c902aaaf252
+#: bb3a87685e4b456490de1f201d29ee56
 msgid "`movel_max_linear_acceleration`"
 msgstr "`movel_max_linear_acceleration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 7876f3182e264b169e79697fe8df9614 de05c6ac1228475b9a35190c20dac0e2
-msgid "`1.0`"
-msgstr "`1.0`"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 5a215d9f975147b8a3fe14c30b19213f
+#: 6aa62a79003545d7a1955b6f28da65b3
 msgid "Linear acc limit. **Runtime**."
 msgstr "线加速度上限"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: e7e46ffcd16f45c28ee73f0ce92f5744
+#: dcd3e1f59598423b94341cccd2a28aef
 msgid "`movel_max_linear_jerk`"
 msgstr "`movel_max_linear_jerk`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f88afc54586a4c1d8b45c45f1d1bcea3
+#: 2851eaf3ccd44127820e01e396abcfee
 msgid "Linear jerk limit. **Runtime**."
 msgstr "线 jerk 上限"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 7c4f3c304363450486ffa1b20ab8c120
+#: 25227fb8217f4763b7b3ac7df28f8b08
 msgid "`movel_max_angular_velocity`"
 msgstr "`movel_max_angular_velocity`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3ccdd689cb2e4868a52059b15c22a9dd
+#: effc73de7e4d4587b5a3864c91a6e417
 msgid "Angular vel limit. **Runtime**."
 msgstr "角速度上限"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 1cd16cca242e4943bdd03f8f4111559b
+#: fffadbc78d944c9b8089f0166e795b5d
 msgid "`movel_max_angular_acceleration`"
 msgstr "`movel_max_angular_acceleration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 8739f7b6c6194c7380ec52541720a0ad
+#: 09836e10dfcb4834b4aee95c98467403
 msgid "Angular acc limit. **Runtime**."
 msgstr "角加速度上限"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 2da37858ce914c28981c670bbbc14747
+#: fb917a788fc04f009a4b2fb1d732ddcc
 msgid "`movel_max_angular_jerk`"
 msgstr "`movel_max_angular_jerk`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: eb266dcdb54a445293fae1184609439c
-msgid "`4.0`"
-msgstr "`4.0`"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3f088e02f7dd4aad936e6ade95fd7afd
+#: 8537215744bf44b0970acc9b5f4bdc6d
 msgid "Angular jerk limit. **Runtime**."
 msgstr "角 jerk 上限"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: dae3a096f6d14fe0b7294f923fbc2022
+#: b3ae1a2803b048a981693f175de514f0
 msgid "`movel_auto_extend_duration`"
 msgstr "`movel_auto_extend_duration`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3ac4a875dbd7424e9e09488becfa9462
-msgid "`true`"
-msgstr "`true`"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a0099ffabbd64a8ea04f74da9fafb259
+#: 74ab26301038429e9f4c8fc56e5c6762
 msgid "Extend MoveL duration when limits require it. **Runtime**."
 msgstr "限幅需要时拉长 MoveL duration"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:172
-#: 5a5c33fcfc144ad4925bb64aae5a51d3
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:170
+#: 3f18e6b53bf84bafa145ad0c60467e5f
 msgid "YAML frame overrides are injected in memory at Interface construction."
 msgstr "YAML 坐标系覆盖在 Interface 构造时注入内存。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:177
-#: 27654a88540e4b2ab4259b5dcfeda16b
-msgid ""
-"Same `StateHold` keys as Basic Joint. Fuller prose: [shared "
-"Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)."
-" MIX HOLD impedance (`default_gains`) stays in the table above."
-msgstr ""
-"与 Basic Joint 相同的 `StateHold` 键。更完整的说明：[shared "
-"Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-"
-"statehold)。MIX HOLD 阻抗（`default_gains`）仍在上表。"
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:175
+#: 63a24982f5a445f38f1aa609366bead9
+#, python-brace-format
+msgid "Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `arms_controller_common::StateHold`. See the {ref}`Shared Hold parameter table <shared-state-hold>`. For MIX-mode HOLD impedance, configure `default_gains` in the table above."
+msgstr "使用 `arms_controller_common::StateHold` 的 `hold_first_check_position_threshold` 和 `hold_position_threshold`。见 {ref}`共用 Hold 参数表 <shared-state-hold>`。MIX 模式下的 HOLD 阻抗通过上表中的 `default_gains` 配置。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:185
-#: bbc579d8b2e24b6e86ca192622fa366e
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:179
+#: 057a21e0312d4c5ca5e3d7857fbb7469
 msgid "arms_target_manager"
 msgstr "arms_target_manager"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:187
-#: 95e955a9b9c34497a8952d2121ed09e2
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:181
+#: 1cdcb570bfbd44fcb3459642bb60718a
 msgid ""
 "This is a **command node**, not a ros2_control controller. README: "
 "[#120](https://github.com/fiveages-"
@@ -1347,8 +1293,8 @@ msgstr ""
 " 与话题](../../3-concepts/4-fsm_and_topics.md)、[Adaptive Gripper "
 "Controller](6-gripper_teleop_plugins.md)。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:189
-#: 125d82c4bcb64730badc5d12455231f7
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:183
+#: 5d07aa3aa2d34f0a81de6e02f8f44164
 msgid ""
 "YAML: package [`config/default.yaml`](https://github.com/fiveages-"
 "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/config/default.yaml),"
@@ -1358,8 +1304,8 @@ msgstr ""
 "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/config/default.yaml)，或机型"
 " `config/ocs2/target_manager.yaml`。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:191
-#: d00519104f9a4bc6beda321d984014f5
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:185
+#: 583dacc6bc774ba599e6e6ef4003630b
 msgid ""
 "`declare_parameter` in `main` then values go into constructors. No "
 "`on_set_parameters` callback and no later `get_parameter`. Every row "
@@ -1373,232 +1319,339 @@ msgstr ""
 "`body_frame`）属于**控制器**节点——那边也是"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 89d77482ff494d28b7b7f78091c263c4
-msgid "Default"
-msgstr "默认值"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: a243bbdf7d4643d3ac4f450e65e01fea
+#: 05dfbfa91b2d42659c5765b9121e9ac6
 msgid "`dual_arm_mode`"
 msgstr "`dual_arm_mode`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f3caf91d212947b89b706e71bdf08570
-msgid "launch / task.info; C++ `false`"
-msgstr "launch / task.info；C++ 为 `false`"
+#: a30dd3ec3e0c46b69b2444dcd6a5b5ea
+msgid "bool / launch or `task.info`; C++ `false`"
+msgstr "bool / launch 或 `task.info`；C++ 为 `false`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 89c78b9766f8436a945dc01c9852818c
+#: d103467ccde647a7b9381585a09a72b7
 msgid "Dual-arm markers. **Startup only**."
 msgstr "双臂标记"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: e9fd3f80610346e8aa199e75ef368e1a
+#: 8b766e4a889c4fdc9bd1961fd5ef32c6
 msgid "`control_base_frame`"
 msgstr "`control_base_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3357b69cd6e14fceb1cef21360a5df9f
-msgid "launch / task.info; C++ `\"world\"`"
-msgstr "launch / task.info；C++ 为 `\"world\"`"
+#: befff2563f5348d29187f55352c9f4e6
+msgid "string / launch or `task.info`; C++ `\"world\"`"
+msgstr "string / launch 或 `task.info`；C++ 为 `\"world\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: daf7c577c51445af877e3bd1e7b19564
+#: 4010a950d24045d0abfa1766f47e9509
 msgid "Control base. **Startup only**."
 msgstr "控制基座"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 9af74911392c480aa2eaaeb001f04aeb
+#: c204c99098bb45d1ae37e5e2f1851fd7
 msgid "`hand_controllers`"
 msgstr "`hand_controllers`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: af276ad196864fa0aa9a8aba16687950
-msgid "launch / task.info; C++ `[]`"
-msgstr "launch / task.info；C++ 为 `[]`"
+#: 4988abf8defe47ff9393f40819b24f00
+msgid "string[] / launch or `task.info`; C++ `[]`"
+msgstr "string[] / launch 或 `task.info`；C++ 为 `[]`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f653f8f91ff242f1b31f303867ddf89a
+#: d5715640b4cd45c8b9acfc801617f67b
 msgid "Hand controller names. **Startup only**."
 msgstr "手部控制器名称"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 62d53714005a42ec9ae88f227b46c2fa
+#: 2d408718d81240bc84004a4cc1b5d981
 msgid "`marker_fixed_frame`"
 msgstr "`marker_fixed_frame`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: fdd079d6f444437cab122e214ed58bd4
-msgid "`\"base_link\"`"
-msgstr "`\"base_link\"`"
+#: 2a0b8fddf4b54e1ea14326958cdaac3f
+msgid "string / `\"base_link\"`"
+msgstr "string / `\"base_link\"`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 436df2f0d85249b290f3b72b36442c15
+#: abe777463633461c816e3fb022c955f0
 msgid "RViz marker fixed frame. **Startup only**."
 msgstr "RViz 标记的固定坐标系"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b1be1dcb6caf44099e9e4ee6e7361bf0
+#: 430ab2c3058141c8b382a53017c19a2b
 msgid "`enable_movej_cartesian_markers`"
 msgstr "`enable_movej_cartesian_markers`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 688296dcd9db4daab919e965ae5ce6d8
-msgid ""
-"`true` if `lina_planning`, else `false`; `full_body.launch.py` sets "
-"`false` under WBC"
-msgstr ""
-"有 `lina_planning` 则为 `true`，否则 `false`；`full_body.launch.py` 在 WBC 下设为 "
-"`false`"
+#: 0960878528f74ad184f5a09392202e12
+msgid "bool / `true` if `lina_planning`, else `false`; `full_body.launch.py` sets `false` under WBC"
+msgstr "bool / 有 `lina_planning` 则为 `true`，否则 `false`；`full_body.launch.py` 在 WBC 下设为 `false`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 1e986a7f18384a33863b3fd6052854e3
+#: 06dabfaed9b64d5ab8f09400a540147e
 msgid "MOVEJ arm markers → stamped IK MoveL. **Startup only**."
 msgstr "MOVEJ 机械臂标记 → 带时间戳的 IK MoveL"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 272cbbfd39d441188d8ceb9d4cee2ffd
+#: 4d90d1e0343344e0bd20eb30bb77d6be
 msgid "`enable_head_control`"
 msgstr "`enable_head_control`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: d477fb1e765b40329f2ae7a2147ef993 e225f06240d94df99ca972db93d37da6
-msgid "`false`"
-msgstr "`false`"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 7bddc606221448b48c6973633323c007
+#: 602521c12b744b5f928374f4baf790a7
 msgid ""
 "Legacy head RPY-to-joint marker "
 "(`/head_joint_controller/target_joint_position`). **Startup only**."
 msgstr "遗留的头部 RPY 转关节标记（`/head_joint_controller/target_joint_position`）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 57006dd0b40e4a13bf304ee825721be5
+#: c074ca9d58e74f3c81bc494ccbb21393
 msgid "`enable_wbc_head_tracking_marker`"
 msgstr "`enable_wbc_head_tracking_marker`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 473e87bb900646939aa04f2890be4647
+#: addab2ab2e8c4cfb9914dbc9717aa9d5
 msgid ""
 "WBC Head 6D marker; still needs FSM=OCS2 and `HEAD_TRACKING`. **Startup "
 "only**."
 msgstr "WBC 头部 6D 标记；仍需 FSM=OCS2 且 `HEAD_TRACKING`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 6d9a6004e5a1403d9a18fbf8735d2fcc
+#: 38b634e827104464a1f74cbf08da1f72
 msgid "`linear_scale`"
 msgstr "`linear_scale`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 541b845449684256b61eb34e5ce07243
-msgid "`0.1`"
-msgstr "`0.1`"
-
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 76c25be668bb40ad96db22284c3409f1
+#: 9718c393b23c49aeb38cfd0566282132
 msgid "Full-stick linear twist (m/s). **Startup only**."
 msgstr "满杆线速度 twist（m/s）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: e096be700bc34b41bcdc214b3f094de4
+#: 97ea5e2432484b048be035e616b5ded3
 msgid "`angular_scale`"
 msgstr "`angular_scale`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: f8c398d6d4544bbb81eb7eecf5056385
-msgid "`0.25`"
-msgstr "`0.25`"
+#: dff18725a332480b9785932903b35486
+msgid "double / `0.25`"
+msgstr "double / `0.25`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 3e724143a2fd4f0ab5499047c0e67275
+#: 2cd2c283f21949d59147015215865278
 msgid "Full-stick angular twist (rad/s). **Startup only**."
 msgstr "满杆角速度 twist（rad/s）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 01421ca7c3ef488aa2848930a9016523
+#: 9cdd397983e64616936b789cbc8b6451
 msgid "`control_input_rate`"
 msgstr "`control_input_rate`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: b556825996f64f6ab8e90ff5ba14cf0f
-msgid "`50.0`"
-msgstr "`50.0`"
+#: 631d3af82877413d968e192684de1942
+msgid "double / `50.0`"
+msgstr "double / `50.0`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 83d88e9293594d088fdeba09655537fe
+#: 50deaacc9d7c49719bfff9f37df83855
 msgid "Typical `control_input` Hz (feel only). **Startup only**."
 msgstr "典型 `control_input` Hz（手感，无硬实时保证）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 667ce323300d428aac91271493e3d983
+#: e2f87c1090c5472b85362ffca6f979a1
 msgid "`vr_thumbstick_linear_scale`"
 msgstr "`vr_thumbstick_linear_scale`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: cd17e9a0d716420da9b5002b1fbab253
-msgid "`0.005`"
-msgstr "`0.005`"
+#: be126dacbe574506817d020c491b5351
+msgid "double / `0.005`"
+msgstr "double / `0.005`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 4b043535c01c46da8e6071a9ea98c569
+#: df7a4da5c9e4466c9997f2409579cbed
 msgid "VR stick linear step (m/step). **Startup only**."
 msgstr "VR 摇杆线位移步进（m/step）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 0bbbce2e85e74cf197de5ac77b506d09
+#: 572a3869f3b64c6192d23a7f3fff58b0
 msgid "`vr_thumbstick_angular_scale`"
 msgstr "`vr_thumbstick_angular_scale`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: dfa59d4b62c340d084a311b9279e54b6
-msgid "`0.05`"
-msgstr "`0.05`"
+#: e4d9ae8490514d318d11ed80987986a4
+msgid "double / `0.05`"
+msgstr "double / `0.05`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: 1cac0a587867490cb1c0e3d37b056fad
+#: 1a9eee6d3278411fa3810a4a09174159
 msgid "VR stick angular step (rad/step). **Startup only**."
 msgstr "VR 摇杆角位移步进（rad/step）"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: ef77601e5dd9475aa4a673ee34b324d2
+#: 562c4ebd9011434fa6df248033732c9b
 msgid "`enable_vr`"
 msgstr "`enable_vr`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: db0c70d2f59a42aa8c73c9cd0930e1cf
-msgid "`false` in `default.yaml`; C++ declare `true`"
-msgstr "`default.yaml` 为 `false`；C++ declare 为 `true`"
+#: 883871df8a264b23b350a31ad103eccf
+msgid "bool / `false` in `default.yaml`; C++ declare `true`"
+msgstr "bool / `default.yaml` 为 `false`；C++ declare 为 `true`"
 
 #: ../../source/4-reference/controllers/8-ros2_parameters.md:5
-#: d424012f63b74e5f8ecd152141bb9efc
+#: 7bf52b8afe61410f9c93d59e1fc945c0
 msgid ""
 "Enable VR handler. Launch YAML overrides the C++ default. **Startup "
 "only**."
 msgstr "是否启用 VR 处理。Launch YAML 会覆盖 C++ 默认值"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:210
-#: b60c5097923449a6bb5584c54cf6f9e5
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:204
+#: 320043fda57f4b9099a1c42e68120bc4
 msgid "OCS2 WBC Controller"
 msgstr "OCS2 WBC Controller"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:214
-#: 101f047176404978b78082b8305a6089
-msgid ""
-"Public YAML may still list an `ocs2_wbc_controller:` block (Lift 2S "
-"`home_3` / `home_4`; Taku on `feature/agilex`). Treat those keys as "
-"machine overlays; the private README is the parameter list."
-msgstr ""
-"公开 YAML 仍可能有 `ocs2_wbc_controller:` 块（Lift 2S 的 `home_3` / "
-"`home_4`；`feature/agilex` 上的 Taku）。把这些键当作机型 overlay；参数清单以私有 README 为准。"
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:206
+#: e741bd7a2ddd4b248af4893204e44421
+msgid "`ocs2_wbc_controller` runs from the `ros-jazzy-arms-ros2-control` deb. Public launch: `ros2 launch ocs2_arm_controller full_body.launch.py` — [OCS2 WBC Controller](3-ocs2_wbc.md). Extra frame `body_frame` is **Startup only** per the target-manager notes in #120."
+msgstr "`ocs2_wbc_controller` 从 `ros-jazzy-arms-ros2-control` 这个 deb 运行。公开 launch：`ros2 launch ocs2_arm_controller full_body.launch.py`，见 [OCS2 WBC Controller](3-ocs2_wbc.md)。额外坐标系 `body_frame` 按 #120 里目标管理器的说明，**仅启动时**生效。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:216
-#: 7a486d74fbdc47e9bb5d444c1a80a97a
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:208
+#: 0a950e904e0242f8a8dc08fdd7c4f057
+msgid "Public YAML may still list an `ocs2_wbc_controller:` block (Lift 2S `home_3` / `home_4`; Taku on `feature/agilex`). Treat those keys as machine overlays."
+msgstr "公开 YAML 中可能有 `ocs2_wbc_controller:` 块（Lift 2S 的 `home_3` / `home_4`；`feature/agilex` 上的 Taku）。这些键是机型覆盖配置。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 114c81fec2454b28afb1251bfea1e890
+msgid "string / `\"fiveages_w2\"`"
+msgstr "string / `\"fiveages_w2\"`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: d8cd32b2d32742aaa9e5f139bc666aae
+#, python-brace-format
+msgid "Robot description package name → `{robot_name}_description`."
+msgstr "机器人描述包名 → `{robot_name}_description`。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: dcf45618be954dd9b8f985b789164d46
+msgid "`info_file_name`"
+msgstr "`info_file_name`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 1c1caaf2cbc34f44a1ce94babefed9d1
+msgid "string / `\"fixed_base\"`"
+msgstr "string / `\"fixed_base\"`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 61079109808e45aca4de9584d9d8ab02
+msgid "OCS2 configuration file → `config/ocs2/<info_file_name>.info`."
+msgstr "OCS2 配置文件 → `config/ocs2/<info_file_name>.info`。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 7406cde47d50499e9c9cb6b9bce82cbf
+msgid "`mpc_frequency`"
+msgstr "`mpc_frequency`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: aa10921c16bf4b44b9a0fbcac69e0916
+msgid "integer / `0`"
+msgstr "integer / `0`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 650b2d08b8b547d09f52e5afc6e94284
+msgid "MPC solve frequency (Hz)."
+msgstr "MPC 求解频率（Hz）。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 38690c96ef8b4b3ca15def8aa92d328e
+msgid "HOME joint positions."
+msgstr "HOME 关节位置。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: b3eaa11ec9f24d37a3d15440b173733d
+msgid "REST joint positions."
+msgstr "REST 关节位置。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 110c04b556874e74b4c0e67a720720d3
+msgid "`fsm_default_humanoid_mode`"
+msgstr "`fsm_default_humanoid_mode`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: a8d09a6d9d5b474ebb34e9cb37aafd11 b5efa90fe498417896635363258df5d8
+msgid "string / `\"\"`"
+msgstr "string / `\"\"`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 9eed82423a504a6caac55fbe0a92b42f
+msgid "When non-empty, overrides the body / arms / base part of the default mode from the `.info` file."
+msgstr "非空时，覆盖 `.info` 文件默认模式中的身体 / 手臂 / 底盘部分。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 73df36f06f264b20b3add3caed7e19eb
+msgid "`fsm_default_head_mode`"
+msgstr "`fsm_default_head_mode`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 314fcee0aba4450da2a15febe0a44555
+msgid "When non-empty, overrides the head mode of the default mode from the `.info` file."
+msgstr "非空时，覆盖 `.info` 文件默认模式中的头部模式。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 140cd43841a94fccbfd3922529fc0003
+msgid "`humanoid_mode_topic`"
+msgstr "`humanoid_mode_topic`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: e756c0b927e14156bdd81d9ac40a87e8
+msgid "string / `\"mode_command\"`"
+msgstr "string / `\"mode_command\"`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 0f98c9a62a8945608b4f57e1e2c56d54
+msgid "Topic name for mode commands."
+msgstr "模式命令的话题名。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: a5bc585b14bd46968466e7f2aad67f41
+msgid "`body_pose_from_current_state`"
+msgstr "`body_pose_from_current_state`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 762e7f8062f2462181368fd672cc3974
+msgid "Read the body pose reference from the current state."
+msgstr "从当前状态读取身体位姿参考。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: dcbf44de6fa34292a13c4255c5fef6bf
+msgid "`head_frame`"
+msgstr "`head_frame`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 0e1cf23533884ab1ac799325880a2e2b
+msgid "string / `task.info` `model_information.headFrame`"
+msgstr "string / `task.info` `model_information.headFrame`"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: e76b1c4c06764760bd9d450d9734894a
+msgid "Head 6D tracking frame."
+msgstr "头部 6D 跟踪坐标系。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:5
+#: 264817035a8d4c95b5a0aceb0aac3791
+msgid "Enable the waist topics and the `waist_lifting_pose` action."
+msgstr "启用腰部话题和 `waist_lifting_pose` Action。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:224
+#: 810e9867606245888a2c528efc16f395
+msgid "The controller also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters) such as `joints` and `update_rate`."
+msgstr "该控制器还声明 `joints`、`update_rate` 等[框架通用参数](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters)。"
+
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:226
+#: 228ebd2b8d264ac886945d94365c20aa
 msgid "Related"
 msgstr "相关"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:218
-#: 5a153611983145a19ec902ef0ef6a83f
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:228
+#: a9b3cf5d6b574b0baf835a2ce21ddbf8
 msgid ""
 "[Configure ROS 2 controller "
 "parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)"
@@ -1606,53 +1659,40 @@ msgstr ""
 "[Configure ROS 2 controller "
 "parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:219
-#: 967d4e5f92a84465ad65dc69038fa28f
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:229
+#: bb4efbd17e4b4cf5ac58e7ab72ac168a
 msgid ""
 "[Hardware Interfaces](../hardware/0-index.md) — per-driver `<param>` "
 "tables"
 msgstr "[驱动层](../hardware/0-index.md) — 各驱动页 `<param>` 表"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:220
-#: 378743dc472a400d8eb48926fc33fc5b
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:230
+#: f0de795f4ffa4f20a874bf7ae35b6645
 msgid "[Basic Joint Controller](7-basic_joint_controller.md)"
 msgstr "[Basic Joint Controller](7-basic_joint_controller.md)"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:221
-#: d2f0cc92ecf949aaa395b3e6c25ac9a5
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:231
+#: 54d512a2c14643d39e03e47f08c56d3f
 msgid "[OCS2 Arm Controller](2-ocs2_arm_controller.md)"
 msgstr "[OCS2 Arm Controller](2-ocs2_arm_controller.md)"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:222
-#: 7e5fbc73ea9d4123b64cfed5c363d03a
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:232
+#: 6af0b06777ae47bab0ae664fb6797879
 msgid "[Adaptive Gripper Controller](6-gripper_teleop_plugins.md)"
 msgstr "[Adaptive Gripper Controller](6-gripper_teleop_plugins.md)"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:223
-#: d61b6ffc4e1341378776079a06d05adc
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:233
+#: d71b08c8a1594712be0f7248c2c98b8b
 msgid "[OCS2 WBC Controller](3-ocs2_wbc.md)"
 msgstr "[OCS2 WBC Controller](3-ocs2_wbc.md)"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:224
-#: 1ae1f68c6eba4cf9b0477d184a66ad65
+#: ../../source/4-reference/controllers/8-ros2_parameters.md:234
+#: 205f62f26b5d45508da71603d5fceaea
 msgid "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 
-#~ msgid ""
-#~ "Names, types, and defaults come from "
-#~ "the linked README or from `auto_declare`"
-#~ " / `declare_parameter` at this pin. "
-#~ "Runtime vs startup follows the [how-"
-#~ "to rule](../../2-how_to/4-controllers/12-ros2_parameters.md"
-#~ "#startup-vs-runtime-what-is-verified). "
-#~ "Rows marked **未核实** mean "
-#~ "**未核实（启动时加载；运行时是否可改未在源码中确认）**."
-#~ msgstr ""
-#~ "名称、类型与默认值来自链接的 README，或本 pin 的 `auto_declare`"
-#~ " / `declare_parameter`。运行时 vs "
-#~ "启动时遵循[操作指南中的规则](../../2-how_to/4-controllers/12-ros2_parameters.md"
-#~ "#startup-vs-runtime-what-is-"
-#~ "verified)。标为**未核实**表示**未核实（启动时加载；运行时是否可改未在源码中确认）**。"
+#~ msgid "Names, types, and defaults come from the linked README or from `auto_declare` / `declare_parameter` at this pin. Runtime vs startup follows the [how-to rule](../../2-how_to/4-controllers/12-ros2_parameters.md#startup-vs-runtime-what-is-verified). Rows marked **未核实** mean **未核实（启动时加载；运行时是否可改未在源码中确认）**."
+#~ msgstr "名称、类型与默认值来自链接的 README，或本 pin 的 `auto_declare` / `declare_parameter`。运行时 vs 启动时遵循[操作指南中的规则](../../2-how_to/4-controllers/12-ros2_parameters.md#startup-vs-runtime-what-is-verified)。标为**未核实**表示**未核实（启动时加载；运行时是否可改未在源码中确认）**。"
 
 #~ msgid "Startup / runtime"
 #~ msgstr "启动时 / 运行时"
@@ -1666,58 +1706,23 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "Runtime (README)"
 #~ msgstr "运行时（README）"
 
-#~ msgid ""
-#~ "`arms_target_manager` README: frame overrides "
-#~ "are *not* hot like `movel_duration`; "
-#~ "`PoseBasedReferenceManager::updateParam()` re-reads "
-#~ "the `movel_*` family"
-#~ msgstr ""
-#~ "`arms_target_manager` README：坐标系覆盖**不能**像 `movel_duration`"
-#~ " 那样热改；`PoseBasedReferenceManager::updateParam()` 会重读 "
-#~ "`movel_*` 系列"
+#~ msgid "`arms_target_manager` README: frame overrides are *not* hot like `movel_duration`; `PoseBasedReferenceManager::updateParam()` re-reads the `movel_*` family"
+#~ msgstr "`arms_target_manager` README：坐标系覆盖**不能**像 `movel_duration` 那样热改；`PoseBasedReferenceManager::updateParam()` 会重读 `movel_*` 系列"
 
-#~ msgid ""
-#~ "Same README: `base_frame` / `left_ee_frame`"
-#~ " / `right_ee_frame` need a controller "
-#~ "restart"
+#~ msgid "Same README: `base_frame` / `left_ee_frame` / `right_ee_frame` need a controller restart"
 #~ msgstr "同一 README：`base_frame` / `left_ee_frame` / `right_ee_frame` 需要重启控制器"
 
 #~ msgid "未核实"
 #~ msgstr "未核实"
 
-#~ msgid ""
-#~ "Declared at init; no `on_set_parameters` "
-#~ "/ ParameterListener / README hot-reload"
-#~ " claim"
+#~ msgid "Declared at init; no `on_set_parameters` / ParameterListener / README hot-reload claim"
 #~ msgstr "初始化时声明；没有 `on_set_parameters` / ParameterListener / README 热改说明"
 
-#~ msgid ""
-#~ "`config/ocs2/*.info` (task file, generated "
-#~ "library path, default frames) is **not**"
-#~ " the ROS 2 parameter server. "
-#~ "`info_file_name` / `robot_name` select which"
-#~ " files to load at startup."
-#~ msgstr ""
-#~ "`config/ocs2/*.info`（任务文件、生成库路径、默认坐标系）**不是** ROS 2 "
-#~ "参数服务器。`info_file_name` / `robot_name` 在启动时选择加载哪些文件。"
+#~ msgid "`config/ocs2/*.info` (task file, generated library path, default frames) is **not** the ROS 2 parameter server. `info_file_name` / `robot_name` select which files to load at startup."
+#~ msgstr "`config/ocs2/*.info`（任务文件、生成库路径、默认坐标系）**不是** ROS 2 参数服务器。`info_file_name` / `robot_name` 在启动时选择加载哪些文件。"
 
-#~ msgid ""
-#~ "Package README §3: [English](https://github.com"
-#~ "/fiveages-"
-#~ "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README.md)"
-#~ " / [Chinese](https://github.com/fiveages-"
-#~ "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README_zh.md)."
-#~ " Topics: "
-#~ "[basic_joint_controller](7-basic_joint_controller.md). How-"
-#~ "to: [Use "
-#~ "basic_joint_controller](../../2-how_to/4-controllers/11-basic_joint.md)."
-#~ msgstr ""
-#~ "包 README §3：[英文](https://github.com/fiveages-"
-#~ "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README.md)"
-#~ " / [中文](https://github.com/fiveages-"
-#~ "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README_zh.md)。话题：[basic_joint_controller](7-basic_joint_controller.md)。操作：[使用"
-#~ " "
-#~ "basic_joint_controller](../../2-how_to/4-controllers/11-basic_joint.md)。"
+#~ msgid "Package README §3: [English](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README.md) / [Chinese](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README_zh.md). Topics: [basic_joint_controller](7-basic_joint_controller.md). How-to: [Use basic_joint_controller](../../2-how_to/4-controllers/11-basic_joint.md)."
+#~ msgstr "包 README §3：[英文](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README.md) / [中文](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README_zh.md)。话题：[basic_joint_controller](7-basic_joint_controller.md)。操作：[使用 basic_joint_controller](../../2-how_to/4-controllers/11-basic_joint.md)。"
 
 #~ msgid "Type / default (README)"
 #~ msgstr "类型 / 默认值（README）"
@@ -1824,30 +1829,13 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "single_joint"
 #~ msgstr "single_joint"
 
-#~ msgid ""
-#~ "Also declared in `BasicJointController::on_init` "
-#~ "(not in README §3): `command_prefix`, "
-#~ "`hold_first_check_position_threshold` (`0.1`), "
-#~ "`hold_position_threshold` (`0.1`), "
-#~ "`target_command_hold_joints` (`[]`), "
-#~ "`waist_turning_direction` (`1.0`). `StateHome` also"
-#~ " declares `home_max_velocity` / "
-#~ "`home_max_acceleration` / `home_max_jerk` (`2.0` "
-#~ "/ `4.0` / `20.0`). All **未核实**."
-#~ msgstr ""
-#~ "`BasicJointController::on_init` 还声明了（README §3 "
-#~ "未列）：`command_prefix`、`hold_first_check_position_threshold`（`0.1`）、`hold_position_threshold`（`0.1`）、`target_command_hold_joints`（`[]`）、`waist_turning_direction`（`1.0`）。`StateHome`"
-#~ " 还声明 `home_max_velocity` / "
-#~ "`home_max_acceleration` / `home_max_jerk`（`2.0` /"
-#~ " `4.0` / `20.0`）。全部**未核实**。"
+#~ msgid "Also declared in `BasicJointController::on_init` (not in README §3): `command_prefix`, `hold_first_check_position_threshold` (`0.1`), `hold_position_threshold` (`0.1`), `target_command_hold_joints` (`[]`), `waist_turning_direction` (`1.0`). `StateHome` also declares `home_max_velocity` / `home_max_acceleration` / `home_max_jerk` (`2.0` / `4.0` / `20.0`). All **未核实**."
+#~ msgstr "`BasicJointController::on_init` 还声明了（README §3 未列）：`command_prefix`、`hold_first_check_position_threshold`（`0.1`）、`hold_position_threshold`（`0.1`）、`target_command_hold_joints`（`[]`）、`waist_turning_direction`（`1.0`）。`StateHome` 还声明 `home_max_velocity` / `home_max_acceleration` / `home_max_jerk`（`2.0` / `4.0` / `20.0`）。全部**未核实**。"
 
 #~ msgid "Controlled joint"
 #~ msgstr "受控关节"
 
-#~ msgid ""
-#~ "`on_init` stores those four values in"
-#~ " members; there is no `on_set_parameters`"
-#~ " callback in the public source."
+#~ msgid "`on_init` stores those four values in members; there is no `on_set_parameters` callback in the public source."
 #~ msgstr "`on_init` 把这四个值存进成员变量；公开源码中没有 `on_set_parameters` 回调。"
 
 #~ msgid "README key list vs this pin’s `auto_declare`:"
@@ -1874,13 +1862,8 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "`robot_pkg`"
 #~ msgstr "`robot_pkg`"
 
-#~ msgid ""
-#~ "Not declared. Source builds "
-#~ "`{robot_name}_description` from `robot_name` (CR5"
-#~ " YAML: `robot_name: cr5`)"
-#~ msgstr ""
-#~ "未声明。源码由 `robot_name` 拼出 "
-#~ "`{robot_name}_description`（CR5 YAML：`robot_name: cr5`）"
+#~ msgid "Not declared. Source builds `{robot_name}_description` from `robot_name` (CR5 YAML: `robot_name: cr5`)"
+#~ msgstr "未声明。源码由 `robot_name` 拼出 `{robot_name}_description`（CR5 YAML：`robot_name: cr5`）"
 
 #~ msgid "`force_gains`"
 #~ msgstr "`force_gains`"
@@ -1900,12 +1883,8 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "`command_interfaces` / `state_interfaces`"
 #~ msgstr "`command_interfaces` / `state_interfaces`"
 
-#~ msgid ""
-#~ "Position vs force/MIX detection — "
-#~ "[ros2_control here](../../3-concepts/1-ros2_control_here.md)"
-#~ msgstr ""
-#~ "位置 vs 力控/MIX 检测 — [本栈中的 "
-#~ "ros2_control](../../3-concepts/1-ros2_control_here.md)"
+#~ msgid "Position vs force/MIX detection — [ros2_control here](../../3-concepts/1-ros2_control_here.md)"
+#~ msgstr "位置 vs 力控/MIX 检测 — [本栈中的 ros2_control](../../3-concepts/1-ros2_control_here.md)"
 
 #~ msgid "Legacy single Home"
 #~ msgstr "旧的单一 Home"
@@ -1922,9 +1901,7 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "string / `\"task\"`"
 #~ msgstr "string / `\"task\"`"
 
-#~ msgid ""
-#~ "Loads `{pkg}/config/ocs2/{info_file_name}.info` (**not**"
-#~ " a ROS param file)"
+#~ msgid "Loads `{pkg}/config/ocs2/{info_file_name}.info` (**not** a ROS param file)"
 #~ msgstr "加载 `{pkg}/config/ocs2/{info_file_name}.info`（**不是** ROS 参数文件）"
 
 #~ msgid "`planning_urdf_path` / `planning_urdf_variant`"
@@ -1960,20 +1937,14 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "Declared in `Ocs2ArmController::on_init`"
 #~ msgstr "在 `Ocs2ArmController::on_init` 中声明"
 
-#~ msgid ""
-#~ "Source impedance `[kp, kd]` (README’s "
-#~ "`force_gains` name is not declared)"
+#~ msgid "Source impedance `[kp, kd]` (README’s `force_gains` name is not declared)"
 #~ msgstr "源码阻抗 `[kp, kd]`（README 的 `force_gains` 名称未声明）"
 
 #~ msgid "Declared for OCS2 state"
 #~ msgstr "为 OCS2 状态声明"
 
-#~ msgid ""
-#~ "`home_duration` / `home_interpolation_type` / "
-#~ "`home_tanh_scale` / `switch_command_base`"
-#~ msgstr ""
-#~ "`home_duration` / `home_interpolation_type` / "
-#~ "`home_tanh_scale` / `switch_command_base`"
+#~ msgid "`home_duration` / `home_interpolation_type` / `home_tanh_scale` / `switch_command_base`"
+#~ msgstr "`home_duration` / `home_interpolation_type` / `home_tanh_scale` / `switch_command_base`"
 
 #~ msgid "same idea as basic_joint (Home defaults `linear` here)"
 #~ msgstr "与 basic_joint 同类（此处 Home 默认 `linear`）"
@@ -2005,16 +1976,8 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "MoveL family (runtime)"
 #~ msgstr "MoveL 系列（运行时）"
 
-#~ msgid ""
-#~ "Declared in `CtrlComponent`; re-read by"
-#~ " `PoseBasedReferenceManager::updateParam()` on "
-#~ "interpolate commands. The target-manager "
-#~ "README uses `movel_duration` as the "
-#~ "hot-reload example."
-#~ msgstr ""
-#~ "在 `CtrlComponent` 中声明；插值命令时由 "
-#~ "`PoseBasedReferenceManager::updateParam()` 重读。target-"
-#~ "manager README 以 `movel_duration` 作为热改示例。"
+#~ msgid "Declared in `CtrlComponent`; re-read by `PoseBasedReferenceManager::updateParam()` on interpolate commands. The target-manager README uses `movel_duration` as the hot-reload example."
+#~ msgstr "在 `CtrlComponent` 中声明；插值命令时由 `PoseBasedReferenceManager::updateParam()` 重读。target-manager README 以 `movel_duration` 作为热改示例。"
 
 #~ msgid "Default (source declare)"
 #~ msgstr "默认值（源码 declare）"
@@ -2028,17 +1991,8 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "—"
 #~ msgstr "—"
 
-#~ msgid ""
-#~ "`cartesian_defaults.*` (`frame_id` default "
-#~ "`base_link`, `ik_type` `AUTO`, `max_linear_velocity`"
-#~ " `0.25`, …) are declared on "
-#~ "`StateMoveJ` for MOVEJ IK MoveL when "
-#~ "`lina_planning` is present. **未核实**."
-#~ msgstr ""
-#~ "`cartesian_defaults.*`（`frame_id` 默认 `base_link`，`ik_type`"
-#~ " 为 `AUTO`，`max_linear_velocity` 为 `0.25`，…）在有 "
-#~ "`lina_planning` 时由 `StateMoveJ` 为 MOVEJ "
-#~ "IK MoveL 声明。**未核实**。"
+#~ msgid "`cartesian_defaults.*` (`frame_id` default `base_link`, `ik_type` `AUTO`, `max_linear_velocity` `0.25`, …) are declared on `StateMoveJ` for MOVEJ IK MoveL when `lina_planning` is present. **未核实**."
+#~ msgstr "`cartesian_defaults.*`（`frame_id` 默认 `base_link`，`ik_type` 为 `AUTO`，`max_linear_velocity` 为 `0.25`，…）在有 `lina_planning` 时由 `StateMoveJ` 为 MOVEJ IK MoveL 声明。**未核实**。"
 
 #~ msgid "Verified `on_set_parameters` callbacks"
 #~ msgstr "已核实的 `on_set_parameters` 回调"
@@ -2070,24 +2024,11 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "`rt_timing_enabled`"
 #~ msgstr "`rt_timing_enabled`"
 
-#~ msgid ""
-#~ "Also declared in the same constructor"
-#~ " **without** a callback branch: "
-#~ "`cached_ob_state` (`true`), `joint_speed_threshold` "
-#~ "(`0.1`), `thread_priority` (`0`), `cpu_affinity` "
-#~ "(`[]`), `dds_publish_hz` (`50.0`). **未核实**."
+#~ msgid "Also declared in the same constructor **without** a callback branch: `cached_ob_state` (`true`), `joint_speed_threshold` (`0.1`), `thread_priority` (`0`), `cpu_affinity` (`[]`), `dds_publish_hz` (`50.0`). **未核实**."
 #~ msgstr "同一构造函数里还声明了、但**没有**回调分支：`cached_ob_state`（`true`）、`joint_speed_threshold`（`0.1`）、`thread_priority`（`0`）、`cpu_affinity`（`[]`）、`dds_publish_hz`（`50.0`）。**未核实**。"
 
-#~ msgid ""
-#~ "`declare_parameter` is in "
-#~ "`arms_target_manager_node.cpp` / "
-#~ "`HeadMarker::initialize()`. Values are passed "
-#~ "into constructors; there is no "
-#~ "`on_set_parameters` callback."
-#~ msgstr ""
-#~ "`declare_parameter` 在 `arms_target_manager_node.cpp` "
-#~ "/ `HeadMarker::initialize()`。取值传入构造函数；没有 "
-#~ "`on_set_parameters` 回调。"
+#~ msgid "`declare_parameter` is in `arms_target_manager_node.cpp` / `HeadMarker::initialize()`. Values are passed into constructors; there is no `on_set_parameters` callback."
+#~ msgstr "`declare_parameter` 在 `arms_target_manager_node.cpp` / `HeadMarker::initialize()`。取值传入构造函数；没有 `on_set_parameters` 回调。"
 
 #~ msgid "README / YAML default"
 #~ msgstr "README / YAML 默认值"
@@ -2170,30 +2111,50 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "Sign per RPY name"
 #~ msgstr "各 RPY 名称的符号"
 
-#~ msgid ""
-#~ "Controller frame parameters (`base_frame`, "
-#~ "`left_ee_frame`, `right_ee_frame`, WBC `body_frame`)"
-#~ " are documented on the OCS2 table "
-#~ "above; they belong to the **controller**"
-#~ " node, not this marker node."
-#~ msgstr ""
-#~ "控制器坐标系参数（`base_frame`、`left_ee_frame`、`right_ee_frame`、WBC 的 "
-#~ "`body_frame`）见上方 OCS2 表；它们属于**控制器**节点，不是这个 marker"
-#~ " 节点。"
+#~ msgid "Controller frame parameters (`base_frame`, `left_ee_frame`, `right_ee_frame`, WBC `body_frame`) are documented on the OCS2 table above; they belong to the **controller** node, not this marker node."
+#~ msgstr "控制器坐标系参数（`base_frame`、`left_ee_frame`、`right_ee_frame`、WBC 的 `body_frame`）见上方 OCS2 表；它们属于**控制器**节点，不是这个 marker 节点。"
 
-#: ../../source/4-reference/controllers/8-ros2_parameters.md:211
-#: 0d7c41cab81e4e589523f5c9e253407a
-msgid ""
-"`ocs2_wbc_controller` runs from the `ros-jazzy-arms-ros2-control` deb. "
-"Parameter names that are only in the source README stay in [ocs2-wbc-"
-"controller](https://github.com/fiveages-sim/ocs2-wbc-controller). Public "
-"launch: `ros2 launch ocs2_arm_controller full_body.launch.py` — [OCS2 WBC"
-" Controller](3-ocs2_wbc.md). Extra frame `body_frame` is **Startup only**"
-" per the target-manager notes in #120."
-msgstr ""
-"`ocs2_wbc_controller` 从 `ros-jazzy-arms-ros2-control` 这个 deb 运行。只在源码 "
-"README 里的参数名，见 [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2"
-"-wbc-controller)。公开 launch：`ros2 launch ocs2_arm_controller "
-"full_body.launch.py`，见 [OCS2 WBC 控制器](3-ocs2_wbc.md)。额外坐标系 `body_frame` 按"
-" #120 里目标管理器的说明，**仅启动时**生效。"
+#~ msgid "`2.0`"
+#~ msgstr "`2.0`"
 
+#~ msgid "`0.04`"
+#~ msgstr "`0.04`"
+
+#~ msgid "`0.3`"
+#~ msgstr "`0.3`"
+
+#~ msgid "`1.0`"
+#~ msgstr "`1.0`"
+
+#~ msgid "`4.0`"
+#~ msgstr "`4.0`"
+
+#~ msgid "`true`"
+#~ msgstr "`true`"
+
+#~ msgid "Same `StateHold` keys as Basic Joint. Fuller prose: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). MIX HOLD impedance (`default_gains`) stays in the table above."
+#~ msgstr "与 Basic Joint 相同的 `StateHold` 键。更完整的说明：[shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold)。MIX HOLD 阻抗（`default_gains`）仍在上表。"
+
+#~ msgid "Default"
+#~ msgstr "默认值"
+
+#~ msgid "`\"base_link\"`"
+#~ msgstr "`\"base_link\"`"
+
+#~ msgid "`false`"
+#~ msgstr "`false`"
+
+#~ msgid "`0.1`"
+#~ msgstr "`0.1`"
+
+#~ msgid "`0.25`"
+#~ msgstr "`0.25`"
+
+#~ msgid "`50.0`"
+#~ msgstr "`50.0`"
+
+#~ msgid "`0.005`"
+#~ msgstr "`0.005`"
+
+#~ msgid "`0.05`"
+#~ msgstr "`0.05`"

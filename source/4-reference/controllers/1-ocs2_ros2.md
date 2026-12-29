@@ -13,7 +13,7 @@ OCS2 is a Model Predictive Control (MPC) library providing:
 
 ## Installation
 
-OCS2 is **not** in the ROS apt index. Install (or switch source ↔ deb) through the deploy workspace:
+Install OCS2 (or switch between source and deb) through the deploy workspace. OCS2 is distributed through GitHub Releases; the ROS apt index does not carry it.
 
 :::{code-block} bash
 cd ~/open-deploy-ws   # or fa-deploy-ws
@@ -24,7 +24,7 @@ cd ~/open-deploy-ws   # or fa-deploy-ws
 # 4) ./scripts/uninstall_core_debs.sh --only ocs2
 :::
 
-Default in `open-deploy-ws` is OCS2=`d` (GitHub Release `.deb` via `scripts/install_core_debs.sh`). Then `colcon build`.
+In `open-deploy-ws`, OCS2 defaults to `d` (GitHub Release `.deb` via `scripts/install_core_debs.sh`). Then run `colcon build`.
 
 :::{admonition} Manual fallback
 :class: note
@@ -94,21 +94,30 @@ The MPC runs in a separate thread:
 
 ## Configuration
 
-### MPC Parameters
+In `arms_ros2_control`, robots configure OCS2 through Boost INFO files such as `{robot_name}_description/config/ocs2/task.info` (see [OCS2 Arm Controller](2-ocs2_arm_controller.md)). The excerpt below is from the `ocs2_wheel_humanoid` `config/task.info`:
 
-```yaml
-mpc:
-  dt: 0.01           # MPC timestep
-  horizon: 1.0       # Prediction horizon (seconds)
-  iterations: 1      # DDP iterations per update
-```
+```text
+mpc
+{
+    timeHorizon                     1.0
+    solutionTimeWindow              -1
+    coldStart                       false
 
-### Task Configuration
+    debugPrint                      false
 
-```yaml
-task:
-  targetTrackingWeight: [100, 100, 100, 10, 10, 10]  # Position, orientation
-  inputWeight: [1, 1, 1, 1, 1, 1]                     # Control effort
+    mpcDesiredFrequency             100
+    mrtDesiredFrequency             400
+}
+
+rollout
+{
+    AbsTolODE                       1e-5
+    RelTolODE                       1e-3
+    timeStep                        0.01
+    integratorType                  ODE45
+    maxNumStepsPerSecond            10000
+    checkNumericalStability         false
+}
 ```
 
 ## Related Packages
