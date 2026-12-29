@@ -959,52 +959,39 @@ msgstr ""
 "  → control.patch (profile)"
 
 #: ../../source/4-reference/descriptions/2-common.md:203
-#: 25d01e5caed642ad9f8cc8493fc8c187
+#: 78d7d2de51aa4de8886c0702b5d0b149
 #, python-brace-format
 msgid ""
-"Hardware overlay runs **after** end-effector compose ([robot-"
-"descriptions-common #41](https://github.com/fiveages-sim/robot-"
-"descriptions-common/pull/41)), so a later compose pass does not drop "
-"gripper keys that `{hardware}.yaml` added."
-msgstr ""
-"硬件覆盖在末端执行器组合**之后**（[robot-descriptions-common #41](https://github.com"
-"/fiveages-sim/robot-descriptions-common/pull/41)），后面的组合步骤不会丢掉 "
-"`{hardware}.yaml` 写入的夹爪键。"
+"The `{hardware}.yaml` overlay is applied **after** end-effector composition,"
+" so gripper keys that `{hardware}.yaml` adds are kept."
+msgstr "`{hardware}.yaml` 覆盖层在末端执行器组合**之后**应用，因此 `{hardware}.yaml` 添加的夹爪键会保留。"
 
 #: ../../source/4-reference/descriptions/2-common.md:205
-#: abc4d9f2e1b94382bf0e3cd8e05023df
-msgid ""
-"How `<type>.yaml` is chosen (`resolve_compose_type_key` / "
-"`_generate_progressive_type_candidates`):"
-msgstr ""
-"`<type>.yaml` 如何选定（`resolve_compose_type_key` / "
-"`_generate_progressive_type_candidates`）："
+#: 270baa196e0b4edebfe8819f9dd5edd7
+msgid "How `<type>.yaml` is chosen:"
+msgstr "`<type>.yaml` 的选择方式："
 
 #: ../../source/4-reference/descriptions/2-common.md:207
-#: 0bd7c3fa1d4641b9865611184f3ca956
-#, python-brace-format
+#: d57d940f28724a79a93470b1ea4c0c82
 msgid ""
 "**Symmetric** EEF (`type` only, or `left_type` equals `right_type`): "
-"progressive match by stripping `_` suffixes. Helper docstring example: "
-"`ccs_left_rg75` → `ccs_left` → `ccs`. First existing `{candidate}.yaml` "
-"wins; otherwise `ros2_controllers.yaml`."
+"`<type>.yaml` is used when that file exists; otherwise "
+"`ros2_controllers.yaml`."
 msgstr ""
-"**对称**末端（只设 `type`，或 `left_type` 等于 `right_type`）：按去掉 `_` "
-"后缀做渐进匹配。辅助函数文档示例：`ccs_left_rg75` → `ccs_left` → `ccs`。第一个存在的 "
-"`{candidate}.yaml` 生效；否则用 `ros2_controllers.yaml`。"
+"**对称**末端执行器（只给 `type`，或 `left_type` 等于 `right_type`）：存在 `<type>.yaml` "
+"时使用该文件，否则使用 `ros2_controllers.yaml`。"
 
 #: ../../source/4-reference/descriptions/2-common.md:208
-#: 6673004da1284d34a07bcb9013ba6499
+#: 22c2c88ec0de4862a2f3836cf3b222db
 msgid ""
-"**Asymmetric** (`left_type` ≠ `right_type`): skip progressive type YAML. "
-"Base file is `ros2_controllers.yaml`, then **EEF compose** from "
+"**Asymmetric** (`left_type` ≠ `right_type`): the base file is "
+"`ros2_controllers.yaml`, then **EEF compose** from "
 "[`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-"
 "descriptions-"
-"common/blob/main/robot_common_launch/config/eef_control_registry.yaml) "
-"plus per-side templates (`control_compose.py`)."
+"common/blob/main/robot_common_launch/config/eef_control_registry.yaml) plus "
+"per-side templates (`control_compose.py`)."
 msgstr ""
-"**非对称**（`left_type` ≠ `right_type`）：跳过渐进 type YAML。基底文件是 "
-"`ros2_controllers.yaml`，再按 "
+"**非对称**（`left_type` ≠ `right_type`）：基底文件是 `ros2_controllers.yaml`，再按 "
 "[`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-"
 "descriptions-"
 "common/blob/main/robot_common_launch/config/eef_control_registry.yaml) "
@@ -1107,15 +1094,13 @@ msgstr ""
 "`isaac.yaml`（`emit_control` 传入 `hardware_yaml=isaac`）。"
 
 #: ../../source/4-reference/descriptions/2-common.md:222
-#: 171da679fdd545078b2121ece9c37fdd
+#: b392645a91034de8acffaf973a8850e5
 msgid ""
 "**Simulation time:** `use_sim_time` defaults to `true` for `gz`, `isaac`, "
-"`isaac_sim`, and `motrix_sim` ([#42](https://github.com/fiveages-sim/robot-"
-"descriptions-common/pull/42))."
+"`isaac_sim`, and `motrix_sim`."
 msgstr ""
 "**仿真时间：** `gz`、`isaac`、`isaac_sim` 和 `motrix_sim` 下 `use_sim_time` 默认为 "
-"`true`（[#42](https://github.com/fiveages-sim/robot-descriptions-"
-"common/pull/42)）。"
+"`true`。"
 
 #: ../../source/4-reference/descriptions/2-common.md:223
 #: ad92e98ec47a48abb9fec8a9fae4f713
@@ -1137,20 +1122,20 @@ msgstr ""
 msgid "Launch entries"
 msgstr "Launch 入口（README）"
 
-#: ../../source/4-reference/descriptions/2-common.md:214
-#: 4ae2c069dbd347da807f52e4552b4d2f
-msgid "From the repo README (paths under `robot_common_launch/launch/`):"
-msgstr "仓库 README（路径在 `robot_common_launch/launch/` 下）："
+#: ../../source/4-reference/descriptions/2-common.md:228
+#: 562a3a7f45884784b72c682286f1d1f1
+msgid "Launch files under `robot_common_launch/launch/`:"
+msgstr "`robot_common_launch/launch/` 下的启动文件："
 
 #: ../../source/4-reference/descriptions/2-common.md:194
-#: 09bcfc30f2ed4e328eea0d96534bd926 d97b64b7b60945dcb5fe0fca52c76165
-msgid "Kind"
-msgstr "类别"
+#: 5a8d5f0375054bdcab663b5985bdc04a
+msgid "Purpose"
+msgstr "用途"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
-#: e8af4a50135f45e49e2e8877227b522e
-msgid "Files the README names"
-msgstr "Profile schema（README）："
+#: 22c3952610b349eb83a103e9dc0d20b8
+msgid "Launch files"
+msgstr "启动文件"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
 #: ../../source/4-reference/descriptions/2-common.md:236
@@ -1160,11 +1145,13 @@ msgid "Visualization"
 msgstr "RViz 可视化"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
-#: 9e9fbb84cbd742aab75f5b684580bc6c
+#: 51d49a4158ec4c25a7b75846e2275dad
 msgid ""
-"`visualize/gripper.launch.py`, `visualize/hand.launch.py`, "
-"`visualize/manipulator.launch.py`, `visualize/humanoid.launch.py`"
-msgstr "`visualize.launch.py` / `humanoid.launch.py` / `manipulator.launch.py`"
+"`visualize/visualize.launch.py`, `visualize/humanoid.launch.py`, "
+"`visualize/manipulator.launch.py`, `visualize/gripper.launch.py`, "
+"`visualize/hand.launch.py`, `visualize/component.launch.py`"
+msgstr ""
+"`visualize/visualize.launch.py`、`visualize/humanoid.launch.py`、`visualize/manipulator.launch.py`、`visualize/gripper.launch.py`、`visualize/hand.launch.py`、`visualize/component.launch.py`"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
 #: 1dca3555381b44e7b669cde7d61ae4e3 97d33d6865cd4b48840c9559f26d0027
@@ -1172,11 +1159,13 @@ msgid "Control"
 msgstr "`control.patch`"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
-#: 4d0168366bbe44f9a695c74a8f5614df
+#: ef176569730f4271881e8e72d0ae2094
 msgid ""
 "`control/controller_manager.launch.py`, `control/diff_drive.launch.py`, "
+"`control/cartesian_controller.launch.py`, "
 "`control/hardware_visualize.launch.py`"
-msgstr "`control/controller_manager.launch.py`、`control/diff_drive.launch.py`、`control/hardware_visualize.launch.py`"
+msgstr ""
+"`control/controller_manager.launch.py`、`control/diff_drive.launch.py`、`control/cartesian_controller.launch.py`、`control/hardware_visualize.launch.py`"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
 #: 8a72da5e9fc1413ab6fbbb689c342a93 9a9081c7e3ea40db89f42e8fdeeda55e
@@ -1184,9 +1173,12 @@ msgid "Manipulation"
 msgstr "RViz 可视化"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
-#: a7132bb5e5c846dd8c98b20740e84ace
-msgid "`manipulation/manipulator_ocs2.launch.py`"
-msgstr "`manipulation/manipulator_ocs2.launch.py`"
+#: bbc93466fc1343b690007e9e5810c575
+msgid ""
+"`manipulation/manipulator_ocs2.launch.py`, "
+"`manipulation/humanoid_ocs2.launch.py`"
+msgstr ""
+"`manipulation/manipulator_ocs2.launch.py`、`manipulation/humanoid_ocs2.launch.py`"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
 #: ../../source/4-reference/descriptions/2-common.md:236
@@ -1196,47 +1188,14 @@ msgid "Navigation"
 msgstr "导航"
 
 #: ../../source/4-reference/descriptions/2-common.md:194
-#: 3d54445df09345ce9c30ec07f80cb0a9
+#: 4cf73d8f95b74626bd6b159fa16e467e
 msgid ""
 "`navigation/navigation.launch.py`, `navigation/cartographer.launch.py`, "
-"`navigation/navigation_slam.launch.py`, `navigation/amr_rctk.launch.py`"
-msgstr "`navigation/navigation.launch.py`、`navigation/cartographer.launch.py`、`navigation/navigation_slam.launch.py`、`navigation/amr_rctk.launch.py`"
-
-#: ../../source/4-reference/descriptions/2-common.md:237
-#: 71cb655770234c488fa6eb71b07366c7
-msgid "Additional launch files under `robot_common_launch/launch/`:"
-msgstr "`robot_common_launch/launch/` 下的其他启动文件："
-
-#: ../../source/4-reference/descriptions/2-common.md:194
-#: c7d4b615c2964454b5ca423298b89312
-msgid "Extra files"
-msgstr "额外文件"
-
-#: ../../source/4-reference/descriptions/2-common.md:194
-#: 9692e458ccb4415a834a70ceaee361c4
-msgid ""
-"`visualize/visualize.launch.py`, `visualize/component.launch.py` (named "
-"in the `robot_common_launch` README invoke table)"
-msgstr ""
-"`visualize/visualize.launch.py`、`visualize/component.launch.py`（`robot_common_launch`"
-" README 调用表有写）"
-
-#: ../../source/4-reference/descriptions/2-common.md:194
-#: 6c1b3703706944fa924b0db8d4ec4b43
-msgid "`control/cartesian_controller.launch.py`"
-msgstr "`control/cartesian_controller.launch.py`"
-
-#: ../../source/4-reference/descriptions/2-common.md:194
-#: 9e3cee9bd35c4b46b8bd3716702a5834
-msgid "`manipulation/humanoid_ocs2.launch.py`"
-msgstr "`manipulation/humanoid_ocs2.launch.py`"
-
-#: ../../source/4-reference/descriptions/2-common.md:194
-#: e840bf387413420dbfb9b9a685c548fd
-msgid ""
 "`navigation/navigation_cartographer.launch.py`, "
-"`navigation/navigation_isaac_gt.launch.py`"
-msgstr "`navigation/navigation_cartographer.launch.py`、`navigation/navigation_isaac_gt.launch.py`"
+"`navigation/navigation_slam.launch.py`, "
+"`navigation/navigation_isaac_gt.launch.py`, `navigation/amr_rctk.launch.py`"
+msgstr ""
+"`navigation/navigation.launch.py`、`navigation/cartographer.launch.py`、`navigation/navigation_cartographer.launch.py`、`navigation/navigation_slam.launch.py`、`navigation/navigation_isaac_gt.launch.py`、`navigation/amr_rctk.launch.py`"
 
 #: ../../source/4-reference/descriptions/2-common.md:232
 #: 1b312f76b34445cbb39e8b0b14b9e583
@@ -1808,4 +1767,68 @@ msgstr "[命名规范](../../3-concepts/3-naming_conventions.md)"
 
 #~ msgid "Also on `main` under `launch/` (not named in that README table):"
 #~ msgstr "`main` 的 `launch/` 下还有这些文件（README 表没点名）："
+
+#~ msgid ""
+#~ "Hardware overlay runs **after** end-effector compose ([robot-descriptions-"
+#~ "common #41](https://github.com/fiveages-sim/robot-descriptions-"
+#~ "common/pull/41)), so a later compose pass does not drop gripper keys that "
+#~ "`{hardware}.yaml` added."
+#~ msgstr ""
+#~ "硬件覆盖在末端执行器组合**之后**（[robot-descriptions-common "
+#~ "#41](https://github.com/fiveages-sim/robot-descriptions-"
+#~ "common/pull/41)），后面的组合步骤不会丢掉 `{hardware}.yaml` 写入的夹爪键。"
+
+#~ msgid ""
+#~ "How `<type>.yaml` is chosen (`resolve_compose_type_key` / "
+#~ "`_generate_progressive_type_candidates`):"
+#~ msgstr ""
+#~ "`<type>.yaml` 如何选定（`resolve_compose_type_key` / "
+#~ "`_generate_progressive_type_candidates`）："
+
+#~ msgid ""
+#~ "**Symmetric** EEF (`type` only, or `left_type` equals `right_type`): "
+#~ "progressive match by stripping `_` suffixes. Helper docstring example: "
+#~ "`ccs_left_rg75` → `ccs_left` → `ccs`. First existing `{candidate}.yaml` "
+#~ "wins; otherwise `ros2_controllers.yaml`."
+#~ msgstr ""
+#~ "**对称**末端（只设 `type`，或 `left_type` 等于 `right_type`）：按去掉 `_` "
+#~ "后缀做渐进匹配。辅助函数文档示例：`ccs_left_rg75` → `ccs_left` → `ccs`。第一个存在的 "
+#~ "`{candidate}.yaml` 生效；否则用 `ros2_controllers.yaml`。"
+
+#~ msgid "From the repo README (paths under `robot_common_launch/launch/`):"
+#~ msgstr "仓库 README（路径在 `robot_common_launch/launch/` 下）："
+
+#~ msgid "Kind"
+#~ msgstr "类别"
+
+#~ msgid "Files the README names"
+#~ msgstr "Profile schema（README）："
+
+#~ msgid ""
+#~ "`visualize/gripper.launch.py`, `visualize/hand.launch.py`, "
+#~ "`visualize/manipulator.launch.py`, `visualize/humanoid.launch.py`"
+#~ msgstr ""
+#~ "`visualize.launch.py` / `humanoid.launch.py` / `manipulator.launch.py`"
+
+#~ msgid "Extra files"
+#~ msgstr "额外文件"
+
+#~ msgid ""
+#~ "`visualize/visualize.launch.py`, `visualize/component.launch.py` (named in "
+#~ "the `robot_common_launch` README invoke table)"
+#~ msgstr ""
+#~ "`visualize/visualize.launch.py`、`visualize/component.launch.py`（`robot_common_launch`"
+#~ " README 调用表有写）"
+
+#~ msgid "`control/cartesian_controller.launch.py`"
+#~ msgstr "`control/cartesian_controller.launch.py`"
+
+#~ msgid "`manipulation/humanoid_ocs2.launch.py`"
+#~ msgstr "`manipulation/humanoid_ocs2.launch.py`"
+
+#~ msgid ""
+#~ "`navigation/navigation_cartographer.launch.py`, "
+#~ "`navigation/navigation_isaac_gt.launch.py`"
+#~ msgstr ""
+#~ "`navigation/navigation_cartographer.launch.py`、`navigation/navigation_isaac_gt.launch.py`"
 

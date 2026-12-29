@@ -35,9 +35,7 @@ FiveAges platforms in this docs set (W1, W2, W2R, S2, S2R) are wheeled-arm robot
 
 FiveAges descriptions live as **git submodules** of the public umbrella. Checkout names and remotes below are from `.gitmodules`.
 
-**Public remotes** (W1, W2, S2, `fa-w2-components`): browse the HTTPS repos, or `git submodule update --init` the matching path on [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions). Launch / xacro: each package README ([W1](https://github.com/fiveages-sim/fa-w1-description), [W2](https://github.com/fiveages-sim/fa-w2-description), [S2](https://github.com/fiveages-sim/fa-s2-description), [components](https://github.com/fiveages-sim/fa-w2-components)). W1 reuses Rokae `ar5_*` descriptions ([robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae)); W2 and S2 reuse Tianji `m6_ccs_description` ([robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji)). Those vendor remotes are **public**.
-
-**W2R** and **S2R** are private and require repository access.
+W1 reuses Rokae `ar5_*` descriptions ([robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae)). W2 and S2 reuse Tianji `m6_ccs_description` ([robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji)). Both vendor repositories are public.
 
 In [`open-deploy-ws` `submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf), the FiveAges description paths are in the `private` init tier, so `./init_repo.sh` skips them by default. To check one out, run `git submodule update --init <path>` inside `src/robot-descriptions/`.
 
@@ -83,16 +81,14 @@ Checkout: standalone `git submodule update --init humanoid/FiveAges/Gen2` (and `
 
 ## Private: deploy
 
-`fa-deploy-ws` is private. Extra flags and robot IDs are in its README.
+`fa-deploy-ws` is private. Its README lists the `./init_repo.sh` flags and robot IDs.
 
 After access:
 
 1. Follow the setup instructions in the private package README.
-2. In `fa-deploy-ws`, run **`./init_repo.sh`**. Extra flags are in that README.
+2. In `fa-deploy-ws`, run **`./init_repo.sh`**.
 3. `colcon build`, then `source install/setup.bash` in the launch terminal (or that repo’s official quick-start script if it has one).
-4. Set end-effectors with `type` / `left_type` / `right_type` and choose `hardware:=` as described in [robot_common_launch](2-common.md).
-
-`--robot fiveages_w2` is a robot key of the action composer ([robot_action_composer ROS2_STACK.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROS2_STACK.md)). For `./init_repo.sh` flags, see the `fa-deploy-ws` README.
+4. Set end-effectors with `type` / `left_type` / `right_type` and choose `hardware:=` as described in [robot_common_launch](2-common.md). For task orchestration with the action composer, `--robot fiveages_w2` is a robot key ([robot_action_composer ROS2_STACK.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROS2_STACK.md)).
 
 An existing public `{robot}_description` shows the package layout. To create a package, see [Add a Robot](../../2-how_to/6-deployment/10-add_a_robot.md).
 

@@ -200,12 +200,12 @@ common.yaml
   → control.patch (profile)
 :::
 
-Hardware overlay runs **after** end-effector compose ([robot-descriptions-common #41](https://github.com/fiveages-sim/robot-descriptions-common/pull/41)), so a later compose pass does not drop gripper keys that `{hardware}.yaml` added.
+The `{hardware}.yaml` overlay is applied **after** end-effector composition, so gripper keys that `{hardware}.yaml` adds are kept.
 
-How `<type>.yaml` is chosen (`resolve_compose_type_key` / `_generate_progressive_type_candidates`):
+How `<type>.yaml` is chosen:
 
-- **Symmetric** EEF (`type` only, or `left_type` equals `right_type`): progressive match by stripping `_` suffixes. Helper docstring example: `ccs_left_rg75` → `ccs_left` → `ccs`. First existing `{candidate}.yaml` wins; otherwise `ros2_controllers.yaml`.
-- **Asymmetric** (`left_type` ≠ `right_type`): skip progressive type YAML. Base file is `ros2_controllers.yaml`, then **EEF compose** from [`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/config/eef_control_registry.yaml) plus per-side templates (`control_compose.py`).
+- **Symmetric** EEF (`type` only, or `left_type` equals `right_type`): `<type>.yaml` is used when that file exists; otherwise `ros2_controllers.yaml`.
+- **Asymmetric** (`left_type` ≠ `right_type`): the base file is `ros2_controllers.yaml`, then **EEF compose** from [`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/config/eef_control_registry.yaml) plus per-side templates (`control_compose.py`).
 
 `hardware:=` selects the ros2_control hardware plugin through [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro). The values are `mock_components`, `gz`, `isaac`, `isaac_sim`, `motrix_sim`, and `real`:
 
@@ -219,29 +219,20 @@ How `<type>.yaml` is chosen (`resolve_compose_type_key` / `_generate_progressive
 | `real` | The robot's own real-hardware block |
 
 - **`isaac_sim`:** FaSim sets it from `ROS2ControlLaunch`. It can reuse `isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`).
-- **Simulation time:** `use_sim_time` defaults to `true` for `gz`, `isaac`, `isaac_sim`, and `motrix_sim` ([#42](https://github.com/fiveages-sim/robot-descriptions-common/pull/42)).
+- **Simulation time:** `use_sim_time` defaults to `true` for `gz`, `isaac`, `isaac_sim`, and `motrix_sim`.
 - **Overlays:** `{hardware}.yaml` is merged when the file exists.
 - **Profile `hardware:` block:** serial, `arm_ctrl_mode`, and similar keys in a machine profile are a separate layer and apply when `hardware:=real`.
 
 ### Launch entries
 
-From the repo README (paths under `robot_common_launch/launch/`):
+Launch files under `robot_common_launch/launch/`:
 
-| Kind | Files the README names |
-|------|------------------------|
-| Visualization | `visualize/gripper.launch.py`, `visualize/hand.launch.py`, `visualize/manipulator.launch.py`, `visualize/humanoid.launch.py` |
-| Control | `control/controller_manager.launch.py`, `control/diff_drive.launch.py`, `control/hardware_visualize.launch.py` |
-| Manipulation | `manipulation/manipulator_ocs2.launch.py` |
-| Navigation | `navigation/navigation.launch.py`, `navigation/cartographer.launch.py`, `navigation/navigation_slam.launch.py`, `navigation/amr_rctk.launch.py` |
-
-Additional launch files under `robot_common_launch/launch/`:
-
-| Kind | Extra files |
-|------|-------------|
-| Visualization | `visualize/visualize.launch.py`, `visualize/component.launch.py` (named in the `robot_common_launch` README invoke table) |
-| Control | `control/cartesian_controller.launch.py` |
-| Manipulation | `manipulation/humanoid_ocs2.launch.py` |
-| Navigation | `navigation/navigation_cartographer.launch.py`, `navigation/navigation_isaac_gt.launch.py` |
+| Purpose | Launch files |
+|---------|--------------|
+| Visualization | `visualize/visualize.launch.py`, `visualize/humanoid.launch.py`, `visualize/manipulator.launch.py`, `visualize/gripper.launch.py`, `visualize/hand.launch.py`, `visualize/component.launch.py` |
+| Control | `control/controller_manager.launch.py`, `control/diff_drive.launch.py`, `control/cartesian_controller.launch.py`, `control/hardware_visualize.launch.py` |
+| Manipulation | `manipulation/manipulator_ocs2.launch.py`, `manipulation/humanoid_ocs2.launch.py` |
+| Navigation | `navigation/navigation.launch.py`, `navigation/cartographer.launch.py`, `navigation/navigation_cartographer.launch.py`, `navigation/navigation_slam.launch.py`, `navigation/navigation_isaac_gt.launch.py`, `navigation/amr_rctk.launch.py` |
 
 `navigation_isaac_gt.launch.py` is the default Nav2 launch cited by [robot_action_composer ROS2_STACK.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROS2_STACK.md).
 

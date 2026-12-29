@@ -38,6 +38,6 @@ robot_descriptions/                 # umbrella repository
 |---------|--------|------------|
 | [robot_descriptions](1-robot_descriptions.md) | Umbrella | Public |
 | [robot-descriptions-common](2-common.md) | Grippers, hands, sensors, `robot_common_launch` (path `common`) | Public |
-| [Brand packages](3-brand_public.md) | Dobot, ARX, Galbot, HighTorque | Public |
+| [Brand packages](3-brand_public.md) | Dobot, ARX, Galbot, HighTorque, Quadruped | Public |
 | [FiveAges descriptions](4-fiveages_umbrella.md) | `humanoid/FiveAges/*` URDF gitlinks + Gen1/Gen2 USD | Public: W1, W2, S2, components, Gen1/Gen2 USD. Private: W2R, S2R |
 | [Vendor arms](6-vendor_arms.md) | Tianji, Rokae, Gento, Rokae INEX; Fairino, Agibot G2 | Public: Tianji, Rokae, Gento, Rokae INEX. Private: Fairino, Agibot G2 |
