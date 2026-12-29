@@ -20,15 +20,24 @@ msgid "robot_action_composer"
 msgstr "robot_action_composer"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:3
-#: 455a79227486478a9cf9c2a7de7b78ad
+#: d1e3acb1f19446a8a4b2286ea70a8be1
 msgid ""
-"Motion generation and **task_queue** YAML orchestration: a skill registry"
-" turns YAML blocks into **`StageTarget`** sequences and runs them through"
-" **`ROS2RobotInterface`**. Optional LeRobot dataset recording is an "
-"extra, not the core path."
+"Motion generation and **task_queue** YAML orchestration: a skill registry "
+"turns YAML blocks into **`StageTarget`** sequences and runs them through "
+"**`ROS2RobotInterface`**. LeRobot dataset recording is available as an "
+"optional `[recording]` extra."
 msgstr ""
 "运动生成与 **task_queue** YAML 编排：技能注册表把 YAML 块变成 **`StageTarget`** 序列，再通过 "
-"**`ROS2RobotInterface`** 执行。可选的 LeRobot 数据集录制是 extra，不是核心路径。"
+"**`ROS2RobotInterface`** 执行。LeRobot 数据集录制作为可选的 `[recording]` extra 提供。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:5
+#: 4acf4d8b91984c75a4a068d5af0984b9
+msgid ""
+"**Repository:** [fiveages-sim/robot_action_composer](https://github.com"
+"/fiveages-sim/robot_action_composer) `main` branch."
+msgstr ""
+"**仓库：** [fiveages-sim/robot_action_composer](https://github.com/fiveages-"
+"sim/robot_action_composer) 的 `main` 分支。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:7
 #: b154926ffb184c56a7ba9196cbc3af56
@@ -40,15 +49,14 @@ msgstr ""
 "sim/robot_action_composer/blob/main/README.md)"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:9
-#: 3eb753b1e69c4bd78a5f69d1e0374837
+#: b14908c2445344c4944c9f7661efb917
 msgid ""
-"There is no `ActionSequence` / `actions.MoveJ` / `CustomAction` API. "
-"Skills are **registered names** in YAML (`task_queue` → `skill`). Full "
-"parameter docs: [docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
+"Tasks are defined in YAML by referencing **registered skill names** "
+"(`task_queue` → `skill`). Full parameter docs: "
+"[docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md)."
 msgstr ""
-"没有 `ActionSequence` / `actions.MoveJ` / `CustomAction` 这套接口。技能是 YAML "
-"里的**登记名**（`task_queue` → "
+"任务在 YAML 中通过引用**已注册的技能名**来定义（`task_queue` → "
 "`skill`）。完整参数：[docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md)。"
 
@@ -90,15 +98,14 @@ msgid ""
 msgstr "**周边**：Isaac Sim 实体位姿、仿真 reset、可选的 LeRobot 录制。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:19
-#: 4323363253c34bd88a32f741390b42d5
+#: a5e568297cae4baead7eb00d47421173
 msgid ""
-"It does **not** implement OCS2 / MPC or the Nav2 servers themselves; "
-"those stay behind existing ROS 2 interfaces. Pure motion/queue paths "
-"depend on `ROS2RobotInterface` (`ctx.interface`), not the LeRobot "
-"`ROS2Robot` class."
+"Low-level control and navigation run in the OCS2 / MPC controllers and Nav2 "
+"servers, which the package reaches over ROS 2 through `ROS2RobotInterface` "
+"(`ctx.interface`)."
 msgstr ""
-"本包**不**实现 OCS2 / MPC 或 Nav2 服务器本体；它们仍走已有 ROS 2 接口。纯运动/队列路径只依赖 "
-"`ROS2RobotInterface`（`ctx.interface`），不依赖 LeRobot 的 `ROS2Robot` 类。"
+"底层控制和导航由 OCS2 / MPC 控制器和 Nav2 服务器执行，本包通过 "
+"`ROS2RobotInterface`（`ctx.interface`）经 ROS 2 与它们通信。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:21
 #: 7517879a6ff641d18b3e8b6e5196466b
@@ -154,18 +161,18 @@ msgstr ""
 "# recording / inference, separate env:  ./init.sh install-lerobot"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:38
-#: 2e4d9f0112964e238de3fca52476c661
+#: fe0b626294e14bdf98420b04c027d9a0
 msgid ""
-"`./init.sh all-motion` creates the env and installs the two local "
-"packages. Optional extras named in composer `pyproject.toml`: "
-"`[recording]` (LeRobot / `lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` "
-"for grasp-generation UI). That extra is not the fa-py-libraries `./run.sh"
-" viser` launcher."
+"`./init.sh all-motion` creates the env and installs the two local packages. "
+"Optional extras named in composer `pyproject.toml`: `[recording]` (LeRobot / "
+"`lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` for grasp-generation UI). The "
+"`[grasp]` extra installs the upstream PyPI `viser` library for the `grasp-"
+"generation` UI."
 msgstr ""
 "`./init.sh all-motion` 会创建环境并安装这两个本地包。composer `pyproject.toml` 中的可选 "
 "extra：`[recording]`（LeRobot / "
-"`lerobot_robot_ros2`）、`[grasp]`（`viser>=0.2`，抓取生成 UI）。该 extra **不是** fa-"
-"py-libraries 的 `./run.sh viser` 启动器。"
+"`lerobot_robot_ros2`）、`[grasp]`（`viser>=0.2`，抓取生成 UI）。`[grasp]` extra 安装的是上游 "
+"PyPI `viser` 库，供 `grasp-generation` UI 使用。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:40
 #: db2f8f38a1c5419c98a5af8538ccff77
@@ -296,14 +303,11 @@ msgid "Skills (registered names)"
 msgstr "技能（注册名）"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:71
-#: ec0f94875da944ef86f5b279118f72da
+#: 07987d6edebf4ae8a9caa97d2cb27203
 msgid ""
-"YAML blocks set `skill:` to a **registered name** (not a Python `MoveJ` /"
-" `GripperOpen` action class). Categories (examples from the README index;"
-" parameters live in SKILLS_REFERENCE):"
-msgstr ""
-"不要发明 Python 版 `MoveJ` / `GripperOpen` Action 类。YAML 块把 `skill:` "
-"写成**注册名**。分类（示例来自 README 索引；参数见 SKILLS_REFERENCE）："
+"YAML blocks set `skill:` to a **registered name**. Categories (examples from "
+"the README index; parameters live in SKILLS_REFERENCE):"
+msgstr "YAML 块把 `skill:` 设为**已注册的名称**。分类（示例来自 README 索引；参数见 SKILLS_REFERENCE）："
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
 #: ecf9e64c30804d6ab184fdc9fa0a18c3
@@ -484,6 +488,50 @@ msgstr ""
 msgid "End-effector frames"
 msgstr "末端坐标系"
 
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:114
+#: a973ad30ea9348cdb3c94a1d14953474
+msgid ""
+"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
+"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
+" rewrites a stage pose into the link OCS2 is tracking. Which frames it "
+"uses depends on `robot.yaml`."
+msgstr ""
+"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
+"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
+" 把阶段位姿改写到 OCS2 正在跟踪的那根连杆。用哪些坐标系，由 `robot.yaml` 决定。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:116
+#: 32361dd521d540d4885f860475fac91a
+#, python-brace-format
+msgid ""
+"Without `ee_tip`, it reads live TF from `ee_target_frame` to "
+"`ee_command_frame`. Public G1D ([`robot.yaml`](https://github.com"
+"/fiveages-"
+"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml))"
+" goes from `{arm}_eef` to `{arm}_tcp`."
+msgstr ""
+"没有 `ee_tip` 时，它读取从 `ee_target_frame` 到 `ee_command_frame` 的实时 TF。公开的 "
+"G1D（[`robot.yaml`](https://github.com/fiveages-"
+"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)）是从"
+" `{arm}_eef` 到 `{arm}_tcp`。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:118
+#: 595797910d054131a630c302c701cb4d
+#, python-brace-format
+msgid ""
+"With `ee_tip`, it first walks the USD chain from the tip prim to its parent "
+"(`tip_prim` to `parent_prim`), then can apply a live TF from that parent "
+"frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef`, not "
+"`{arm}_tcp`."
+msgstr ""
+"有 `ee_tip` 时，它先沿 USD 从尖端图元走到父图元（`tip_prim` 到 `parent_prim`），然后还可以再加一段从该父坐标系到 "
+"`ee_command_frame` 的实时 TF。在 W2 上，OCS2 通常跟踪 `{arm}_eef`，不是 `{arm}_tcp`。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:120
+#: a69a7cf08d87463198a4565c1fb11efb
+msgid "Empty frame names leave the pose unchanged."
+msgstr "坐标系名为空时，位姿原样发送。"
+
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:121
 #: 7eabab56cdd440c7be46b14f4fa6efa3
 msgid "In-repo docs (`main`)"
@@ -651,64 +699,15 @@ msgstr "[合成数据](../../2-how_to/7-synthetic_data/0-index.md) — Isaac 数
 #~ "/ infer)\n"
 #~ "# or once: ./init.sh all"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:5
-#: 9d1e16d1aed34eec913778d4b8cb05f9
-msgid ""
-"**Repository:** [fiveages-sim/robot_action_composer](https://github.com"
-"/fiveages-sim/robot_action_composer) `main` (`5c94cc08`). Follow `main`. "
-"There is no `feature/dex-grasp-generator` branch."
-msgstr ""
-"**仓库：** [fiveages-sim/robot_action_composer](https://github.com/fiveages-"
-"sim/robot_action_composer) 的 `main`（`5c94cc08`）。以 `main` 为准。没有 `feature"
-"/dex-grasp-generator` 分支。"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:114
-#: a973ad30ea9348cdb3c94a1d14953474
-msgid ""
-"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
-"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
-" rewrites a stage pose into the link OCS2 is tracking. Which frames it "
-"uses depends on `robot.yaml`."
-msgstr ""
-"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
-"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
-" 把阶段位姿改写到 OCS2 正在跟踪的那根连杆。用哪些坐标系，由 `robot.yaml` 决定。"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:116
-#: 32361dd521d540d4885f860475fac91a
-#, python-brace-format
-msgid ""
-"Without `ee_tip`, it reads live TF from `ee_target_frame` to "
-"`ee_command_frame`. Public G1D ([`robot.yaml`](https://github.com"
-"/fiveages-"
-"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml))"
-" goes from `{arm}_eef` to `{arm}_tcp`."
-msgstr ""
-"没有 `ee_tip` 时，它读取从 `ee_target_frame` 到 `ee_command_frame` 的实时 TF。公开的 "
-"G1D（[`robot.yaml`](https://github.com/fiveages-"
-"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)）是从"
-" `{arm}_eef` 到 `{arm}_tcp`。"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:118
-#: 897b39210b5d41e88b87976fa2574e38
-#, python-brace-format
-msgid ""
-"With `ee_tip`, it first walks the USD chain from the tip prim to its "
-"parent (`tip_prim` to `parent_prim`), then can apply a live TF from that "
-"parent frame to `ee_command_frame`. On W2, OCS2 usually tracks "
-"`{arm}_eef`, not `{arm}_tcp`. A project `robot.yaml` on [fa-project-"
-"usd](https://github.com/fiveages-sim/fa-project-usd) branch `feature"
-"/sinopec-test-tube-picking` uses this second path. Open that file for the"
-" prim paths. You need access to the repository."
-msgstr ""
-"有 `ee_tip` 时，它先沿 USD 从尖端图元走到父图元（`tip_prim` 到 "
-"`parent_prim`），然后还可以再加一段从该父坐标系到 `ee_command_frame` 的实时 TF。在 W2 上，OCS2 "
-"通常跟踪 `{arm}_eef`，不是 `{arm}_tcp`。[fa-project-usd](https://github.com"
-"/fiveages-sim/fa-project-usd) 分支 `feature/sinopec-test-tube-picking` 上的项目"
-" `robot.yaml` 走的是第二条。图元路径在那个文件里。打开仓库需要权限。"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:120
-#: a69a7cf08d87463198a4565c1fb11efb
-msgid "Empty frame names leave the pose unchanged."
-msgstr "坐标系名为空时，位姿原样发送。"
-
+#~ msgid ""
+#~ "It does **not** implement OCS2 / MPC"
+#~ " or the Nav2 servers themselves; those"
+#~ " stay behind existing ROS 2 interfaces."
+#~ " Pure motion/queue paths depend on "
+#~ "`ROS2RobotInterface` (`ctx.interface`), not the "
+#~ "LeRobot `ROS2Robot` class."
+#~ msgstr ""
+#~ "本包**不**实现 OCS2 / MPC 或 Nav2 "
+#~ "服务器本体；它们仍走已有 ROS 2 接口。纯运动/队列路径只依赖 "
+#~ "`ROS2RobotInterface`（`ctx.interface`），不依赖 LeRobot 的 "
+#~ "`ROS2Robot` 类。"

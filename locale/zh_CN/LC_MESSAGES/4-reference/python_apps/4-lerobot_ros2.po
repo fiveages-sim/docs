@@ -26,6 +26,15 @@ msgid ""
 " 2 topics."
 msgstr "LeRobot 与 ROS 2 的集成单体仓库。LeRobot 通过 ROS 2 话题与机器人通信。"
 
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:5
+#: 14c48f9b58734cac83ae7ba8f1f226ef
+msgid ""
+"**Repository:** [fiveages-sim/lerobot_ros2](https://github.com/fiveages-"
+"sim/lerobot_ros2) `main` branch."
+msgstr ""
+"**仓库：** [fiveages-sim/lerobot_ros2](https://github.com/fiveages-"
+"sim/lerobot_ros2) 的 `main` 分支。"
+
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:7
 #: 2fe7b9ef4b354471bbc422c7b6cfd8f0
 msgid ""
@@ -41,11 +50,11 @@ msgid "Purpose"
 msgstr "用途"
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:11
-#: e038d95709b54475bd1c5bc933370db6
+#: 90aac1b9188a465fb993eff49a5ac22b
 msgid ""
-"This checkout is a monorepo, not a single `pip install -e .` package. It "
-"wires:"
-msgstr "本仓库是单体工程，不是在仓库根目录执行一次 `pip install -e .` 就能装好的包。它包含："
+"This monorepo bundles the ROS 2 interface, motion orchestration, and LeRobot "
+"plugins:"
+msgstr "这个 monorepo 包含 ROS 2 接口、运动编排和 LeRobot 插件："
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:13
 #: aa3b73aebbd8460b980f90c108c43d6c
@@ -113,11 +122,11 @@ msgid "Installation"
 msgstr "安装"
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:28
-#: 50577bce0b614b1d8f33cd624d1444b6
+#: c968bc6e6dd546ac9ecd9400a6ffc099
 msgid ""
-"Clone with submodules, then use `init.sh`. Do **not** treat `pip install "
-"-e .` at the repo root as the install path."
-msgstr "先带 submodule 克隆，再用 `init.sh`。**不要**把仓库根目录的 `pip install -e .` 当作安装路径。"
+"Clone with submodules, then run `init.sh` to set up the environment and "
+"subpackages."
+msgstr "带 submodule 克隆，然后运行 `init.sh` 配置环境和子包。"
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:30
 #: 9b68e694b3934390a3ccd24c4c55a94e
@@ -220,30 +229,73 @@ msgstr "`./init.sh set-backend uv`"
 msgid "Write `backend` in `.fa-env.toml` (`uv` or `conda`)"
 msgstr "写入 `.fa-env.toml` 中的 `backend`（`uv` 或 `conda`）"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:54
-#: 14b642f1c08e43f8bcb7608c33e693a0
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:52
+#: 6eb1cd1231bf4b9db6a79d701e1e44ab
 msgid ""
-"Optional submodules in [`.gitmodules`](https://github.com/fiveages-"
-"sim/lerobot_ros2/blob/main/.gitmodules): [HUG](https://github.com"
-"/fiveages-sim/HUG) (private; Python 3.10 env under "
-"`submodules/hug/.venv`), [wuji-retargeting](https://github.com/fiveages-"
-"sim/wuji-retargeting), [internnav_w2](https://github.com/fiveages-"
-"sim/internnav_w2), [internnav_arx_lift2s](https://github.com/fiveages-"
-"sim/internnav_arx_lift2s), [LightNav-0_W2](https://github.com/fiveages-"
-"sim/LightNav-0_W2). `internnav_w2` and `LightNav-0_W2` need access. "
-"Runtime retargeting installs PyPI `wuji-sdk` (`./init.sh install-grasp`);"
-" do not recurse into the nested MuJoCo repos inside `wuji-retargeting`."
+"Use separate environments for motion/grasp (NumPy 1.x) and LeRobot "
+"recording/inference (NumPy 2):"
+msgstr "运动/抓取（NumPy 1.x）和 LeRobot 录制/推理（NumPy 2）请使用不同的环境："
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:54
+#: 128e4a5c38cc42d49dc3a158e384d59e
+msgid ""
+"**Orchestration and dexterous grasp** (`all-motion` / `all-grasp`): keep "
+"NumPy 1.x, which matches the OpenCV and `cv_bridge` that come with ROS 2. "
+"Dexterous grasp is optional; its reference robot is FiveAges W2 with Wuji "
+"Hand2. A robot without a grasp config uses `all-motion`."
+msgstr ""
+"**编排和灵巧手抓取**（`all-motion` / `all-grasp`）：保持 NumPy 1.x，与 ROS 2 自带的 OpenCV 和 "
+"`cv_bridge` 匹配。灵巧手抓取是可选的，参考机器人为搭载 Wuji Hand2 的 FiveAges W2。没有抓取配置的机器人使用 `all-"
+"motion`。"
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:55
+#: ad985143e2524b0ba40d7ad1cb608945
+msgid ""
+"**Recording and policy inference** (`install-lerobot`): installs `lerobot` "
+"0.5, which upgrades NumPy to 2. Run it in a second environment. Running it "
+"inside the grasp environment moves NumPy to 2, and head-camera frames through"
+" `cv_bridge` then no longer match the system build."
+msgstr ""
+"**录制和策略推理**（`install-lerobot`）：安装 `lerobot` 0.5，会把 NumPy 升级到 "
+"2。请在第二个环境中运行。如果在抓取环境中运行，NumPy 会升到 2，经 `cv_bridge` 读取的头部相机帧就与系统构建不再匹配。"
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:57
+#: cb37ed6c96a54f7ebc2555b708403312
+msgid ""
+"Optional submodules declared in [`.gitmodules`](https://github.com/fiveages-"
+"sim/lerobot_ros2/blob/main/.gitmodules):"
 msgstr ""
 "[`.gitmodules`](https://github.com/fiveages-"
-"sim/lerobot_ros2/blob/main/.gitmodules) 里的可选子模块：[HUG](https://github.com"
-"/fiveages-sim/HUG)（私有；Python 3.10 环境在 `submodules/hug/.venv`）、[wuji-"
-"retargeting](https://github.com/fiveages-sim/wuji-"
-"retargeting)、[internnav_w2](https://github.com/fiveages-"
+"sim/lerobot_ros2/blob/main/.gitmodules) 中声明的可选 submodule："
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:59
+#: 098d094568374ea4bb4ca6a78edd982b
+msgid ""
+"**Grasp and retargeting:** [HUG](https://github.com/fiveages-sim/HUG) "
+"(private; separate Python 3.10 environment under `submodules/hug/.venv`) and "
+"[wuji-retargeting](https://github.com/fiveages-sim/wuji-retargeting). For "
+"runtime retargeting, `./init.sh install-grasp` installs `wuji-sdk` from PyPI."
+" The nested MuJoCo repositories inside `wuji-retargeting` are only needed to "
+"tune the open-source algorithm."
+msgstr ""
+"**抓取与重定向：** [HUG](https://github.com/fiveages-sim/HUG)（私有；在 "
+"`submodules/hug/.venv` 下使用独立的 Python 3.10 环境）和 [wuji-"
+"retargeting](https://github.com/fiveages-sim/wuji-retargeting)。运行时重定向由 "
+"`./init.sh install-grasp` 从 PyPI 安装 `wuji-sdk`。`wuji-retargeting` 内嵌套的 MuJoCo"
+" 仓库只在调试开源算法时需要。"
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:60
+#: c061d531479f48da8359a6a13ac2c9fb
+msgid ""
+"**Navigation:** [internnav_w2](https://github.com/fiveages-sim/internnav_w2),"
+" [internnav_arx_lift2s](https://github.com/fiveages-"
+"sim/internnav_arx_lift2s), and [LightNav-0_W2](https://github.com/fiveages-"
+"sim/LightNav-0_W2) (private)."
+msgstr ""
+"**导航：** [internnav_w2](https://github.com/fiveages-"
 "sim/internnav_w2)、[internnav_arx_lift2s](https://github.com/fiveages-"
-"sim/internnav_arx_lift2s)、[LightNav-0_W2](https://github.com/fiveages-sim"
-"/LightNav-0_W2)。`internnav_w2` 和 `LightNav-0_W2` 需要权限。运行时重定向安装的是 PyPI 的 "
-"`wuji-sdk`（`./init.sh install-grasp`）；不要递归进 `wuji-retargeting` 里嵌套的 "
-"MuJoCo 仓库。"
+"sim/internnav_arx_lift2s) 和 [LightNav-0_W2](https://github.com/fiveages-sim"
+"/LightNav-0_W2)（私有）。"
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:56
 #: 038ff555b6cb46939bcb7cc6cb928632
@@ -345,8 +397,8 @@ msgstr ""
 "`.venv`，本地包加 **`--no-deps`**，避免 pip 从 PyPI 拉 `rclpy`。ROS Python 包来自已 "
 "source 的 Jazzy overlay。"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:73
-#: 9d8320c3c4644d6e9de034f781786520
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:79
+#: 2361f3fe32d24050b6af23855356b3c5
 msgid ""
 "git clone --recursive git@github.com:fiveages-sim/lerobot_ros2.git\n"
 "cd lerobot_ros2\n"
@@ -362,8 +414,7 @@ msgid ""
 "uv pip install -e submodules/ros2_robot_interface --no-deps\n"
 "uv pip install numpy pyyaml\n"
 "uv pip install -e submodules/robot_action_composer --no-deps\n"
-"uv pip install \"viser>=0.2\"   # optional grasp-generation UI (PyPI "
-"viser, not ros2-viser launch)\n"
+"uv pip install \"viser>=0.2\"   # optional grasp-generation UI (PyPI viser)\n"
 "uv pip install -e lerobot_robot_ros2 --no-deps\n"
 "uv pip install -e lerobot_camera_ros2 --no-deps"
 msgstr ""
@@ -381,8 +432,7 @@ msgstr ""
 "uv pip install -e submodules/ros2_robot_interface --no-deps\n"
 "uv pip install numpy pyyaml\n"
 "uv pip install -e submodules/robot_action_composer --no-deps\n"
-"uv pip install \"viser>=0.2\"   # optional grasp-generation UI (PyPI "
-"viser, not ros2-viser launch)\n"
+"uv pip install \"viser>=0.2\"   # optional grasp-generation UI (PyPI viser)\n"
 "uv pip install -e lerobot_robot_ros2 --no-deps\n"
 "uv pip install -e lerobot_camera_ros2 --no-deps"
 
@@ -391,12 +441,10 @@ msgstr ""
 msgid "Usage: ROS2Robot"
 msgstr "使用：ROS2Robot"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:96
-#: a7d0dcebd31044e8aeebd498f8d0e8db
-msgid ""
-"The public robot plugin is `lerobot_robot_ros2`, not a root package named"
-" `lerobot_ros2`. Example from the README:"
-msgstr "对外的机器人插件是 `lerobot_robot_ros2`，不是名为 `lerobot_ros2` 的根包。示例来自 README："
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:102
+#: 917d84c125104dd4b8ec216dc4b6c79c
+msgid "Import the robot plugin from `lerobot_robot_ros2`. Example from the README:"
+msgstr "从 `lerobot_robot_ros2` 导入机器人插件。示例来自 README："
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:98
 #: 1cbd7316163144169fddfb8927716055
@@ -463,6 +511,21 @@ msgstr ""
 "Isaac Sim 6.0。本栈的版本菜单是 FaSim 的 `config/fa_sim.conf`（回退 `6.2.0` / `6.1.0` "
 "/ `6.0.1`）。"
 
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:122
+#: 293b0fc5819d4db78f0baaa5651cb631
+msgid ""
+"`motion-generation` runs in any directory that contains `robots/` or a "
+"project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim"
+"/fa-project-usd) project directory can be that workspace when you can "
+"open the repository, `LEROBOT_ROOT` points at this checkout, and "
+"`robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`. The "
+"public example in that README is:"
+msgstr ""
+"`motion-generation` 可以在任何包含 `robots/` 或项目 `robot.yaml` 的目录里跑。你能打开 [fa-"
+"project-usd](https://github.com/fiveages-sim/fa-project-usd) 时，只要 "
+"`LEROBOT_ROOT` 指向这次检出，并且 `robot.yaml` 用 `extends` 指向 "
+"`examples/IsaacSim/robots/` 下的一份配置，项目目录就可以当工作区。该 README 里的公开例子是："
+
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:124
 #: 6384c661c7a844a1aaaef642cf2a7833
 msgid ""
@@ -474,19 +537,51 @@ msgstr ""
 "cd \"/path/to/fa-project-usd/Aimbo/2026-04 Bosch German&Poland POC\"\n"
 "motion-generation --robot fiveages_w2 --task-key poc_port4_bimanual_carry"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:130
-#: c500910ff10c4e628570914d743980d6
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:136
+#: 36a89eb3db3349e5957be93aa101a348
 msgid ""
 "`ros2-stack`, `check-robot-status`, and `record_datasets.py --workspace "
-"<project>` take the same directory. Orchestration files beside those "
-"scenes (`robot.yaml`, `task_configs/`, `maps/` or `map/`) are on `fa-"
-"project-usd` branch `feature/sinopec-test-tube-picking`, which is ahead "
-"of that repo’s `main`."
+"<project>` take the same directory."
 msgstr ""
 "`ros2-stack`、`check-robot-status` 和 `record_datasets.py --workspace "
-"<project>` 使用同一目录。场景旁边的编排文件（`robot.yaml`、`task_configs/`、`maps/` 或 "
-"`map/`）在 `fa-project-usd` 分支 `feature/sinopec-test-tube-picking` "
-"上，该分支领先于该仓库的 `main`。"
+"<project>` 使用同一目录。"
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:138
+#: ee02254bdb804a8da062b11172fd7183
+msgid ""
+"In the public G1D profile "
+"[`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com"
+"/fiveages-"
+"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml):"
+msgstr ""
+"公开的 G1D 配置 "
+"[`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com"
+"/fiveages-"
+"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml) "
+"中："
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:140
+#: de244b4ea1554e558d9ea1bf63b4423c
+#, python-brace-format
+msgid ""
+"**End-effector frames:** `ee_target_frame` is `{arm}_eef` and "
+"`ee_command_frame` is `{arm}_tcp`. See [End-effector "
+"frames](5-robot_action_composer.md#end-effector-frames)."
+msgstr ""
+"**末端坐标系：** `ee_target_frame` 为 `{arm}_eef`，`ee_command_frame` 为 "
+"`{arm}_tcp`。见[末端坐标系](5-robot_action_composer.md#end-effector-frames)。"
+
+#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:141
+#: 48693ca0bc084449931d8899ce896099
+msgid ""
+"**In-process Isaac control:** `ros2_stack.motion.required` is `false` and "
+"`args.hardware` is `isaac` (the composer stack preset), because the scene USD"
+" already starts in-process control when you press Play. Keeping `required: "
+"false` prevents a second controller manager from starting."
+msgstr ""
+"**Isaac 进程内控制：** `ros2_stack.motion.required` 为 `false`，`args.hardware` 为 "
+"`isaac`（composer 的栈预设），因为场景 USD 在按下 Play 时已经启动进程内控制。保持 `required: false` "
+"可以避免再启动第二个 controller manager。"
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:134
 #: ec94463b33aa4ea9ab8e0fb125335408
@@ -670,77 +765,123 @@ msgstr "[wuji-retargeting](7-wuji_retargeting.md)"
 #~ " this branch."
 #~ msgstr "仿真抓取交接 / 末端对齐说明也在本分支的 `docs/SIM_GRASP_*.md`。"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:5
-#: 9c9ba4de6e9048e58a58dd95b0776bb6
-msgid ""
-"**Repository:** [fiveages-sim/lerobot_ros2](https://github.com/fiveages-"
-"sim/lerobot_ros2) `main` (`f750af76`). Simulation grasp datagen is on "
-"this branch ([#10](https://github.com/fiveages-sim/lerobot_ros2/pull/10),"
-" `147ea78d`, 2026-10-23). There is no separate `feature/sim-grasp-"
-"datagen` branch to check out."
-msgstr ""
-"**仓库：** [fiveages-sim/lerobot_ros2](https://github.com/fiveages-"
-"sim/lerobot_ros2) 的 "
-"`main`（`f750af76`）。仿真抓取数据生成在这个分支上（[#10](https://github.com/fiveages-"
-"sim/lerobot_ros2/pull/10)，`147ea78d`，2026-10-23）。没有单独的 `feature/sim-"
-"grasp-datagen` 分支可检出。"
+#~ msgid ""
+#~ "This checkout is a monorepo, not a "
+#~ "single `pip install -e .` package. It"
+#~ " wires:"
+#~ msgstr "本仓库是单体工程，不是在仓库根目录执行一次 `pip install -e .` 就能装好的包。它包含："
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:52
-#: 875fa5ce89294201967eb05d28339e2f
-msgid ""
-"Keep orchestration and dexterous grasp in one environment on NumPy 1.x. "
-"That matches the OpenCV and `cv_bridge` that come with ROS 2. Recording "
-"and policy inference use NumPy 2 because `lerobot` 0.5 does. Put that "
-"step in a second environment. If you run `./init.sh install-lerobot` "
-"inside the grasp environment, NumPy moves to 2 and head-camera frames "
-"through `cv_bridge` no longer match the system build. Dexterous grasp is "
-"optional. The reference robot for it is FiveAges W2 with Wuji Hand2. A "
-"robot that has no grasp config still uses `all-motion`."
-msgstr ""
-"编排和灵巧手抓取放在同一个环境里，NumPy 保持 1.x，这样才和 ROS 2 自带的 OpenCV、`cv_bridge` "
-"一致。录制和策略推理用 NumPy 2，因为 `lerobot` 0.5 需要它。这一步放到另一个环境。如果在抓取环境里运行 `./init.sh"
-" install-lerobot`，NumPy 会升到 2，之后经 `cv_bridge` "
-"采的头相机帧就和系统编译版本对不上。灵巧手抓取是可选项。参考机型是第五纪 W2 加 Wuji Hand2。没有这套抓取配置的机器人仍然用 "
-"`all-motion`。"
+#~ msgid ""
+#~ "Optional submodules in "
+#~ "[`.gitmodules`](https://github.com/fiveages-"
+#~ "sim/lerobot_ros2/blob/main/.gitmodules): [HUG](https://github.com"
+#~ "/fiveages-sim/HUG) (private; Python 3.10 env"
+#~ " under `submodules/hug/.venv`), [wuji-"
+#~ "retargeting](https://github.com/fiveages-sim/wuji-"
+#~ "retargeting), [internnav_w2](https://github.com/fiveages-"
+#~ "sim/internnav_w2), [internnav_arx_lift2s](https://github.com"
+#~ "/fiveages-sim/internnav_arx_lift2s), [LightNav-"
+#~ "0_W2](https://github.com/fiveages-sim/LightNav-0_W2). "
+#~ "`internnav_w2` and `LightNav-0_W2` need "
+#~ "access. Runtime retargeting installs PyPI "
+#~ "`wuji-sdk` (`./init.sh install-grasp`); do "
+#~ "not recurse into the nested MuJoCo "
+#~ "repos inside `wuji-retargeting`."
+#~ msgstr ""
+#~ "[`.gitmodules`](https://github.com/fiveages-"
+#~ "sim/lerobot_ros2/blob/main/.gitmodules) "
+#~ "里的可选子模块：[HUG](https://github.com/fiveages-sim/HUG)（私有；Python "
+#~ "3.10 环境在 `submodules/hug/.venv`）、[wuji-"
+#~ "retargeting](https://github.com/fiveages-sim/wuji-"
+#~ "retargeting)、[internnav_w2](https://github.com/fiveages-"
+#~ "sim/internnav_w2)、[internnav_arx_lift2s](https://github.com/fiveages-"
+#~ "sim/internnav_arx_lift2s)、[LightNav-0_W2](https://github.com"
+#~ "/fiveages-sim/LightNav-0_W2)。`internnav_w2` 和 "
+#~ "`LightNav-0_W2` 需要权限。运行时重定向安装的是 PyPI 的 "
+#~ "`wuji-sdk`（`./init.sh install-grasp`）；不要递归进 `wuji-"
+#~ "retargeting` 里嵌套的 MuJoCo 仓库。"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:122
-#: 293b0fc5819d4db78f0baaa5651cb631
-msgid ""
-"`motion-generation` runs in any directory that contains `robots/` or a "
-"project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim"
-"/fa-project-usd) project directory can be that workspace when you can "
-"open the repository, `LEROBOT_ROOT` points at this checkout, and "
-"`robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`. The "
-"public example in that README is:"
-msgstr ""
-"`motion-generation` 可以在任何包含 `robots/` 或项目 `robot.yaml` 的目录里跑。你能打开 [fa-"
-"project-usd](https://github.com/fiveages-sim/fa-project-usd) 时，只要 "
-"`LEROBOT_ROOT` 指向这次检出，并且 `robot.yaml` 用 `extends` 指向 "
-"`examples/IsaacSim/robots/` 下的一份配置，项目目录就可以当工作区。该 README 里的公开例子是："
+#~ msgid ""
+#~ "`ros2-stack`, `check-robot-status`, and "
+#~ "`record_datasets.py --workspace <project>` take "
+#~ "the same directory. Orchestration files "
+#~ "beside those scenes (`robot.yaml`, "
+#~ "`task_configs/`, `maps/` or `map/`) are on"
+#~ " `fa-project-usd` branch `feature/sinopec-"
+#~ "test-tube-picking`, which is ahead of"
+#~ " that repo’s `main`."
+#~ msgstr ""
+#~ "`ros2-stack`、`check-robot-status` 和 "
+#~ "`record_datasets.py --workspace <project>` "
+#~ "使用同一目录。场景旁边的编排文件（`robot.yaml`、`task_configs/`、`maps/` 或 "
+#~ "`map/`）在 `fa-project-usd` 分支 `feature"
+#~ "/sinopec-test-tube-picking` 上，该分支领先于该仓库的 "
+#~ "`main`。"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:132
-#: d739495a7d204c599c4f6dad7875cddd
-#, python-brace-format
-msgid ""
-"The public G1D profile "
-"[`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com"
-"/fiveages-"
-"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)"
-" sets `ee_target_frame` to `{arm}_eef` and `ee_command_frame` to "
-"`{arm}_tcp`. It has no `ee_tip`. `ros2_stack.motion.required` is `false`,"
-" and `args.hardware` is `isaac`, because the scene USD already starts in-"
-"process control when you press Play. That YAML value `hardware: isaac` is"
-" the composer stack preset. It is not the in-process plugin name "
-"`isaac_sim`. If you leave `required: true`, a second controller manager "
-"starts."
-msgstr ""
-"公开的 G1D 配置 "
-"[`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com"
-"/fiveages-"
-"sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)"
-" 把 `ee_target_frame` 设为 `{arm}_eef`，把 `ee_command_frame` 设为 "
-"`{arm}_tcp`。没有 `ee_tip`。`ros2_stack.motion.required` 是 "
-"`false`，`args.hardware` 是 `isaac`，因为场景 USD 在你按 Play 时已经启动了进程内运控。YAML 里的 "
-"`hardware: isaac` 是编排器的栈预设，不是进程内插件名 `isaac_sim`。如果留成 `required: "
-"true`，会再启动一个控制器管理器。"
+#~ msgid ""
+#~ "**Repository:** [fiveages-sim/lerobot_ros2](https://github.com"
+#~ "/fiveages-sim/lerobot_ros2) `main` (`f750af76`). "
+#~ "Simulation grasp datagen is on this "
+#~ "branch ([#10](https://github.com/fiveages-"
+#~ "sim/lerobot_ros2/pull/10), `147ea78d`, 2026-10-23). "
+#~ "There is no separate `feature/sim-grasp-"
+#~ "datagen` branch to check out."
+#~ msgstr ""
+#~ "**仓库：** [fiveages-sim/lerobot_ros2](https://github.com"
+#~ "/fiveages-sim/lerobot_ros2) 的 "
+#~ "`main`（`f750af76`）。仿真抓取数据生成在这个分支上（[#10](https://github.com/fiveages-"
+#~ "sim/lerobot_ros2/pull/10)，`147ea78d`，2026-10-23）。没有单独的 `feature"
+#~ "/sim-grasp-datagen` 分支可检出。"
 
+#~ msgid ""
+#~ "Keep orchestration and dexterous grasp in"
+#~ " one environment on NumPy 1.x. That "
+#~ "matches the OpenCV and `cv_bridge` that "
+#~ "come with ROS 2. Recording and policy"
+#~ " inference use NumPy 2 because `lerobot`"
+#~ " 0.5 does. Put that step in a "
+#~ "second environment. If you run `./init.sh"
+#~ " install-lerobot` inside the grasp "
+#~ "environment, NumPy moves to 2 and "
+#~ "head-camera frames through `cv_bridge` no "
+#~ "longer match the system build. Dexterous "
+#~ "grasp is optional. The reference robot "
+#~ "for it is FiveAges W2 with Wuji "
+#~ "Hand2. A robot that has no grasp "
+#~ "config still uses `all-motion`."
+#~ msgstr ""
+#~ "编排和灵巧手抓取放在同一个环境里，NumPy 保持 1.x，这样才和 ROS 2 自带的"
+#~ " OpenCV、`cv_bridge` 一致。录制和策略推理用 NumPy 2，因为 "
+#~ "`lerobot` 0.5 需要它。这一步放到另一个环境。如果在抓取环境里运行 `./init.sh "
+#~ "install-lerobot`，NumPy 会升到 2，之后经 `cv_bridge` "
+#~ "采的头相机帧就和系统编译版本对不上。灵巧手抓取是可选项。参考机型是第五纪 W2 加 Wuji "
+#~ "Hand2。没有这套抓取配置的机器人仍然用 `all-motion`。"
+
+#~ msgid ""
+#~ "The public G1D profile "
+#~ "[`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com"
+#~ "/fiveages-"
+#~ "sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)"
+#~ " sets `ee_target_frame` to `{arm}_eef` and "
+#~ "`ee_command_frame` to `{arm}_tcp`. It has no"
+#~ " `ee_tip`. `ros2_stack.motion.required` is `false`,"
+#~ " and `args.hardware` is `isaac`, because "
+#~ "the scene USD already starts in-"
+#~ "process control when you press Play. "
+#~ "That YAML value `hardware: isaac` is "
+#~ "the composer stack preset. It is not"
+#~ " the in-process plugin name `isaac_sim`."
+#~ " If you leave `required: true`, a "
+#~ "second controller manager starts."
+#~ msgstr ""
+#~ "公开的 G1D 配置 "
+#~ "[`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com"
+#~ "/fiveages-"
+#~ "sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)"
+#~ " 把 `ee_target_frame` 设为 `{arm}_eef`，把 "
+#~ "`ee_command_frame` 设为 `{arm}_tcp`。没有 "
+#~ "`ee_tip`。`ros2_stack.motion.required` 是 "
+#~ "`false`，`args.hardware` 是 `isaac`，因为场景 USD 在你按 "
+#~ "Play 时已经启动了进程内运控。YAML 里的 `hardware: isaac` "
+#~ "是编排器的栈预设，不是进程内插件名 `isaac_sim`。如果留成 `required: "
+#~ "true`，会再启动一个控制器管理器。"

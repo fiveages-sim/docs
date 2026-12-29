@@ -41,9 +41,11 @@ msgid "This package requires private repository access."
 msgstr "该软件包需要私有仓库访问权限。"
 
 #: ../../source/4-reference/python_apps/6-hug.md:11
-#: b9fd4797ca0a4f1b843ca5fcb89d7a04
-msgid "**Repository:** HUG (private)"
-msgstr "**仓库：** HUG（私有）"
+#: 3a5e48d1f4e242eca9f0ab325a296e79
+msgid ""
+"**Repository:** [fiveages-sim/HUG](https://github.com/fiveages-sim/HUG) "
+"(private)"
+msgstr "**仓库：** [fiveages-sim/HUG](https://github.com/fiveages-sim/HUG)（私有）"
 
 #: ../../source/4-reference/python_apps/6-hug.md:13
 #: 22c55580c5f04eedb08b17ae1303325b
@@ -51,110 +53,148 @@ msgid "Purpose"
 msgstr "用途"
 
 #: ../../source/4-reference/python_apps/6-hug.md:15
-#: 2213887cabff4c58b39c3113c7bbdb31
-msgid "Grasp inference from human demonstrations:"
-msgstr "从人类示范中推断抓取："
-
-#: ../../source/4-reference/python_apps/6-hug.md:16
-#: 92d77dc9f2424618895e0ddab6c57a43
-msgid "Grasp pose prediction"
-msgstr "抓取位姿预测"
-
-#: ../../source/4-reference/python_apps/6-hug.md:17
-#: b0e5bd27dc4a489d87fa1e1219665680
-msgid "Object manipulation"
-msgstr "物体操作"
-
-#: ../../source/4-reference/python_apps/6-hug.md:18
-#: edf37dc7e1dd4300ab31fb5c093580cf
-msgid "Learning from observation"
-msgstr "从观测中学习"
+#: d905df4d033941938268aeae181c7b56
+msgid ""
+"HUG predicts human hand grasps in MANO form for a selected object in a single"
+" RGB-D image. In the [lerobot_ros2](4-lerobot_ros2.md) grasp pipeline, HUG "
+"outputs the MANO wrist pose and 21 hand landmarks, and retargeting turns "
+"those landmarks into robot hand joint angles."
+msgstr ""
+"HUG 根据单张 RGB-D 图像，为选定物体预测 MANO 形式的人手抓取。在 [lerobot_ros2](4-lerobot_ros2.md) "
+"抓取流程中，HUG 输出 MANO 腕部位姿和 21 个手部关键点，再由重定向把这些关键点转换成机器人手的关节角。"
 
 #: ../../source/4-reference/python_apps/6-hug.md:20
 #: 075b573f527f474596612d4463a63b16
 msgid "Installation"
 msgstr "安装"
 
-#: ../../source/4-reference/python_apps/6-hug.md:22
-#: dd2d16dc92cf4c6b9305fa20088fa966
-msgid "HUG is a submodule of lerobot_ros2:"
-msgstr "HUG 是 lerobot_ros2 的子模块："
+#: ../../source/4-reference/python_apps/6-hug.md:19
+#: a58a2024eebd4121925f7d61fdc0767b
+msgid ""
+"HUG is an optional submodule of lerobot_ros2 at `submodules/hug`. It runs in "
+"its own Python 3.10 environment (`submodules/hug/.venv`), separate from the "
+"parent `.venv`."
+msgstr ""
+"HUG 是 lerobot_ros2 的可选 submodule，位于 `submodules/hug`。它运行在自己的 Python 3.10 "
+"环境（`submodules/hug/.venv`）中，与父仓的 `.venv` 分开。"
 
-#: ../../source/4-reference/python_apps/6-hug.md:24
-#: 25d98b7af21648f69671b5c3980b439e
+#: ../../source/4-reference/python_apps/6-hug.md:21
+#: e62399f24d3641d3886a028054b53225
+msgid "From the lerobot_ros2 root:"
+msgstr "在 lerobot_ros2 根目录执行："
+
+#: ../../source/4-reference/python_apps/6-hug.md:23
+#: d69fdd02ca204b7aaa44295ff3b18a21
 msgid ""
 "cd lerobot_ros2\n"
-"git submodule update --init HUG\n"
-"cd HUG\n"
-"uv sync  # or pip install -e .\n"
+"./init.sh all-grasp\n"
 msgstr ""
 "cd lerobot_ros2\n"
-"git submodule update --init HUG\n"
-"cd HUG\n"
-"uv sync  # or pip install -e .\n"
+"./init.sh all-grasp\n"
+
+#: ../../source/4-reference/python_apps/6-hug.md:28
+#: ac74660e75c147d488c8a5e7c962be1e
+msgid ""
+"`./init.sh all-grasp` initializes `submodules/hug` and runs `./init.sh hug-"
+"env`, which creates the Python 3.10 environment with "
+"`submodules/hug/scripts/setup_uv.sh`."
+msgstr ""
+"`./init.sh all-grasp` 会初始化 `submodules/hug` 并运行 `./init.sh hug-env`，后者用 "
+"`submodules/hug/scripts/setup_uv.sh` 创建 Python 3.10 环境。"
+
+#: ../../source/4-reference/python_apps/6-hug.md:30
+#: 98d77fac72f8423dba7d7eef5a91a0c5
+msgid "The HUG weights and the MANO model are stored outside git:"
+msgstr "HUG 权重和 MANO 模型不随 git 提供："
+
+#: ../../source/4-reference/python_apps/6-hug.md:32
+#: 20453fa400e649d996e451067bfe3c9f
+msgid ""
+"Weights: `source submodules/hug/.venv/bin/activate && bash "
+"submodules/hug/scripts/download_assets.sh` writes "
+"`submodules/hug/checkpoints/hug_full.safetensors`."
+msgstr ""
+"权重：`source submodules/hug/.venv/bin/activate && bash "
+"submodules/hug/scripts/download_assets.sh` 会写入 "
+"`submodules/hug/checkpoints/hug_full.safetensors`。"
+
+#: ../../source/4-reference/python_apps/6-hug.md:33
+#: 2957e08ed4a443d8bd4d586d35375b4b
+msgid ""
+"MANO: register at [MANO](https://mano.is.tue.mpg.de/), download the models, "
+"and place them so that "
+"`submodules/hug/assets/mano_models/models/MANO_RIGHT.pkl` exists."
+msgstr ""
+"MANO：在 [MANO](https://mano.is.tue.mpg.de/) 注册并下载模型，放置后确保 "
+"`submodules/hug/assets/mano_models/models/MANO_RIGHT.pkl` 存在。"
+
+#: ../../source/4-reference/python_apps/6-hug.md:35
+#: d429c05b017043c8a89f0ad6358fce63
+msgid ""
+"Setup details: [docs/HUG_SUBMODULE.md](https://github.com/fiveages-"
+"sim/lerobot_ros2/blob/main/docs/HUG_SUBMODULE.md) in lerobot_ros2."
+msgstr ""
+"配置细节见 lerobot_ros2 中的 [docs/HUG_SUBMODULE.md](https://github.com/fiveages-"
+"sim/lerobot_ros2/blob/main/docs/HUG_SUBMODULE.md)。"
 
 #: ../../source/4-reference/python_apps/6-hug.md:31
 #: 12e5946d34e346919dfc37ecca1f8fd8
 msgid "Usage"
 msgstr "使用方法"
 
-#: ../../source/4-reference/python_apps/6-hug.md:33
-#: 46f3f1855a284aa79981ad1a3670884c
+#: ../../source/4-reference/python_apps/6-hug.md:39
+#: 7aa883166be94e8297b770e62c3c9e77
 msgid ""
-"from hug import GraspInference\n"
-"\n"
-"model = GraspInference.load(\"path/to/model\")\n"
-"grasp_pose = model.predict(rgb_image, depth_image)\n"
+"Run inference from the HUG environment. The interactive app lets you click an"
+" object to predict a grasp:"
+msgstr "在 HUG 环境中运行推理。交互式应用可以点击物体来预测抓取："
+
+#: ../../source/4-reference/python_apps/6-hug.md:41
+#: e6f2461047864b848bfb7dacbb3f7fac
+msgid ""
+"cd submodules/hug\n"
+"source .venv/bin/activate\n"
+"bash scripts/run_app.sh\n"
 msgstr ""
-"from hug import GraspInference\n"
-"\n"
-"model = GraspInference.load(\"path/to/model\")\n"
-"grasp_pose = model.predict(rgb_image, depth_image)\n"
+"cd submodules/hug\n"
+"source .venv/bin/activate\n"
+"bash scripts/run_app.sh\n"
+
+#: ../../source/4-reference/python_apps/6-hug.md:47
+#: b9db7a008e5040008825badb9d31be32
+msgid ""
+"For your own captures, put `rgb.png`, a 16-bit `depth.png` in millimeters, "
+"and `intrinsics.txt` in one folder, then run:"
+msgstr ""
+"使用自己采集的数据时，把 `rgb.png`、以毫米为单位的 16 位 `depth.png` 和 `intrinsics.txt` "
+"放在同一文件夹，然后运行："
+
+#: ../../source/4-reference/python_apps/6-hug.md:49
+#: 5753f25ff0ed442eb30769a630c1e931
+msgid ""
+"python -m hug.prepare_inputs --dataset-path data/custom\n"
+"python -m hug.app --checkpoint-path checkpoints/hug_full.safetensors "
+"--dataset-path data/custom --save-pred\n"
+msgstr ""
+"python -m hug.prepare_inputs --dataset-path data/custom\n"
+"python -m hug.app --checkpoint-path checkpoints/hug_full.safetensors "
+"--dataset-path data/custom --save-pred\n"
 
 #: ../../source/4-reference/python_apps/6-hug.md:40
 #: 93eb8691109948f59fffda1cca30266e
 msgid "Integration"
 msgstr "集成"
 
-#: ../../source/4-reference/python_apps/6-hug.md:42
-#: 4b8d2037f7714f3a937dacc036948cf0
-msgid "Used with lerobot_ros2 for:"
-msgstr "与 lerobot_ros2 配合用于："
-
-#: ../../source/4-reference/python_apps/6-hug.md:43
-#: 9e61314371c64d98b509b4a5b4c3502f
-msgid "Data collection with grasp labels"
-msgstr "带抓取标签的数据采集"
-
-#: ../../source/4-reference/python_apps/6-hug.md:44
-#: 7e0ef6b4d6fb4326a8596349d449d83f
-msgid "Policy training"
-msgstr "策略训练"
-
-#: ../../source/4-reference/python_apps/6-hug.md:45
-#: c41c9b59ff574d45bcbb90c4302d9939
-msgid "Deployment"
-msgstr "部署"
-
-#: ../../source/4-reference/python_apps/6-hug.md:47
-#: 79d06cc5ada544ada8b3da78f997babe
-msgid "Notes"
-msgstr "说明"
-
-#: ../../source/4-reference/python_apps/6-hug.md:49
-#: 4dbb9ce5bcf641d2b90753ef9c8af0ce
-msgid "No training secrets in public docs"
-msgstr "公开文档中不含训练机密"
-
-#: ../../source/4-reference/python_apps/6-hug.md:50
-#: 6033cf460a52417ca9098c66bcbf7fe0
-msgid "Model weights separate from code"
-msgstr "模型权重与代码分离"
-
-#: ../../source/4-reference/python_apps/6-hug.md:51
-#: 7d30c8afc59142f3809ea5ada251f003
-msgid "See internal documentation for training"
-msgstr "训练相关内容请参阅内部文档"
+#: ../../source/4-reference/python_apps/6-hug.md:56
+#: db707acc2d8646c7a005e476e8747464
+msgid ""
+"Used with [lerobot_ros2](4-lerobot_ros2.md) and "
+"[robot_action_composer](5-robot_action_composer.md) for grasp inference in "
+"`grasp-generation` and the `dex_hand.auto_grasp` skill."
+msgstr ""
+"与 [lerobot_ros2](4-lerobot_ros2.md) 和 "
+"[robot_action_composer](5-robot_action_composer.md) 配合，用于 `grasp-generation` "
+"和 `dex_hand.auto_grasp` 技能中的抓取推理。"
 
 #: ../../source/4-reference/python_apps/6-hug.md:53
 #: 9b0eab283bdb4c9791f93b111a187954
@@ -165,3 +205,70 @@ msgstr "相关内容"
 #: 8dcdb36c9acd44e5af9b388369cee1c6
 msgid "[lerobot_ros2](4-lerobot_ros2.md)"
 msgstr "[lerobot_ros2](4-lerobot_ros2.md)"
+
+
+#: ../../source/4-reference/python_apps/6-hug.md:61
+#: f4e7d763896d4ea49ce8414c54d37b17
+msgid "[wuji-retargeting](7-wuji_retargeting.md)"
+msgstr "[wuji-retargeting](7-wuji_retargeting.md)"
+
+#~ msgid "**Repository:** HUG (private)"
+#~ msgstr "**仓库：** HUG（私有）"
+
+#~ msgid "Grasp inference from human demonstrations:"
+#~ msgstr "从人类示范中推断抓取："
+
+#~ msgid "Grasp pose prediction"
+#~ msgstr "抓取位姿预测"
+
+#~ msgid "Object manipulation"
+#~ msgstr "物体操作"
+
+#~ msgid "Learning from observation"
+#~ msgstr "从观测中学习"
+
+#~ msgid "HUG is a submodule of lerobot_ros2:"
+#~ msgstr "HUG 是 lerobot_ros2 的子模块："
+
+#~ msgid ""
+#~ "cd lerobot_ros2\n"
+#~ "git submodule update --init HUG\n"
+#~ "cd HUG\n"
+#~ "uv sync  # or pip install -e .\n"
+#~ msgstr ""
+#~ "cd lerobot_ros2\n"
+#~ "git submodule update --init HUG\n"
+#~ "cd HUG\n"
+#~ "uv sync  # or pip install -e .\n"
+
+#~ msgid ""
+#~ "from hug import GraspInference\n"
+#~ "\n"
+#~ "model = GraspInference.load(\"path/to/model\")\n"
+#~ "grasp_pose = model.predict(rgb_image, depth_image)\n"
+#~ msgstr ""
+#~ "from hug import GraspInference\n"
+#~ "\n"
+#~ "model = GraspInference.load(\"path/to/model\")\n"
+#~ "grasp_pose = model.predict(rgb_image, depth_image)\n"
+
+#~ msgid "Data collection with grasp labels"
+#~ msgstr "带抓取标签的数据采集"
+
+#~ msgid "Policy training"
+#~ msgstr "策略训练"
+
+#~ msgid "Deployment"
+#~ msgstr "部署"
+
+#~ msgid "Notes"
+#~ msgstr "说明"
+
+#~ msgid "No training secrets in public docs"
+#~ msgstr "公开文档中不含训练机密"
+
+#~ msgid "Model weights separate from code"
+#~ msgstr "模型权重与代码分离"
+
+#~ msgid "See internal documentation for training"
+#~ msgstr "训练相关内容请参阅内部文档"

@@ -34,7 +34,7 @@ Switch backend with `./init.sh set-backend uv`. Personal overrides: `.fa-env.loc
 ./run.sh
 :::
 
-What `./run.sh` does: activate the env (and source `[ros2].workspace` if set), then the README menu: viser, VR (Vuer / XRoboToolkit), VR bag record/playback, interface joint record/playback, versions.
+`./run.sh` activates the environment (and sources `[ros2].workspace` if set), then opens an interactive menu: Viser, VR teleop (Vuer / XRoboToolkit), VR bag record/playback, interface joint record/playback, and library versions.
 
 ### Direct Commands
 
@@ -54,7 +54,7 @@ Commands from the fa-py-libraries README:
 ```{admonition} Pico Enterprise vs consumer
 :class: note
 
-Headset SKU notes and the hand-tracking steps live on [VR Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking <vr-hand-tracking>`). Pico **Enterprise** supports USB shared networking (USB 网络共享) and uses a **different App** from Pico **consumer**. This page lists the fa-py-libraries README commands. It does not name store listings, package names, or ADB steps.
+Headset SKU notes and the hand-tracking steps live on [VR Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking <vr-hand-tracking>`). Pico **Enterprise** supports USB shared networking (USB 网络共享) and uses a **different App** from Pico **consumer**.
 ```
 
 ## Structure

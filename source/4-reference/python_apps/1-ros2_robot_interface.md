@@ -26,20 +26,20 @@ Standalone clone of `ros2_robot_interface` and `pip install -e .` (inside a proj
 
 ## Quick start
 
-The following example is the package README “Basic Example”, pinned at commit [`200ea42`](https://github.com/fiveages-sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md). How to refresh the pin (and recompute `:start-line:` / `:end-line:`): [Documentation Build](../../5-developer/2-docs_build.md#vendored-upstream-readme).
+The following example is the package README “Basic Example”, pinned at commit [`200ea42`](https://github.com/fiveages-sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md).
 
 ```{include} ../../_vendored/ros2_robot_interface/README.md
 :start-line: 30
 :end-line: 73
 ```
 
-`connect()` auto-detects dual-arm pose topics, gripper / hand controllers, and split vs whole-body joint topics when they are already in the ROS graph. `is_connected` is a **property**. Cartesian and joint sends go through handlers (`left_arm_handler`, `right_arm_handler`, `left_gripper_handler`, …), not a `move_j` / `move_l` wrapper.
+`connect()` auto-detects dual-arm pose topics, gripper / hand controllers, and split vs whole-body joint topics when they are already in the ROS graph. `is_connected` is a **property**. Send Cartesian and joint commands through the arm and gripper handlers (`left_arm_handler`, `right_arm_handler`, `left_gripper_handler`, and so on).
 
 With `auto_switch_fsm_before_control=True` (the config default), pose publishes switch the controller to OCS2 and joint publishes switch it to MOVEJ via `/fsm_command`.
 
 ## Topic ↔ API map
 
-Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and the Python calls that publish or read them. Rows below are those [API_REFERENCE.md](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) names. Split (分体) vs whole-body (全身) prefixes: [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and the Python calls that publish or read them. Rows below are those [API_REFERENCE.md](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) names. Split body vs full body prefixes: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
 ### State
 
@@ -55,20 +55,28 @@ Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and t
 :::{admonition} Whole-body (WBC) availability
 :class: warning
 
-`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` need **`ocs2_wbc_controller`** and that robot’s 全身 launch/config. Default mock demos (`demo.launch.py`) and 分体 (`split_body.launch.py`) do **not** imply these features are present. The controller runs from the `ros-jazzy-arms-ros2-control` deb. Capability bits depend on the robot (`WbcCapability`). Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers). That is not WBC. `full_body.launch.py robot:=taku` needs `ocs2_wbc_controller` from that deb or from a source checkout. Shipping `config/ocs2/fixed_base_tcp.info` is not enough. When that config and the controller are installed, Taku full-body default `headMode` is `HEAD_GAZE`. Details: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` are available when **`ocs2_wbc_controller`** runs with that robot’s full body launch and config. The controller ships in the `ros-jazzy-arms-ros2-control` deb and can also be built from source. Which features are active depends on the robot (`WbcCapability`).
+
+- **Split body** (`split_body.launch.py`) and the default mock demos (`demo.launch.py`) run arm MPC with `basic_joint_controller` for the body and head, plus the grippers. The public Taku mock uses `split_body.launch.py robot:=taku`.
+- **Full body** (`full_body.launch.py robot:=taku`) needs both `ocs2_wbc_controller` and the robot’s `config/ocs2/fixed_base_tcp.info`. With both installed, the Taku full body default `headMode` is `HEAD_GAZE`.
+
+Details: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 :::
 
 ### FSM and WBC mode
 
 | Topic | Message | Python | Notes |
 |-------|---------|--------|-------|
-| `/fsm_command` | `std_msgs/Int32` | `send_fsm_command(command)` | `1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE (`FSM_*` constants). Not strings such as `stand` / `walk`. |
+| `/fsm_command` | `std_msgs/Int32` | `send_fsm_command(command)` | `1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE (`FSM_*` constants). |
 | `/fsm_state` | `std_msgs/Int32` | `get_fsm_state()` | Latched; same integer meanings |
-| `/mode_command` | `std_msgs/String` | `send_mode_command(command)` | WBC strings such as `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`. Confirm with `wait_until_mode_commands_applied`. API_REFERENCE maps `BODY_*` / `ARMS_*` / `BASE_*` only — not `HEAD_*` via this method. |
+| `/mode_command` | `std_msgs/String` | `send_mode_command(command)` | WBC strings such as `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`. Confirm with `wait_until_mode_commands_applied`. Accepted strings cover body (`BODY_*`), arms (`ARMS_COUPLED` / `ARMS_INDEPENDENT`), head (`HEAD_DISABLE`, `HEAD_TRACKING`, `HEAD_GAZE`, `HEAD_FORWARD`), and base (`BASE_LOCK` / `BASE_UNLOCK`). |
 
 ### Cartesian targets (OCS2)
 
-Unstamped `/left_target` replaces the current EE goal with **one** pose (typical for VR / high-rate teleop). Stamped `/left_target/stamped` runs TF into the controller frame and interpolates a **MoveL** sequence (typical for vision pick). Far unstamped jumps can jerk. `send_relative` is a **one-shot increment**, not an absolute pose in that frame. `send_velocity` is a **latched velocity stream**: the controller integrates each Twist; **0.2 s without a new message stops**; keep publishing at ≥5 Hz to move continuously.
+- **Unstamped** (`/left_target`): replaces the current EE goal with **one** pose in `base_frame` (typical for VR / high-rate teleop). Large unstamped jumps can jerk.
+- **Stamped** (`/left_target/stamped`): transforms the pose into the controller frame with TF and interpolates a **MoveL** sequence (typical for vision pick).
+- **Relative** (`send_relative`): applies a **one-shot increment** in the given frame, with MoveL interpolation.
+- **Velocity** (`send_velocity`): streams a **latched velocity**. The controller integrates each Twist. Motion stops after **0.2 s without a new message**; publish at ≥5 Hz to move continuously.
 
 On `ocs2_arm_controller`, the same `/left_target/stamped` topic in **MOVEJ** can run IK MoveL when [lina_planning](../controllers/5-lina_planning.md) is present (keep FSM at MOVEJ; turn off pose auto-switch to OCS2). WBC MOVEJ has no IK MoveL path.
 
@@ -77,13 +85,13 @@ On `ocs2_arm_controller`, the same `/left_target/stamped` topic in **MOVEJ** can
 | `/left_target`, `/right_target` | `geometry_msgs/Pose` | `left_arm_handler.send_target(pose)` | Pose already in controller `base_frame`; no TF; no MoveL interpolation |
 | `/left_target/stamped`, `/right_target/stamped` | `geometry_msgs/PoseStamped` | `left_arm_handler.send_target_stamped(frame_id, pose)` | TF to `base_frame`; also `send_target_stamped(pose)` when `frame_id` is already cached |
 | `/left_target/relative`, `/right_target/relative` | `geometry_msgs/TwistStamped` | `left_arm_handler.send_relative(dx, dy, dz, droll=0, dpitch=0, dyaw=0, frame_id="")` | One-shot increment (m, rad) + MoveL. Empty `frame_id` → controller `base_frame` |
-| `/left_target/twist`, `/right_target/twist` | `geometry_msgs/Twist` | `left_arm_handler.send_velocity(linear, angular)` | Velocity `(vx,vy,vz)` m/s and `(wx,wy,wz)` rad/s in `base_frame`. Zero Twist stops. Not `send_cartesian_velocity` (that method is unimplemented) |
+| `/left_target/twist`, `/right_target/twist` | `geometry_msgs/Twist` | `left_arm_handler.send_velocity(linear, angular)` | Velocity `(vx,vy,vz)` m/s and `(wx,wy,wz)` rad/s in `base_frame`. Send a zero Twist to stop. |
 | `/dual_target/stamped` | `nav_msgs/Path` | `send_dual_arm_target_stamped(left_pose, right_pose, frame_id=...)` | Path length **2** (`[left, right]`); WBC may append a third `body` pose |
 | `/target_path` | `nav_msgs/Path` | `send_target_path(left_poses, right_poses, ...)` | Dual-arm Cartesian waypoints. **Deprecated** in the Python API; new code uses `execute_path` (`ExecutePath` service) |
 | `/body_target` | `geometry_msgs/Pose` | `send_body_target(pose)` | WBC; immediate absolute in `base_frame`. Also switches `/mode_command` to `BODY_TRACKING` |
 | `/body_target/stamped` | `geometry_msgs/PoseStamped` | `send_body_target_stamped(frame_id, pose)` | WBC body MoveL |
 | `/body_target/relative` | `geometry_msgs/TwistStamped` | `send_body_relative(dx, dy, dz, ...)` | WBC one-shot body increment + MoveL |
-| `/head_target`, `/head_target/stamped` | `geometry_msgs/Pose` / `PoseStamped` | — | WBC Head 6D on `arms_target_manager`. API_REFERENCE maps head **joints** (`send_head_joint_positions`), not these Cartesian topics |
+| `/head_target`, `/head_target/stamped` | `geometry_msgs/Pose` / `PoseStamped` | — | WBC Head 6D on `arms_target_manager`. The Python API controls the head through joint commands (`send_head_joint_positions`) |
 
 ### MoveJ joint targets
 
@@ -91,17 +99,17 @@ On `ocs2_arm_controller`, the same `/left_target/stamped` topic in **MOVEJ** can
 
 | Topic | Python | When |
 |-------|--------|------|
-| `/ocs2_wbc_controller/target_joint_position/left` (or `/right`) | `left_arm_handler.send_joint_positions(...)` | 全身 / `full_body.launch.py` |
-| `/ocs2_arm_controller/target_joint_position/left` (or `/right`) | same handler | 分体 / `split_body.launch.py` |
+| `/ocs2_wbc_controller/target_joint_position/left` (or `/right`) | `left_arm_handler.send_joint_positions(...)` | full body / `full_body.launch.py` |
+| `/ocs2_arm_controller/target_joint_position/left` (or `/right`) | same handler | split body / `split_body.launch.py` |
 | `/ocs2_arm_controller/target_joint_position` | same, single-arm | Single-arm OCS2 (no `/left` suffix) |
 | `/ocs2_wbc_controller/target_joint_position` | `send_dual_arm_joint_positions(...)` | Unified dual-arm + body on WBC |
-| `/ocs2_wbc_controller/target_joint_position/body` | `send_body_joint_positions(...)` | 全身 waist / body |
-| `/body_joint_controller/target_joint_position` | `send_body_joint_positions(...)` | 分体 waist (`basic_joint_controller`) |
-| `/ocs2_wbc_controller/target_joint_position/head` | `send_head_joint_positions(...)` | 全身 head |
-| `/head_joint_controller/target_joint_position` | `send_head_joint_positions(...)` | 分体 / always-on head `basic_joint_controller` |
+| `/ocs2_wbc_controller/target_joint_position/body` | `send_body_joint_positions(...)` | full body waist / body |
+| `/body_joint_controller/target_joint_position` | `send_body_joint_positions(...)` | split body waist (`basic_joint_controller`) |
+| `/ocs2_wbc_controller/target_joint_position/head` | `send_head_joint_positions(...)` | full body head |
+| `/head_joint_controller/target_joint_position` | `send_head_joint_positions(...)` | split body / always-on head `basic_joint_controller` |
 | `/{arm_controller}/target_joint_trajectory` | `send_joint_trajectory(joint_names, waypoints, …)` | e.g. `/ocs2_wbc_controller/target_joint_trajectory`; controller name from the arm joint topic |
-| `/body_joint_controller/target_joint_trajectory` | `send_body_joint_trajectory(...)` | 分体 waist trajectory. WBC: same `send_joint_trajectory` with body joint names |
-| `/head_joint_controller/target_joint_trajectory` | `send_head_joint_trajectory(...)` | 分体 head trajectory |
+| `/body_joint_controller/target_joint_trajectory` | `send_body_joint_trajectory(...)` | split body waist trajectory. WBC: same `send_joint_trajectory` with body joint names |
+| `/head_joint_controller/target_joint_trajectory` | `send_head_joint_trajectory(...)` | split body head trajectory |
 
 ### Gripper and hand
 
@@ -112,7 +120,7 @@ On **adaptive_gripper_controller**, `send_joint_positions` is direct position mo
 | Topic | Message | Python | Notes |
 |-------|---------|--------|-------|
 | `/left_gripper_controller/target_command` (also `/right_…`, `/gripper_controller/…`) | `std_msgs/Int32` (`0` close / `1` open) | `left_gripper_handler.send_target_command(0\|1)` | Adaptive gripper switch |
-| `/left_gripper_joint/position_command` (also `/right_…`, config `gripper_command_topic`) | `std_msgs/Float64` | `left_gripper_handler.send_joint_positions(position)` | Stroke in hardware units, **not** a 0–1 percent. Clamp with `gripper_min_position` / `gripper_max_position`. No adaptive force feedback |
+| `/left_gripper_joint/position_command` (also `/right_…`, config `gripper_command_topic`) | `std_msgs/Float64` | `left_gripper_handler.send_joint_positions(position)` | Stroke in hardware units. Clamp with `gripper_min_position` / `gripper_max_position`. No adaptive force feedback |
 | `/left_gripper_controller/target_percent` (also `/right_…`, `/gripper_controller/…`) | `std_msgs/Float64` (`0.0`–`1.0`) | `left_gripper_handler.send_position_percent(percent)` | Percent channel; raises if the publisher was not detected |
 | `/left_hand_controller/target_command` (also `/right_…`, `/hand_controller/…`) | `std_msgs/Int32` (`0`/`1`) | same `send_target_command` after the hand controller is detected | Dexterous hand open/close when `target_command_enabled` is on |
 | `/left_hand_controller/target_percent` | `std_msgs/Float64` (`0.0`–`1.0`) | same `send_position_percent` after the hand controller is detected | Home-config blend on `basic_joint_controller` |
@@ -151,7 +159,7 @@ Python wraps **`ExecutePath`** among the msgs README srv types. Service is a sin
 |---------|------|--------|-------|
 | `ExecutePath` | `execute_path` | `execute_path` / `execute_left_path` / `execute_right_path` | Left/right `nav_msgs/Path` + `trajectory_duration`; implicit FSM → OCS2. Replaces deprecated `/target_path` |
 
-The msgs README also defines srv `ExecuteLinear`, `ExecuteCircle`, `MovecUseIK`, `JointTrajectory`, `CartesianPath`, and `KinematicsService`. Those have **no** `ros2_robot_interface` method — call them with ROS 2 clients if the running controller advertises them.
+The msgs README also defines srv `ExecuteLinear`, `ExecuteCircle`, `MovecUseIK`, `JointTrajectory`, `CartesianPath`, and `KinematicsService`. Call those services with your own ROS 2 service clients when the running controller advertises them.
 
 `call_compliance_zero_wrench()` is a separate FT zeroing service in API_REFERENCE, not one of the cartesian msgs types above.
 
@@ -165,6 +173,6 @@ ARX Lift 2S has a separate vendor chassis/lift command path (`/body_control`). T
 
 - [Python Interface How-To](../../2-how_to/3-programming/5-python_interface.md)
 - [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)
-- [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)
+- [Split body vs full body](../../3-concepts/7-split_vs_wbc.md)
 - [fa-py-libraries](2-fa_py_libraries.md)
 - [arms_ros2_control_msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md) — msg / srv / action types

@@ -26,13 +26,11 @@ msgid "ros2-viser"
 msgstr "ros2-viser"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:3
-#: 0e32ee514377465fad94f4f30cb616bd
+#: b37acec5f0b84f6b94133e43f5d099c9
 msgid ""
-"ROS 2 3D visualization library built on Viser. **Launch it from fa-py-"
-"libraries**, not as a standalone product entry and not from lerobot_ros2."
-msgstr ""
-"基于 Viser 的 ROS 2 三维可视化库。**从 fa-py-libraries 启动**，不是独立产品入口，也不是从 "
-"lerobot_ros2 启动。"
+"ROS 2 3D visualization library built on Viser. Launch it from **fa-py-"
+"libraries** (`./run.sh viser`)."
+msgstr "基于 Viser 的 ROS 2 三维可视化库。从 **fa-py-libraries** 启动（`./run.sh viser`）。"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:5
 #: 00fc7aae3aae4455ab4da6140eef278d
@@ -114,14 +112,16 @@ msgstr ""
 "libraries](2-fa_py_libraries.md)。"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:29
-#: 80e09071115e476fb10d1b1d9480338c
+#: c4309cea2396445085e7b4f38fca5337
 msgid ""
-"lerobot_ros2 / robot_action_composer may list a PyPI extra `viser>=0.2` "
-"for grasp-generation UI. That is a **library dependency**, not the "
-"ros2-viser launcher."
+"lerobot_ros2 / robot_action_composer may list a PyPI extra `viser>=0.2` for "
+"grasp-generation UI. That extra installs the upstream PyPI `viser` library "
+"for the grasp-generation UI. Run ros2-viser itself with `./run.sh viser` from"
+" fa-py-libraries."
 msgstr ""
-"lerobot_ros2 / robot_action_composer 可能列出 PyPI extra `viser>=0.2` 用于抓取生成 "
-"UI。那是**库依赖**，不是 ros2-viser 启动器。"
+"lerobot_ros2 / robot_action_composer 可能列出 PyPI extra `viser>=0.2`，用于抓取生成 UI。该"
+" extra 安装的是上游 PyPI `viser` 库，供抓取生成 UI 使用。ros2-viser 本身通过 fa-py-libraries 的 "
+"`./run.sh viser` 运行。"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:31
 #: c30501837d0a4a058ca36155b3fd0ff5
@@ -143,11 +143,13 @@ msgstr ""
 "pip install -e .\n"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:40
-#: 07b2d0fb82034096a8aab0ccd90852d1
+#: 2c323e19cca94b9a8e7247fe188747d2
 msgid ""
-"Requires `ros2-robot-interface`. The stack entry is the deploy workspace "
-"/ `fa-py-libraries`, not `pip install ros2-viser` from an arbitrary venv."
-msgstr "需要 `ros2-robot-interface`。不要把随便一个虚拟环境里的 `pip install ros2-viser` 当成技术栈主入口。"
+"Requires `ros2-robot-interface` in the same environment. For normal use, run "
+"ros2-viser from the deploy workspace or fa-py-libraries."
+msgstr ""
+"需要在同一环境中安装 `ros2-robot-interface`。日常使用时，从部署工作空间或 fa-py-libraries 运行 "
+"ros2-viser。"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:42
 #: 1e41ad6afe9b4064ab850fc31c29ade6
@@ -155,13 +157,9 @@ msgid "Embedding (README API)"
 msgstr "嵌入（README API）"
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:44
-#: 2075252f70d44511b8448132fb848238
-msgid ""
-"Class names below match the package README (`ROS2ViserVisualizer` / "
-"`ROS2ViserConfig`). There is no `ViserVisualizer` class in this repo."
-msgstr ""
-"下列类名与软件包 README 一致（`ROS2ViserVisualizer` / `ROS2ViserConfig`）。本仓库没有 "
-"`ViserVisualizer` 类。"
+#: 3f2f97e95aed4b1d89773182b16e8677
+msgid "Embed the visualizer with `ROS2ViserVisualizer` and `ROS2ViserConfig`:"
+msgstr "用 `ROS2ViserVisualizer` 和 `ROS2ViserConfig` 嵌入可视化器："
 
 #: ../../source/4-reference/python_apps/3-ros2_viser.md:46
 #: f714139b52c440aa96276709b7911a70
@@ -377,3 +375,11 @@ msgstr "[ros2_robot_interface](1-ros2_robot_interface.md)"
 #~ msgid "VR: WebXR compatible"
 #~ msgstr "VR：兼容 WebXR"
 
+#~ msgid ""
+#~ "Class names below match the package "
+#~ "README (`ROS2ViserVisualizer` / `ROS2ViserConfig`). "
+#~ "There is no `ViserVisualizer` class in "
+#~ "this repo."
+#~ msgstr ""
+#~ "下列类名与软件包 README 一致（`ROS2ViserVisualizer` / "
+#~ "`ROS2ViserConfig`）。本仓库没有 `ViserVisualizer` 类。"
