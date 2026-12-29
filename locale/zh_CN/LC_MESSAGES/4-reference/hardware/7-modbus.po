@@ -26,9 +26,11 @@ msgid "Modbus"
 msgstr "Modbus"
 
 #: ../../source/4-reference/hardware/7-modbus.md:3
-#: cdb30000943a4729b191e3a7661e11c8
-msgid "RS485 / Modbus RTU hardware interface plugins for 夹爪, 灵巧手, and KWR75."
-msgstr "夹爪、灵巧手与 KWR75 的 RS485 / Modbus RTU 驱动层插件。"
+#: 9c71b3f8f334405aa9e800cea2525f9e
+msgid ""
+"RS485 / Modbus RTU hardware interface plugins for grippers, dexterous "
+"hands, and the KWR75 force-torque sensor."
+msgstr "面向夹爪、灵巧手和 KWR75 六维力传感器的 RS485 / Modbus RTU 驱动层插件。"
 
 #: ../../source/4-reference/hardware/7-modbus.md:5
 #: d7480e8dfcfd46c0b10220f9f721d72c
@@ -67,9 +69,9 @@ msgid "`modbus_ros2_control/ModbusHardware`"
 msgstr "`modbus_ros2_control/ModbusHardware`"
 
 #: ../../source/4-reference/hardware/7-modbus.md:13
-#: 672e0b7ee39448979dd7d81afcb746dc
-msgid "夹爪: `changingtek` (variants `90c` / `90d`) or `jodell`."
-msgstr "夹爪: `changingtek` (variants `90c` / `90d`) or `jodell`."
+#: bd077b2d74354d5692d98a5f135ec4a5
+msgid "Grippers: `changingtek` (variants `90c` / `90d`) or `jodell`."
+msgstr "夹爪：`changingtek`（型号 `90c` / `90d`）或 `jodell`。"
 
 #: ../../source/4-reference/hardware/7-modbus.md:15
 #: ../../source/4-reference/hardware/7-modbus.md:45
@@ -163,9 +165,9 @@ msgid "`slave_id`"
 msgstr "`slave_id`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 7c9dc9e57a7c4a7b80d5e2258beaf27d
-msgid "int / `1` (Jodell source default `0x09`)"
-msgstr "int / `1`（Jodell 源码默认 `0x09`）"
+#: 398faa424b544bbfbea4ec30c7590cc6
+msgid "int / `1` (Jodell default `0x09`)"
+msgstr "int / `1`（Jodell 默认 `0x09`）"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: 57fc6fc91d764d649788d25776c9260c
@@ -192,35 +194,80 @@ msgid "Serial baud rate"
 msgstr "串口波特率"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: e2dc887d0c1343438bdee128ae3e25a1
-msgid "`parity` / `data_bits` / `stop_bits`"
-msgstr "`parity` / `data_bits` / `stop_bits`"
+#: 0c5cee46b11e44b6beb6a486e6d31f6d
+msgid "`parity`"
+msgstr "`parity`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: fbe7e68c1c0b455ab64af648e313b19e
-msgid "source (not in README §4)"
-msgstr "源码（README §4 未列出）"
+#: 3a6b899a085441829704c8f49fce57cc
+msgid "char / `N`"
+msgstr "char / `N`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 6efa096d871b453c9ce56787d356e2c2
-msgid "Serial format; README: 8N1"
-msgstr "串口格式；README：8N1"
+#: 39af41309d004aefb136a8a277025d54
+msgid "Parity: `N` none, `E` even, `O` odd"
+msgstr "校验位：`N` 无校验，`E` 偶校验，`O` 奇校验"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 8e7252036c734c7884fb4761aeb23c38
-msgid "`response_timeout_ms` / `byte_timeout_ms`"
-msgstr "`response_timeout_ms` / `byte_timeout_ms`"
+#: bca2549178d94c59953d80285ba43198
+msgid "`data_bits`"
+msgstr "`data_bits`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 49a0e911d3be49c69a5e689f48016aff 70d57020af8f462394ba81fe2cafc9ba
-#: 7783d32704354207adfeb9fdd2011415 95e3a78a8193401e83c51358a397bf61
-msgid "source"
-msgstr "source"
+#: 992427449e74470e9c6fd9eb5e5cad2d
+msgid "int / `8`"
+msgstr "int / `8`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 567794e2150e48fea69d87fe55f91bd5
-msgid "Transaction timeouts"
-msgstr "事务超时"
+#: cadebcab8c13475c85f455b02acc6007
+msgid "Data bits"
+msgstr "数据位"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 1fd413efaf2440799a8afa84e27420c0
+msgid "`stop_bits`"
+msgstr "`stop_bits`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 922915ea01244e9ca5cc59a7a4948f85 b0a7d23a568c4f1dacf497d8a472722b
+#: fc77111d09264b7f8b5d38915ebd58d7
+msgid "int / `1`"
+msgstr "int / `1`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 95cdaf4ed2ef45c4bb06947b827f1283
+msgid "Stop bits"
+msgstr "停止位"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 0c45fb2dcf06468185f04e22fe3c6217 f1fff0f7fbdc4dd6b51c54f1a1ca766c
+msgid "`response_timeout_ms`"
+msgstr "`response_timeout_ms`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 7b2a2e88e00f43ec8d124b581ea483fa
+msgid "int / `100`"
+msgstr "int / `100`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 2bd71a7ad5ee490b9938cd49866011fe
+msgid "Transaction response timeout (ms)"
+msgstr "事务响应超时（ms）"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 8de0522e22ad4de088134f90034f89ce
+msgid "`byte_timeout_ms`"
+msgstr "`byte_timeout_ms`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 09538694ca2f48a3b9720199971d6022 c442a58a4fdc4ae08429c504f09cdf2e
+msgid "int / `50`"
+msgstr "int / `50`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 35e289dc3d4f4a97a7aca7335247fa60
+msgid "Inter-byte timeout (ms)"
+msgstr "字节间隔超时 (ms)"
 
 #: ../../source/4-reference/hardware/7-modbus.md:27
 #: 03d5c2437c554735bde27758b6b1decd
@@ -293,11 +340,6 @@ msgid "Distinguishes O6 / L6 / O7"
 msgstr "区分 O6 / L6 / O7"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 0c45fb2dcf06468185f04e22fe3c6217 f1fff0f7fbdc4dd6b51c54f1a1ca766c
-msgid "`response_timeout_ms`"
-msgstr "`response_timeout_ms`"
-
-#: ../../source/4-reference/hardware/7-modbus.md
 #: 252613a3a5394787bdddb59eeec9a6b7 a1d05959cec24335984100ddc50b1c7f
 msgid "int / `20`"
 msgstr "int / `20`"
@@ -308,19 +350,9 @@ msgid "Response timeout (ms)"
 msgstr "响应超时 (ms)"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 8de0522e22ad4de088134f90034f89ce
-msgid "`byte_timeout_ms`"
-msgstr "`byte_timeout_ms`"
-
-#: ../../source/4-reference/hardware/7-modbus.md
 #: 975a778c4da64a95bf41f457e32335af
 msgid "int / `5`"
 msgstr "int / `5`"
-
-#: ../../source/4-reference/hardware/7-modbus.md
-#: 35e289dc3d4f4a97a7aca7335247fa60
-msgid "Inter-byte timeout (ms)"
-msgstr "字节间隔超时 (ms)"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: 9e8dc8902b554defaf849c0ecbf1cfd2
@@ -352,11 +384,6 @@ msgstr "`left_tool_velocity` / `right_tool_velocity`"
 #: 299ee6da12924230b642767c13f5b2b9
 msgid "`modbus_ros2_control/InspireHandHardware`"
 msgstr "`modbus_ros2_control/InspireHandHardware`"
-
-#: ../../source/4-reference/hardware/7-modbus.md:43
-#: 26507d13db2f4214b85458195673ceb1
-msgid "README §4 plus `on_init` extras."
-msgstr "README §4，外加 `on_init` 中的额外项。"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: f114db5ef4fc4a669cc0aa296900b058
@@ -407,14 +434,10 @@ msgid "`background_period_ms`"
 msgstr "`background_period_ms`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 81927d3b51934d3cb79730f4ccf14a3c
-msgid "int (source; not in README §4)"
-msgstr "int（源码；README §4 未列出）"
-
-#: ../../source/4-reference/hardware/7-modbus.md
-#: 0513d4d0d6764911a71d3b255f9ac2ba
-msgid "IO period"
-msgstr "IO 周期"
+#: 04f1f7e022ba44f5a2cb11be3b0b14cf 080bfdb2c74941068072156f610d7bd2
+#: 16c3c7f6f4b3465ab34d29c177d857a8
+msgid "Background I/O period (ms)"
+msgstr "后台 I/O 周期（ms）"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: 2cc9f0f55eef411f98e887ceff1f2b6d
@@ -422,25 +445,39 @@ msgid "`command_deadband_raw`"
 msgstr "`command_deadband_raw`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 1998e1d560a1421dbddce9f016ad5c39 3f3cbd72d8164c0788ae3d1758a62211
-#: 910cedff566345d799c4d87fe2af8f43
-msgid "int (source)"
-msgstr "int（源码）"
+#: 1b3ac8504ef14cb08b1e1da874ebdcf2 e19a93c4f958486b9a8c335184a7827a
+msgid "Command deadband (raw units)"
+msgstr "命令死区（原始单位）"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 9e2540f4cc0f4c02a2f79856543dbc2d ea832e2b42854529a6d20609c8ab6066
-msgid "Command deadband"
-msgstr "命令死区"
+#: a3b4b9b7b06842f3a76dc96c5453c342
+msgid "`default_speed`"
+msgstr "`default_speed`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 56f38212d5c64fa18c1413b2fb5b1a83
-msgid "`default_speed` / `default_force`"
-msgstr "`default_speed` / `default_force`"
+#: bd9b193ffd62477aa1adceea45e91246
+msgid "int / `4000`"
+msgstr "int / `4000`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 9ecb377fc7ef4aa7b1e73eafaba54128
-msgid "Default speed; Default force"
-msgstr "默认速度；默认力"
+#: 343759db471f4cb4b84d427f44a0891b
+msgid "Default speed register"
+msgstr "默认速度寄存器"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: e95b0b7621864eacbeaffebc7fc69ddc
+msgid "`default_force`"
+msgstr "`default_force`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 3cb56ecb3bb04ad59735bf9643f71296
+msgid "int / `6000`"
+msgstr "int / `6000`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: f124a7b947254d6fb0b41bb691c5c31c
+msgid "Default force register"
+msgstr "默认力寄存器"
 
 #: ../../source/4-reference/hardware/7-modbus.md:58
 #: 7e97c9e894cd45969f93fdd0bdcd3b4c
@@ -468,24 +505,9 @@ msgid "Left or right"
 msgstr "左或右"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 2de05432b3b54d138295e664102fa890
-msgid "int / `115200` (source)"
-msgstr "int / `115200`（源码）"
-
-#: ../../source/4-reference/hardware/7-modbus.md
-#: cab5a1ff8c6242c5baaf676a1289b281
-msgid "`\"auto\"` (source)"
-msgstr "`\"auto\"`（源码）"
-
-#: ../../source/4-reference/hardware/7-modbus.md
 #: 98d4f32afd2a4615877b2b394e528538
 msgid "`command_speed`"
 msgstr "`command_speed`"
-
-#: ../../source/4-reference/hardware/7-modbus.md
-#: 7b2a2e88e00f43ec8d124b581ea483fa
-msgid "int / `100`"
-msgstr "int / `100`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: cdb167f109bd43bc991bf3161102d10e
@@ -508,9 +530,9 @@ msgid "`command_deadband_deg`"
 msgstr "`command_deadband_deg`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 95271833b14f42dc97378bfdfe8811db
-msgid "(source)"
-msgstr "(source)"
+#: 626a1d0ed68942649c9a2670e88953b7
+msgid "int / `0`"
+msgstr "int / `0`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: c02b9f6a98874b33b2a3d087e1f33b10
@@ -518,14 +540,14 @@ msgid "Command deadband (deg)"
 msgstr "命令死区（度）"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: de051173aef64b9c9a8f3b96333b4200
-msgid "`feedback_timeout_ms` / `background_period_ms` / `read_feedback`"
-msgstr "`feedback_timeout_ms` / `background_period_ms` / `read_feedback`"
+#: 03696dfbb72c41fa83fffa42097deddf 8ab375aa6d7c4705b569895c9973dd7a
+msgid "`feedback_timeout_ms`"
+msgstr "`feedback_timeout_ms`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: c41107f46fe54ce4bd659cab810c59df e8dc647b051841e4a8f74ab81fa69885
-msgid "Feedback timeout (ms); Read device feedback"
-msgstr "反馈超时 (ms)；读取设备反馈"
+#: 04a27109e4ab4ae0865fa0fb6ad891e4 5a3cff35e8d04151aef46100b1038c34
+msgid "Feedback timeout (ms)"
+msgstr "反馈超时（ms）"
 
 #: ../../source/4-reference/hardware/7-modbus.md:74
 #: a32b3d3a224c4f8981662fd133c1f19b
@@ -613,13 +635,45 @@ msgid "`≤0` unlimited; `(0,1]` scaled"
 msgstr "`≤0` 不限速；`(0,1]` 按比例"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: a43c11aba9964bc199991f951e322e10
-msgid ""
-"`control_mode` / `command_deadband_rad` / `feedback_timeout_ms` / "
-"`read_feedback` / `require_initial_feedback`"
-msgstr ""
-"`control_mode` / `command_deadband_rad` / `feedback_timeout_ms` / "
-"`read_feedback` / `require_initial_feedback`"
+#: 51c9acd8038b4ae0a129d928ec705ce5
+msgid "`control_mode`"
+msgstr "`control_mode`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 8fa59fdfec384bcea1f96c00c5c0cdb7 b8583530ef8b49c0a2fe0d10022d03ae
+#: f65871071332407aa7a8db235bc106c8
+msgid "int / `3`"
+msgstr "int / `3`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 1bb312908bdc42ef860fc7cb1f21f125
+msgid "Control mode sent in each frame (`3`: position)"
+msgstr "每帧发送的控制模式（`3`：位置）"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 3d3e26844eda4ec8bdf9af2e2f0884ae
+msgid "`command_deadband_rad`"
+msgstr "`command_deadband_rad`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: a035ffe56356416c88135f3838c98b44
+msgid "double / `0.001`"
+msgstr "double / `0.001`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 59485f208e9a41e7a998c21c7b845c5b
+msgid "Command deadband (rad)"
+msgstr "命令死区（rad）"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 31c762f459f04a41a5c3777ec1eb3b08
+msgid "`require_initial_feedback`"
+msgstr "`require_initial_feedback`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 1037cad5f54342ffa30345d4de19c36c
+msgid "Suppress position commands until startup feedback is received"
+msgstr "收到启动反馈前抑制位置命令"
 
 #: ../../source/4-reference/hardware/7-modbus.md:87
 #: 23ab2bee327b42899464990c3c6f99d9
@@ -632,25 +686,46 @@ msgid "int / left `2`, right `1`"
 msgstr "int / left `2`, right `1`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 131481038e7e4672995c533171d671cb
+#: 4b41400df84d4044a2025000e3bf4693
+msgid "int / `200`"
+msgstr "int / `200`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 91a574abbc4f40199f89d4361a300097
+msgid "`command_settle_ms`"
+msgstr "`command_settle_ms`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 212edd320b26424aa0f285c681fd9cde
 msgid ""
-"`background_period_ms` / `command_deadband_raw` / `command_settle_ms` / "
-"`feedback_quiet_after_write_ms`"
-msgstr ""
-"`background_period_ms` / `command_deadband_raw` / `command_settle_ms` / "
-"`feedback_quiet_after_write_ms`"
+"Minimum gap after the previous Modbus request before sending a command "
+"(ms)"
+msgstr "发送命令前，与上一次 Modbus 请求之间的最小间隔（ms）"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 9cfc2391960a4b4fa1cb7f865372bc43
+msgid "`feedback_quiet_after_write_ms`"
+msgstr "`feedback_quiet_after_write_ms`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: bd2a4e131ebd45e9b6f86dcdb0c65fb1
+msgid "int / `500`"
+msgstr "int / `500`"
+
+#: ../../source/4-reference/hardware/7-modbus.md
+#: 10f319b4ae544d4dbdcf7d27c2dd808b
+msgid "Pause feedback reads after a write (ms)"
+msgstr "写入后暂停读取反馈的时间（ms）"
 
 #: ../../source/4-reference/hardware/7-modbus.md:99
 #: 609bbad917e6473fa784ab4be51b2a57
 msgid "`modbus_ros2_control/Kwr75ForceTorqueSensor`"
 msgstr "`modbus_ros2_control/Kwr75ForceTorqueSensor`"
 
-#: ../../source/4-reference/hardware/7-modbus.md:101
-#: 704eccc166044e9380b611c00931ba8d
-msgid ""
-"`SensorInterface`. README §4 default baudrate is `115200` (matches "
-"source)."
-msgstr "`SensorInterface`。README §4 默认波特率 `115200`（与源码一致）。"
+#: ../../source/4-reference/hardware/7-modbus.md:112
+#: 210337098eff47c2a04dfc43687ac26d
+msgid "`SensorInterface`. Default baud rate is `115200`."
+msgstr "`SensorInterface`。默认波特率 `115200`。"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: df1a305066f14ef8b16a2c313039814a
@@ -678,11 +753,6 @@ msgid "Kg→N"
 msgstr "kg→N"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 09538694ca2f48a3b9720199971d6022 c442a58a4fdc4ae08429c504f09cdf2e
-msgid "int / `50`"
-msgstr "int / `50`"
-
-#: ../../source/4-reference/hardware/7-modbus.md
 #: f0587ea1ff93435cb2493120f127ea24
 msgid "`startup_delay_ms`"
 msgstr "`startup_delay_ms`"
@@ -708,9 +778,9 @@ msgid "`wrench_topic` / `frame_id`"
 msgstr "`wrench_topic` / `frame_id`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: 08f9f5f517c247ed8d06967e568a33bc
-msgid "string / `\"\"` / `\"ft_sensor\"` (source)"
-msgstr "string / `\"\"` / `\"ft_sensor\"`（源码）"
+#: f61d07dcba754dc687927cd16802b03e
+msgid "string / `\"\"` / `\"ft_sensor\"`"
+msgstr "string / `\"\"` / `\"ft_sensor\"`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: e4589d8c72824b5781a9ba4ec9dec030
@@ -723,9 +793,9 @@ msgid "`gravity`"
 msgstr "`gravity`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
-#: d9b63665b7f74022b4971492600b3418
-msgid "double / `9.80665` (source)"
-msgstr "double / `9.80665`（源码）"
+#: 8d0b9439f9a04dc99e09dd8e7a2b8514
+msgid "double / `9.80665`"
+msgstr "double / `9.80665`"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: abdbc29090f1457b876e5014de5b94e8
@@ -736,11 +806,6 @@ msgstr "重力 (m/s²)"
 #: 3fa6de91753f44619bd20e77f2a260c7
 msgid "`read_timeout_ms`"
 msgstr "`read_timeout_ms`"
-
-#: ../../source/4-reference/hardware/7-modbus.md
-#: a136bb376eb647e39f09fcf7b56ea092 fe8e36f8e05546178691c6f6e1ef5fe3
-msgid "int / `3` (source)"
-msgstr "int / `3`（源码）"
 
 #: ../../source/4-reference/hardware/7-modbus.md
 #: 062de2997f73461abff81de1102a1b1e
@@ -756,4 +821,3 @@ msgstr "`max_read_failures`"
 #: 0242f0d616c64682918505450ae93047
 msgid "Max consecutive read failures"
 msgstr "最大连续读取失败次数"
-

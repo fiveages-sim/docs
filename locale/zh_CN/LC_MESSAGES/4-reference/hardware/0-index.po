@@ -26,9 +26,11 @@ msgid "Hardware Interfaces"
 msgstr "驱动层"
 
 #: ../../source/4-reference/hardware/0-index.md:3
-#: 4f562c257fbe46118d15141f96fee868
-msgid "This section documents ros2_control **hardware interfaces** — plugins that talk to the bus, vendor SDK, or simulation. Chinese **驱动层** is this same layer."
-msgstr "本节记录 ros2_control **驱动层** — 对接总线、厂商 SDK 或仿真的插件。中文 **驱动层** 就是这一层。"
+#: 5f07c688cd184b8195b94d114c847408
+msgid ""
+"This section documents ros2_control **hardware interfaces** — plugins that "
+"talk to the bus, vendor SDK, or simulation."
+msgstr "本节记录 ros2_control **驱动层** — 对接总线、厂商 SDK 或仿真的插件。"
 
 #: ../../source/4-reference/hardware/0-index.md:5
 #: 90dd20b79b784273a1087cecdfb4dd0c
@@ -121,9 +123,9 @@ msgid "仿真路径"
 msgstr "仿真路径"
 
 #: ../../source/4-reference/hardware/0-index.md
-#: 7c0d3ae401d44bf886ffeb1a4d0cb998
-msgid "`mock_components` / `isaac` / `gz` (launch keys, not `hardwares/` packages)"
-msgstr "`mock_components` / `isaac` / `gz`（launch 键，不是 `hardwares/` 软件包）"
+#: ba6125f42db64091951b2854a65cfcb3
+msgid "`mock_components` / `isaac` / `gz` (launch keys)"
+msgstr "`mock_components` / `isaac` / `gz`（launch 键）"
 
 #: ../../source/4-reference/hardware/0-index.md:21
 #: bae4f2e89fe142d980966384452a5934
@@ -176,14 +178,24 @@ msgid "How to read the tables"
 msgstr "如何读这些表"
 
 #: ../../source/4-reference/hardware/0-index.md:46
-#: 7a8dc43b858f48d5b9ba5162fa08c3de
-msgid "These are URDF / xacro `<param>` entries under `<ros2_control><hardware>`, loaded in the plugin `on_init`. They are **not** the same API as `ros2 param list` on a controller node, unless that plugin also `declare_parameter`s them (ARX, HighTorque, Marvin, some 灵巧手)."
-msgstr "这些是 `<ros2_control><hardware>` 下的 URDF / xacro `<param>`，在插件 `on_init` 加载。它们**不是**控制器节点上 `ros2 param list` 的同一套 API，除非该插件也 `declare_parameter` 了同名项（ARX、HighTorque、Marvin、部分灵巧手）。"
+#: 3996897a047c4996bf7602bf15c722c7
+msgid ""
+"These are URDF / xacro `<param>` entries under "
+"`<ros2_control><hardware>`, loaded in the plugin `on_init`. Plugins that "
+"also declare them as ROS 2 node parameters (ARX, HighTorque, Marvin, and "
+"some dexterous hands) expose them to `ros2 param list`."
+msgstr ""
+"这些是 `<ros2_control><hardware>` 下的 URDF / xacro `<param>`，在插件 `on_init` "
+"中加载。同时把它们声明为 ROS 2 节点参数的插件（ARX、HighTorque、Marvin 和部分灵巧手）会让它们出现在 `ros2 "
+"param list` 中。"
 
 #: ../../source/4-reference/hardware/0-index.md:48
-#: 2ba564529396453b8f1c6bc8db44741b
-msgid "**Startup only** vs **Runtime** appears **once** per table: a **When** column on mixed tables, a section heading (`Startup` / `Runtime`), or a one-line note above a uniform table. **Meaning** is the parameter’s actual meaning — not a repeat of that tag."
-msgstr "**仅启动** vs **运行时** 在每张表里只出现**一次**：混合表用 **时机** 列，或用分节标题（`Startup` / `Runtime`），或在整表均为同一类时写在表前一行。**含义**只写参数本身的意思，不再重复该标记。"
+#: d3261c2f99fb452ba8067f950cedd128
+msgid ""
+"Each table shows whether a parameter applies at **Startup only** or at "
+"**Runtime**, using a **When** column, a section heading, or a note above "
+"the table."
+msgstr "每张表通过 **时机** 列、分节标题或表前说明，标明参数在**仅启动**时生效还是在**运行时**生效。"
 
 #: ../../source/4-reference/hardware/0-index.md:37
 #: 9b06f678dee04a95a83bc013dbc732d9
@@ -191,9 +203,9 @@ msgid "Tag"
 msgstr "标记"
 
 #: ../../source/4-reference/hardware/0-index.md:37
-#: bba44c5f41ab466a93daad325a46f9f5
-msgid "Evidence"
-msgstr "依据"
+#: d4839144928146d8bd92b4cb2e1183a7
+msgid "Meaning"
+msgstr "含义"
 
 #: ../../source/4-reference/hardware/0-index.md:37
 #: d5c137d60dbf4922bce3d7ec417d5a4d
@@ -201,9 +213,11 @@ msgid "**Startup only**"
 msgstr "**仅启动**"
 
 #: ../../source/4-reference/hardware/0-index.md:37
-#: 08c6a2a11c3c428e9257b6670431cad0
-msgid "Read in `on_init` from `info_.hardware_parameters`. No `add_on_set_parameters_callback` (or README does not claim a hot update). Change the xacro and restart the hardware / `controller_manager`."
-msgstr "在 `on_init` 从 `info_.hardware_parameters` 读取。没有 `add_on_set_parameters_callback`（或 README 未声明可热更新）。改 xacro 并重启硬件 / `controller_manager`。"
+#: 121a134b9d334f088d80f371685919ff
+msgid ""
+"Read in `on_init`. Change the xacro and restart the hardware / "
+"`controller_manager`."
+msgstr "在 `on_init` 中读取。修改 xacro 后重启硬件 / `controller_manager`。"
 
 #: ../../source/4-reference/hardware/0-index.md:37
 #: f5e8099b917d487f83be5bbc42897598
@@ -211,14 +225,23 @@ msgid "**Runtime**"
 msgstr "**运行时**"
 
 #: ../../source/4-reference/hardware/0-index.md:37
-#: c27d5ed2b5ec486ba3b709f5294ee60d
-msgid "`add_on_set_parameters_callback`, or a README + source path that re-reads `ros2 param set` without reload (HighTorque kp/kd poll)."
-msgstr "`add_on_set_parameters_callback`，或 README + 源码路径表明 `ros2 param set` 无需重载即可生效（HighTorque 的 kp/kd 轮询）。"
+#: b32e78b84acb47dfbab6aba58d27d093
+msgid ""
+"The plugin applies `ros2 param set` / rqt changes while it is running "
+"(HighTorque re-reads its kp/kd values about every 200 ms)."
+msgstr "插件在运行期间应用 `ros2 param set` / rqt 的修改（HighTorque 约每 200 ms 重新读取一次 kp/kd）。"
 
 #: ../../source/4-reference/hardware/0-index.md:55
-#: 9c5017fa46a3430994228bf467e99896
-msgid "The in-tree [`hardwares/README.md`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/README.md) is **build-only** (`colcon build --packages-up-to …`). Names on the driver pages come from each public README and from `on_init` / plugin XML in that repository."
-msgstr "树内 [`hardwares/README.md`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/README.md) **只讲编译**（`colcon build --packages-up-to …`）。各驱动页上的名称来自对应公开 README，以及该仓库的 `on_init` / 插件 XML。"
+#: e36d78552d0e439bbb2b1fe057954235
+msgid ""
+"To build specific hardware plugins from source, see "
+"[`hardwares/README.md`](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/README.md)"
+" (`colcon build --packages-up-to …`)."
+msgstr ""
+"从源码编译指定的硬件插件，见 [`hardwares/README.md`](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/README.md)（`colcon"
+" build --packages-up-to …`）。"
 
 #: ../../source/4-reference/hardware/0-index.md:57
 #: 3271a1daa521407b98a1286e560d0dee
@@ -231,9 +254,13 @@ msgid "Simulation keys"
 msgstr "仿真键"
 
 #: ../../source/4-reference/hardware/0-index.md:61
-#: bb615e7a5eb4400893fd377cdeb415e3
-msgid "`mock_components`, `gz`, and `isaac` are launch / xacro keys. They are **not** gitmodules under `arms_ros2_control/hardwares/`."
-msgstr "`mock_components`、`gz`、`isaac` 是 launch / xacro 键，**不是** `arms_ros2_control/hardwares/` 下的 gitmodule。"
+#: 3edddd8d0f24414a934b967f1c85028b
+msgid ""
+"`mock_components`, `gz`, and `isaac` are `hardware:=` launch values. The "
+"robot xacro maps each one to a simulation plugin:"
+msgstr ""
+"`mock_components`、`gz` 和 `isaac` 是 `hardware:=` 的 launch 取值。机器人 xacro "
+"把每个取值映射到一个仿真插件："
 
 #: ../../source/4-reference/hardware/0-index.md:37
 #: eb35faa9669c4502ac5aad887f2e2fcc
@@ -291,9 +318,28 @@ msgid "`topic_based_ros2_control/TopicBasedSystem`"
 msgstr "`topic_based_ros2_control/TopicBasedSystem`"
 
 #: ../../source/4-reference/hardware/0-index.md:37
-#: 81b84c841fc64272a3e78d5de73b8cbc
-msgid "in-tree under `hardwares/topic_based_ros2_control` (not a nested vendor repo)"
-msgstr "树内 `hardwares/topic_based_ros2_control`（不是嵌套的厂商仓库）"
+#: 4c18dc5efea84e2190234c256573ff9d
+msgid "in-tree under `hardwares/topic_based_ros2_control`"
+msgstr "位于仓库内的 `hardwares/topic_based_ros2_control`"
+
+#: ../../source/4-reference/hardware/0-index.md:37
+#: e3af37fc6120459bbb0d791fe3cb96d5
+msgid "`isaac_sim`"
+msgstr "`isaac_sim`"
+
+#: ../../source/4-reference/hardware/0-index.md:37
+#: b29207a131264adf94a432362e083b91
+msgid "`isaacsim_ros2_control/IsaacSimSystem`"
+msgstr "`isaacsim_ros2_control/IsaacSimSystem`"
+
+#: ../../source/4-reference/hardware/0-index.md:37
+#: 44f8084fff444688a4fcdc3737ad1c97
+msgid ""
+"FaSim-Isaac in-process path; see [Isaac "
+"Sim](../../2-how_to/2-simulation/4-isaac_sim.md)"
+msgstr ""
+"FaSim-Isaac 进程内路径；见 [Isaac "
+"Sim](../../2-how_to/2-simulation/4-isaac_sim.md)"
 
 #: ../../source/4-reference/hardware/0-index.md:69
 #: 250c192b73ed4edf92a8d2f317865e0e
@@ -337,10 +383,16 @@ msgstr "[topic_based_ros2_control](1-topic_based.md)"
 msgid "ROS 2 topics"
 msgstr "ROS 2 话题"
 
-#: ../../source/4-reference/hardware/0-index.md:73
-#: cd304c9c85ea4c539eb16ecec2e995fc
-msgid "Isaac topic bridge (`hardware:=isaac`). In-process `isaac_sim` is a different plugin"
-msgstr "Isaac topic bridge (`hardware:=isaac`). In-process `isaac_sim` is a different plugin"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: c2d8861e845f4d08b88634da198b07ca
+msgid ""
+"Isaac topic bridge (`hardware:=isaac`). In-process Isaac "
+"(`hardware:=isaac_sim`) uses `isaacsim_ros2_control/IsaacSimSystem`; see "
+"[Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md)"
+msgstr ""
+"Isaac 话题桥（`hardware:=isaac`）。进程内 Isaac（`hardware:=isaac_sim`）使用 "
+"`isaacsim_ros2_control/IsaacSimSystem`；见 [Isaac "
+"Sim](../../2-how_to/2-simulation/4-isaac_sim.md)"
 
 #: ../../source/4-reference/hardware/0-index.md:73
 #: 9118ee02908a4f7787d3c31cb0960a3b
@@ -429,8 +481,8 @@ msgid "RS485 / Modbus RTU"
 msgstr "RS485 / Modbus RTU"
 
 #: ../../source/4-reference/hardware/0-index.md:73
-#: fc365a865afb4608aa42a74f1555c848
-msgid "Grippers, 灵巧手, KWR75"
+#: e2fc63665e034bdcb935d4cb22b80e95
+msgid "Grippers, dexterous hands, KWR75"
 msgstr "夹爪、灵巧手、KWR75"
 
 #: ../../source/4-reference/hardware/0-index.md:73
@@ -464,45 +516,44 @@ msgstr "CAN FD"
 msgid "JX CSP"
 msgstr "JX CSP"
 
+#: ../../source/4-reference/hardware/0-index.md:73
+#: 27fe9ce3cfc54aceb2bd733a38dd3ea7
+msgid "[rokae-ros2-control](https://github.com/fiveages-sim/rokae-ros2-control)"
+msgstr "[rokae-ros2-control](https://github.com/fiveages-sim/rokae-ros2-control)"
+
+#: ../../source/4-reference/hardware/0-index.md:73
+#: 11e57f36df854d7c85486f0fa905b6e5
+msgid ""
+"Rokae collaborative arms. Parameters: [Configurable Hardware Parameters "
+"§2.2](10-hardware_parameters.md)"
+msgstr "Rokae 协作臂。参数见[可配置硬件参数 §2.2](10-hardware_parameters.md)"
+
 #: ../../source/4-reference/hardware/0-index.md:102
 #: a5f12bcaa23a4a04b75fce94a62981ba
 msgid "Private Hardware Interfaces"
 msgstr "私有驱动层"
 
-#: ../../source/4-reference/hardware/0-index.md:104
-#: c97d416f9fb5425f849acca5af0eb5ab
-msgid "Names only — configuration keys, API details, and SDK env vars stay in **that repository’s README after access**."
-msgstr "仅列名称 — 配置键、API 细节与 SDK 环境变量见开通后**该仓库 README**。"
-
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 1765bd844322460f8b1cdf0b91bf3daf
-msgid "Access Required"
-msgstr "需要访问权限"
-
-#: ../../source/4-reference/hardware/0-index.md:109
-#: 8793c83feebc4db4811c330c9fc4411c
-msgid "These packages require private repository access. Contact your team lead for access."
-msgstr "这些软件包需要私有仓库访问权限。请联系团队负责人申请访问。"
+#: ../../source/4-reference/hardware/0-index.md:105
+#: e07052efe30945759ef6eb6b2afc1d5e
+msgid ""
+"The source of these packages is in private repositories. "
+"`inex_ros2_control`, `eyou_canfd_ros2_control`, and `wuji_ros2_control` "
+"ship in the `ros-jazzy-arms-ros2-control-full` deb; their features and "
+"configuration are described below."
+msgstr ""
+"这些包的源码位于私有仓库。`inex_ros2_control`、`eyou_canfd_ros2_control` 和 "
+"`wuji_ros2_control` 随 `ros-jazzy-arms-ros2-control-full` deb "
+"提供，下文说明它们的功能与配置。"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: cda90d6fb5094899a5f06c671f6000fb
 msgid "Robots"
 msgstr "机器人"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 28436f7ae3a8416cb5a99155cc93487e
-msgid "rokae-ros2-control"
-msgstr "rokae-ros2-control"
-
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 820aea2f1cfe4848b2402d292c65fdd7
-msgid "Rokae collaborative arms"
-msgstr "珞石协作臂"
-
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 632310bc0ff7461cbcc1a90344b98a57
-msgid "eyou-ros2-control"
-msgstr "eyou-ros2-control"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: cb0994bb85714156b7beae6ee6e0e40c
+msgid "`eyou_ros2_control`"
+msgstr "`eyou_ros2_control`"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: 096a67dfaa1b45fca2d7afa2c5d95d69
@@ -514,20 +565,20 @@ msgstr "CANopen"
 msgid "Eyou harmonic drives"
 msgstr "Eyou 谐波减速器"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 444eaafae4e047649ef3e3e0789b735c
-msgid "eyou_canfd_ros2_control"
-msgstr "eyou_canfd_ros2_control"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: 4a2d6483d1584aef9191841ae1462238
+msgid "`eyou_canfd_ros2_control`"
+msgstr "`eyou_canfd_ros2_control`"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: e144c7bd358940b084ef0eebaf727b7c
 msgid "PHU CSP"
 msgstr "PHU CSP"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: e0ebd98782d341f8b62c025207213e8d
-msgid "inex-ros2-control"
-msgstr "inex-ros2-control"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: 22fd7f7ad6ff4199b4e643d980679eb0
+msgid "`inex_ros2_control`"
+msgstr "`inex_ros2_control`"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: aab8353dc6be4c4a9bf59e861784b151 f7e65c5aff3c429eaf37c25a3b390756
@@ -539,35 +590,35 @@ msgstr "自定义"
 msgid "iNexus + LinkerHand"
 msgstr "iNexus + LinkerHand"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: ac540925d9204b5f9cbe63b54d998cb3
-msgid "[wuji-ros2-control](../teleop/7-wuji_hand_hi.md)"
-msgstr "[wuji-ros2-control](../teleop/7-wuji_hand_hi.md)"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: d6bd39efadf248c48bd61b88de8f6ca5
+msgid "[`wuji_ros2_control`](../teleop/7-wuji_hand_hi.md)"
+msgstr "[`wuji_ros2_control`](../teleop/7-wuji_hand_hi.md)"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: 7980068a5a5848d0970d94bbccf394d7
 msgid "Ethernet"
 msgstr "以太网"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: f8b16efeaed647469ea3e3e9ea3afd5e
-msgid "Wuji Hand2"
-msgstr "Wuji Hand2"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: a297f6cc60324ebc87a16fccca4a4bd4
+msgid "Wuji Hand 2"
+msgstr "舞肌 Wuji Hand 2"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 58a68bdce06e4d2498949427b52047ab
-msgid "[dexcap-ros2-control](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)"
-msgstr "[dexcap-ros2-control](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: 6ed0f3dc1db64133b804a2ecdf2ca8d0
+msgid "[`dexcap_ros2_control`](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)"
+msgstr "[`dexcap_ros2_control`](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: 6f2f350449734a978676bfa6b77526a8
 msgid "DexCap V4"
 msgstr "DexCap V4"
 
-#: ../../source/4-reference/hardware/0-index.md:106
-#: 4357a35b7f1943cfa9092da636b3fb03
-msgid "fairino-ros2-control"
-msgstr "fairino-ros2-control"
+#: ../../source/4-reference/hardware/0-index.md:74
+#: 68e8a585628f486ea3962e6a2e183f77
+msgid "`fairino_ros2_control`"
+msgstr "`fairino_ros2_control`"
 
 #: ../../source/4-reference/hardware/0-index.md:106
 #: 40ca6949f0264b8c80d24de134cdbf1b
@@ -579,10 +630,185 @@ msgstr "ART SDK"
 msgid "Fairino arms"
 msgstr "Fairino 机械臂"
 
+#: ../../source/4-reference/hardware/0-index.md:116
+#: c37186c69c3249d0914cce744764043b
+msgid "iNex (`inex_ros2_control`)"
+msgstr "iNex（`inex_ros2_control`）"
+
+#: ../../source/4-reference/hardware/0-index.md:118
+#: 55da836bd59b407a9d3bdc2acc127edf
+msgid ""
+"Plugin `inex_ros2_control/InexSystemHardware` controls one seven-axis "
+"Rokae AR5 arm per hardware instance through the iNexus client SDK."
+msgstr ""
+"插件 `inex_ros2_control/InexSystemHardware` 通过 iNexus 客户端 SDK 控制 Rokae AR5 "
+"七轴臂，每个硬件实例控制一条臂。"
+
+#: ../../source/4-reference/hardware/0-index.md:120
+#: 7005122f64cd4b93bc29d06d56cfd65f
+msgid "State interfaces: `position` (rad) and `velocity` (rad/s)."
+msgstr "状态接口：`position`（rad）和 `velocity`（rad/s）。"
+
+#: ../../source/4-reference/hardware/0-index.md:121
+#: 9d59014264914a3eaa09176770fd44cc
+msgid "Command interface: `position` (rad), streamed as ServoJ at 1 kHz."
+msgstr "命令接口：`position`（rad），以 1 kHz 的 ServoJ 下发。"
+
 #: ../../source/4-reference/hardware/0-index.md:122
-#: 34efda79c1724b78a29948998b600f0e
-msgid "`fairino-ros2-control` wraps the Fairino ART SDK (install and network setup are in that README after access)."
-msgstr "`fairino-ros2-control` 封装 Fairino ART SDK（安装与组网见开通后该 README）。"
+#: 985c19d308864cd2899f5b6d3850454f
+msgid "Modes: joint position and joint impedance. Both stream position targets."
+msgstr "模式：关节位置和关节阻抗。两种模式都下发位置目标。"
+
+#: ../../source/4-reference/hardware/0-index.md:124
+#: af7b5a670cf248e3adde8f99fe4105cc
+msgid ""
+"The package also provides end-tool plugins for LinkerHand O6, L6, and O7 "
+"over the iNexus end-tool CAN passthrough or RS485 Modbus RTU, and an "
+"AG2F-90D gripper plugin over the end-tool Modbus RTU. Select the end-tool"
+" link with `left_ee_drive_type` / `right_ee_drive_type` (`inex_can` or "
+"`inex_rs485`)."
+msgstr ""
+"该包还提供经 iNexus 末端 CAN 透传或 RS485 Modbus RTU 控制 LinkerHand O6、L6、O7 "
+"的末端插件，以及经末端 Modbus RTU 控制 AG2F-90D 夹爪的插件。用 `left_ee_drive_type` / "
+"`right_ee_drive_type`（`inex_can` 或 `inex_rs485`）选择末端链路。"
+
+#: ../../source/4-reference/hardware/0-index.md:126
+#: 126cf6d29a2e4f0dad6316fe76769ea9
+msgid ""
+"Set the startup mode with `arm_ctrl_mode` (`position` or "
+"`joint_impedance`) and the joint stiffness with "
+"`inex_left_joint_stiffness` / `inex_right_joint_stiffness` under "
+"`hardware:` in `config/robot.local.yaml`. Switch between `POSITION` and "
+"`JOINT_IMPEDANCE` at runtime with the `ctrl_mode` parameter on "
+"`/<hardware_name>_mode_control`, or with the `set_joint_impedance` "
+"service. Full list: [Configurable Hardware Parameters "
+"§2.3](10-hardware_parameters.md)."
+msgstr ""
+"在 `config/robot.local.yaml` 的 `hardware:` 下，用 `arm_ctrl_mode`（`position` "
+"或 `joint_impedance`）设置启动模式，用 `inex_left_joint_stiffness` / "
+"`inex_right_joint_stiffness` 设置关节刚度。运行时可在 `/<hardware_name>_mode_control`"
+" 上用 `ctrl_mode` 参数，或用 `set_joint_impedance` 服务，在 `POSITION` 与 "
+"`JOINT_IMPEDANCE` 之间切换。完整列表见[可配置硬件参数 §2.3](10-hardware_parameters.md)。"
+
+#: ../../source/4-reference/hardware/0-index.md:128
+#: 4322970b575246a298115f5df0c1b78b
+msgid "Eyou CAN FD (`eyou_canfd_ros2_control`)"
+msgstr "Eyou CAN FD（`eyou_canfd_ros2_control`）"
+
+#: ../../source/4-reference/hardware/0-index.md:130
+#: 5263e84ef20b4d1baf8df22e3094647a
+msgid ""
+"Plugin `eyou_canfd_ros2_control/EyouHardware` drives up to 6 Eyou PHU "
+"joints over Linux SocketCAN (CAN FD) in cyclic synchronous position (CSP)"
+" mode."
+msgstr ""
+"插件 `eyou_canfd_ros2_control/EyouHardware` 通过 Linux SocketCAN（CAN "
+"FD），以循环同步位置（CSP）模式驱动最多 6 个 Eyou PHU 关节。"
+
+#: ../../source/4-reference/hardware/0-index.md:132
+#: ../../source/4-reference/hardware/0-index.md:144
+#: a636d00e59284267b3c61fa64472bd22 a98d11e94f7c44a98ade923431b1c17e
+msgid "Command interface: `position` (rad)."
+msgstr "命令接口：`position`（rad）。"
+
+#: ../../source/4-reference/hardware/0-index.md:133
+#: 5caa9ea03e2947828e55933651b37c85
+msgid ""
+"State interfaces: `position` (rad), `velocity` (rad/s), and `effort` (a "
+"ratio of the drive rated torque, not Nm)."
+msgstr "状态接口：`position`（rad）、`velocity`（rad/s）和 `effort`（驱动器额定转矩的比例，单位不是 Nm）。"
+
+#: ../../source/4-reference/hardware/0-index.md:135
+#: 6523fd75fedb4e15a93d67d7eb50451d
+msgid ""
+"The CAN thread resamples position commands and uses Ruckig to generate a "
+"trajectory within the velocity, acceleration, and jerk limits. When "
+"commands stop or become invalid, the driver runs a controlled stop and "
+"holds position. `/eyou/status` reports the driver state, and the "
+"`/eyou/clear_fault_and_enable` service (`std_srvs/Trigger`) requests "
+"recovery from `fault` or `holding`."
+msgstr ""
+"CAN 线程对位置命令重采样，并用 Ruckig 生成满足速度、加速度和 jerk "
+"限制的轨迹。命令停止或无效时，驱动执行受控停车并保持位置。`/eyou/status` "
+"报告驱动状态，`/eyou/clear_fault_and_enable` 服务（`std_srvs/Trigger`）请求从 `fault` 或"
+" `holding` 恢复。"
+
+#: ../../source/4-reference/hardware/0-index.md:137
+#: fb33002ec2d74242a31b761162d79b28
+msgid ""
+"Configuration is in the robot `ros2_control` `<hardware>` block. "
+"`motor_ids` is required, and the joint order must match `motor_ids` and "
+"the per-axis lists. Full list: [Configurable Hardware Parameters "
+"§3.2](10-hardware_parameters.md)."
+msgstr ""
+"配置位于机器人 `ros2_control` 的 `<hardware>` 块中。`motor_ids` 必填，关节顺序必须与 "
+"`motor_ids` 及各逐轴列表一致。完整列表见[可配置硬件参数 §3.2](10-hardware_parameters.md)。"
+
+#: ../../source/4-reference/hardware/0-index.md:139
+#: a42516b23daa4c5aab388d7aac486904
+msgid "Wuji Hand 2 (`wuji_ros2_control`)"
+msgstr "舞肌 Wuji Hand 2（`wuji_ros2_control`）"
+
+#: ../../source/4-reference/hardware/0-index.md:141
+#: 88b2f586729b43f69854ce3258fa0865
+msgid ""
+"Plugin `wuji_ros2_control/WujiHand2Hardware` drives the Wuji Hand 2 over "
+"Ethernet through the Wuji C SDK."
+msgstr "插件 `wuji_ros2_control/WujiHand2Hardware` 通过舞肌 C SDK，经以太网驱动舞肌 Wuji Hand 2。"
+
+#: ../../source/4-reference/hardware/0-index.md:143
+#: 8ddde996624a43eca622c6412a50ac1a
+msgid "20 joints, ordered from thumb to little finger."
+msgstr "20 个关节，顺序从拇指到小指。"
+
+#: ../../source/4-reference/hardware/0-index.md:145
+#: 094d2d1ef8f6458ebafca5cc3fa340cf
+msgid "State interfaces: `position` (rad), `velocity` (rad/s), and `effort`."
+msgstr "状态接口：`position`（rad）、`velocity`（rad/s）和 `effort`。"
+
+#: ../../source/4-reference/hardware/0-index.md:146
+#: d231528011d74328a383addf78ef01f4
+msgid ""
+"`mit_kp`, `mit_kd`, and `effort_limit` are hardware node parameters and "
+"can be changed at runtime with `ros2 param set` or rqt."
+msgstr ""
+"`mit_kp`、`mit_kd` 和 `effort_limit` 是硬件节点参数，运行时可用 `ros2 param set` 或 rqt "
+"修改。"
+
+#: ../../source/4-reference/hardware/0-index.md:148
+#: 99c308048a0b42dea05dd54d1038e9af
+msgid ""
+"On real hardware the driver scans for the hand and matches it by "
+"`hand_side`; the IP address is not set in YAML. Launch examples:"
+msgstr "真机上驱动会扫描手，并按 `hand_side` 匹配；YAML 中不设置 IP 地址。启动示例："
+
+#: ../../source/4-reference/hardware/0-index.md:150
+#: 8e1e90ccbe754ae587853eaebacec1d7
+msgid ""
+"# Mock / simulation\n"
+"ros2 launch basic_joint_controller hand.launch.py hand:=wuji type:=hand2\n"
+"\n"
+"# Real Hand2, single hand\n"
+"ros2 launch wuji_ros2_control hand2.launch.py hardware:=real direction:=1"
+"\n"
+"\n"
+"# Real Hands2, both hands\n"
+"ros2 launch wuji_ros2_control hands2.launch.py hardware:=real\n"
+msgstr ""
+"# Mock / 仿真\n"
+"ros2 launch basic_joint_controller hand.launch.py hand:=wuji type:=hand2\n"
+"\n"
+"# 真机 Hand2，单手\n"
+"ros2 launch wuji_ros2_control hand2.launch.py hardware:=real direction:=1"
+"\n"
+"\n"
+"# 真机 Hands2，双手\n"
+"ros2 launch wuji_ros2_control hands2.launch.py hardware:=real\n"
+
+#: ../../source/4-reference/hardware/0-index.md:161
+#: a69e816d01e648dc9a4ad6b05d272a4e
+msgid "See also [Wuji Hand hardware interface](../teleop/7-wuji_hand_hi.md)."
+msgstr "另见[舞肌手驱动层](../teleop/7-wuji_hand_hi.md)。"
 
 #: ../../source/4-reference/hardware/0-index.md:124
 #: b43e297b3b9c474ea46751b00492e920
@@ -600,16 +826,27 @@ msgstr ""
 "ros2 control list_controllers\n"
 "ros2 topic echo /joint_states\n"
 
-#: ../../source/4-reference/hardware/0-index.md:132
-#: 63b3cc161e8b4bfc8fcf7f8199beef29
-msgid "Hardware `<param>` values do **not** appear on `ros2 param list` unless that plugin also `declare_parameter`s them. Confirm the plugin and xacro as in [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)."
-msgstr "硬件 `<param>` **不会**出现在 `ros2 param list` 上，除非该插件也 `declare_parameter` 了同名项。按 [配置 ROS 2 控制器参数](../../2-how_to/4-controllers/12-ros2_parameters.md) 核对插件和 xacro。"
+#: ../../source/4-reference/hardware/0-index.md:171
+#: 2d967ab8d26d45509eaa290944634869
+msgid ""
+"A hardware `<param>` appears on `ros2 param list` when the plugin also "
+"declares it as a node parameter. To confirm the plugin and xacro, see "
+"[Configure ROS 2 controller "
+"parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)."
+msgstr ""
+"当插件同时把硬件 `<param>` 声明为节点参数时，它会出现在 `ros2 param list` 中。确认插件和 xacro 的方法见[配置"
+" ROS 2 控制器参数](../../2-how_to/4-controllers/12-ros2_parameters.md)。"
 
-#: ../../source/4-reference/hardware/0-index.md:134
-#: d056b900c9bc44489cc0aca319e8153d
+#: ../../source/4-reference/hardware/0-index.md:173
+#: 5e8c163967a24048b3e0500fe2d2bc50
 #, python-brace-format
-msgid "`{robot}_description/config/ocs2/*.info` are **OCS2 task / model files**, not ROS 2 parameters. `robot_name` chooses the description package at startup — [Controller ROS 2 parameters](../controllers/8-ros2_parameters.md)."
-msgstr "`{robot}_description/config/ocs2/*.info` 是 **OCS2 任务 / 模型文件**，不是 ROS 2 参数。启动时由 `robot_name` 选择描述包 — [控制器 ROS 2 参数](../controllers/8-ros2_parameters.md)。"
+msgid ""
+"For controller-level configuration and OCS2 task files "
+"(`{robot}_description/config/ocs2/*.info`), see [Controller ROS 2 "
+"parameters](../controllers/8-ros2_parameters.md)."
+msgstr ""
+"控制器层配置和 OCS2 任务文件（`{robot}_description/config/ocs2/*.info`）见[控制器 ROS 2 "
+"参数](../controllers/8-ros2_parameters.md)。"
 
 #: ../../source/4-reference/hardware/0-index.md:136
 #: ca7ce30a1f7c48118ffafb30a6ac7e25

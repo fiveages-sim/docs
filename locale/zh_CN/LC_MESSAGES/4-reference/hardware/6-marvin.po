@@ -26,18 +26,20 @@ msgid "Marvin"
 msgstr "Marvin"
 
 #: ../../source/4-reference/hardware/6-marvin.md:3
-#: 73c651214df54aa0ae6972f1a9ff98dd
+#: 8a426b00cf1f43aabe385102e40cd140
 msgid ""
 "Marvin SDK hardware interface plugin (M6 and related). Command interfaces"
-" are joint **`position` only**. Compliance is vendor `ctrl_mode` "
-"(`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / `POWER_OFF`) plus "
-"`joint_k_gains` / `joint_d_gains`. USB-dongle 夹爪 / 灵巧手 use "
-"[Modbus](7-modbus.md) or [CAN](8-can.md), not this package."
+" are joint **`position` only**. Compliance is selected with the vendor "
+"`ctrl_mode` (`POSITION`, `JOINT_IMPEDANCE`, `CART_IMPEDANCE`, `PD`, or "
+"`POWER_OFF`) together with the matching gain parameters. End-effectors on"
+" the arm’s internal bus are configured here. Standalone USB-RS485 or USB-"
+"CAN grippers and dexterous hands use [Modbus](7-modbus.md) or "
+"[CAN](8-can.md)."
 msgstr ""
-"Marvin SDK 驱动层插件（M6 及同系）。命令接口仅为关节 **`position`**。柔顺是厂商 "
-"`ctrl_mode`（`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / "
-"`POWER_OFF`）加上 `joint_k_gains` / `joint_d_gains`。USB 转接头夹爪 / 灵巧手走 "
-"[Modbus](7-modbus.md) 或 [CAN](8-can.md)，不是本包。"
+"Marvin SDK 驱动层插件（M6 及相关型号）。命令接口只有关节 **`position`**。柔顺性由厂商 "
+"`ctrl_mode`（`POSITION`、`JOINT_IMPEDANCE`、`CART_IMPEDANCE`、`PD` 或 "
+"`POWER_OFF`）及对应的增益参数选择。接在臂内部总线上的末端在本页配置。独立的 USB-RS485 或 USB-CAN 夹爪和灵巧手使用 "
+"[Modbus](7-modbus.md) 或 [CAN](8-can.md)。"
 
 #: ../../source/4-reference/hardware/6-marvin.md:5
 #: 1cbe3d71cbc74ceeac72616f171638ef
@@ -51,42 +53,46 @@ msgstr ""
 "/fiveages-sim/marvin-ros2-control/blob/master/README.md)"
 
 #: ../../source/4-reference/hardware/6-marvin.md:7
-#: 26f6e8c60d9a4c209611f6099d04fab7
+#: 8210331827b444769d7ca500e5f72cd3
 msgid ""
-"**Plugin:** `marvin_ros2_control/MarvinHardware`. URDF `<param>` are "
-"declared as node parameters. README §4 lists the Runtime set; "
-"`paramCallback` matches those plus `drag_mode`, `cart_type`, "
-"`*_kine_param` / `*_dyn_param`, `tool_debug_log`."
+"**Plugin:** `marvin_ros2_control/MarvinHardware`. URDF `<param>` entries "
+"are also declared as ROS 2 node parameters. The parameters listed under "
+"**Runtime** below can be changed while the driver is running with `ros2 "
+"param set`."
 msgstr ""
-"**插件：** `marvin_ros2_control/MarvinHardware`。URDF `<param>` "
-"声明为节点参数。README §4 列出运行时集合；`paramCallback` 对应这些，外加 "
-"`drag_mode`、`cart_type`、`*_kine_param` / `*_dyn_param`、`tool_debug_log`。"
+"**插件：** `marvin_ros2_control/MarvinHardware`。URDF `<param>` 同时声明为 ROS 2 "
+"节点参数。下文 **运行时** 下列出的参数可在驱动运行期间用 `ros2 param set` 修改。"
 
 #: ../../source/4-reference/hardware/6-marvin.md:9
-#: b448b3a9834047cbba300f84188c2a3d
+#: 5c5ef4c5239743cd95bf260202a9c5e6
 msgid ""
-"Tianji control SDK (`TJ_FX_ROBOT_CONTRL_SDK`, private submodule) is a "
-"pre-built library linked when this hardware interface compiles; it is not"
-" redistributed separately."
-msgstr "天机控制 SDK（`TJ_FX_ROBOT_CONTRL_SDK`，私有子模块）是预编译库，在本驱动层编译时链接；不单独再分发。"
+"Building `marvin_ros2_control` from source needs access to the private "
+"Tianji control SDK submodule (`TJ_FX_ROBOT_CONTRL_SDK`). The `ros-jazzy-"
+"arms-ros2-control-full` deb already includes the SDK libraries "
+"(`libMarvinSDK.so` and `libKine.so`)."
+msgstr ""
+"从源码编译 `marvin_ros2_control` 需要访问私有的天机控制 SDK 子模块（`TJ_FX_ROBOT_CONTRL_SDK"
+"`）。`ros-jazzy-arms-ros2-control-full` deb 已包含 SDK 库（`libMarvinSDK.so` 和 "
+"`libKine.so`）。"
 
 #: ../../source/4-reference/hardware/6-marvin.md:11
-#: 030136a4cd9e46a5a33b72cb1c82515b
+#: 8a201cb1c20249beb2d39f332a4c3816
 msgid ""
 "`left_ee_channel` / `right_ee_channel`: `1` = CAN/CAN FD, `2` = COM1 "
-"RS485 (source `COM1_CHANNEL`)."
-msgstr ""
-"`left_ee_channel` / `right_ee_channel`：`1` = CAN/CAN FD，`2` = COM1 "
-"RS485（源码 `COM1_CHANNEL`）。"
+"RS485."
+msgstr "`left_ee_channel` / `right_ee_channel`：`1` = CAN/CAN FD，`2` = COM1 RS485。"
 
 #: ../../source/4-reference/hardware/6-marvin.md:13
-#: 24caebda4d1c4e5a81dbdac790b9902e
+#: 4c32681c00ef421faf054f8572c364e8
 msgid ""
-"Tool-dynamics / 负载辨识 wizard: `ros2 run marvin_ros2_control "
-"tool_dyn_identify_wizard`. This wizard, and MIT-mode force control on "
-"Panthera HT / ARX: [How to use impedance "
+"Tool-dynamics (payload identification) wizard: `ros2 run "
+"marvin_ros2_control tool_dyn_identify_wizard`. This wizard, and MIT-mode "
+"force control on Panthera HT / ARX: [How to use impedance "
 "control](../../2-how_to/4-controllers/13-force_control.md)."
-msgstr "工具动力学 / 负载辨识向导：`ros2 run marvin_ros2_control tool_dyn_identify_wizard`。这个向导，以及 Panthera HT / 方舟无限的 MIT 力控：[如何使用阻抗控制](../../2-how_to/4-controllers/13-force_control.md)。"
+msgstr ""
+"工具动力学（负载辨识）向导：`ros2 run marvin_ros2_control "
+"tool_dyn_identify_wizard`。该向导以及 Panthera HT / ARX 的 MIT "
+"模式力控见[如何使用阻抗控制](../../2-how_to/4-controllers/13-force_control.md)。"
 
 #: ../../source/4-reference/hardware/6-marvin.md:15
 #: cdf09307e09e4cde8393602d30c259ee
@@ -196,9 +202,10 @@ msgid "`use_async_tool_comm`"
 msgstr "`use_async_tool_comm`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: b76e17c5b65844fea3786aebcee9ac38
-msgid "bool / `true` (source; not in README §3.1)"
-msgstr "bool / `true`（源码；README §3.1 未列出）"
+#: 49518db6e7fd4538829c09eb04acdcae 61f2a7131e8c40b1ac54c5a84936e6d0
+#: d4a234d1e384421da3c194be1d9e5e29
+msgid "bool / `true`"
+msgstr "bool / `true`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: 974fbce028824c0c91bd7bcc536f71de
@@ -206,19 +213,39 @@ msgid "Async tool IO"
 msgstr "异步工具 IO"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: 4a9b7397aa3144a4a1547a986de1340a
-msgid "`kwr75_ft_enabled` / `left_ft_enabled` / `right_ft_enabled`"
-msgstr "`kwr75_ft_enabled` / `left_ft_enabled` / `right_ft_enabled`"
+#: eef066298d1e402b928c910a44fef7a8
+msgid "`kwr75_ft_enabled`"
+msgstr "`kwr75_ft_enabled`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: efb2a84a856c4cf0a7c9c1a57e6b1053
-msgid "bool (source; not in README §3.1)"
-msgstr "bool（源码；README §3.1 未列出）"
+#: 4f8fb1c2a5f34acab65aaad6b1176c91
+msgid "bool / `false`"
+msgstr "bool / `false`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: 05990e0f413f4a2abd3ab188f1d30989
-msgid "COM2 KWR75"
-msgstr "COM2 KWR75"
+#: 738724aa154c4f1dbc0c527c35e54d12
+msgid "Enable the KWR75 force-torque sensor on the arm bus"
+msgstr "启用臂总线上的 KWR75 六维力传感器"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 9da508ef745846cc8801053173985d33
+msgid "`left_ft_enabled`"
+msgstr "`left_ft_enabled`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 90d55d1194224bc286a9c2f4b5bacdb5
+msgid "Read the left KWR75 when `kwr75_ft_enabled` is `true`"
+msgstr "`kwr75_ft_enabled` 为 `true` 时读取左侧 KWR75"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: f1e8403f81914402907615308bd0f600
+msgid "`right_ft_enabled`"
+msgstr "`right_ft_enabled`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: be2ba62da8874b6089f8dfc13aee8d22
+msgid "Read the right KWR75 when `kwr75_ft_enabled` is `true`"
+msgstr "`kwr75_ft_enabled` 为 `true` 时读取右侧 KWR75"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: e41d8034ff4c4780983be910a557187f
@@ -226,51 +253,138 @@ msgid "`left_ft_channel` / `right_ft_channel`"
 msgstr "`left_ft_channel` / `right_ft_channel`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: ac06bb6c71aa4b20acb1b64ca972d8f3
-msgid "int (source)"
-msgstr "int（源码）"
+#: bf970c3a6ae24aca83ba6f53487b264e
+msgid "int / `3`"
+msgstr "int / `3`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: 91c215b3fd274955b3e350d2a76b149b
-msgid "FT SDK channels"
-msgstr "力传感器 SDK 通道"
+#: 2efb7c7207c946ba956c8e8fd1381082
+msgid "SDK channel of the left / right KWR75 (`3` is COM2)"
+msgstr "左 / 右 KWR75 的 SDK 通道（`3` 为 COM2）"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: 7eeb9b586e954cf2b70db8b0b85a8816
+#: af84a48de50541f0baf3417b110b9b54
+msgid "`ft_poll_interval_ms`"
+msgstr "`ft_poll_interval_ms`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 379ee58cd7674b9b98a1a25dba00c203
+msgid "int / `0`"
+msgstr "int / `0`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 5d6ede0e4ba449d78d501b2c11091f16
 msgid ""
-"`ft_poll_interval_ms` / `ft_command_code` / `ft_convert_to_si` / "
-"`ft_gravity` / `ft_warmup_timeout_ms`"
-msgstr ""
-"`ft_poll_interval_ms` / `ft_command_code` / `ft_convert_to_si` / "
-"`ft_gravity` / `ft_warmup_timeout_ms`"
+"`0`: update the force-torque state interfaces in `read()`. `>0`: poll in "
+"a dedicated thread at this interval (ms)"
+msgstr "`0`：在 `read()` 中更新力传感器状态接口。`>0`：在专用线程中按此间隔（ms）轮询"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: d47fde65903644f7ab8c180e27f10269
-msgid "source"
-msgstr "source"
+#: e00e8df6ef3f4d8eb2bb36b6b81d8380
+msgid "`ft_command_code`"
+msgstr "`ft_command_code`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: e53ba45a98454b22b47a7c573acae4c5
-msgid "KWR75 on the arm bus"
-msgstr "机械臂总线上的 KWR75"
+#: 703699827bdb490b8b81d2e9dbfbc7de
+msgid "int / `72` (`0x48`)"
+msgstr "int / `72` (`0x48`)"
 
-#: ../../source/4-reference/hardware/6-marvin.md:31
-#: 54be07af235a4632bfbc2cfa44f0c7c0
+#: ../../source/4-reference/hardware/6-marvin.md
+#: dfdf42693b984a35996d8a6216a6427c
+msgid "Start-stream command sent to the KWR75"
+msgstr "发送给 KWR75 的开始数据流命令"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 304aa92b1bc547b9a22d337be03c0259
+msgid "`ft_convert_to_si`"
+msgstr "`ft_convert_to_si`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 9383c5b6df034de1994eb5636bc1301c
+msgid "Convert force and torque to SI units"
+msgstr "将力和力矩转换为国际单位"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: b6addfb992ee4f89a59a4b3debd3cbbd
+msgid "`ft_gravity`"
+msgstr "`ft_gravity`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 67f7c976dd7f49f682a43812cc058ce6
+msgid "double / `9.80665`"
+msgstr "double / `9.80665`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 941ee479d7814fb6bca22a83fa6fa5ed
+msgid "Gravity used for the unit conversion (m/s²)"
+msgstr "单位转换使用的重力加速度（m/s²）"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 9e018f5a651544bb9ef2e5201b863718
+msgid "`ft_warmup_timeout_ms`"
+msgstr "`ft_warmup_timeout_ms`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 54de715acffb4fd3b2fdc0a3e9bcf9fe
+msgid "int / `500`"
+msgstr "int / `500`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: d14ee83341264a6c938d30330c4a449d
+msgid "Warmup timeout (ms)"
+msgstr "预热超时（ms）"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 8e0757f6cb444be88c47677e5e18693b
+msgid "`pd_k_gains`"
+msgstr "`pd_k_gains`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: aa1dd79dbadc4a93a20fce9339c35af4
+msgid "double[7] / `[14,14,14,10.5,5.6,5.6,5.6]`"
+msgstr "double[7] / `[14,14,14,10.5,5.6,5.6,5.6]`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 32800c34de2b42ba994f8af89d1e7471
+msgid "Per-joint stiffness in `PD` mode"
+msgstr "`PD` 模式下的各关节刚度"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: e02b2313b61e4b19af1a6b273bd8c788
+msgid "`pd_d_gains`"
+msgstr "`pd_d_gains`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 8f296909388e49eb9d39c8f051463fd5
+msgid "double[7] / `[0.3×7]`"
+msgstr "double[7] / `[0.3×7]`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 053c2531c15f4a45a6282a48ad4e292b
+msgid "Per-joint damping in `PD` mode"
+msgstr "`PD` 模式下的各关节阻尼"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 26e628cfb29143bfabedc57d41d0ab2b
+msgid "`pd_control_period_ms`"
+msgstr "`pd_control_period_ms`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 02933ad8fa994393a632b5911ce85f7c
+msgid "int / `5`"
+msgstr "int / `5`"
+
+#: ../../source/4-reference/hardware/6-marvin.md
+#: 435edd3bc8e749bfb8068f73d87c9aea
 msgid ""
-"`pd_k_gains` / `pd_d_gains` / `pd_control_period_ms` / `use_drag_mode` "
-"are declared in `on_init` (source defaults `[14,14,14,10.5,5.6,5.6,5.6]`,"
-" `[0.3×7]`, `5`, `false`). They are **not** in `paramCallback` or README "
-"§4 — **Startup only**."
-msgstr ""
-"`pd_k_gains` / `pd_d_gains` / `pd_control_period_ms` / `use_drag_mode` 在 "
-"`on_init` 声明（源码默认 "
-"`[14,14,14,10.5,5.6,5.6,5.6]`、`[0.3×7]`、`5`、`false`）。它们**不在** "
-"`paramCallback` 或 README §4 —"
+"Command period for PD velocity feedforward (ms, 0–20; below 1 disables "
+"feedforward)"
+msgstr "PD 速度前馈的命令周期（ms，0–20；小于 1 时关闭前馈）"
 
-#: ../../source/4-reference/hardware/6-marvin.md:33
-#: 8f54b758d8c24cbdb0cfb446da0c0659
-msgid "Runtime (README §4 + `paramCallback`)"
-msgstr "运行时（README §4 + `paramCallback`）"
+#: ../../source/4-reference/hardware/6-marvin.md:41
+#: eb8fe2ffe40a4e858072851df0bf2fd0
+msgid "Runtime"
+msgstr "运行时"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: f549492b50f346bea4cbe4726aa833c8
@@ -283,9 +397,9 @@ msgid "string / `\"POSITION\"`"
 msgstr "string / `\"POSITION\"`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: b753791f98494a528604e38f8174d2ee
-msgid "`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / `POWER_OFF`"
-msgstr "`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / `POWER_OFF`"
+#: 12a7a625e42641749551c235dd531f1b
+msgid "`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / `PD` / `POWER_OFF`"
+msgstr "`POSITION` / `JOINT_IMPEDANCE` / `CART_IMPEDANCE` / `PD` / `POWER_OFF`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: 5dc31529b2744c678049dfed0c582bed
@@ -357,9 +471,9 @@ msgid "double / `10.0`"
 msgstr "double / `10.0`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: f64d04ca7f604877afa87eb4d7702355
-msgid "Joint speed limit (README XML example uses `50`)"
-msgstr "关节速度上限（README XML 示例用 `50`）"
+#: 1795818718144033b05c856763453971
+msgid "Joint speed limit"
+msgstr "关节速度上限"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: 3aca1e38023347cc86fffba74cc4a14b
@@ -367,9 +481,9 @@ msgid "`max_joint_acceleration`"
 msgstr "`max_joint_acceleration`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: be6256807cf749e5b091e24e422016f6
-msgid "Joint acc limit (README XML example uses `30`)"
-msgstr "关节加速度上限（README XML 示例用 `30`）"
+#: 7f8315de7e554e36a96df9cfc773ff86
+msgid "Joint acceleration limit"
+msgstr "关节加速度上限"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: f1f199bde2d9456aa6a047e5a27f62a4
@@ -432,11 +546,6 @@ msgid "`left_brake_release` / `right_brake_release`"
 msgstr "`left_brake_release` / `right_brake_release`"
 
 #: ../../source/4-reference/hardware/6-marvin.md
-#: 4f8fb1c2a5f34acab65aaad6b1176c91
-msgid "bool / `false`"
-msgstr "bool / `false`"
-
-#: ../../source/4-reference/hardware/6-marvin.md
 #: 47e98589759a40c1a0261faf08d73e4c
 msgid "Brake; README: only in `POWER_OFF` with hardware inactive"
 msgstr "抱闸；README：仅在 `POWER_OFF` 且硬件未激活时"
@@ -445,11 +554,6 @@ msgstr "抱闸；README：仅在 `POWER_OFF` 且硬件未激活时"
 #: e5fb3e99086d4a08b8f29f5911f3e6b9
 msgid "`tool_debug_log`"
 msgstr "`tool_debug_log`"
-
-#: ../../source/4-reference/hardware/6-marvin.md
-#: 409ec0f3ef8541f280a0b0838ecf4619
-msgid "bool / `false` (source)"
-msgstr "bool / `false`（源码）"
 
 #: ../../source/4-reference/hardware/6-marvin.md
 #: c3abe2172b6e4c858de829274dcdcb77
