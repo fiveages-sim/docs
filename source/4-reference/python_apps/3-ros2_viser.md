@@ -30,10 +30,10 @@ lerobot_ros2 and robot_action_composer declare an optional PyPI dependency `vise
 
 ## Library install (package development)
 
-When you are working on the `ros2_viser` tree itself (from the README):
+When you are working on the `ros2-viser` tree itself (from the README):
 
 ```bash
-cd ros2_viser
+cd ros2-viser
 pip install -e .
 ```
 
