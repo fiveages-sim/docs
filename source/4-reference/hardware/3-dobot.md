@@ -2,7 +2,7 @@
 
 TCP hardware interface plugin for Dobot CR. It communicates over fixed TCP ports: `29999` for dashboard commands and `30004` for real-time feedback.
 
-**Repository:** [fiveages-sim/dobot-cr-ros2-control](https://github.com/fiveages-sim/dobot-cr-ros2-control) · [README 配置参数](https://github.com/fiveages-sim/dobot-cr-ros2-control/blob/main/README.md)
+**Repository:** [fiveages-sim/dobot-cr-ros2-control](https://github.com/fiveages-sim/dobot-cr-ros2-control) · [README configuration parameters](https://github.com/fiveages-sim/dobot-cr-ros2-control/blob/main/README.md)
 
 **Plugin:** `dobot_ros2_control/DobotHardware`. All parameters apply at startup only.
 

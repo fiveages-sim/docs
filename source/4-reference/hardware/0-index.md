@@ -1,6 +1,6 @@
 # Hardware Interfaces
 
-This section documents ros2_control **hardware interfaces** — plugins that talk to the bus, vendor SDK, or simulation. Chinese **驱动层** is this same layer.
+This section documents ros2_control **hardware interfaces** — plugins that talk to the bus, vendor SDK, or simulation.
 
 Public plugins live under [arms_ros2_control `hardwares/`](https://github.com/fiveages-sim/arms_ros2_control/blob/main/.gitmodules) (plus in-tree `topic_based_ros2_control`). Use the plugin class from that robot’s `xacro/ros2_control/*.xacro`. Each public driver page has the intro (plugin class, repo) and its `<param>` tables.
 
