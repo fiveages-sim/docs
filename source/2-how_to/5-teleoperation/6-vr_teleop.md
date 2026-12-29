@@ -24,7 +24,7 @@ Store listings, extra package names, and ADB steps are in the headset / fa-py-li
 ```{admonition} Pico Recommended
 :class: tip
 
-**Pico Enterprise** is the preferred Pico SKU for VR teleop (USB 网络共享, matching Enterprise App, lower-latency tracking / 更跟手). Consumer Pico and Meta Quest use the same WebXR and XRoboToolkit choices in the `./run.sh` menu.
+**Pico Enterprise** is the preferred Pico SKU for VR teleop (USB 网络共享, matching Enterprise App, lower-latency tracking). Consumer Pico and Meta Quest use the same WebXR and XRoboToolkit choices in the `./run.sh` menu.
 ```
 
 ## 2. Prerequisites
@@ -119,7 +119,7 @@ On Pico, after XRoboToolkit reports Network Status **WORKING**, close the settin
 ```
 
 (vr-hand-tracking)=
-## 6. Hand tracking (手势)
+## 6. Hand tracking
 
 Menu items `6` and `3` follow the VR controllers. Optical wrists and bare hands are menu item `2`.
 
@@ -167,9 +167,9 @@ teleop_config:
 ```
 
 (controller-buttons)=
-## 8. Controller buttons (分体 vs 全身)
+## 8. Controller buttons (split body vs full body)
 
-Bindings depend on whether the robot is running **分体** (`split_body.launch.py`) or **全身** (`full_body.launch.py`). Shared on both:
+Bindings depend on whether the robot is running **split body** (`split_body.launch.py`) or **full body** (`full_body.launch.py`). Shared on both:
 
 | Control | Action |
 |---------|--------|
@@ -178,9 +178,9 @@ Bindings depend on whether the robot is running **分体** (`split_body.launch.p
 | Left stick click | Mirror |
 | Right stick click | `STORAGE` ↔ `UPDATE` (**OCS2 only**) |
 | Grip (short press) | Toggle stick plane (`XY` ↔ `Z+Yaw`) |
-| Left **Y** / right **B** | Per-arm: **分体** = VR pause/resume (停发指令). **全身** default = that arm’s WBC ENABLE/DISABLE (停单臂); after event 16, same pause/resume. See [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands). |
+| Left **Y** / right **B** | Per-arm: **split body** = VR pause/resume. **Full body** default = that arm’s WBC ENABLE/DISABLE; after event 15 or 16, same pause/resume. See [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands). |
 
-**全身** adds grip + stick (ignored in 分体; FSM must already be **OCS2**):
+**Full body** adds grip + stick (ignored in split body; FSM must already be **OCS2**):
 
 | Control | Action |
 |---------|--------|
@@ -188,38 +188,38 @@ Bindings depend on whether the robot is running **分体** (`split_body.launch.p
 | Right grip + right stick | WBC: up = dual-arm couple on/off, down = chassis unlock/lock, left = reserved, right = reference-joint track |
 | Both grips + left **Y** + right **B** | Event 16: toggle the Y/B latch between WBC arm disable and VR pause/resume |
 
-Grip + same-hand trigger switches that trigger’s gripper between percent and open/close. Pressing left **Y** and right **B** together (no grips) is scale-align (turns mirror off and returns to `STORAGE`). Both sticks together toggle chassis teleop ↔ end-effector control. For the complete `/teleop/controller_state` integer event code table (including reserved and upstream data-collection codes), see {ref}`teleop-event-codes`.
+Grip + same-hand trigger switches that trigger’s gripper between percent and open/close. Pressing left **Y** and right **B** together (no grips) sends event 15, which toggles the Y/B latch on full-body topologies, the same as event 16. Both sticks together toggle chassis teleop ↔ end-effector control. For the complete `/teleop/controller_state` integer event code table (including reserved and upstream data-collection codes), see {ref}`teleop-event-codes`.
 
 (stop-one-arm-vs-stop-sending-vr-commands)=
 ### 8.1 Stop one arm vs stop sending VR commands
 
-```{admonition} 停单臂 vs 停发指令
+```{admonition} Stop one arm vs stop sending VR commands
 :class: important
 
-On **全身**, default left **Y** / right **B** requests that arm’s WBC ENABLE/DISABLE (**停单臂**). Teleop pause (**停发指令**) is the other meaning of those buttons. Event 16 flips which meaning **Y** / **B** uses.
+On **full body**, default left **Y** / right **B** requests that arm’s WBC ENABLE/DISABLE. Teleop pause is the other meaning of those buttons. Events 15 and 16 flip which meaning **Y** / **B** uses.
 ```
 
-Y/B disable and event 16 apply when **全身** is active (`ocs2_wbc_controller`), VR is enabled, and FSM is **OCS2**. Implementation: [VRInputHandler README](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_target_manager/VR_INPUT_HANDLER_README.md) (「单臂启用 / 禁用与 Y/B 语义锁存」).
+Y/B disable and events 15 and 16 apply when **full body** is active (`ocs2_wbc_controller`), VR is enabled, and FSM is **OCS2**. Implementation: [VRInputHandler README](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_target_manager/VR_INPUT_HANDLER_README.md) (「单臂启用 / 禁用与 Y/B 语义锁存」).
 
 | What you want | Control | Result |
 |---------------|---------|--------|
-| **Stop one arm** (停单臂) | Default left **Y** / right **B** | Request that arm’s WBC ENABLE/DISABLE. After WBC confirms `ARM_DISABLED`, VR stops publishing pose to that arm and stops accumulating that arm’s stick offset. The other arm stays controllable. Re-enable rebases from the current robot pose and the current headset / controller pose, then clears that arm’s stick offset. Works in `UPDATE` and in `STORAGE`. |
-| **Stop sending VR commands** (停发指令) | After event 16, same left **Y** / right **B** | Freeze / resume VR input for that arm (pause). Needs `UPDATE`. |
-| Switch Y/B meaning | Event 16: both grips + left **Y** + right **B** | Latch toggles between “WBC arm disable” and “VR pause/resume”. |
+| **Stop one arm** | Default left **Y** / right **B** | Request that arm’s WBC ENABLE/DISABLE. After WBC confirms `ARM_DISABLED`, VR stops publishing pose to that arm and stops accumulating that arm’s stick offset. The other arm stays controllable. Re-enable rebases from the current robot pose and the current headset / controller pose, then clears that arm’s stick offset. Works in `UPDATE` and in `STORAGE`. |
+| **Stop sending VR commands** | After event 15 or 16, same left **Y** / right **B** | Freeze / resume VR input for that arm (pause). Needs `UPDATE`. |
+| Switch Y/B meaning | Event 15: left **Y** + right **B** (no grips); event 16: both grips + left **Y** + right **B** | Latch toggles between “WBC arm disable” and “VR pause/resume”. |
 
-**分体** ignores event 16. Left **Y** / right **B** stay VR pause/resume.
+**Split body** ignores events 15 and 16. Left **Y** / right **B** stay VR pause/resume.
 
 Mirror swaps which physical button maps to which arm. WBC enabled/disabled state and rebase stay on the real arm.
 
-When event 16 switches to pause and that arm is already `ARM_DISABLED`, the handler requests ENABLE, rebases, then freezes as paused. When it switches back to disable and that arm is already VR-paused, it requests DISABLE, then clears pause after WBC confirms. Under pause semantics, the right-stick click into `UPDATE` leaves the pause set.
+When event 15 or 16 switches to pause and that arm is already `ARM_DISABLED`, the handler requests ENABLE, rebases, then freezes as paused. When it switches back to disable and that arm is already VR-paused, it requests DISABLE, then clears pause after WBC confirms. Under pause semantics, the right-stick click into `UPDATE` leaves the pause set.
 
-Constraints on **全身**:
+Constraints on **full body**:
 
 - While the arms are coupled, Y/B cannot toggle a single arm.
 - You cannot enable couple while any arm is disabled.
-- While coupled, event 16 cannot switch the latch from pause back to disable (the latch stays).
-- While a WBC switch or an event-16 conversion is still pending, event 16 and Y/B are ignored.
-- If the topology leaves 全身, the latch returns to the default disable meaning.
+- While coupled, events 15 and 16 cannot switch the latch from pause back to disable (the latch stays).
+- While a WBC switch or an event-16 conversion is still pending, events 15 and 16 and Y/B are ignored.
+- If the topology leaves full body, the latch returns to the default disable meaning.
 
 `yb_pause_semantics` on `teleop/mode_state` is the current meaning of **Y** / **B**. Per-arm pause is `left_arm_paused` / `right_arm_paused`. WBC enable is `left_arm_state` / `right_arm_state` on `WbcCurrentState`. The RViz card shows the pause. [Current mode](#teleop-mode-status).
 
@@ -232,13 +232,13 @@ The card reads `teleop/mode_state` (`TeleopModeState`). With no robot namespace 
 
 Right-stick click toggles UPDATE and STORAGE while FSM is **OCS2**. In UPDATE the trigger writes the gripper.
 
-On 全身, `yb_pause_semantics` is the current meaning of left **Y** / right **B**. `false` is WBC single-arm disable (停单臂). `true` is teleop pause (停发指令). The buttons are in [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands). WBC enable is on {ref}`wbc-current-state`.
+On full body, `yb_pause_semantics` is the current meaning of left **Y** / right **B**. `false` is WBC single-arm disable. `true` is teleop pause. The buttons are in [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands). WBC enable is on {ref}`wbc-current-state`.
 
 ### 9.1 RViz teleop HUD
 
 Add `arms_rviz_control_plugin/TeleopModeDisplay` from Displays → Add. `Scale` runs from 0.5 to 2.0. Put RViz in the same namespace as `arms_target_manager`. The card appears when `teleop/mode_state` arrives with `enabled` true, in any FSM state.
 
-The card shows `TELEOP` `ON`/`OFF`, `MIRROR`, and `L`/`R` as `RUN` or `PAUSE`, plus the stick plane, chassis, and gripper mode. A click publishes the same `teleop/controller_state` events as the headset: `4` toggles UPDATE, `7` toggles mirror, and `L`/`R` match left **Y** / right **B**. On 全身, when `yb_pause_semantics` is false, `L`/`R` send event `16` first, wait until that flag becomes true, then send `3` or `6`.
+The card shows `TELEOP` `ON`/`OFF`, `MIRROR`, and `L`/`R` as `RUN` or `PAUSE`, plus the stick plane, chassis, and gripper mode. A click publishes the same `teleop/controller_state` events as the headset: `4` toggles UPDATE, `7` toggles mirror, and `L`/`R` match left **Y** / right **B**. On full body, when `yb_pause_semantics` is false, `L`/`R` send event `16` first, wait until that flag becomes true, then send `3` or `6`.
 
 The clip shows this card. `TELEOP ON` is green. `TELEOP OFF` is STORAGE. `PAUSE` is magenta. `RUN` is green. `STICK XY` is the arm stick plane. `WAIST XY` and `WAIST ZYAW` replace those labels while the body mode is 跟随. `GRIP %` is percent mode. `GRIP SW` is open/close.
 
@@ -306,11 +306,11 @@ Then:
 
 - Confirm `enable_vr: true` in the description’s `config/ocs2/target_manager.yaml` (most robots default off)
 - Confirm `update_mode` is true on `teleop/mode_state` (UPDATE / HUD `TELEOP ON`) after entering OCS2. In STORAGE, arm targets and the VR gripper wait for the next UPDATE.
-- On **全身**, that arm’s `WbcCurrentState` is `ARM_ENABLED`, and `left_arm_paused` / `right_arm_paused` is false when you expect the arm to follow — [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands)
+- On **full body**, that arm’s `WbcCurrentState` is `ARM_ENABLED`, and `left_arm_paused` / `right_arm_paused` is false when you expect the arm to follow — [Stop one arm vs stop sending VR commands](#stop-one-arm-vs-stop-sending-vr-commands)
 - Check target poses are within workspace
 - Ensure no safety limits are triggered
 
-### 13.4 `base_footprint` missing (全身 / FULL_BODY)
+### 13.4 `base_footprint` missing (full body / FULL_BODY)
 
 FULL_BODY may warn that `lookupTransform` cannot find `base_footprint`. Default `vr_follow_frame` is `base_footprint`. Set `vr_follow_frame` in `config/ocs2/target_manager.yaml` to the robot’s real base (for example `base_link`).
 

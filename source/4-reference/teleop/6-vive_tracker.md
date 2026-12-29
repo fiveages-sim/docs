@@ -23,8 +23,8 @@ Maps Vive tracker poses to arm end-effector targets:
 
 | Topic | Type | Description |
 |-------|------|-------------|
-| `/teleop/left_ee_pose` | `geometry_msgs/Pose` | Left absolute end-effector pose |
-| `/teleop/right_ee_pose` | `geometry_msgs/Pose` | Right absolute end-effector pose |
+| `/teleop/left_ee_pose` | `geometry_msgs/msg/Pose` | Left absolute end-effector pose |
+| `/teleop/right_ee_pose` | `geometry_msgs/msg/Pose` | Right absolute end-effector pose |
 
 `tracker_openvr` publishes these two poses. A side with no tracker publishes an identity pose while any live side is enabled. Headset pose, sticks, and triggers are on {ref}`the teleop pose stream <teleop-pose-stream>`.
 

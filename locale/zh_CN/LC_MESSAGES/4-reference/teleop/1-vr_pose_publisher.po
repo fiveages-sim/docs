@@ -12,12 +12,12 @@ msgstr ""
 "POT-Creation-Date: 2026-11-26 11:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:1
@@ -222,8 +222,8 @@ msgstr ""
 #: 3d6e80fa74e6461190b3a2a69616a2c7
 msgid ""
 "Requires the **edition-matching** XRoboToolkit App on the headset "
-"(Enterprise ≠ consumer Pico App). `./run.sh vr-xrt-service stop` shuts "
-"down the PC Service."
+"(Enterprise ≠ consumer Pico App). `./run.sh vr-xrt-service stop` shuts down "
+"the PC Service."
 msgstr ""
 "需要在头显上安装**与版本匹配**的 XRoboToolkit App（企业版 ≠ 消费版 Pico App）。`./run.sh vr-xrt-"
 "service stop` 关闭 PC Service。"
@@ -234,20 +234,85 @@ msgid "Topics Published"
 msgstr "发布的话题"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:65
-#: d022f17f1400435aaf7950444df5d516
+#: d33f698c7a184120913b9b5fc67650d5
+msgid "`xr_target_node` publishes these root topics for both backends:"
+msgstr "`xr_target_node` 为两种后端发布以下根话题："
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: c96dbd07074748a9a81bd2f39df5d67d
+msgid "Topic"
+msgstr "话题"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 72e3bf31ec784bad846d33fc08672359
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 44d02200882542f48dbe2ab915f918ca
+msgid "`/teleop/head_pose`"
+msgstr "`/teleop/head_pose`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 8f2f1240c8d24ff88cdc0e8b7f56e3a1 9e66750a016346ea8ed44499926ffc67
+#: c2fda96834864c7d8e476c2cbd237209
+msgid "`geometry_msgs/msg/Pose`"
+msgstr "`geometry_msgs/msg/Pose`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: f9660619e84e4b118d40cb7c0deee0e6
+msgid "`/teleop/left_ee_pose`"
+msgstr "`/teleop/left_ee_pose`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 0a671e37bc264cdfa81e1cc95155c54b
+msgid "`/teleop/right_ee_pose`"
+msgstr "`/teleop/right_ee_pose`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: d3200f4329be4051bffbb88f5af49f75
+msgid "`/teleop/controller_state`"
+msgstr "`/teleop/controller_state`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 8f445ca5f5714cafbbaa19d6a1491923
+msgid "`std_msgs/msg/Int32`"
+msgstr "`std_msgs/msg/Int32`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 5114c90ee6704292881beda3e5ceb43b
+msgid "`/teleop/thumbstick_axes`"
+msgstr "`/teleop/thumbstick_axes`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 9f925d6510624c1a828ba4955271a773 f4cd573127094bbbb3f1983621e63341
+msgid "`geometry_msgs/msg/Twist`"
+msgstr "`geometry_msgs/msg/Twist`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 15240aba08124ab18c8955cb499f95ef
+msgid "`/teleop/trigger_values`"
+msgstr "`/teleop/trigger_values`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: 9e7203e77d754366bb58c667802fadd3
+msgid "`/teleop/xrt_diag`"
+msgstr "`/teleop/xrt_diag`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:54
+#: a448341604ab47b0ac6c7f2d557b8fc5
+msgid "`std_msgs/msg/Int64MultiArray`"
+msgstr "`std_msgs/msg/Int64MultiArray`"
+
+#: ../../source/4-reference/teleop/1-vr_pose_publisher.md:77
+#: 52c7555e42224d3f98e9051cb29c15d5
 #, python-brace-format
 msgid ""
-"`xr_target_node` publishes the headset set for both backends: poses, "
-"button events, sticks, triggers, and `/teleop/xrt_diag`. Names, types, "
-"fields, and rates are in {ref}`teleop-pose-stream`. "
-"`dexcap_cartesian_teleop` and `tracker_openvr` publish the two end-"
-"effector poses on that same pair. The status latch is {ref}`Teleop topics"
-" and data <teleop-topics-and-data>`."
+"Fields and rates are in {ref}`the teleop pose stream <teleop-pose-stream>`. "
+"The status latch is {ref}`Teleop topics and data <teleop-topics-and-data>`."
 msgstr ""
-"`xr_target_node` 为两种后端发布头显这一组：位姿、按键事件、摇杆、扳机和 `/teleop/xrt_diag`。名称、类型、字段和频率在 "
-"{ref}`遥操位姿流 <teleop-pose-stream>`。`dexcap_cartesian_teleop` 和 "
-"`tracker_openvr` 把左右末端位姿发到同一对话题上。状态锁存见 {ref}`遥操相关话题与数据说明 "
-"<teleop-topics-and-data>`。"
+"字段与频率见{ref}`遥操作位姿数据流 <teleop-pose-stream>`。状态锁存见{ref}`遥操作话题与数据 <teleop-"
+"topics-and-data>`。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:67
 #: 64086a1047e5464cba211306d38ccfd2
@@ -259,17 +324,16 @@ msgstr "配置"
 #, python-brace-format
 msgid ""
 "Robot-side VR insertion is separate: set `enable_vr: true` in the "
-"description’s `config/ocs2/target_manager.yaml` (most robots default "
-"off). Same file: `vr_update_rate`, `vr_follow_frame`. Button map "
-"(including WBC stop-one-arm vs VR pause) and follow-frame "
-"troubleshooting: {ref}`stop-one-arm-vs-stop-sending-vr-commands`. The "
-"latched mode for that session is `teleop/mode_state`: {ref}`teleop-mode-"
-"status`."
+"description’s `config/ocs2/target_manager.yaml` (most robots default off). "
+"Same file: `vr_update_rate`, `vr_follow_frame`. Button map (including WBC "
+"stop-one-arm vs VR pause) and follow-frame troubleshooting: {ref}`stop-one-"
+"arm-vs-stop-sending-vr-commands`. The latched mode for that session is "
+"`teleop/mode_state`: {ref}`teleop-mode-status`."
 msgstr ""
 "机器人侧的 VR 接入是另一处：在描述包 `config/ocs2/target_manager.yaml` 中设置 `enable_vr: "
-"true`（多数机型默认关闭）。同一文件还有 `vr_update_rate`、`vr_follow_frame`。按键表（含 WBC 停单臂与 "
-"VR 停发指令）与跟随坐标系排查见 {ref}`stop-one-arm-vs-stop-sending-vr-"
-"commands`。该会话锁存的模式在 `teleop/mode_state`：{ref}`teleop-mode-status`。"
+"true`（多数机型默认关闭）。同一文件还有 `vr_update_rate`、`vr_follow_frame`。按键表（含 WBC 停单臂与 VR "
+"停发指令）与跟随坐标系排查见 {ref}`stop-one-arm-vs-stop-sending-vr-commands`。该会话锁存的模式在 "
+"`teleop/mode_state`：{ref}`teleop-mode-status`。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:71
 #: 089dc5fc59d84db49eda3888241548d8
@@ -348,8 +412,8 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgstr "./run.sh vr --mode xrt\n"
 
 #~ msgid ""
-#~ "Requires XROtoolkit app on VR device."
-#~ " Provides better tracking responsiveness."
+#~ "Requires XROtoolkit app on VR device. Provides better tracking "
+#~ "responsiveness."
 #~ msgstr "需要在 VR 设备上安装 XROtoolkit 应用，可提供更好的追踪响应。"
 
 #~ msgid "Enterprise edition offers lower-latency tracking"
@@ -359,11 +423,9 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgstr "推荐 Pico"
 
 #~ msgid ""
-#~ "**Pico headsets have the best support.**"
-#~ " The enterprise edition has a faster"
-#~ " release cadence, enabling lower-latency"
-#~ " tracking for more responsive control "
-#~ "(更跟手)."
+#~ "**Pico headsets have the best support.** The enterprise edition has a faster"
+#~ " release cadence, enabling lower-latency tracking for more responsive "
+#~ "control (更跟手)."
 #~ msgstr "**Pico 头显的支持最好。** 企业版发布节奏更快，追踪延迟更低，控制更跟手。"
 
 #~ msgid "For VR device on different network:"
@@ -447,29 +509,20 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ "    right: right_ee\n"
 
 #~ msgid ""
-#~ "Robot-side VR insertion is separate: "
-#~ "set `enable_vr: true` in the "
-#~ "description’s `config/ocs2/target_manager.yaml` (most "
-#~ "robots default off). Same file: "
-#~ "`vr_update_rate`, `vr_follow_frame`. Button map "
-#~ "(including WBC stop-one-arm vs VR"
-#~ " pause) and follow-frame troubleshooting:"
-#~ " {ref}`stop-one-arm-vs-stop-"
-#~ "sending-vr-commands`."
+#~ "Robot-side VR insertion is separate: set `enable_vr: true` in the "
+#~ "description’s `config/ocs2/target_manager.yaml` (most robots default off). "
+#~ "Same file: `vr_update_rate`, `vr_follow_frame`. Button map (including WBC "
+#~ "stop-one-arm vs VR pause) and follow-frame troubleshooting: {ref}`stop-one-"
+#~ "arm-vs-stop-sending-vr-commands`."
 #~ msgstr ""
-#~ "机器人侧的 VR 接入是另一处：在描述包 "
-#~ "`config/ocs2/target_manager.yaml` 中设置 `enable_vr: "
-#~ "true`（多数机型默认关闭）。同一文件还有 `vr_update_rate`、`vr_follow_frame`。按键表（含"
-#~ " WBC 停单臂 vs VR 停发指令）与跟随坐标系排查见 {ref"
-#~ "}`stop-one-arm-vs-stop-sending-vr-"
-#~ "commands`。"
+#~ "机器人侧的 VR 接入是另一处：在描述包 `config/ocs2/target_manager.yaml` 中设置 `enable_vr: "
+#~ "true`（多数机型默认关闭）。同一文件还有 `vr_update_rate`、`vr_follow_frame`。按键表（含 WBC 停单臂 vs "
+#~ "VR 停发指令）与跟随坐标系排查见 {ref}`stop-one-arm-vs-stop-sending-vr-commands`。"
 
 #~ msgid ""
-#~ "They use **different headset Apps** —"
-#~ " do not install one App and "
-#~ "expect it to cover both."
+#~ "They use **different headset Apps** — do not install one App and expect it "
+#~ "to cover both."
 #~ msgstr "它们使用**不同的头显 App** — 不要安装一个 App 就期望同时覆盖两者。"
-
 
 #~ msgid "USB 网络共享; **different App** from consumer Pico"
 #~ msgstr "USB 网络共享；**App 与消费版 Pico 不同**"
@@ -480,3 +533,14 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ msgid "**Pico consumer / Quest:** Wi-Fi (or other IP) only for this doc."
 #~ msgstr "**Pico 消费版 / Quest：** 本文仅记录 Wi-Fi（或其他 IP）。"
 
+#~ msgid ""
+#~ "`xr_target_node` publishes the headset set for both backends: poses, button "
+#~ "events, sticks, triggers, and `/teleop/xrt_diag`. Names, types, fields, and "
+#~ "rates are in {ref}`teleop-pose-stream`. `dexcap_cartesian_teleop` and "
+#~ "`tracker_openvr` publish the two end-effector poses on that same pair. The "
+#~ "status latch is {ref}`Teleop topics and data <teleop-topics-and-data>`."
+#~ msgstr ""
+#~ "`xr_target_node` 为两种后端发布头显这一组：位姿、按键事件、摇杆、扳机和 `/teleop/xrt_diag`。名称、类型、字段和频率在"
+#~ " {ref}`遥操位姿流 <teleop-pose-stream>`。`dexcap_cartesian_teleop` 和 "
+#~ "`tracker_openvr` 把左右末端位姿发到同一对话题上。状态锁存见 {ref}`遥操相关话题与数据说明 <teleop-topics-and-"
+#~ "data>`。"

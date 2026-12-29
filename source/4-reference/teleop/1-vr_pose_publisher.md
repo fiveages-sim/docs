@@ -62,7 +62,19 @@ Requires the **edition-matching** XRoboToolkit App on the headset (Enterprise â‰
 
 ## Topics Published
 
-`xr_target_node` publishes the headset set for both backends: poses, button events, sticks, triggers, and `/teleop/xrt_diag`. Names, types, fields, and rates are in {ref}`teleop-pose-stream`. `dexcap_cartesian_teleop` and `tracker_openvr` publish the two end-effector poses on that same pair. The status latch is {ref}`Teleop topics and data <teleop-topics-and-data>`.
+`xr_target_node` publishes these root topics for both backends:
+
+| Topic | Type |
+|-------|------|
+| `/teleop/head_pose` | `geometry_msgs/msg/Pose` |
+| `/teleop/left_ee_pose` | `geometry_msgs/msg/Pose` |
+| `/teleop/right_ee_pose` | `geometry_msgs/msg/Pose` |
+| `/teleop/controller_state` | `std_msgs/msg/Int32` |
+| `/teleop/thumbstick_axes` | `geometry_msgs/msg/Twist` |
+| `/teleop/trigger_values` | `geometry_msgs/msg/Twist` |
+| `/teleop/xrt_diag` | `std_msgs/msg/Int64MultiArray` |
+
+Fields and rates are in {ref}`the teleop pose stream <teleop-pose-stream>`. The status latch is {ref}`Teleop topics and data <teleop-topics-and-data>`.
 
 ## Configuration
 
