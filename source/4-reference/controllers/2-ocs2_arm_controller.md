@@ -39,9 +39,9 @@ README integers (the package README lists them as received on `/control_input`):
 - **MoveJ and command values**: `arms_controller_common` also implements **MoveJ** (`StateMoveJ`) and `FSMCommandPublisher`, which publishes **`std_msgs/Int32`** on `/fsm_command` (values in that header: `1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ).
 - **Mixed stacks**: On mixed OCS2/WBC stacks, **Basic Joint Controller** treats `3` and `4` as MOVEJ, while this controller treats `3` as **OCS2** and `4` as MOVEJ — see [Basic Joint Controller](7-basic_joint_controller.md).
 
-## Split-body launch (分体控制)
+## Split-body launch
 
-`split_body.launch.py` is the **分体控制** path (`launch_mode` `split_body`):
+`split_body.launch.py` is the **split-body control** path (`launch_mode` `split_body`):
 
 - Arms: `ocs2_arm_controller`
 - Body and head: `basic_joint_controller` (`setup_body_controllers` for `body` and `head`, e.g. `body_joint_controller`)
@@ -51,15 +51,15 @@ README integers (the package README lists them as received on `/control_input`):
 ros2 launch ocs2_arm_controller split_body.launch.py robot:=<robot>
 :::
 
-The same package also has `full_body.launch.py` (`launch_mode` `full_body`), which spawns **`ocs2_wbc_controller`** when the robot config type is `ocs2_wbc_controller/Ocs2WbcController`. That is **全身控制** — see [OCS2 WBC Controller](3-ocs2_wbc.md).
+The same package also has `full_body.launch.py` (`launch_mode` `full_body`), which spawns **`ocs2_wbc_controller`** when the robot config type is `ocs2_wbc_controller/Ocs2WbcController`. That is **full-body control** — see [OCS2 WBC Controller](3-ocs2_wbc.md).
 
 ## Cartesian topics (`arms_target_manager`)
 
 End-effector Cartesian topics are managed by [`arms_target_manager`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md) (`PoseBasedReferenceManager`): `/left_target`, `/left_target/stamped`, `/left_target/twist`, `/left_target/relative`, plus right / dual counterparts and `/left_current_target`.
 
 - **IK MoveL in MOVEJ**: On this controller, MOVEJ + `/left_target/stamped` (and right / dual) can run IK **MoveL** via [lina_planning](5-lina_planning.md) (`StateMoveJ.startLinearTrajectory`). Without that library the MOVEJ Cartesian side is a no-op. MoveL limits and durations are the `movel_*` parameters in [Controller ROS 2 parameters](8-ros2_parameters.md#ocs2-arm-controller).
-- **全身控制**: `ocs2_wbc_controller` MOVEJ accepts joint arrays only; `full_body.launch.py` sets `enable_movej_cartesian_markers:=false`.
-- **Body and head**: 分体控制 uses `basic_joint_controller` for the body and head joints; Cartesian `/body_target…` and `/head_target…` are used on 全身控制.
+- **full-body control**: `ocs2_wbc_controller` MOVEJ accepts joint arrays only; `full_body.launch.py` sets `enable_movej_cartesian_markers:=false`.
+- **Body and head**: split-body control uses `basic_joint_controller` for the body and head joints; Cartesian `/body_target…` and `/head_target…` are used on full-body control.
 
 Full tables: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md). Parameterized **MoveL / MoveC / MoveJ** also exist as actions (`ExecuteLinear`, `MovecUseIK`, `JointTrajectory`) on this controller; Python: [ros2_robot_interface](../python_apps/1-ros2_robot_interface.md). Types: [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md).
 

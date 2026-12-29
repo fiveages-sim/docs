@@ -1,6 +1,6 @@
 # Adaptive Gripper Controller
 
-夹爪 controller (`adaptive_gripper_controller`) and related teleop command nodes.
+Gripper controller (`adaptive_gripper_controller`) and related teleop command nodes.
 
 **Repository:** [fiveages-sim/arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control)
 
@@ -46,17 +46,17 @@ Python ([ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)):
 - `left_gripper_handler.send_joint_positions`: direct stroke (force feedback off)
 - `send_target_command`: `0` / `1`
 - `send_position_percent`: `0`–`1`
-- On a 灵巧手, the same `target_command` / `target_percent` names go to the [Basic Joint Controller](7-basic_joint_controller.md) Home-config blend.
+- On a dexterous hand, the same `target_command` / `target_percent` names go to the [Basic Joint Controller](7-basic_joint_controller.md) Home-config blend.
 
 ## Teleop command nodes
 
 Teleop and target management run as standalone ROS 2 nodes in `command/` (`arms_target_manager`, `arms_teleop`, …). Demo launch starts `arms_target_manager` when `enable_arms_target_manager` is `true`.
 
-`arms_target_manager` owns `/left_target` / `/stamped` / `/twist` / `/relative` (and right / dual / WBC body-head). Tables: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md). README: [arms_target_manager](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md). WBC body/head Cartesian topics are available with `ocs2_wbc_controller` and the 全身 launch/config.
+`arms_target_manager` owns `/left_target` / `/stamped` / `/twist` / `/relative` (and right / dual / WBC body-head). Tables: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md). README: [arms_target_manager](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md). WBC body/head Cartesian topics are available with `ocs2_wbc_controller` and the full body launch/config.
 
 ## Related
 
-- [Controller ROS 2 parameters](8-ros2_parameters.md) — 夹爪 keys and `arms_target_manager` node params
+- [Controller ROS 2 parameters](8-ros2_parameters.md) — gripper keys and `arms_target_manager` node params
 - [OCS2 Arm Controller](2-ocs2_arm_controller.md)
 - [Basic Joint Controller](7-basic_joint_controller.md)
 - [ros2_control here](../../3-concepts/1-ros2_control_here.md)

@@ -44,7 +44,7 @@ The [ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_contr
 ros2 topic pub --once /fsm_command std_msgs/msg/Int32 "data: 2"   # HOLD
 :::
 
-Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [分体控制 vs 全身控制](7-split_vs_wbc.md). Teleop uses a separate interface — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
+Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [Split body vs full body](7-split_vs_wbc.md). Teleop uses a separate interface — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
 
 ## Status and command topics
 

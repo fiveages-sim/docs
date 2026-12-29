@@ -60,7 +60,7 @@ The primary MoveJ parameter table is [Basic Joint → MoveJ](#basic-joint-movej)
 
 Plugin `basic_joint_controller/BasicJointController`. Also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters). Home keys: [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome). Hold keys: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/basic_joint_controller/README.md) / [README_zh](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/basic_joint_controller/README_zh.md). Topics: [Basic Joint Controller](7-basic_joint_controller.md). How-to: [Use Basic Joint Controller](../../2-how_to/4-controllers/11-basic_joint.md).
 
-This is the **primary MoveJ parameter table**. 灵巧手 uses `target_command_*` on this controller (not **Adaptive Gripper Controller**).
+This is the **primary MoveJ parameter table**. Dexterous hand uses `target_command_*` on this controller (not **Adaptive Gripper Controller**).
 
 (basic-joint-movej)=
 ### MoveJ
@@ -83,7 +83,7 @@ README defaults below. Shared C++ `auto_declare` on **OCS2 Arm Controller** uses
 
 MOVEJ `cartesian_defaults.*` (IK MoveL when `lina_planning` is present) are **Runtime** on the next MOVEJ command — [`arms_target_manager` README in #120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/command/arms_target_manager/README.md).
 
-### 灵巧手 (`target_command`)
+### dexterous hand (`target_command`)
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -126,7 +126,7 @@ Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `a
 (adaptive-gripper-controller)=
 ## Adaptive Gripper Controller
 
-夹爪. Plugin `adaptive_gripper_controller/AdaptiveGripperController`. README [配置参数](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/adaptive_gripper_controller/README.md). Command channels: [Adaptive Gripper Controller](6-gripper_teleop_plugins.md). Open/close limits come from `/robot_description`.
+Gripper. Plugin `adaptive_gripper_controller/AdaptiveGripperController`. README [configuration parameters](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/adaptive_gripper_controller/README.md). Command channels: [Adaptive Gripper Controller](6-gripper_teleop_plugins.md). Open/close limits come from `/robot_description`.
 
 Uses `joint` (singular), not `joints`. `update_rate` and ControllerInterface command/state lists are **Startup only** at load. No `on_set_parameters` callback and no re-read in `update()`.
 

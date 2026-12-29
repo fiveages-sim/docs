@@ -1,6 +1,6 @@
 # Basic Joint Controller
 
-Joint-position controller (`basic_joint_controller/BasicJointController`) with a three-state FSM (HOME / HOLD / MOVEJ). Optional 灵巧手 switch/percent control and optional waist lifting/turning.
+Joint-position controller (`basic_joint_controller/BasicJointController`) with a three-state FSM (HOME / HOLD / MOVEJ). Optional dexterous hand switch/percent control and optional waist lifting/turning.
 
 ```{admonition} Source of truth
 :class: important
@@ -49,10 +49,10 @@ Command topics are namespaced to the controller name (README example: `/left_han
 :end-line: 291
 ```
 
-- **灵巧手 topics** (`target_command` / `target_percent`): enabled by `target_command_enabled`.
+- **dexterous hand topics** (`target_command` / `target_percent`): enabled by `target_command_enabled`.
 - **Waist topics**: enabled by `waist_lifting_enabled`. Waist pose also has a `WaistLiftingPose` **action** (`…/waist_lifting_pose`); Python prefers `execute_waist_lifting_pose_*_action` when a result is needed.
 - **Waist pose frames**: Absolute-pose defaults match **FiveAges W2** (`base_footprint` / `body_base`). README example for **ARX Lift / Lift 2S**: `waist_lifting_type: single_joint` with `base_link` / `lift_link`. Height-only commands (`waist_lifting`, `waist_lifting_command`, `target_joint_position`) set joint positions, so they use joint values rather than those frames.
-- **Controller namespace**: On **分体控制**, the body instance is typically `/body_joint_controller/…`. On **全身控制**, [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same waist names under `/ocs2_wbc_controller/…`.
+- **Controller namespace**: On **split-body control**, the body instance is typically `/body_joint_controller/…`. On **full-body control**, [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same waist names under `/ocs2_wbc_controller/…`.
 - **Cartesian EE topics**: EE `*/twist` and `*/relative` are handled by `arms_target_manager` — [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
 ## Demo launch (README)
@@ -81,8 +81,8 @@ Build (README): `colcon build --packages-up-to basic_joint_controller --symlink-
 - [Controller ROS 2 parameters](8-ros2_parameters.md) — README keys and Startup vs Runtime
 - [Use Basic Joint Controller](../../2-how_to/4-controllers/11-basic_joint.md)
 - [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)
-- [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)
-- [OCS2 Arm Controller](2-ocs2_arm_controller.md) — 分体控制 (`split_body.launch.py`) uses this controller for body/head
-- [Adaptive Gripper Controller](6-gripper_teleop_plugins.md) — 夹爪 channels vs this controller’s 灵巧手 `target_percent`
+- [Split body vs full body](../../3-concepts/7-split_vs_wbc.md)
+- [OCS2 Arm Controller](2-ocs2_arm_controller.md) — split-body control (`split_body.launch.py`) uses this controller for body/head
+- [Adaptive Gripper Controller](6-gripper_teleop_plugins.md) — gripper channels vs this controller’s dexterous hand `target_percent`
 - {ref}`teleop-mode-status` — teleop status fields, including mirror and pause; `target_command` / `target_percent` stay the open/close commands
-- [OCS2 WBC Controller](3-ocs2_wbc.md) — 全身控制
+- [OCS2 WBC Controller](3-ocs2_wbc.md) — full-body control

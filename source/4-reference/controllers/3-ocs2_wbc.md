@@ -83,4 +83,4 @@ Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_
 - [ocs2-humanoid](4-ocs2_humanoid.md) — `ocs2_wheel_humanoid`
 - [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)
 - [ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)
-- [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)
+- [Split body vs full body](../../3-concepts/7-split_vs_wbc.md)

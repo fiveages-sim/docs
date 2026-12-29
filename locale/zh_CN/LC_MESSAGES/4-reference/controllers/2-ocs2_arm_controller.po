@@ -189,13 +189,15 @@ msgid "**Mixed stacks**: On mixed OCS2/WBC stacks, **Basic Joint Controller** tr
 msgstr "**混合栈**：在混合 OCS2/WBC 栈上，**Basic Joint Controller** 把 `3` 和 `4` 都当作 MOVEJ，而本控制器把 `3` 当作 **OCS2**、`4` 当作 MOVEJ — 见 [Basic Joint Controller](7-basic_joint_controller.md)。"
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:42
-#: 99ff3193425e427bafba8f64f5fa1467
-msgid "Split-body launch (分体控制)"
+#: 617ba6b68815400e8aa009a8b70494a5
+msgid "Split-body launch"
 msgstr "分体 launch（分体控制）"
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:44
-#: 83b7d97bd87b4e6395dc86ff7b521dd9
-msgid "`split_body.launch.py` is the **分体控制** path (`launch_mode` `split_body`):"
+#: 74e8ca25cf3e4459b90f73f3c91fe4d1
+msgid ""
+"`split_body.launch.py` is the **split-body control** path (`launch_mode` "
+"`split_body`):"
 msgstr "`split_body.launch.py` 是**分体控制**路径（`launch_mode` 为 `split_body`）："
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:46
@@ -223,12 +225,12 @@ msgid "ros2 launch ocs2_arm_controller split_body.launch.py robot:=<robot>"
 msgstr "ros2 launch ocs2_arm_controller split_body.launch.py robot:=<robot>"
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:54
-#: beb12061c2554d7e86477bfa7bedd8aa
+#: b699274c87284c15b169ed0c39c6d447
 msgid ""
-"The same package also has `full_body.launch.py` (`launch_mode` "
-"`full_body`), which spawns **`ocs2_wbc_controller`** when the robot "
-"config type is `ocs2_wbc_controller/Ocs2WbcController`. That is **全身控制** "
-"— see [OCS2 WBC Controller](3-ocs2_wbc.md)."
+"The same package also has `full_body.launch.py` (`launch_mode` `full_body`),"
+" which spawns **`ocs2_wbc_controller`** when the robot config type is "
+"`ocs2_wbc_controller/Ocs2WbcController`. That is **full-body control** — see"
+" [OCS2 WBC Controller](3-ocs2_wbc.md)."
 msgstr ""
 "同一软件包还有 `full_body.launch.py`（`launch_mode` 为 `full_body`），当机器人配置类型是 "
 "`ocs2_wbc_controller/Ocs2WbcController` 时会拉起 "
@@ -251,14 +253,23 @@ msgid "**IK MoveL in MOVEJ**: On this controller, MOVEJ + `/left_target/stamped`
 msgstr "**MOVEJ 下的 IK MoveL**：在本控制器上，MOVEJ + `/left_target/stamped`（以及右侧 / 双臂）可通过 [lina_planning](5-lina_planning.md) 执行 IK **MoveL**（`StateMoveJ.startLinearTrajectory`）。没有该库时，MOVEJ 笛卡尔侧为空操作。MoveL 的限值和时长由[控制器 ROS 2 参数](8-ros2_parameters.md#ocs2-arm-controller)中的 `movel_*` 参数设置。"
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:61
-#: 2c796200f50b4e1ab2540e34570e0f82
-msgid "**全身控制**: `ocs2_wbc_controller` MOVEJ accepts joint arrays only; `full_body.launch.py` sets `enable_movej_cartesian_markers:=false`."
-msgstr "**全身控制**：`ocs2_wbc_controller` 的 MOVEJ 只接受关节数组；`full_body.launch.py` 会设 `enable_movej_cartesian_markers:=false`。"
+#: 1edd85b9815f4a14a4f7e552af189faf
+msgid ""
+"**full-body control**: `ocs2_wbc_controller` MOVEJ accepts joint arrays "
+"only; `full_body.launch.py` sets `enable_movej_cartesian_markers:=false`."
+msgstr ""
+"**全身控制**：`ocs2_wbc_controller` 的 MOVEJ 只接受关节数组；`full_body.launch.py` 会设 "
+"`enable_movej_cartesian_markers:=false`。"
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:62
-#: 20c6cecdd7bb4b33bf01f1fa47fc32f8
-msgid "**Body and head**: 分体控制 uses `basic_joint_controller` for the body and head joints; Cartesian `/body_target…` and `/head_target…` are used on 全身控制."
-msgstr "**身体与头部**：分体控制用 `basic_joint_controller` 控制身体和头部关节；笛卡尔 `/body_target…` 与 `/head_target…` 用于全身控制。"
+#: 7dac0b905b264b88b1da7facbd7cb387
+msgid ""
+"**Body and head**: split-body control uses `basic_joint_controller` for the "
+"body and head joints; Cartesian `/body_target…` and `/head_target…` are used"
+" on full-body control."
+msgstr ""
+"**身体与头部**：分体控制用 `basic_joint_controller` 控制身体和头部关节；笛卡尔 `/body_target…` 与 "
+"`/head_target…` 用于全身控制。"
 
 #: ../../source/4-reference/controllers/2-ocs2_arm_controller.md:64
 #: e651e9b43d0b4e20ab45f9d0d0078b6f
@@ -809,3 +820,4 @@ msgstr ""
 
 #~ msgid "Planning URDF: xacro cache via `robot_common_launch` (`planning_urdf_path`)"
 #~ msgstr "规划 URDF：经 `robot_common_launch` 的 xacro 缓存（`planning_urdf_path`）"
+
