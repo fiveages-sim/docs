@@ -85,7 +85,7 @@ Cross-robot keys under `hardware:` in `config/robot.local.yaml`; arm-specific ke
 | Parameter | Meaning | Location | When |
 |---|---|---|---|
 | `control_mode` | Motor control mode: `mit` (position + velocity + feedforward torque + kp/kd), `effort` (torque only), or `position` (position only) | xacro / launch | Startup |
-| `config_file` / `dual_config_file` | Path to single-arm or dual-arm motor YAML config | xacro | Startup |
+| `config_file` | Path to the motor YAML config. On dual-arm setups the `dual_config_file` xacro argument selects the dual-arm YAML and passes it as `config_file` | xacro | Startup |
 | `usb_select` | USB control box selection: `auto` or explicit USB port path (when multiple boxes are connected) | xacro | Startup |
 | `max_torques` / `max_velocities` | Torque and velocity limits for 7 DOF per arm (6 arm joints + 1 gripper) | xacro | Startup |
 | `joint_kp` / `joint_kd` | MIT stiffness and damping for 6 arm joints per arm | xacro / ROS param | Startup / Runtime (supports rqt) |
@@ -99,8 +99,8 @@ Cross-robot keys under `hardware:` in `config/robot.local.yaml`; arm-specific ke
 |---|---|---|---|
 | `control_mode` | Arm control mode, fixed to `full_control` (MIT MIX) | xacro | Startup |
 | `can_interface` | SocketCAN interface name for the arm | xacro / launch | Startup |
-| `joint_k_gains` / `joint_d_gains` | MIT stiffness and damping for 6 arm joints | xacro | Startup |
-| `gripper_kp` / `gripper_kd` | Gripper position-control stiffness and damping | xacro | Startup |
+| `joint_k_gains` / `joint_d_gains` | MIT stiffness and damping for 6 arm joints | xacro / ROS param | Startup / Runtime |
+| `gripper_kp` / `gripper_kd` | Gripper position-control stiffness and damping | xacro / ROS param | Startup / Runtime |
 | `shutdown_return_home` / `shutdown_home` / `shutdown_home_velocity` / `shutdown_home_timeout` | Return-to-home on shutdown, target angles, speed, and timeout | xacro | Startup |
 
 ### 2.6 Dobot CR (`dobot_cr_ros2_control`)

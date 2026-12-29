@@ -38,18 +38,18 @@ msgstr ""
 "/fiveages-sim/ht-ros2-control) · [README](https://github.com/fiveages-sim"
 "/ht-ros2-control/blob/main/README.md)"
 
-#: ../../source/4-reference/hardware/5-ht.md:7 498684927ce44fc9a7c0bc8c58df392c
+#: ../../source/4-reference/hardware/5-ht.md:7 37355d4583f54ead86d17985e957d1ef
 msgid ""
 "**Plugin:** `ht_ros2_control/PantheraHardwareInterface`. `config_file` is"
-" required in `on_init`. Description xacro chooses `Panthera.yaml` vs "
-"`PantheraDual.yaml`; there is no `dual_config_file` hardware_parameter in"
-" source (README names that as the xacro selector). Motor YAML in "
-"`external/motor_cpp/robot_param/` (`Panthera.yaml` / "
-"`PantheraDual.yaml`). Default devices `/dev/ttyACM*`."
+" required in `on_init`. The robot xacro selects `Panthera.yaml` for a "
+"single arm, or `PantheraDual.yaml` for dual arms through the "
+"`dual_config_file` xacro argument, and passes the resolved path to "
+"`config_file`. Motor YAML in `external/motor_cpp/robot_param/` "
+"(`Panthera.yaml` / `PantheraDual.yaml`). Default devices `/dev/ttyACM*`."
 msgstr ""
-"**插件：** `ht_ros2_control/PantheraHardwareInterface`。`on_init` 要求 "
-"`config_file`。描述 xacro 选择 `Panthera.yaml` 或 `PantheraDual.yaml`；源码中没有 "
-"`dual_config_file` hardware_parameter（README 把它当作 xacro 选择器）。电机 YAML 在 "
+"**插件：** `ht_ros2_control/PantheraHardwareInterface`。`on_init` 中必须提供 "
+"`config_file`。机器人 xacro 为单臂选择 `Panthera.yaml`，或通过 `dual_config_file` "
+"xacro 参数为双臂选择 `PantheraDual.yaml`，并把确定的路径传给 `config_file`。电机 YAML 位于 "
 "`external/motor_cpp/robot_param/`（`Panthera.yaml` / "
 "`PantheraDual.yaml`）。默认设备 `/dev/ttyACM*`。"
 
@@ -65,16 +65,14 @@ msgstr ""
 "HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)。"
 
 #: ../../source/4-reference/hardware/5-ht.md:11
-#: 02b561e5b7f8464e80d2b9a86dbfa132
+#: 421e4e49bd6345b09ae09f9e449ccc7a
 msgid ""
 "`joint_kp` / `joint_kd` / `gripper_kp` / `gripper_kd` are exposed as node"
-" parameters. README: IO thread syncs about every 200 ms — `ros2 param "
-"set` / rqt takes effect without reload. No `on_set_parameters` callback; "
-"the poll is the Runtime path."
+" parameters. The I/O thread re-reads them about every 200 ms, so `ros2 "
+"param set` or rqt changes take effect at runtime without a reload."
 msgstr ""
-"`joint_kp` / `joint_kd` / `gripper_kp` / `gripper_kd` 作为节点参数暴露。README：IO "
-"线程大约每 200 ms 同步一次 — `ros2 param set` / rqt 无需重载即可生效。没有 "
-"`on_set_parameters` 回调；轮询就是运行时路径。"
+"`joint_kp` / `joint_kd` / `gripper_kp` / `gripper_kd` 作为节点参数暴露。I/O 线程约每 "
+"200 ms 重新读取一次，因此 `ros2 param set` 或 rqt 的修改在运行时生效，无需重新加载。"
 
 #: ../../source/4-reference/hardware/5-ht.md:13
 #: 77526607f0454d77b3b3c4cdceead69b
@@ -220,8 +218,8 @@ msgstr "`gripper_kp`"
 msgid "double / `5.0`"
 msgstr "double / `5.0`"
 
-#: ../../source/4-reference/hardware/5-ht.md 9273d8cd8f9f434b83b1526310fe30f5
-msgid "夹爪 kp"
+#: ../../source/4-reference/hardware/5-ht.md 56ec9c6065f64fc39d98b333c8f980e9
+msgid "Gripper kp"
 msgstr "夹爪 kp"
 
 #: ../../source/4-reference/hardware/5-ht.md fa5531ec2e44487c92415ef10a654b7e
@@ -232,8 +230,8 @@ msgstr "`gripper_kd`"
 msgid "double / `0.1`"
 msgstr "double / `0.1`"
 
-#: ../../source/4-reference/hardware/5-ht.md b4ae2761cc704da09e33be564042ecd5
-msgid "夹爪 kd"
+#: ../../source/4-reference/hardware/5-ht.md 06cf02259b464aa8b3d70d2bb4332380
+msgid "Gripper kd"
 msgstr "夹爪 kd"
 
 #: ../../source/4-reference/hardware/5-ht.md 005fc2c4318149dabe8af2c6f9063cf0
@@ -295,4 +293,3 @@ msgstr "double / `0.3`"
 #: ../../source/4-reference/hardware/5-ht.md d73082f3d96d440991bba56542e306ca
 msgid "Interp speed"
 msgstr "插值速度"
-

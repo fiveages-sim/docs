@@ -1,10 +1,10 @@
 # Dobot CR
 
-TCP hardware interface plugin for Dobot CR. Dashboard / real-time TCP (README: 29999 command, 30004 realtime). There is no `robot_port` `<param>` in `on_init`.
+TCP hardware interface plugin for Dobot CR. It communicates over fixed TCP ports: `29999` for dashboard commands and `30004` for real-time feedback.
 
 **Repository:** [fiveages-sim/dobot-cr-ros2-control](https://github.com/fiveages-sim/dobot-cr-ros2-control) · [README 配置参数](https://github.com/fiveages-sim/dobot-cr-ros2-control/blob/main/README.md)
 
-**Plugin:** `dobot_ros2_control/DobotHardware`. No `on_set_parameters`.
+**Plugin:** `dobot_ros2_control/DobotHardware`. All parameters apply at startup only.
 
 How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 
@@ -20,5 +20,5 @@ All rows in this table are **Startup only**.
 | `gain` | double / `500.0` | Tracking gain (README range 200–1000) |
 | `speed_factor` | int / `5` | Global speed percent (README range 1–100) |
 | `verbose` | bool / `false` | TCP / command logs |
-| `gripper_type` | string / `"changingtek"` (source; not in README table) | Used when a gripper joint is present |
-| `gripper_read_frequency_divider` | int / `4` (source; not in README table) | Gripper read divider |
+| `gripper_type` | string / `"changingtek"` | Used when a gripper joint is present |
+| `gripper_read_frequency_divider` | int / `4` | Gripper read divider |

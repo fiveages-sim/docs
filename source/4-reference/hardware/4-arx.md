@@ -15,7 +15,7 @@ URDF `<param>` are also declared as node parameters so rqt / `ros2 param set` ca
 
 ## `arx_ros2_control/ArxX5Hardware`
 
-`control_mode` other than `full_control` is warned and ignored. `robot_model` is hardcoded `X5` (not a ROS param).
+`ArxX5Hardware` targets the X5 arm model and runs in `full_control` (MIT MIX) mode. A `control_mode` other than `full_control` is logged as a warning and ignored.
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|
@@ -23,17 +23,17 @@ URDF `<param>` are also declared as node parameters so rqt / `ros2 param set` ca
 | `control_mode` | string / `"full_control"` | **Startup only** | Only `full_control` (MIT MIX) is honored |
 | `joint_k_gains` | double[6] / `[80, 70, 70, 30, 30, 20]` | **Runtime** | MIT kp. README: Lift2S field default `[20,20,20,20,10,10]` |
 | `joint_d_gains` | double[6] / `[2, 2, 2, 1, 1, 0.7]` | **Runtime** | MIT kd. README: Lift2S field default `[0.8,0.8,0.8,0.8,0.5,0.5]` |
-| `gripper_kp` | double / `5.0` | **Runtime** | 夹爪 kp |
-| `gripper_kd` | double / `0.2` | **Runtime** | 夹爪 kd |
+| `gripper_kp` | double / `5.0` | **Runtime** | Gripper kp |
+| `gripper_kd` | double / `0.2` | **Runtime** | Gripper kd |
 | `shutdown_return_home` | bool / `false` | **Startup only** | Interpolate to `shutdown_home` on deactivate |
 | `shutdown_home` | double[6] / zeros | **Startup only** | Shutdown pose |
 | `shutdown_home_velocity` | double / `0.3` | **Startup only** | Shutdown interp speed |
 | `shutdown_home_timeout` | double / `2.0` | **Startup only** | Shutdown timeout (s) |
-| `status_debug` | bool / `false` (source) | **Runtime** | Extra MIT/status logs |
+| `status_debug` | bool / `false` | **Runtime** | Extra MIT/status logs |
 
 ## `arx_ros2_control/ArxLiftHardware`
 
-URDF keys from `on_init`. README chassis table says Lift2S xacro often sets `enable_chassis_cmd_vel` true; **source default is `false`**.
+The plugin defaults `enable_chassis_cmd_vel` to `false`. The Lift 2S robot xacro sets it to `true` when chassis velocity control is used.
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|
@@ -55,7 +55,7 @@ URDF keys from `on_init`. README chassis table says Lift2S xacro often sets `ena
 | `enable_chassis_cmd_vel` | bool / `false` | **Startup only** | Subscribe Twist → chassis |
 | `chassis_cmd_vel_topic` | string / `"/cmd_vel"` | **Startup only** | Chassis Twist topic |
 | `chassis_cmd_timeout` | double / `0.3` | **Startup only** | Stop after timeout (s) |
-| `chassis_max_vel_x` / `_y` / `_z` | double / `2` / `2` / `4` | **Startup only** | Chassis quantize limits (README: LIFTS `.so` omits these) |
+| `chassis_max_vel_x` / `_y` / `_z` | double / `2` / `2` / `4` | **Startup only** | Chassis velocity limits used for velocity quantization |
 | `shutdown_return_home` | bool / `false` | **Startup only** | Return to `shutdown_height_m` on exit |
 | `shutdown_height_m` | double / `0.0` | **Startup only** | Shutdown height |
 | `shutdown_home_velocity` | double / `0.10` | **Startup only** | Shutdown speed |

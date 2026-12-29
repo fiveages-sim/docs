@@ -26,44 +26,56 @@ msgid "topic_based_ros2_control"
 msgstr "topic_based_ros2_control"
 
 #: ../../source/4-reference/hardware/1-topic_based.md:3
-#: 80e3418c33f14850a71e223ed8dae577
+#: fd60d3e3b68542aeb84a6fb8454b09da
 msgid ""
-"In-tree under `arms_ros2_control/hardwares/` (not a nested gitmodule). "
-"ROS 2 topic hardware interface used when `hardware:=isaac`."
-msgstr ""
-"位于 `arms_ros2_control/hardwares/` 树内（不是嵌套 git 子模块）。`hardware:=isaac` 时使用的"
-" ROS 2 话题驱动层。"
+"ROS 2 topic hardware interface, located in-tree under "
+"`arms_ros2_control/hardwares/` and selected with `hardware:=isaac`."
+msgstr "ROS 2 话题驱动层，位于 `arms_ros2_control/hardwares/` 仓库内，通过 `hardware:=isaac` 选用。"
 
 #: ../../source/4-reference/hardware/1-topic_based.md:5
-#: 17abfcb1ca8944c18fef878cdc4424a4
+#: 21bff1500c484a68ad84288ad6a7389e
 msgid ""
-"The plugin defaults below (`/robot_joint_commands`, "
-"`/robot_joint_states`) are the class defaults in the README. The shared "
-"description macro [`simulation_hardware.xacro`](https://github.com"
-"/fiveages-sim/robot-descriptions-"
-"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)"
-" overrides them to `/isaac/joint_command` and `/isaac/joint_states` "
-"(Acone uses that macro). W2’s topic-bridge USD uses `/joint_command` and "
-"`/joint_states` instead. The xacro `<param>` and the OmniGraph "
-"`topicName` are the same strings. In-process Isaac (`hardware=isaac_sim`)"
-" does not use this plugin."
+"The plugin defaults to `/robot_joint_commands` and `/robot_joint_states`."
+" Robot descriptions override these topics to match the simulator’s "
+"OmniGraph `topicName`:"
 msgstr ""
-"下面的插件默认值（`/robot_joint_commands`、`/robot_joint_states`）是 README "
-"里的类默认值。共享描述宏 [`simulation_hardware.xacro`](https://github.com/fiveages-"
-"sim/robot-descriptions-"
-"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)"
-" 把它们改成 `/isaac/joint_command` 和 `/isaac/joint_states`（Acone 用这个宏）。W2 的话题桥"
-" USD 用的是 `/joint_command` 和 `/joint_states`。xacro 的 `<param>` 与 OmniGraph"
-" 的 `topicName` 是同一组字符串。进程内 Isaac（`hardware=isaac_sim`）不用这个插件。"
+"插件默认使用 `/robot_joint_commands` 和 "
+"`/robot_joint_states`。机器人描述会覆盖这些话题，使其与仿真器 OmniGraph 的 `topicName` 一致："
 
 #: ../../source/4-reference/hardware/1-topic_based.md:7
-#: 154875e98962412db18fe2aea616f15f
+#: 78dfc3c13bbc473c9e7d38229b543096
 msgid ""
-"**Plugin:** `topic_based_ros2_control/TopicBasedSystem`. No "
-"`declare_parameter` and no `on_set_parameters`."
+"The shared macro [`simulation_hardware.xacro`](https://github.com"
+"/fiveages-sim/robot-descriptions-"
+"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)"
+" sets `/isaac/joint_command` and `/isaac/joint_states`. Acone uses this "
+"macro."
 msgstr ""
-"**插件：** `topic_based_ros2_control/TopicBasedSystem`。无 "
-"`declare_parameter`，也无 `on_set_parameters`。"
+"共享宏 [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-"
+"descriptions-"
+"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)"
+" 设置为 `/isaac/joint_command` 和 `/isaac/joint_states`。Acone 使用这个宏。"
+
+#: ../../source/4-reference/hardware/1-topic_based.md:8
+#: e6eba65f53564fe28744aa6678011627
+msgid "W2’s topic-bridge USD uses `/joint_command` and `/joint_states`."
+msgstr "W2 的话题桥 USD 使用 `/joint_command` 和 `/joint_states`。"
+
+#: ../../source/4-reference/hardware/1-topic_based.md:10
+#: 4b1a5ddc9c4641a09351bde79242b200
+msgid ""
+"Set the xacro `<param>` to the same topic as the OmniGraph `topicName`. "
+"In-process Isaac (`hardware=isaac_sim`) uses a different plugin."
+msgstr ""
+"xacro `<param>` 应与 OmniGraph 的 `topicName` 使用同一话题。进程内 "
+"Isaac（`hardware=isaac_sim`）使用另一个插件。"
+
+#: ../../source/4-reference/hardware/1-topic_based.md:12
+#: 560f95a4630a44ae94d0775514237386
+msgid ""
+"**Plugin:** `topic_based_ros2_control/TopicBasedSystem`. All parameters "
+"apply at startup only."
+msgstr "**插件：** `topic_based_ros2_control/TopicBasedSystem`。所有参数仅在启动时生效。"
 
 #: ../../source/4-reference/hardware/1-topic_based.md:9
 #: bf6ab8d07cd94c3ca741c76f5913adb1
@@ -274,4 +286,3 @@ msgstr "`1`"
 #: 36915314f3fd4a5ab8f7654b7d1d4918
 msgid "Mimic scale"
 msgstr "跟随比例"
-

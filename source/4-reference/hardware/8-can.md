@@ -1,6 +1,6 @@
 # CAN
 
-SocketCAN / CAN FD hardware interface plugins for 灵巧手. Freedom V2 and 夹爪 are out of scope on that README.
+SocketCAN / CAN FD hardware interface plugins for dexterous hands (LinkerHand O6/L6/O7, Freedom V1, and Inspire RH56). For RS485 grippers and Freedom V2, see [Modbus](7-modbus.md).
 
 **Repository:** [fiveages-sim/can-ros2-control](https://github.com/fiveages-sim/can-ros2-control) · [README](https://github.com/fiveages-sim/can-ros2-control/blob/main/README.md) §4
 
@@ -21,7 +21,7 @@ How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 | `tactile_period_ms` | int / `20` | **Startup only** | Tactile period (ms) |
 | `feedback_timeout_ms` | ignored | — | README: non-blocking read. |
 | `command_deadband_raw` | `0` | **Startup only** | README: kept for old xacro; not used to suppress sends |
-| `hand_type` / `send_initial_command` | source | **Startup only** | See type / default |
+| `send_initial_command` | bool / `false` | **Startup only** | Send the current command once during activation when `read_feedback` is `false`. Ignored when feedback is enabled |
 | `left_tool_torque` / `right_tool_torque` | double / `1.0` | **Runtime** | Side-matched, 0–255 on the wire |
 | `left_tool_velocity` / `right_tool_velocity` | double / `1.0` | **Runtime** | Side-matched |
 
@@ -49,5 +49,7 @@ All rows in this table are **Startup only**.
 | `read_feedback` | bool / `true` | Read device feedback |
 | `feedback_timeout_ms` | int / `2` | Feedback timeout (ms) |
 | `default_speed` / `default_force` | int / `4000` / `6000` | Init registers |
-| `wait_write_ack` | (README; no default listed) | Wait for write ACK |
-| `command_deadband_raw` / `frame_tx_retries` / `inter_frame_delay_us` | source | Command deadband |
+| `wait_write_ack` | bool / `false` | Wait for write ACK |
+| `command_deadband_raw` | int / `1` | Raw command deadband |
+| `frame_tx_retries` | int / `20` | CAN frame transmit retries |
+| `inter_frame_delay_us` | int / `1000` | Delay between frames (µs) |

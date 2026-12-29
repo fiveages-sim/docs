@@ -1,10 +1,15 @@
 # topic_based_ros2_control
 
-In-tree under `arms_ros2_control/hardwares/` (not a nested gitmodule). ROS 2 topic hardware interface used when `hardware:=isaac`.
+ROS 2 topic hardware interface, located in-tree under `arms_ros2_control/hardwares/` and selected with `hardware:=isaac`.
 
-The plugin defaults below (`/robot_joint_commands`, `/robot_joint_states`) are the class defaults in the README. The shared description macro [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro) overrides them to `/isaac/joint_command` and `/isaac/joint_states` (Acone uses that macro). W2’s topic-bridge USD uses `/joint_command` and `/joint_states` instead. The xacro `<param>` and the OmniGraph `topicName` are the same strings. In-process Isaac (`hardware=isaac_sim`) does not use this plugin.
+The plugin defaults to `/robot_joint_commands` and `/robot_joint_states`. Robot descriptions override these topics to match the simulator’s OmniGraph `topicName`:
 
-**Plugin:** `topic_based_ros2_control/TopicBasedSystem`. No `declare_parameter` and no `on_set_parameters`.
+- The shared macro [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro) sets `/isaac/joint_command` and `/isaac/joint_states`. Acone uses this macro.
+- W2’s topic-bridge USD uses `/joint_command` and `/joint_states`.
+
+Set the xacro `<param>` to the same topic as the OmniGraph `topicName`. In-process Isaac (`hardware=isaac_sim`) uses a different plugin.
+
+**Plugin:** `topic_based_ros2_control/TopicBasedSystem`. All parameters apply at startup only.
 
 **README:** [topic_based_ros2_control](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/topic_based_ros2_control/README.md). Source: [`topic_based_system.cpp`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/topic_based_ros2_control/src/topic_based_system.cpp) at [`d50933d`](https://github.com/fiveages-sim/arms_ros2_control/tree/d50933d6862ad35ec7633ef522a134924827b115).
 

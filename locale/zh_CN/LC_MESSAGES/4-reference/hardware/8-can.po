@@ -26,11 +26,14 @@ msgid "CAN"
 msgstr "CAN"
 
 #: ../../source/4-reference/hardware/8-can.md:3
-#: c40f975b952441bc97ea4a99fe993962
+#: 82f14e9d62b249bfb257da5261cf52bf
 msgid ""
-"SocketCAN / CAN FD hardware interface plugins for 灵巧手. Freedom V2 and 夹爪 "
-"are out of scope on that README."
-msgstr "灵巧手的 SocketCAN / CAN FD 驱动层插件。该 README 不含 Freedom V2 与夹爪。"
+"SocketCAN / CAN FD hardware interface plugins for dexterous hands "
+"(LinkerHand O6/L6/O7, Freedom V1, and Inspire RH56). For RS485 grippers "
+"and Freedom V2, see [Modbus](7-modbus.md)."
+msgstr ""
+"面向灵巧手（LinkerHand O6/L6/O7、Freedom V1 和 Inspire RH56）的 SocketCAN / CAN FD "
+"驱动层插件。RS485 夹爪和 Freedom V2 见 [Modbus](7-modbus.md)。"
 
 #: ../../source/4-reference/hardware/8-can.md:5
 #: b7f78577b73545099741451e39d20ae3
@@ -211,18 +214,15 @@ msgstr "`0`"
 msgid "README: kept for old xacro; not used to suppress sends"
 msgstr "README：保留给旧 xacro；并不用来抑制发送"
 
-#: ../../source/4-reference/hardware/8-can.md fd8c0870f383440b99be8ef8d55497ba
-msgid "`hand_type` / `send_initial_command`"
-msgstr "`hand_type` / `send_initial_command`"
+#: ../../source/4-reference/hardware/8-can.md b85f41eb95e34c8283eb009ff862c1bf
+msgid "`send_initial_command`"
+msgstr "`send_initial_command`"
 
-#: ../../source/4-reference/hardware/8-can.md 29c0597ea43c4689a774f87132ee81ad
-#: ee04513f2ac04e93a1eb9d1d3e4c80f2
-msgid "source"
-msgstr "source"
-
-#: ../../source/4-reference/hardware/8-can.md 285a723a96fe434fa75bebf3ec9ae249
-msgid "See type / default"
-msgstr "见类型 / 默认值"
+#: ../../source/4-reference/hardware/8-can.md 3a162baf56b44cc2bd7503d3c6b8e33f
+msgid ""
+"Send the current command once during activation when `read_feedback` is "
+"`false`. Ignored when feedback is enabled"
+msgstr "`read_feedback` 为 `false` 时，在激活期间发送一次当前命令。启用反馈时忽略"
 
 #: ../../source/4-reference/hardware/8-can.md 32e4c10fca5741ed977935d3c51c0ae4
 msgid "`left_tool_torque` / `right_tool_torque`"
@@ -343,19 +343,30 @@ msgstr "初始化寄存器"
 msgid "`wait_write_ack`"
 msgstr "`wait_write_ack`"
 
-#: ../../source/4-reference/hardware/8-can.md a6e9d64d98d4465c9aab7b4c7b9da0cc
-msgid "(README; no default listed)"
-msgstr "（README；未列默认值）"
-
 #: ../../source/4-reference/hardware/8-can.md b8c5afe9fc7142f3a619c540442df0c9
 msgid "Wait for write ACK"
 msgstr "等待写 ACK"
 
-#: ../../source/4-reference/hardware/8-can.md b0712bb7be2a45fd85e781cff5bd8c90
-msgid "`command_deadband_raw` / `frame_tx_retries` / `inter_frame_delay_us`"
-msgstr "`command_deadband_raw` / `frame_tx_retries` / `inter_frame_delay_us`"
+#: ../../source/4-reference/hardware/8-can.md 3224c68b55dc4ab1b04680e758aa6d04
+msgid "Raw command deadband"
+msgstr "原始命令死区"
 
-#: ../../source/4-reference/hardware/8-can.md 8f1c6f871ee044cea694250a5a96e8c3
-msgid "Command deadband"
-msgstr "命令死区"
+#: ../../source/4-reference/hardware/8-can.md c2b1dfe77a6445c98af2696a8704a529
+msgid "`frame_tx_retries`"
+msgstr "`frame_tx_retries`"
 
+#: ../../source/4-reference/hardware/8-can.md 7e53907076444e299146b9547e6de098
+msgid "CAN frame transmit retries"
+msgstr "CAN 帧发送重试次数"
+
+#: ../../source/4-reference/hardware/8-can.md 8b9aabab64ac4211a28912111707b521
+msgid "`inter_frame_delay_us`"
+msgstr "`inter_frame_delay_us`"
+
+#: ../../source/4-reference/hardware/8-can.md 3b2f5e31a206410ebdcea7e5aa304af1
+msgid "int / `1000`"
+msgstr "int / `1000`"
+
+#: ../../source/4-reference/hardware/8-can.md 277451288ec146e1844321d4ba040612
+msgid "Delay between frames (µs)"
+msgstr "帧间延时（µs）"

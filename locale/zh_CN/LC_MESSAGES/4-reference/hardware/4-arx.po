@@ -102,13 +102,14 @@ msgstr ""
 "**仅启动** / **运行时**：[驱动层](0-index.md)。"
 
 #: ../../source/4-reference/hardware/4-arx.md:18
-#: 6f2a3024ead44236be904bca85d377b2
+#: 79512bb274514430a7288236dd43a8ca
 msgid ""
-"`control_mode` other than `full_control` is warned and ignored. "
-"`robot_model` is hardcoded `X5` (not a ROS param)."
+"`ArxX5Hardware` targets the X5 arm model and runs in `full_control` (MIT "
+"MIX) mode. A `control_mode` other than `full_control` is logged as a "
+"warning and ignored."
 msgstr ""
-"`control_mode` 若不是 `full_control` 会告警并忽略。`robot_model` 硬编码为 `X5`（不是 ROS "
-"参数）。"
+"`ArxX5Hardware` 面向 X5 臂型号，运行在 `full_control`（MIT MIX）模式。`control_mode` 不是"
+" `full_control` 时会记录警告并忽略。"
 
 #: ../../source/4-reference/hardware/4-arx.md 76be487da5514bd5a21022a2fc65cee3
 #: b76db9ec0bbd4a5eb7c4568f029be7d4 db4c9b5708574ff1ba4593cd9b4ae090
@@ -212,8 +213,8 @@ msgstr "`gripper_kp`"
 msgid "double / `5.0`"
 msgstr "double / `5.0`"
 
-#: ../../source/4-reference/hardware/4-arx.md e115759d874c48f8aadd8ca226eb142e
-msgid "夹爪 kp"
+#: ../../source/4-reference/hardware/4-arx.md 75bf2b930b784110851cea93835c08b3
+msgid "Gripper kp"
 msgstr "夹爪 kp"
 
 #: ../../source/4-reference/hardware/4-arx.md 1da2e26983cb478382cc6d11e19bcb42
@@ -224,8 +225,8 @@ msgstr "`gripper_kd`"
 msgid "double / `0.2`"
 msgstr "double / `0.2`"
 
-#: ../../source/4-reference/hardware/4-arx.md 37236861bb0942dfba9a9fb887ea4d56
-msgid "夹爪 kd"
+#: ../../source/4-reference/hardware/4-arx.md 3ae28780f9b14faf83da0b2f3c5713ee
+msgid "Gripper kd"
 msgstr "夹爪 kd"
 
 #: ../../source/4-reference/hardware/4-arx.md 39d40045e6414c1a8760457d8b77b9bc
@@ -288,22 +289,18 @@ msgstr "关机超时（秒）"
 msgid "`status_debug`"
 msgstr "`status_debug`"
 
-#: ../../source/4-reference/hardware/4-arx.md b6040fa664f942219578a4380f3d816e
-msgid "bool / `false` (source)"
-msgstr "bool / `false`（源码）"
-
 #: ../../source/4-reference/hardware/4-arx.md e6ae0f0a22ec43f0a0be3f12f3b08715
 msgid "Extra MIT/status logs"
 msgstr "额外 MIT/状态日志"
 
 #: ../../source/4-reference/hardware/4-arx.md:36
-#: 846269f998db44c39cc8223d181fff88
+#: 2b6f9cc7abc046dabc19a7348b269fb4
 msgid ""
-"URDF keys from `on_init`. README chassis table says Lift2S xacro often "
-"sets `enable_chassis_cmd_vel` true; **source default is `false`**."
+"The plugin defaults `enable_chassis_cmd_vel` to `false`. The Lift 2S "
+"robot xacro sets it to `true` when chassis velocity control is used."
 msgstr ""
-"`on_init` 中的 URDF 键。README 底盘表写 Lift2S xacro 常把 `enable_chassis_cmd_vel` "
-"设为 true；**源码默认是 `false`**。"
+"插件默认 `enable_chassis_cmd_vel` 为 `false`。使用底盘速度控制时，Lift 2S 机器人 xacro 将其设为 "
+"`true`。"
 
 #: ../../source/4-reference/hardware/4-arx.md 94825cd7f79841008a324de4a9a4251e
 msgid "`can_name`"
@@ -515,9 +512,9 @@ msgstr "`chassis_max_vel_x` / `_y` / `_z`"
 msgid "double / `2` / `2` / `4`"
 msgstr "double / `2` / `2` / `4`"
 
-#: ../../source/4-reference/hardware/4-arx.md 0466d33a6f664c2182fc7a5c86d8709b
-msgid "Chassis quantize limits (README: LIFTS `.so` omits these)"
-msgstr "底盘量化限幅（README：LIFTS `.so` 省略这些）"
+#: ../../source/4-reference/hardware/4-arx.md 1c207f52c3c64b12b91c4dce49d139d1
+msgid "Chassis velocity limits used for velocity quantization"
+msgstr "用于速度量化的底盘速度上限"
 
 #: ../../source/4-reference/hardware/4-arx.md 2ec46a140c804e9da26bdd3d81382f6a
 msgid "Return to `shutdown_height_m` on exit"
@@ -613,4 +610,3 @@ msgstr "same"
 #: ../../source/4-reference/hardware/4-arx.md f8bbcda7c2c1463eba931890366dabdb
 msgid "`arx_lift.friction_vel_eps_mps`"
 msgstr "`arx_lift.friction_vel_eps_mps`"
-

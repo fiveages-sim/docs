@@ -16,7 +16,7 @@ Full mapping: [Terminology](../../3-concepts/8-terminology.md).
 | 全身控制 | Full body / WBC |
 | 夹爪 | gripper |
 | 灵巧手 | dexterous hand |
-| 仿真路径 | `mock_components` / `isaac` / `gz` (launch keys, not `hardwares/` packages) |
+| 仿真路径 | `mock_components` / `isaac` / `gz` (launch keys) |
 
 Plugin class names, `type` / `left_type` / `right_type`, and `hardware:=` stay as code.
 
@@ -43,28 +43,28 @@ Launch `hardware:=` chooses which plugin the robot xacro instantiates: [ros2_con
 (how-to-read-the-tables)=
 ## How to read the tables
 
-These are URDF / xacro `<param>` entries under `<ros2_control><hardware>`, loaded in the plugin `on_init`. They are **not** the same API as `ros2 param list` on a controller node, unless that plugin also `declare_parameter`s them (ARX, HighTorque, Marvin, some 灵巧手).
+These are URDF / xacro `<param>` entries under `<ros2_control><hardware>`, loaded in the plugin `on_init`. Plugins that also declare them as ROS 2 node parameters (ARX, HighTorque, Marvin, and some dexterous hands) expose them to `ros2 param list`.
 
-**Startup only** vs **Runtime** appears **once** per table: a **When** column on mixed tables, a section heading (`Startup` / `Runtime`), or a one-line note above a uniform table. **Meaning** is the parameter’s actual meaning — not a repeat of that tag.
+Each table shows whether a parameter applies at **Startup only** or at **Runtime**, using a **When** column, a section heading, or a note above the table.
 
 | Tag | Evidence |
 |-----|----------|
-| **Startup only** | Read in `on_init` from `info_.hardware_parameters`. No `add_on_set_parameters_callback` (or README does not claim a hot update). Change the xacro and restart the hardware / `controller_manager`. |
-| **Runtime** | `add_on_set_parameters_callback`, or a README + source path that re-reads `ros2 param set` without reload (HighTorque kp/kd poll). |
+| **Startup only** | Read in `on_init`. Change the xacro and restart the hardware / `controller_manager`. |
+| **Runtime** | The plugin applies `ros2 param set` / rqt changes while it is running (HighTorque re-reads its kp/kd values about every 200 ms). |
 
-The in-tree [`hardwares/README.md`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/README.md) is **build-only** (`colcon build --packages-up-to …`). Names on the driver pages come from each public README and from `on_init` / plugin XML in that repository.
+To build specific hardware plugins from source, see [`hardwares/README.md`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/README.md) (`colcon build --packages-up-to …`).
 
 How to inspect: [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md).
 
 ## Simulation keys
 
-`mock_components`, `gz`, and `isaac` are launch / xacro keys. They are **not** gitmodules under `arms_ros2_control/hardwares/`.
+`mock_components`, `gz`, and `isaac` are `hardware:=` launch values. The robot xacro maps each one to a simulation plugin:
 
 | `hardware:=` | Plugin | Where it lives |
 |--------------|--------|----------------|
 | `mock_components` | `mock_components/GenericSystem` | ros2_control; Acone xacro |
 | `gz` | `gz_ros2_control/GazeboSimSystem` | `ros-jazzy-gz-ros2-control` |
-| `isaac` | `topic_based_ros2_control/TopicBasedSystem` | in-tree under `hardwares/topic_based_ros2_control` (not a nested vendor repo) |
+| `isaac` | `topic_based_ros2_control/TopicBasedSystem` | in-tree under `hardwares/topic_based_ros2_control` |
 
 How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md). Joint layout and topic names come from that robot’s `xacro/ros2_control/*.xacro`. Isaac topic `<param>` table: [topic_based_ros2_control](1-topic_based.md).
 
@@ -95,23 +95,17 @@ How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac
 | [arx-ros2-control](4-arx.md) | CAN | ARX X5, Acone (dual-arm), Lift 2S |
 | [ht-ros2-control](5-ht.md) | Serial (`ttyACM`) | HighTorque Panthera HT |
 | [marvin-ros2-control](6-marvin.md) | Marvin SDK + RS485/CAN tools | Tianji Marvin |
-| [modbus-ros2-control](7-modbus.md) | RS485 / Modbus RTU | Grippers, 灵巧手, KWR75 |
+| [modbus-ros2-control](7-modbus.md) | RS485 / Modbus RTU | Grippers, dexterous hands, KWR75 |
 | [can-ros2-control](8-can.md) | SocketCAN / CAN FD | LinkerHand, Freedom V1, Inspire RH56 |
 | [juxie-ros2-control](9-juxie.md) | CAN FD | JX CSP |
+| [rokae-ros2-control](https://github.com/fiveages-sim/rokae-ros2-control) | TCP | Rokae collaborative arms. Parameters: [Configurable Hardware Parameters §2.2](10-hardware_parameters.md) |
 
 ## Private Hardware Interfaces
 
-Names only — configuration keys, API details, and SDK env vars stay in **that repository’s README after access**.
-
-```{admonition} Access Required
-:class: warning
-
-These packages require private repository access. Contact your team lead for access.
-```
+The source of these packages is in private repositories. `inex_ros2_control`, `eyou_canfd_ros2_control`, and `wuji_ros2_control` ship in the `ros-jazzy-arms-ros2-control-full` deb; their features and configuration are described below.
 
 | Package | Bus | Robots |
 |---------|-----|--------|
-| rokae-ros2-control | TCP | Rokae collaborative arms |
 | eyou-ros2-control | CANopen | Eyou harmonic drives |
 | eyou_canfd_ros2_control | CAN FD | PHU CSP |
 | inex-ros2-control | Custom | iNexus + LinkerHand |
@@ -119,7 +113,52 @@ These packages require private repository access. Contact your team lead for acc
 | [dexcap-ros2-control](../../2-how_to/5-teleoperation/8-dexcap_teleop.md) | Custom | DexCap V4 |
 | fairino-ros2-control | ART SDK | Fairino arms |
 
-`fairino-ros2-control` wraps the Fairino ART SDK (install and network setup are in that README after access).
+### iNex (`inex_ros2_control`)
+
+Plugin `inex_ros2_control/InexSystemHardware` controls one seven-axis Rokae AR5 arm per hardware instance through the iNexus client SDK.
+
+- State interfaces: `position` (rad) and `velocity` (rad/s).
+- Command interface: `position` (rad), streamed as ServoJ at 1 kHz.
+- Modes: joint position and joint impedance. Both stream position targets.
+
+The package also provides end-tool plugins for LinkerHand O6, L6, and O7 over the iNexus end-tool CAN passthrough or RS485 Modbus RTU, and an AG2F-90D gripper plugin over the end-tool Modbus RTU. Select the end-tool link with `left_ee_drive_type` / `right_ee_drive_type` (`inex_can` or `inex_rs485`).
+
+Set the startup mode with `arm_ctrl_mode` (`position` or `joint_impedance`) and the joint stiffness with `inex_left_joint_stiffness` / `inex_right_joint_stiffness` under `hardware:` in `config/robot.local.yaml`. Switch between `POSITION` and `JOINT_IMPEDANCE` at runtime with the `ctrl_mode` parameter on `/<hardware_name>_mode_control`, or with the `set_joint_impedance` service. Full list: [Configurable Hardware Parameters §2.3](10-hardware_parameters.md).
+
+### Eyou CAN FD (`eyou_canfd_ros2_control`)
+
+Plugin `eyou_canfd_ros2_control/EyouHardware` drives up to 6 Eyou PHU joints over Linux SocketCAN (CAN FD) in cyclic synchronous position (CSP) mode.
+
+- Command interface: `position` (rad).
+- State interfaces: `position` (rad), `velocity` (rad/s), and `effort` (a ratio of the drive rated torque, not Nm).
+
+The CAN thread resamples position commands and uses Ruckig to generate a trajectory within the velocity, acceleration, and jerk limits. When commands stop or become invalid, the driver runs a controlled stop and holds position. `/eyou/status` reports the driver state, and the `/eyou/clear_fault_and_enable` service (`std_srvs/Trigger`) requests recovery from `fault` or `holding`.
+
+Configuration is in the robot `ros2_control` `<hardware>` block. `motor_ids` is required, and the joint order must match `motor_ids` and the per-axis lists. Full list: [Configurable Hardware Parameters §3.2](10-hardware_parameters.md).
+
+### Wuji Hand 2 (`wuji_ros2_control`)
+
+Plugin `wuji_ros2_control/WujiHand2Hardware` drives the Wuji Hand 2 over Ethernet through the Wuji C SDK.
+
+- 20 joints, ordered from thumb to little finger.
+- Command interface: `position` (rad).
+- State interfaces: `position` (rad), `velocity` (rad/s), and `effort`.
+- `mit_kp`, `mit_kd`, and `effort_limit` are hardware node parameters and can be changed at runtime with `ros2 param set` or rqt.
+
+On real hardware the driver scans for the hand and matches it by `hand_side`; the IP address is not set in YAML. Launch examples:
+
+```bash
+# Mock / simulation
+ros2 launch basic_joint_controller hand.launch.py hand:=wuji type:=hand2
+
+# Real Hand2, single hand
+ros2 launch wuji_ros2_control hand2.launch.py hardware:=real direction:=1
+
+# Real Hands2, both hands
+ros2 launch wuji_ros2_control hands2.launch.py hardware:=real
+```
+
+See also [Wuji Hand hardware interface](../teleop/7-wuji_hand_hi.md).
 
 ## Common operations
 
@@ -129,9 +168,9 @@ ros2 control list_controllers
 ros2 topic echo /joint_states
 ```
 
-Hardware `<param>` values do **not** appear on `ros2 param list` unless that plugin also `declare_parameter`s them. Confirm the plugin and xacro as in [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md).
+A hardware `<param>` appears on `ros2 param list` when the plugin also declares it as a node parameter. To confirm the plugin and xacro, see [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md).
 
-`{robot}_description/config/ocs2/*.info` are **OCS2 task / model files**, not ROS 2 parameters. `robot_name` chooses the description package at startup — [Controller ROS 2 parameters](../controllers/8-ros2_parameters.md).
+For controller-level configuration and OCS2 task files (`{robot}_description/config/ocs2/*.info`), see [Controller ROS 2 parameters](../controllers/8-ros2_parameters.md).
 
 ## Related
 
