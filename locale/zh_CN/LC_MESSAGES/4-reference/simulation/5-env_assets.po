@@ -25,20 +25,22 @@ msgid "Environment Assets"
 msgstr "环境资产"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:3
-#: 00b53a89f6814d0bb591cda12e08964e
+#: 8b4f617a256a43838ecb435604d19d4a
 msgid ""
-"USD environment and project scenes used with Isaac Sim. These trees are "
-"siblings of `robots/`, not submodules of `robot_usds`."
-msgstr "与 Isaac Sim 一起用的环境和项目场景 USD。这些树和 `robots/` 同级，不是 `robot_usds` 的子模块。"
+"USD environment and project scenes used with Isaac Sim. These directories"
+" sit under `environment/`, alongside `robots/`."
+msgstr "与 Isaac Sim 一起用的环境和项目场景 USD。这些目录位于 `environment/` 下，与 `robots/` 同级。"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:5
-#: d4c358f5ba73407997cdeead7336d817
+#: e9669a06fa8c4a618716f58443d5b32f
 msgid ""
-"Robot models: [robot_usds](3-robot_usds.md). How to start Sim and open a "
-"file: [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md). There is "
-"no `./run.sh --env` flag; open the scene USD from `environment/` after "
-"`./run.sh`."
-msgstr "机器人模型见 [robot_usds](3-robot_usds.md)。如何启动 Sim 并打开文件见 [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md)。没有 `./run.sh --env`；`./run.sh` 之后从 `environment/` 打开场景 USD。"
+"Robot models: [robot_usds](3-robot_usds.md). Start Sim with `./run.sh`, "
+"then open the scene USD from `environment/`. Steps: [Isaac "
+"Sim](../../2-how_to/2-simulation/4-isaac_sim.md)."
+msgstr ""
+"机器人模型见 [robot_usds](3-robot_usds.md)。用 `./run.sh` 启动 Sim，然后从 "
+"`environment/` 打开场景 USD。步骤见 [Isaac "
+"Sim](../../2-how_to/2-simulation/4-isaac_sim.md)。"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:7
 #: 65572fd2481e40fab84c26447dc5e247
@@ -59,17 +61,23 @@ msgid ""
 msgstr "FaSim-Isaac/\n├── robots/                      # robot_usds\n└── environment/\n    ├── fiveages_env/            # → fiveages-env-usds\n    ├── fa-project-usd/          # 私有项目场景\n    ├── artvip-usd/              # ArtVIP 组件\n    ├── labutopia-usd/           # LabUtopia 组件（私有）\n    └── ArtVIP/                  # 官方 ArtVIP 下载（gitignore）\n"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:20
-#: 304572ad8a1c4cc7a846ef6dbe664614
+#: a36ae1c0f784456ea3609bde5ea2c603
 msgid ""
 "Top-level URLs: [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-"
 "sim/FaSim-Isaac/blob/main/.gitmodules). `./init.sh` operation 1 uses "
-"`submodules_visibility.conf`. As checked on 2026-11-13, `environment/fa-"
-"project-usd` and `environment/labutopia-usd` are marked private "
-"(unchecked until you have access). `environment/artvip-usd` is not listed"
-" as private in that file, so operation 1 checks it with the other public-"
-"marked items. The GitHub repository itself is still private; cloning it "
+"`submodules_visibility.conf`. `environment/fa-project-usd` and "
+"`environment/labutopia-usd` are marked private, so they stay unchecked "
+"until you have access. `environment/artvip-usd` is unlisted, so operation"
+" 1 checks it with the public items. The [artvip-usd](https://github.com"
+"/fiveages-sim/artvip-usd) GitHub repository is private, so cloning it "
 "needs access."
-msgstr "顶层地址见 [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/.gitmodules)。`./init.sh` 操作 1 使用 `submodules_visibility.conf`。以 2026-11-13 的核对为准，`environment/fa-project-usd` 和 `environment/labutopia-usd` 被标为私有（有权限之前不勾选）。`environment/artvip-usd` 没有在该文件里标成私有，所以操作 1 会把它和其他公开项一起勾上。GitHub 仓库本身仍是私有的，克隆需要权限。"
+msgstr ""
+"顶层地址见 [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-sim/FaSim-"
+"Isaac/blob/main/.gitmodules)。`./init.sh` 操作 1 使用 "
+"`submodules_visibility.conf`。`environment/fa-project-usd` 和 `environment"
+"/labutopia-usd` 被标为私有，有权限之前不勾选。`environment/artvip-usd` 未列出，所以操作 1 "
+"会把它和公开项一起勾上。[artvip-usd](https://github.com/fiveages-sim/artvip-usd) 的 "
+"GitHub 仓库是私有的，克隆需要权限。"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:22
 #: 169230441d594997bb62e82a9aa7f3a9
@@ -175,16 +183,16 @@ msgstr ""
 "usd)（私有；链接需要权限）"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:44
-#: a0207f20731544e7bd38178248490137
+#: 6b438d9666c94e20a5aa9553f232a4cf
 msgid ""
 "Internal project scenes. On `main`, a project is `scene.usd(a)`, "
 "`objects/`, and a runnable `env/` ([README](https://github.com/fiveages-"
 "sim/fa-project-usd/blob/main/README.md)). Projects may sit at the "
-"repository root or under a customer or series directory."
+"repository root or under a series directory."
 msgstr ""
-"用 `./run.sh` 打开该文件。在 `main` 上，一个项目是 `scene.usd(a)`、`objects/` 和 "
-"`env/`（[README](https://github.com/fiveages-sim/fa-project-"
-"usd/blob/main/README.md)）。"
+"内部项目场景。在 `main` 上，一个项目由 `scene.usd(a)`、`objects/` 和可直接运行的 `env/` "
+"组成（[README](https://github.com/fiveages-sim/fa-project-"
+"usd/blob/main/README.md)）。项目可以放在仓库根目录，也可以放在系列子目录下。"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:48
 #: eb2d5af888314ecb9759c935d29c2f68
@@ -202,16 +210,20 @@ msgstr "`NavigationLaunch` 可以把 `map` 指到该项目中的 `map.yaml`，�
 msgid "ArtVIP and LabUtopia"
 msgstr "ArtVIP 与 LabUtopia"
 
-#: ../../source/4-reference/simulation/5-env_assets.md:52
-#: 4b3dc61372b948bf8a8d2627bba2bb0c
+#: ../../source/4-reference/simulation/5-env_assets.md:50
+#: 7676366707f4428ebc686f3bde9ee4eb
 msgid ""
 "`environment/artvip-usd` ([artvip-usd](https://github.com/fiveages-sim"
 "/artvip-usd)) holds ArtVIP scene components that payload the official "
 "dataset. `./init.sh` operation 3 downloads the official data into "
-"`environment/ArtVIP/` with `tools/artvip_kitchen.py`. The FaSim README: "
-"scene components stay in `artvip-usd`; the official data is not "
-"committed."
-msgstr "`environment/artvip-usd`（[artvip-usd](https://github.com/fiveages-sim/artvip-usd)）存放 payload 官方数据集的 ArtVIP 场景组件。`./init.sh` 操作 3 用 `tools/artvip_kitchen.py` 把官方数据下到 `environment/ArtVIP/`。FaSim README：场景组件留在 `artvip-usd`，官方数据不入库。"
+"`environment/ArtVIP/` with `tools/artvip_kitchen.py`. `artvip-usd` stores"
+" the USD scene components, and `environment/ArtVIP/` holds the downloaded"
+" official dataset locally (git-ignored)."
+msgstr ""
+"`environment/artvip-usd`（[artvip-usd](https://github.com/fiveages-sim"
+"/artvip-usd)）存放 payload 官方数据集的 ArtVIP 场景组件。`./init.sh` 操作 3 用 "
+"`tools/artvip_kitchen.py` 把官方数据下到 `environment/ArtVIP/`。`artvip-usd` 存放 "
+"USD 场景组件，`environment/ArtVIP/` 在本地保存下载的官方数据集（已被 git 忽略）。"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:54
 #: 0995e43013fd4fb19e34084dc9cf4552
@@ -239,10 +251,10 @@ msgid ""
 "`scene` / `objects` / `env` layout on `main`."
 msgstr "放到 `environment/fiveages_env/`，或有权限时放到 [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd)，并使用 `main` 上的 `scene` / `objects` / `env` 布局。"
 
-#: ../../source/4-reference/simulation/5-env_assets.md:60
-#: 32f2b8c2b3084d4d83747da9d0d7e7f9
-msgid "Open that file from `./run.sh`."
-msgstr "用 `./run.sh` 打开那份文件。"
+#: ../../source/4-reference/simulation/5-env_assets.md:58
+#: 521158b26c6e4e7fbfef58698289520d
+msgid "Start Sim with `./run.sh` and open that file."
+msgstr "用 `./run.sh` 启动 Sim，然后打开该文件。"
 
 #: ../../source/4-reference/simulation/5-env_assets.md:62
 #: 702c156a647f49eeabdb03cd648a22d3
@@ -442,3 +454,7 @@ msgstr "[Isaac 场景与 USD](../../2-how_to/7-synthetic_data/1-isaac_scenes.md)
 #~ " 中打开 `environment/fiveages_env/`（或 `fa-"
 #~ "project-usd/`）下的场景 USD。没有 `./run.sh --env` "
 #~ "参数。"
+
+
+#~ msgid "Open that file from `./run.sh`."
+#~ msgstr "用 `./run.sh` 打开那份文件。"

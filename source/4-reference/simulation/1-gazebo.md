@@ -21,8 +21,7 @@ ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz
 | Parameter | Values | Description |
 |-----------|--------|-------------|
 | `hardware` | `gz` | Use Gazebo backend |
-| `world` | World file path | Custom world |
-| `headless` | `true/false` | No GUI |
+| `world` | World key | Gazebo world (default `dart`) |
 
 ## Features
 
@@ -43,7 +42,7 @@ ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz
 Default world includes ground plane. Custom worlds:
 
 ```bash
-ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz world:=custom.sdf
+ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz world:=<world>
 ```
 
 ## Integration

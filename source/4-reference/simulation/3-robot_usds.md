@@ -4,19 +4,19 @@ USD robot asset superproject for Isaac Sim. In FaSim-Isaac this tree is the `rob
 
 **Repository:** [fiveages-sim/robot_usds](https://github.com/fiveages-sim/robot_usds)
 
-Brand labels in this docs set follow [README_zh-CN.md §3.1](https://github.com/fiveages-sim/robot_usds/blob/main/README_zh-CN.md#31-中文简称与英文标识对照). English folder names match that table. Examples: 方舟无限 = **ARX**; 高擎 = **HighTorque** / Panthera; 越疆 = **Dobot**; 银河通用 = **Galbot**; 第五纪 = **FiveAges**.
+Folder names use the English brand identifiers listed in [README_zh-CN.md §3.1](https://github.com/fiveages-sim/robot_usds/blob/main/README_zh-CN.md#31-中文简称与英文标识对照), such as **FiveAges**, **Galbot**, **ARX**, **HighTorque** / Panthera, and **Dobot**.
 
 The [upstream README](https://github.com/fiveages-sim/robot_usds/blob/main/README.md) is the gallery and the full model list. This page records how the tree is checked out and which paths are git submodules.
 
 ## Purpose
 
-`robot_usds` holds the robot USD models used in Isaac Sim, including in-tree brand folders and a small set of git submodules. Environment and project scenes are not in this repository; they sit beside it under FaSim `environment/`. See [Environment assets](5-env_assets.md).
+`robot_usds` holds the robot USD models used in Isaac Sim, including in-tree brand folders and a small set of git submodules. Environment and project scenes sit beside it under FaSim `environment/`. See [Environment assets](5-env_assets.md).
 
 ## Checkout
 
-**Primary path:** inside FaSim-Isaac, `./init.sh` operation 1 initializes `robots/` according to `submodules_visibility.conf`. Start Sim with `./run.sh`. There is no `./run.sh --robot`; open the USD from `robots/` or from a scene under `environment/`. Steps: [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
+**Primary path:** inside FaSim-Isaac, `./init.sh` operation 1 initializes `robots/` according to `submodules_visibility.conf`. Start Sim with `./run.sh`, then open the USD from `robots/` or from a scene under `environment/`. Steps: [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
 
-FaSim’s visibility file, as checked on 2026-11-13 (`submodules_visibility.conf` on FaSim-Isaac `main`), marks:
+`submodules_visibility.conf` on FaSim-Isaac `main` marks:
 
 | Path under `robots/` | Visibility in FaSim | GitHub remote |
 |----------------------|---------------------|---------------|
@@ -51,7 +51,7 @@ These are the only USD remotes in `robot_usds/.gitmodules` on `main`. Each gitli
 | Path | Repository | What is in the public tree |
 |------|------------|----------------------------|
 | `humanoid/FiveAges/Gen1` | [fiveages-gen1-robot-usds](https://github.com/fiveages-sim/fiveages-gen1-robot-usds) | W1 / Gen1 (public) |
-| `humanoid/FiveAges/Gen2` | [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | W2 / S2 / Gen2 (public; `W2/`, `S2/`, `components/`). W2R and S2R are not in this repo. Their URDF remotes stay private. |
+| `humanoid/FiveAges/Gen2` | [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | W2 / S2 / Gen2 (public; `W2/`, `S2/`, `components/`). Public Gen2 assets cover `W2/`, `S2/`, and `components/`; W2R and S2R assets and their URDF repositories are private. |
 | `humanoid/FiveAges/Gen3` | [fiveages-gen3-robot-usds](https://github.com/fiveages-sim/fiveages-gen3-robot-usds) | Gen3 (private remote; needs access) |
 | `humanoid/Galbot` | [galbot-usds](https://github.com/fiveages-sim/galbot-usds) | Galbot mobile manipulator USD |
 | `humanoid/Ubtech` | [ubtech-usds](https://github.com/fiveages-sim/ubtech-usds) | Ubtech humanoid USD (private remote; needs access) |
