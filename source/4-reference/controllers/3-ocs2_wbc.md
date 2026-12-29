@@ -7,7 +7,7 @@ Whole-body MPC — **whole-body control** (`ocs2_wbc_controller`) — for wheele
 
 - **Run directly (deb)**: Install `ocs2_wbc_controller` from the GitHub Release package `ros-jazzy-arms-ros2-control`, which ships together with `ocs2_humanoid` and `lina_planning` ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)). In `open-deploy-ws` or `fa-deploy-ws`, choose `d` for arms in `./init_repo.sh`, or run `./scripts/install_core_debs.sh --only arms`.
 - **Read or edit source**: Clone the private repository [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller) under `controller/ocs2_wbc_controller` in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control). Additional topics and FSM values are documented in that repository's README.
-- **Package notes**: The install script installs the standard package `ros-jazzy-arms-ros2-control` from the GitHub Release; for `ros-jazzy-arms-ros2-control-full`, see the [arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md). The standard package is not on Ubuntu or ROS apt. The public loader is `full_body.launch.py`.
+- **Package notes**: The install script installs the standard package `ros-jazzy-arms-ros2-control`, published via GitHub Release ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)); this standard package excludes `ros-jazzy-arms-ros2-control-full`. The standard package is not on Ubuntu or ROS apt. The public loader is `full_body.launch.py`.
 ```
 
 ## Role

@@ -38,13 +38,13 @@ Exact transitions depend on the **running controller**:
 
 On mixed stacks, head / split-waist `basic_joint_controller` treats **`3` and `4` as MOVEJ**, while the arm / WBC controller treats **`3` as OCS2** and **`4` as MOVEJ**.
 
-The [ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/ocs2_arm_controller/README.md) still names `/control_input` for those 1/2/3 integers. That is **not** the stack-wide FSM topic. Joystick `control_input` (`arms_ros2_control_msgs/Inputs`) on `arms_target_manager` is a different message: it is scaled into `/left_target/twist` / `/right_target/twist`.
+The [ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/ocs2_arm_controller/README.md) uses `/control_input` for its controller-local 1/2/3 state integers. On `arms_target_manager`, joystick `control_input` (`arms_ros2_control_msgs/Inputs`) is scaled into `/left_target/twist` / `/right_target/twist`.
 
 :::{code-block} bash
 ros2 topic pub --once /fsm_command std_msgs/msg/Int32 "data: 2"   # HOLD
 :::
 
-Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [分体控制 vs 全身控制](7-split_vs_wbc.md). Teleop is a separate interface, not an extra FSM state — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
+Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [分体控制 vs 全身控制](7-split_vs_wbc.md). Teleop uses a separate interface — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
 
 ## Status and command topics
 
@@ -114,7 +114,10 @@ Publish to the `/body_target*` topics to control the torso in Cartesian space on
 
 - **Public mock**: Public Taku mock runs the split-body launch `split_body.launch.py robot:=taku` (arm MPC + body/head `basic_joint_controller` + `adaptive_gripper_controller`).
 - **Whole-body setup**: For whole-body control, run `full_body.launch.py robot:=taku` with `ocs2_wbc_controller` installed from `ros-jazzy-arms-ros2-control` or source, together with `config/ocs2/fixed_base_tcp.info` from the public description package.
-- **Default head behavior**: When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2. Split-body still teleoperates the head via `head_joint_controller`. Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`.
+- **Default head behavior**:
+  - When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2.
+  - Split-body still teleoperates the head via `head_joint_controller`.
+  - Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`.
 - **Body-relative rest pose**: Taku rests around `x ≈ −0.21` (unlike Bot2 at `[0, 0.25]`).
 :::
 
@@ -133,9 +136,17 @@ Switch the WBC head mode to `HEAD_TRACKING` in **OCS2** and publish to `/head_ta
 
 ### MOVEJ + stamped → IK MoveL
 
-`PoseBasedReferenceManager` is the sole holder of `left` / `right` / `dual_target/stamped` and the TF buffer. While FSM is **OCS2**, stamped writes the Cartesian reference buffer. While FSM is **not** OCS2, stamped is forwarded to `StateMoveJ.startLinearTrajectory` (lina **MoveL** + per-point IK), same semantics as `execute_linear`. Empty vel/acc/jerk fall back to controller `cartesian_defaults` (README defaults: `max_linear_velocity=0.25`, `ik_type=AUTO`, `time_mode=false`). Without [lina_planning](../4-reference/controllers/5-lina_planning.md) the MOVEJ side is a no-op.
+`PoseBasedReferenceManager` is the sole holder of `left` / `right` / `dual_target/stamped` and the TF buffer.
 
-This IK MoveL path is on **`ocs2_arm_controller`**. `ocs2_wbc_controller` MOVEJ is **joint-only** (no IK MoveL). `full_body.launch.py` sets `enable_movej_cartesian_markers:=false` on WBC, so MOVEJ arm markers stay hidden. Python `send_target_stamped` publishes the same stamped topic; keep FSM at MOVEJ (turn off pose auto-switch to OCS2) for the IK path. The RViz Joint panel MOVEJ path still publishes joint arrays only.
+- **FSM is OCS2**: stamped writes the Cartesian reference buffer.
+- **FSM is not OCS2**: stamped is forwarded to `StateMoveJ.startLinearTrajectory` (lina **MoveL** + per-point IK), same semantics as `execute_linear`.
+- Empty vel/acc/jerk fall back to controller `cartesian_defaults` (README defaults: `max_linear_velocity=0.25`, `ik_type=AUTO`, `time_mode=false`).
+- Without [lina_planning](../4-reference/controllers/5-lina_planning.md) the MOVEJ side is a no-op.
+
+- This IK MoveL path is on **`ocs2_arm_controller`**.
+- `ocs2_wbc_controller` MOVEJ is **joint-only** (no IK MoveL). `full_body.launch.py` sets `enable_movej_cartesian_markers:=false` on WBC, so MOVEJ arm markers stay hidden.
+- Python `send_target_stamped` publishes the same stamped topic; keep FSM at MOVEJ (turn off pose auto-switch to OCS2) for the IK path.
+- The RViz Joint panel MOVEJ path still publishes joint arrays only.
 
 ### MoveJ
 
@@ -158,7 +169,13 @@ Three independent channels; each command takes effect immediately. From the [ada
 | `/left_gripper_controller/target_command` | `std_msgs/Int32` (`0`/`1`) | `0` close **with** force feedback; `1` open, no feedback |
 | `/left_gripper_controller/target_percent` | `std_msgs/Float64` (`0.0`–`1.0`) | Linear blend closed↔open. Closing direction enables force feedback; opening does not |
 
-Force feedback runs only on the switch / percent channels, when `use_effort_interface` is true, the motion is **closing**, and `|effort| > force_threshold`. Then the remaining stroke is scaled by `force_feedback_ratio` (`0.0` stop here, `1.0` continue to the original target). Direct `position_command` never uses that path.
+Force feedback runs only on the switch / percent channels, and takes effect when all of the following hold:
+
+- `use_effort_interface` is true
+- the motion is **closing**
+- `|effort| > force_threshold`
+
+Then the remaining stroke is scaled by `force_feedback_ratio` (`0.0` stop here, `1.0` continue to the original target). Direct `position_command` never uses that path.
 
 ### Hand (`basic_joint_controller`)
 
@@ -190,7 +207,7 @@ Python method names for every row that API_REFERENCE documents: [ros2_robot_inte
 :::{admonition} Lift 2S vendor `/body_control`
 :class: note
 
-ARX Lift 2S vendor chassis/lift (`/body_control`) is a **different** stack from these OCS2 / `basic_joint_controller` topics. `ros2_robot_interface` uses the body joint topics in the MoveJ table, not that vendor command.
+`ros2_robot_interface` uses the OCS2 / `basic_joint_controller` body joint topics in the MoveJ table; `/body_control` belongs to the separate ARX Lift 2S vendor chassis/lift stack.
 :::
 
 (vr-published-topics)=
@@ -213,37 +230,56 @@ Python wrappers: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_
 (wbc-mode-command)=
 ## Switch whole-body modes (`/mode_command`)
 
-Publish mode strings (`std_msgs/String`) to `/mode_command` to switch tasks and constraints on the **whole-body / WBC** stack (`ocs2_wbc_controller`). Switch the main FSM with `/fsm_command` (`std_msgs/msg/Int32`), and read `/ocs2_wbc_controller/current_state` to confirm mode changes.
+Publish mode strings (`std_msgs/String`) to `/mode_command` to switch tasks and constraints on the **whole-body / WBC** stack (`ocs2_wbc_controller`). Read `/ocs2_wbc_controller/current_state` to confirm mode changes.
 
 Follow this sequence to switch modes (adjust topic prefixes if the controller runs in a namespace):
 
-1. **Check supported capabilities**: Inspect `/ocs2_wbc_controller/wbc_capabilities`. If a mode's `WbcCapability` bit is `false`, the controller ignores the command. These bits come from the robot's OCS2 task `.info` file (for example `headMidpointGaze`, `headTrackingEE`, `headCoupling`, and `homeJointReference`).
+Before you start, check the supported capabilities: inspect `/ocs2_wbc_controller/wbc_capabilities`. If a mode's `WbcCapability` bit is `false`, the controller ignores the command. These bits come from the robot's OCS2 task `.info` file (for example `headMidpointGaze`, `headTrackingEE`, `headCoupling`, and `homeJointReference`).
 
    ```bash
    ros2 topic echo /ocs2_wbc_controller/wbc_capabilities
    ```
 
-2. **Enter OCS2 and request the mode**: Switch the FSM to **OCS2** (`3`) if needed, publish a command string from the tables below, and verify the matching field on `/ocs2_wbc_controller/current_state`:
+1. **Confirm `ocs2_wbc_controller` is running.**
+
+2. **Switch the FSM to OCS2 if needed**: If the FSM is not already in **OCS2** (`3`), switch it via `/fsm_command`:
 
    ```bash
    ros2 topic pub --once /fsm_command std_msgs/msg/Int32 "data: 3"
+   ```
+
+3. **Publish the mode string**: Publish a command string from the tables below to `/mode_command`:
+
+   ```bash
    ros2 topic pub --once /mode_command std_msgs/msg/String "data: 'BODY_TRACKING'"
+   ```
+
+4. **Confirm on `current_state`**: Verify the matching field on `/ocs2_wbc_controller/current_state`:
+
+   ```bash
    ros2 topic echo /ocs2_wbc_controller/current_state
    ```
 
-   You can also publish `/mode_command` while in **HOLD** or **MOVEJ**; entering **OCS2** keeps the mode you pre-selected. Leaving **OCS2** or activating the controller restores the default mode.
+Timing notes:
 
-3. **Switch modes from Python (optional)**: Call `send_mode_command(...)`, then verify with `wait_until_mode_commands_applied(...)`. When changing multiple modes, publish all commands first and wait once on the combined list instead of waiting after each call. (The RViz OCS2 panel publishes the same strings when capabilities are enabled.)
+- You can also publish `/mode_command` while in **HOLD** or **MOVEJ**; entering **OCS2** keeps the mode you pre-selected.
+- Leaving **OCS2** or activating the controller restores the default mode.
 
-   ```python
-   interface.send_fsm_command(3)  # OCS2
-   interface.send_mode_command("BODY_TRACKING")
-   interface.send_mode_command("BASE_LOCK")
-   ok = interface.wait_until_mode_commands_applied(
-       ["BODY_TRACKING", "BASE_LOCK"],
-       timeout=5.0,
-   )
-   ```
+**Switch modes from Python (optional)**
+
+- Call `send_mode_command(...)`, then verify with `wait_until_mode_commands_applied(...)`.
+- When changing multiple modes, publish all commands first and wait once on the combined list instead of waiting after each call.
+- The RViz OCS2 panel publishes the same strings when capabilities are enabled.
+
+```python
+interface.send_fsm_command(3)  # OCS2
+interface.send_mode_command("BODY_TRACKING")
+interface.send_mode_command("BASE_LOCK")
+ok = interface.wait_until_mode_commands_applied(
+    ["BODY_TRACKING", "BASE_LOCK"],
+    timeout=5.0,
+)
+```
 
 A change in `current_state` confirms that the mode is selected or the task is active—not that the robot has reached its target pose. See the worked [mode-command check example](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/examples/test/01_mode_and_fsm/check_mode_commands.py) and the `MODE_COMMAND_TO_WBC_EXPECT` mapping in the [interface source](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/ros2_robot_interface/ros_interface.py).
 
@@ -271,7 +307,7 @@ Head modes are mutually exclusive and independent of the body mode. `head_midpoi
 | `/mode_command` | Feedback when accepted | Capability |
 |-----------------|------------------------|------------|
 | `HEAD_DISABLE` | `head_state` = `0` (`HEAD_DISABLED`); `head_midpoint_gaze_active` = `false` | — |
-| `HEAD_TRACKING` | `head_state` = `1` (`HEAD_TRACKING`) | `head_tracking_ee_enabled` (`headTrackingEE` section). Publish a target on `/head_target` or `/head_target/stamped` afterward, or the head will not move. |
+| `HEAD_TRACKING` | `head_state` = `1` (`HEAD_TRACKING`) | `head_tracking_ee_enabled` (`headTrackingEE` section). After entering this mode, publish a target on `/head_target` or `/head_target/stamped` to drive the head. |
 | `HEAD_GAZE` | `head_state` = `2` (`HEAD_GAZE`); `head_midpoint_gaze_active` = `true` | `head_midpoint_gaze_enabled` (top-level `headMidpointGaze` section: `activate`, `cameraFrame`, and camera parameters). Indicates an active task, not target alignment or reachability. |
 | `HEAD_FORWARD` | `head_state` = `3` (`HEAD_FORWARD`) | `has_head_coupling` (`headCoupling` section). `body_state` still reports your selected body mode, while the former lock-head constraints temporarily override it. Leaving `HEAD_FORWARD` restores that body mode. |
 
@@ -327,7 +363,9 @@ The table below matches the current [`WbcCurrentState.msg` definition](https://g
 - **Read `head_state` and `body_state` together**: In `HEAD_FORWARD`, `body_state` continues to report your selected body mode while the former lock-head constraints temporarily override it. Leaving `HEAD_FORWARD` restores that body selection.
 - **Capability vs. active state**: `WbcCapability` tells you whether a feature is configured, whereas `WbcCurrentState` tells you whether it is active right now (for example, `head_midpoint_gaze_enabled` vs. `head_midpoint_gaze_active`, and `has_home_joint_reference` vs. `home_joint_reference_enabled`).
 - **Verify command acceptance**: After publishing `/mode_command`, check `current_state` to confirm the request took effect. For example, `base_state: 0` reports a locked base, and `head_state: 2` with `head_midpoint_gaze_active: true` reports that the gaze task is active.
-- **Message version mismatches**: If your installed message differs from this table, check the `arms_ros2_control_msgs` version. After upgrading messages, rebuild dependent source packages, source the updated workspace, and restart all publishers and subscribers.
+- **Message version mismatches**:
+  - If your installed message differs from this table, check the `arms_ros2_control_msgs` version.
+  - After upgrading messages, rebuild dependent source packages, source the updated workspace, and restart all publishers and subscribers.
 
 ## Actions
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 15:14+0800\n"
+"POT-Creation-Date: 2026-12-29 15:18+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,413 +18,413 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:1
-#: 7a66f5c6782947ea9132c26de5556a9d
+#: d735d6244b8348129266e5c88cbd03da
 msgid "FSM and Topics"
 msgstr "状态机与话题"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:3
-#: 61aa5d12edc542aaa525b0bbb166c0d1
+#: 23b5ba809ce04dfab6eeedfc524096b1
 msgid "Finite-state machines in this stack live in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control). Shared primitives are in `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`, `FSMCommandPublisher`). Cartesian EE topics are owned by [`arms_target_manager`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md) (`PoseBasedReferenceManager`)."
 msgstr "本技术栈的有限状态机在 [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control)。共享原语在 `libraries/arms_controller_common/`（`StateHome`、`StateHold`、`StateMoveJ`、`FSMCommandPublisher`）。笛卡尔末端话题由 [`arms_target_manager`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)（`PoseBasedReferenceManager`）持有。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: db74fbd4e7ee41a8a1cb26df1a52de7b
+#: 199d113f0bc341cfbc946b9bbcca2320
 msgid "Source of truth"
 msgstr "权威来源"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:8
-#: 4abe031d587840e4b86155ab0328d001
+#: 84586932e37740818fe8b1239506ab3c
 msgid "`/fsm_command` takes **`std_msgs/Int32`** values (see the table below). Wheeled-arm commands such as `stand` / `walk` / `arm_teleop` are strings."
 msgstr "`/fsm_command` 使用 **`std_msgs/Int32`** 取值（见下表）。轮式臂的 `stand` / `walk` / `arm_teleop` 等命令是字符串。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:10
-#: 329824f7de1746a7863bdb6e6506f151
+#: 4361691e2d524db5a0cb8bf05c438e0b
 msgid "`/fsm_state` is also **`std_msgs/Int32`** (latched) — [ros2_robot_interface API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) and the [panthera-ht README](https://github.com/fiveages-sim/open-deploy-ws/blob/panthera-ht/README.EN.md)."
 msgstr "`/fsm_state` 同样是 **`std_msgs/Int32`**（锁存）——见 [ros2_robot_interface API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) 与 [panthera-ht README](https://github.com/fiveages-sim/open-deploy-ws/blob/panthera-ht/README.EN.md)。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:12
-#: 32b6e6dfe5404740b66b548901038808
+#: 1b9ac111ec6841fb96e2ab8768936a94
 msgid "`/mode_command` takes **`std_msgs/String`** mode names on the WBC stack (`send_mode_command` in ros2_robot_interface: `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`, …). FSM state changes go through `/fsm_command`."
 msgstr "WBC 栈上的 `/mode_command` 使用 **`std_msgs/String`** 模式名（ros2_robot_interface 的 `send_mode_command`：`BODY_TRACKING`、`ARMS_COUPLED`、`BASE_LOCK` 等）。FSM 状态通过 `/fsm_command` 切换。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:14
-#: 8097dd7b11fa45638ae11cf0bd04eed2
+#: ddf779013eb84d5b8c1c6ec23a6d0170
 msgid "Cartesian EE goals go to `/left_target`, `/left_target/stamped`, `/left_target/twist`, and `/left_target/relative` (and the right / dual counterparts). Per-controller extras: the controller pages and package READMEs. Python mapping: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)."
 msgstr "笛卡尔末端目标发送到 `/left_target`、`/left_target/stamped`、`/left_target/twist`、`/left_target/relative`（以及右侧 / 双臂对应话题）。各控制器额外话题见对应页面与软件包 README。Python 对照：[ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:17
-#: 24477059673c4d07a4142e84efe8c62c
+#: 5b193ab2a92c4f2eaa7f70ad5bcc5cbd
 msgid "`/fsm_command` (`std_msgs/Int32`)"
 msgstr "`/fsm_command`（`std_msgs/Int32`）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:19
-#: 4c435021864c45818c23f39a312ffcf2
+#: e7ae8d3201234e8f9b0afcd09b811b9b
 msgid "`FSMCommandPublisher` publishes `std_msgs/Int32` on `/fsm_command`. Shared integers:"
 msgstr "`FSMCommandPublisher` 向 `/fsm_command` 发布 `std_msgs/Int32`。约定整数："
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: dba30b9588874ab48a3b40ddb8620dc4
+#: 21346a69d2c746a8857f24296e9656e3
 msgid "Value"
 msgstr "取值"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 5c8d8f050aae4241be50a1abc39dca15
+#: 61a96c97107a4e6b8ab9ab306e7c876e
 msgid "Constant / label"
 msgstr "常量 / 标签"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 2e08946015ac48fe9c5f1467d4fc93a6 6b901282971f42d9816a7cfe4ff7189a
-#: 97fa395b74614081924028bd2a068d86
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0245b1e86036452f8c80dca4aa9495cc 059dfa133bb24aff8e635a5a291b92d8
+#: 85dc78693944480899eb3bd1bd43e745
 msgid "Role"
 msgstr "作用"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: df6a6d98a34544cbbeb032babd569385
+#: 023ed32642a544bc9ec22361836c5108
 msgid "`1`"
 msgstr "`1`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 7f018e848fcd4692b5979d896b86c68d
+#: acbd253fc09346bfaa4b494521ec687d
 msgid "`FSM_HOME` / HOME"
 msgstr "`FSM_HOME` / HOME"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 56aa415a348c4336a245c66ad4e3eda2
+#: 33feba390f91452cbb50e14135eefbee
 msgid "Move to a preset home configuration"
 msgstr "运动到预设 HOME 构型"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 4a1682de3b6049539437c8f2df64e64a
+#: 56aa315199224168a143f0546e753beb
 msgid "`2`"
 msgstr "`2`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: ac7f1f3903024b25855219ecffd99946
+#: f731ea88cc324a2c9dfbe0d419eb2eeb
 msgid "`FSM_HOLD` / HOLD"
 msgstr "`FSM_HOLD` / HOLD"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 7e22f03fd43644018a8f1726e9c27ce7
+#: 2be018054cde44009729ba09a2e9c48e
 msgid "Hold; safe stop. Typical return path from OCS2 / MOVEJ"
 msgstr "保持；安全停止。从 OCS2 / MOVEJ 回来的典型路径"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: ce3cfab6b70e461293c339eee79d653c
+#: 70ad3c94858c43369440fe00c320de1f
 msgid "`3`"
 msgstr "`3`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: b098241e7c154e1ba4d052ce998fed93
+#: 0bac519918404d9fab71fca8d671f17f
 msgid "`FSM_OCS2` / OCS2"
 msgstr "`FSM_OCS2` / OCS2"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 5bb26026049d43ac820d7a8d31c77e19
+#: 26c7ad1da4714b318a2b8d140e2e0af2
 msgid "Arm / WBC MPC (Cartesian targets). On **standalone** `basic_joint_controller`, `3` is a **legacy MOVEJ alias**"
 msgstr "手臂 / WBC MPC（笛卡尔目标）。在**独立运行的** `basic_joint_controller` 上，`3` 是 **MOVEJ 的遗留别名**"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: c4483347dc3e458c8d885a10e066fae5
+#: c8676515b8c4480ca992c3bdc5b623be
 msgid "`4`"
 msgstr "`4`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 432153c013eb434b8c9c157b4ccbffa4
+#: a5052fb4d7314469b10bf173b296581a
 msgid "`FSM_MOVEJ` / MOVEJ"
 msgstr "`FSM_MOVEJ` / MOVEJ"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 8fccaec6564a460bbad6b5195d78e820
+#: 8cddcedbda8d472ea21b44694647969c
 msgid "Direct joint-position mode (canonical MOVEJ on mixed OCS2/WBC stacks)"
 msgstr "直接关节位置模式（混合 OCS2/WBC 栈上的规范 MOVEJ）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 0707d29361c84959a36326ffacad465c
+#: df2254271d6c4326a5171dec1c7e9c99
 msgid "`5`"
 msgstr "`5`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: c4315e5a7ac445718b29ada9139b2d45
+#: d5d7b106aca04d368d45e91ca17bd788
 msgid "`FSM_COMPLIANCE`"
 msgstr "`FSM_COMPLIANCE`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 1b79170af6ea4738bcab5740dd35664c
+#: aef3ea6a066e47f5a4125204b10f69e7
 msgid "Compliance / FT force mode in ros2_robot_interface (`enter_compliance()`). Must go through HOLD"
 msgstr "ros2_robot_interface 中的柔顺 / FT 力控模式（`enter_compliance()`）。必须经 HOLD 转入"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: af4f9dea0bc54dfbb9b49865c9b734bc
+#: c65354b6368d4df6980d195eb9a36748
 msgid "`100`"
 msgstr "`100`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 65f48f05ae5d4858a7d2e8375b3d3f41
+#: 058b45f0c9974b07832bec76cf554432
 msgid "`switch_command_base` (default)"
 msgstr "`switch_command_base` (default)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: fe0b50d130e54d88a83cda06182b081b
+#: a45acefeb0cc4a76ab8481e1b03edb60
 msgid "While already in HOME: cycle to the next `home_*` configuration ([basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md))"
 msgstr "已在 HOME 时：循环到下一组 `home_*` 构型（[basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md)）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 0227d1c53b6243da857d444762c56d26
+#: 622ce850bdf8403fa4e76f5da514517e
 msgid "`101`, `102`, …"
 msgstr "`101`, `102`, …"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 49a78db50fa0457a8bf26e012dce1a8e
+#: 7d00025f4390456999b09fa89513c8c1
 msgid "`switch_command_base + 1 + index`"
 msgstr "`switch_command_base + 1 + index`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: a6dda9b2b3c9433faff88a8e455b87c2
+#: a073ffa80a544b7fa2613fe338f106de
 msgid "While in HOME: select configuration index `0`, `1`, …"
 msgstr "在 HOME 中：选择构型索引 `0`、`1`、…"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:31
-#: f9876f49371a474c82f4505d7b2fd629
+#: c0bd547da14644dba413b3dc606aa21d
 msgid "Exact transitions depend on the **running controller**:"
 msgstr "具体转换取决于**正在运行的控制器**："
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 955dbba9c0e44a7ebe59605497ab72a1
+#: 00bfe11894e5488c80b51043e9187e62
 msgid "Controller"
 msgstr "控制器"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 7e0c0da4b1d94243ae09ab466f61c0bf
+#: a52e3e7469e848d582dff859830aa094
 msgid "States"
 msgstr "状态"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: fc1ef2770bc6439eb576c835af4cc41e
+#: 788d7fa860b3424cb755b0d124cc3076
 msgid "Commands"
 msgstr "命令"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: e4f05e29f045443fa92bee743a9b12a5
+#: 219b330b6bd640d5a572db78dd7006e3
 msgid "[Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md)"
 msgstr "[Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 7d2027ccdf314fe2856fb937e128b46f
+#: cf03a5ef8b094b36b0884e4106599138
 msgid "HOME / HOLD / MOVEJ"
 msgstr "HOME / HOLD / MOVEJ"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 8b03f883f6ff4a4683d2f53c9a5a4b6a
+#: f04a5451953046aa80c76cf5670ca67d
 msgid "README: `1` HOME, `2` HOLD, `4` MOVEJ (canonical); `3` is a **legacy MOVEJ alias** when this controller is standalone, and means **OCS2** on mixed OCS2/WBC stacks"
 msgstr "README：`1` HOME、`2` HOLD、`4` MOVEJ（规范值）；本控制器独立运行时 `3` 是**遗留 MOVEJ 别名**，在混合 OCS2/WBC 栈上表示 **OCS2**"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: f4a37c2e5ef74b96bb620700c5c2887d
+#: 16990e2a77d741afa291657e1b381cd5
 msgid "[OCS2 Arm Controller](../4-reference/controllers/2-ocs2_arm_controller.md)"
 msgstr "[OCS2 Arm Controller](../4-reference/controllers/2-ocs2_arm_controller.md)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 6ff2ed1fced0485c89ee3f254e1e05e5
+#: 7e59a5b927084a7eb76fc427dc25c41f
 msgid "HOME / OCS2 / HOLD"
 msgstr "HOME / OCS2 / HOLD"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 5f149ccad106431697291a062f328693
+#: a4593b79382743aa88d803ca617c5080
 msgid "README integers: `1` HOME, `2` HOLD, `3` **OCS2**. Operators and `ros2_robot_interface` send them on **`/fsm_command`**. Starts in HOLD; OCS2 returns only to HOLD. Shared `FSMCommandPublisher` also defines `4` MOVEJ"
 msgstr "README 整数：`1` HOME、`2` HOLD、`3` **OCS2**。操作员和 `ros2_robot_interface` 发到 **`/fsm_command`**。从 HOLD 起步；OCS2 只能回到 HOLD。共用的 `FSMCommandPublisher` 还定义了 `4` MOVEJ"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 64a3cf87bea5435dbc958afe923c6b8b
+#: da4d9bff7e7e4bb5bee974f70797290d
 msgid "[OCS2 WBC Controller](../4-reference/controllers/3-ocs2_wbc.md)"
 msgstr "[OCS2 WBC Controller](../4-reference/controllers/3-ocs2_wbc.md)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: a492e2d093404751aa08068e51469a89
+#: 6acaa9a7b80a462fa15b633c05e0bcaf
 msgid "全身 stack"
 msgstr "全身栈"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:5
-#: 07afcdcfc96445a7939d929bfade2f6d
+#: 9ad6217ef3064ded82a8a7dcefbab34e
 msgid "Binary in `ros-jazzy-arms-ros2-control`. Extra states are in the source README. Public Python still uses the same `/fsm_command` integers plus `/mode_command` strings"
 msgstr "二进制在 `ros-jazzy-arms-ros2-control` 里。多出来的状态写在源码 README。公开的 Python 仍使用同一组 `/fsm_command` 整数，外加 `/mode_command` 字符串。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:39
-#: 78192f2c21944814a543549a0592e3d2
+#: 657aa4533bce4246a1d4e1e077bada73
 msgid "On mixed stacks, head / split-waist `basic_joint_controller` treats **`3` and `4` as MOVEJ**, while the arm / WBC controller treats **`3` as OCS2** and **`4` as MOVEJ**."
 msgstr "混合栈上，头部 / 分体腰部的 `basic_joint_controller` 把 **`3` 和 `4` 都当作 MOVEJ**；手臂 / WBC 控制器则把 **`3` 当作 OCS2**、**`4` 当作 MOVEJ**。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:41
-#: 36d4eb354c9c4372bb1e986b4f3d1df7
-msgid "The [ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/ocs2_arm_controller/README.md) still names `/control_input` for those 1/2/3 integers. That is **not** the stack-wide FSM topic. Joystick `control_input` (`arms_ros2_control_msgs/Inputs`) on `arms_target_manager` is a different message: it is scaled into `/left_target/twist` / `/right_target/twist`."
-msgstr "[ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/ocs2_arm_controller/README.md) 仍把 1/2/3 这些整数写在 `/control_input` 上。那**不是**全栈 FSM 话题。`arms_target_manager` 上的手柄 `control_input`（`arms_ros2_control_msgs/Inputs`）是另一种消息：按比例映射到 `/left_target/twist` / `/right_target/twist`。"
+#: 9a455b46167c47e8a81ec1fa1c06cf66
+msgid "The [ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/ocs2_arm_controller/README.md) uses `/control_input` for its controller-local 1/2/3 state integers. On `arms_target_manager`, joystick `control_input` (`arms_ros2_control_msgs/Inputs`) is scaled into `/left_target/twist` / `/right_target/twist`."
+msgstr "[ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/ocs2_arm_controller/README.md) 中的 `/control_input` 用于该控制器自身的 1/2/3 状态整数。`arms_target_manager` 上的手柄 `control_input`（`arms_ros2_control_msgs/Inputs`）会按比例映射到 `/left_target/twist` / `/right_target/twist`。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 163a83b722794c38937b768c9f83f6c4
+#: 3a93ecfa755045b2833f511bc7943ea5
 msgid "ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 2\"   # HOLD"
 msgstr "ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 2\"   # HOLD"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:47
-#: 737bf5bb1edc4a649767939285ab9802
-msgid "Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [分体控制 vs 全身控制](7-split_vs_wbc.md). Teleop is a separate interface, not an extra FSM state — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)."
-msgstr "分体 vs 全身 launch（以及 Lift2S `quick_start` 的 **分体** / **全身** 菜单）见 [分体控制 vs 全身控制](7-split_vs_wbc.md)。遥操作是另一套接口，不是额外 FSM 状态——[同构遥操作](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)。"
+#: bac9fe7d385a43f0a8b4ed957410c5e4
+msgid "Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [分体控制 vs 全身控制](7-split_vs_wbc.md). Teleop uses a separate interface — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)."
+msgstr "分体 vs 全身 launch（以及 Lift2S `quick_start` 的 **分体** / **全身** 菜单）见 [分体控制 vs 全身控制](7-split_vs_wbc.md)。遥操作使用独立的接口——[同构遥操作](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:49
-#: c2505181235441c9a3cc0702fccb6175
+#: 656bdda50fde49f78b5f9f1b5342387d
 msgid "Status and command topics"
 msgstr "状态与指令话题"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:51
-#: e9cc34828d644576936b493f1a459ee1
+#: 4e1103216be34e0e8d5f7f4dc01f16a4
 msgid "Names below are those the public [ros2_robot_interface](https://github.com/fiveages-sim/ros2_robot_interface) config and API_REFERENCE subscribe / publish, plus the public controller READMEs. `connect()` rewrites split vs WBC joint prefixes when both are present (WBC wins)."
 msgstr "下列名称来自公开的 [ros2_robot_interface](https://github.com/fiveages-sim/ros2_robot_interface) 配置与 API_REFERENCE 的订阅 / 发布，以及公开控制器 README。当分体与 WBC 关节前缀同时存在时，`connect()` 会改写前缀（WBC 优先）。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:53
-#: 901165b8e97b416c8f8820f761364abe
+#: 12de0841ec1348da856b5df9d4519957
 msgid "State"
 msgstr "状态"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0a3c67f172ef43b79ba18918dea4256a 2f9ed591810c4682a5e7f23e6ae31bbb
-#: 358e666de0d94545a3d1e309729e105d 68aadc81219e4054b8cfd110a8b79046
-#: 8eacc964722a4846bf10a062ae585027 9b673862585c4bd4b755a5999d667017
-#: a12cd8e25a204e40afa89b1813e55b53 c917dc7aa92c4158b3b873f46b210e17
-#: cfb7174711c9469fab4bf292302f3bea
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 26b309890c3543e992752fb843f08f06 49a1f4ea567148399a3a0cbb62d9571a
+#: 4cc9e23e7825415995f7f56d02e231b5 6f1bfcc1fd814ec5a1ba58791cbb2dec
+#: 7161f56c087247c4951cee45479d6086 9d1c167d6486485f84232e6f8fe9ecab
+#: c374fb449c9c4d9d8f3f74054be6b4ac da175420c4734f4fb1991cc94284601d
+#: f4c4e71575654b6ebee4a9db04f93202
 msgid "Topic"
 msgstr "话题"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 43d3dff10f5444f39d65fe32b6538d36 74525fa8d02d4754825450a26b6b1b07
-#: 8b409cf040bc4210a32e2f5026b4f2f5 9ca8b8a8c364485fab3d508550e3d4a3
-#: 9e51c36c71894210b7feee343849eeb7 aaf59a274c884687965cbafab22273e8
-#: b9fb66240b6346189c28219a1e59443f c622e33938774ad7abd87415d1ff6c11
-#: d19271d6d4ca45b4bd862119cd7de6e5 d8f506bb89b14bab876ecfe4d6e3c605
-#: ec8c00542b3943c4af35e59e179e0e4e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0133f281902e4ec4ac573a939c75eba7 03aa34a80a8e41a1b6fac43f6cf51d83
+#: 0d00529dc1674883bb91f96832248c24 18315ba77ab0404db16c0252825b10a4
+#: 224570ca27af4c45842a96da4a0630ba 49ff431a21da4f2093c27ed9dd87cc49
+#: 665641c8062d4468b99067d7d9f99de5 809e37dd7836459ebf34fc2a102319b7
+#: b88630b89a6946439c81f80b94d0a4e6 c5d254bd9ba04363b9b4d8782ef9879b
+#: dde790235e2f4ed5a3320ae8177257ba
 msgid "Type"
 msgstr "类型"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 0b215d01a59942dc8135e6ac88ef2d0b 1674aed7465c4a96a5a8c0c2cff9e21d
-#: 2784b34102704ffba8ade2a18826e48f c55a8e442ad94253a8fd3d1787134cac
-#: d1d60adae8804145bbf053ba0b917de7 e8c4599006094dcbb32967486e1652ec
-#: e9cb6881bed94c6085e523cbfa27735d f0a6678554804ecfa50a37997ea61236
+#: 90b9ddd68dc9442a94ab0781513f2fde a79a86d9e8354717a43ed8a4b87bfa89
+#: a7f48462535141748a301ac314496d30 ad0019e5ed1a4aa889fd4558a54d8ea4
+#: b32df1abe68b49de84450309d537bfe8 c4fe5bf154b14f5a80258e50bf3dcb04
+#: e45df1d94f0c4415ab16549e81a14b26 e9634742885c4ea488c19a2fdcf76e10
 msgid "Typical use"
 msgstr "典型用途"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 3dc295aada3c46c5a65f7fa5919c232b
+#: 5e2f39f805524e548a214ab083a6fa13
 msgid "`/joint_states`"
 msgstr "`/joint_states`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: b0ecec1fc44841ce885174b2c3540be8
+#: b3bb2d5cbbdf4e99a890c0cad8ee6955
 msgid "`sensor_msgs/JointState`"
 msgstr "`sensor_msgs/JointState`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: f4f11bb7d3b24daf8709908fea9f1715
+#: cc567e3871ca4b0bbad2320d273bb742
 msgid "All joints (arms, head, waist, grippers)"
 msgstr "全部关节（手臂、头部、腰部、夹爪）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: efa0e71f78b4476ea7657c68593dd3ef
+#: 6babef08e0444d26a082ea0e05cb77cd
 msgid "`/left_current_pose`, `/right_current_pose`"
 msgstr "`/left_current_pose`, `/right_current_pose`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 1cad80da12fe411ea63e17cd7bed0223 23d6b28de7f44dde974906084a573cde
-#: 5d62c3239b9b4b7d9f0420723b77718a 85aabc8bc2c64f49a971c22bf54a78ea
-#: a035a41398044fb681654778c4e5d8be c8d20d7576f04f3183364dc391043c82
-#: cf3d8fba0fdd432e808f12f4c8a9c223 d121c71781c34d3bbda56c5a2e312504
-#: e6000ae5a0d54d34b8e2475034ca59e4 e7fcc538ceba4f9fad58d3de7241ecab
+#: 01b2c5955a4f4cbab1b78d6fc17773ae 0e08a6ba312e441181c13a038e714064
+#: 31ed15c103b94bf5af474b8840e00094 353344066bd84611bee451b2a6e987b3
+#: 48ac13a76bf741d3b47c5f5ab0b3583a 88a524957fac493d9006f9197b2e6a56
+#: c7a817b9cdfe42548b6cf58eb6b31ef7 cb60bf7dd2d244d3a62ab472d88bda40
+#: db409b39488e4f9ba20c568bade3bc6f e6354ee1bef84548a57e2f1a5d5e20dd
 msgid "`geometry_msgs/PoseStamped`"
 msgstr "`geometry_msgs/PoseStamped`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 2addaad57adc4e49806d34e3024b75db
+#: 2a09496a59ce43318565823b0341d6c8
 msgid "Current EE pose (`frame_id` is **base**, or WBC wheeled world — not the EE link)"
 msgstr "当前末端位姿（`frame_id` 是 **base**，或 WBC 轮式 world——不是末端 link）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 4e24aa634da34eea89ab439687f20e64
+#: 3030468b3ce343a39c4cd50f50e6c40a
 msgid "`/left_current_target`, `/right_current_target`"
 msgstr "`/left_current_target`, `/right_current_target`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 7ef1dafdc9af4e069ebb9f5db87e90b1
+#: f9f9328043b64648bcf7a97bca3ad32e
 msgid "Active Cartesian command echo; arrival checks (`check_arrival()`)"
 msgstr "当前笛卡尔指令回写；到位检查（`check_arrival()`）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 5ca54f71f0d54d1aa32e50a4ff10cdc3
+#: 2c3a78b907fd49d3994488b9b9b32348
 msgid "`/body_current_pose`"
 msgstr "`/body_current_pose`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 6cf856d8435c4bb0a77de4f058c7e66b
+#: 1b4ac740a4b0456dae1cdd9999d88f0d
 msgid "WBC current body pose"
 msgstr "WBC 当前身体位姿"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 9ce903fd068b4081a35e4195634243b0 bdcf1ea571fb4f7981d8524b5340e755
+#: 3cb71c4dcb134f0f85ff7daef99f1918 4005871202b141e6a20713cf2a3d712d
 msgid "`/body_current_target`"
 msgstr "`/body_current_target`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 16a73c00364d478b8cdcac4e1d31a710
+#: 27a18e34b0544f74b541811616ae7327
 msgid "WBC body command echo (`body_target_enabled`)"
 msgstr "WBC 身体指令回写（`body_target_enabled`）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: a0b404acf4c040baa7656f11b7bddd78 a9fce6ce8c204d1f99d13087dd591319
+#: a788978f19bd40ceb743d27d79f4cb46 c3f780488f1647c7acf054eebd794a0a
 msgid "`/head_current_target`"
 msgstr "`/head_current_target`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 247ac5ce74524958853b16238c2433ca
+#: fa0593cbc7734d88813784c8242673ec
 msgid "WBC Head 6D final-target echo; `arms_target_manager` subscribes only"
 msgstr "WBC 头部 6D 最终目标回写；`arms_target_manager` 只订阅"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 965f1c942487425788713806abe28b41
+#: d32c27f860504cc3bdf713de21e54d9b
 msgid "`/ocs2_wbc_controller/wbc_capabilities`"
 msgstr "`/ocs2_wbc_controller/wbc_capabilities`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 39374558511447418f6f6e4703b07f59
+#: 87838cc6988e49dfab61fa14e7feb783
 msgid "`arms_ros2_control_msgs/WbcCapability`"
 msgstr "`arms_ros2_control_msgs/WbcCapability`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 204fe94777df4a84acadbff611aaf8c5
+#: 8613b6e6c6534df19d81e9c19ddcbd56
 msgid "Which WBC constraints this robot has configured"
 msgstr "该机器人已配置哪些 WBC 约束"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: a585144f5e8c4bb5bd8415648dfe0b44
+#: c586e3b1d69f42d6b38cbbf4b7a3d2db
 #, #
 msgid "`/ocs2_wbc_controller/current_state`"
 msgstr "`/ocs2_wbc_controller/current_state`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: a1d629bfb26d484aadddee6ca477fc3b
+#: 6e33d274d88d41fd91954d2a5635851c
 msgid "`arms_ros2_control_msgs/WbcCurrentState`"
 msgstr "`arms_ros2_control_msgs/WbcCurrentState`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 76a213eeb1ff4755b887df3f2efb4655
+#: f2c94917fe8e49cc80c45b9f36e01b6d
 msgid "WBC constraint snapshot; used to confirm `/mode_command`"
 msgstr "WBC 约束快照；用来确认 `/mode_command`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:66
-#: 4001b3124283487db70e0b33117d25f3
+#: 748fa62f943e491baaebb388af8a7a28
 msgid ""
 "ros2 topic echo /joint_states\n"
 "ros2 topic echo /left_current_pose\n"
@@ -435,676 +435,790 @@ msgstr ""
 "ros2 topic echo /left_current_target\n"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:72
-#: e5d533bfc0294669bf0a4729a9837231
+#: 1bdec170a8b946f5bd0199b59eeb37d6
 msgid "Cartesian arm targets (`arms_target_manager`)"
 msgstr "笛卡尔手臂目标（`arms_target_manager`）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:74
-#: 8adb2a0f8b7b422f8c972b68f592d97e
+#: 448676b839424031b8b023fd2f41dcb2
 msgid "Left arm; right arm is symmetric (`/right_target…`). From the [arms_target_manager README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md) `PoseBasedReferenceManager` table."
 msgstr "左臂；右臂对称（`/right_target…`）。摘自 [arms_target_manager README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md) 的 `PoseBasedReferenceManager` 表。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:76
-#: 2093c1dbc08c4c3088682541ff45cdc0
+#: 3460746d07724439b03570aa67a91f6b
 msgid "Unstamped `/left_target` replaces the current EE goal with **one** pose (VR / high-rate teleop). Stamped `/left_target/stamped` runs TF into the controller frame and interpolates a **MoveL** sequence (vision pick / RViz absolute). Far unstamped jumps can jerk."
 msgstr "不带 stamp 的 `/left_target` 用**一个**位姿替换当前末端目标（VR / 高频率遥操作）。带 stamp 的 `/left_target/stamped` 会经 TF 变换到控制器坐标系并插值成 **MoveL** 序列（视觉抓取 / RViz 绝对）。未 stamp 的远距离跳变可能产生冲击。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: e79485746b73452bba3d9f337f7357c6
+#: 59c759b0de074dbfa5e2452fe958ed39
 msgid "`/left_target`, `/right_target`"
 msgstr "`/left_target`, `/right_target`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 49abfaf88bf043e68c8c5e2e8ec51646 52e8d0e1409e427499a9494979c3ca18
-#: b61717e8f77e425bbe57768d1b7be405
+#: a70122736d5c4bc4ac1728df559fdd31 d45524b166184d349dda45c77315c8ec
+#: f908998c11cc4964af2715f2f9f92a9c
 msgid "`geometry_msgs/Pose`"
 msgstr "`geometry_msgs/Pose`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 6d90ec15116e400f88880550107cc235
+#: 37b24168383b49a0b2e8773a47a56743
 msgid "Immediate absolute pose in `base_frame`"
 msgstr "`base_frame` 下立即采用的绝对位姿"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 89f5b430145a4c7b90496e52157d4428
+#: db38f7e69fe54828ba3734c620f8bb24
 msgid "`/left_target/stamped`, `/right_target/stamped`"
 msgstr "`/left_target/stamped`, `/right_target/stamped`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 3a07d1b63caf46c6ae10aaf187ead344
+#: 7c9ec6a4d91b4460b443052f749f0d17
 msgid "Absolute **MoveL**; non-base `frame_id` is TF’d to base"
 msgstr "绝对 **MoveL**；非 base 的 `frame_id` 会经 TF 变到 base"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 1747402daa694ea8aef2063b68e9e2af
+#: cb796f603ad04533bbc3499097c49cf2
 msgid "`/left_target/twist`, `/right_target/twist`"
 msgstr "`/left_target/twist`, `/right_target/twist`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 7548fe9ad57b444792f66881b296c9cc
+#: 58533120341640e8b370f33deefddec8
 msgid "`geometry_msgs/Twist`"
 msgstr "`geometry_msgs/Twist`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 5e2e80fcbc6c4e169ac7a80e1d1af898
+#: f3daec1c7dbb406583795d50684af262
 msgid "**Velocity stream** (m/s, rad/s) in base; latch + `dt` integrate. Joystick `control_input` is mapped here"
 msgstr "**速度流**（m/s、rad/s），在 base 下；锁存并以 `dt` 积分。手柄 `control_input` 映射到这里"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 36e3705d8e434436b1d1f98ff86eeb74
+#: bc2fea9d77594179be087834b949e0ad
 msgid "`/left_target/relative`, `/right_target/relative`"
 msgstr "`/left_target/relative`, `/right_target/relative`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 224fd8b288fa4bcc8db5b10d41ea6fa3 3389d76772c7456d988e873fdee94a71
+#: 6ab5a4b64e784304bbe47a30cb6b306d 8905e510aa9f47c08ff8fd525e92f44d
 msgid "`geometry_msgs/TwistStamped`"
 msgstr "`geometry_msgs/TwistStamped`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 4dad967eb7d640758233594c3eeeaf82
+#: 20a5840bc686475fa1d8e51e156f0329
 msgid "**One-shot relative** increment (m, rad) + MoveL; `header.frame_id` is the increment frame (base / EE / other TF)"
 msgstr "**一次性相对**增量（m、rad）再走 MoveL；`header.frame_id` 是增量坐标系（base / 末端 / 其它 TF）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 548c7052f79145888c4405535f575d61
+#: 79d46aadb3de45e09ea37ada921673e9
 msgid "`/dual_target/stamped`"
 msgstr "`/dual_target/stamped`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 016e77ed2fe4422db24c14676e646f22 adf5d1915b48411c904d166380fdee9f
+#: 6bf98f540186495ab5a000eb5b038ddf c5af9dd0e4644a4fbefc43898aaafd29
 msgid "`nav_msgs/Path`"
 msgstr "`nav_msgs/Path`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: d45f15230ad34a7e8c193f21f116bf36
+#: 14e23e5f341b404eafda9b34c2b42e1b
 msgid "Dual-arm; Path poses `[left, right]` (optional body as a third pose on WBC). MOVEJ dual send ignores a body pose if three are present"
 msgstr "双臂；Path 位姿为 `[left, right]`（WBC 上可选第三项 body）。MOVEJ 双臂发送若有三个 pose，会忽略 body"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: eb291255384643d781c339c106e2ed81
+#: a5e39faadbde44a39340d5f574d1d79d
 msgid "`/target_path`"
 msgstr "`/target_path`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 8476d6845fd64ba8abc0461f2c22154e
+#: 3d33e002a42841ae8662537a0927d851
 msgid "Dual-arm waypoint path (Python API marks this topic deprecated in favor of the `execute_path` service)"
 msgstr "双臂路点路径（Python API 标明该话题已弃用，改用 `execute_path` 服务）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:87
-#: af66d9332b8d4fd581f0838a65948eb0
+#: b7d5fc36361743bc807dd374aaf40e9a
 #, python-brace-format
 msgid "`relative` uses **TwistStamped**: `twist` is a displacement increment, not a velocity. Non-base `frame_id` rotates `linear` / `angular` into base before composing. `twist` stays a bare `Twist` (velocity, base only). `angular.{x,y,z}` is roll / pitch / yaw (`R' = RΔ(yaw)·RΔ(pitch)·RΔ(roll)·R`)."
 msgstr "`relative` 使用 **TwistStamped**：`twist` 是位移增量，不是速度。非 base 的 `frame_id` 会先把 `linear` / `angular` 旋到 base 再合成。`twist` 话题仍是裸 `Twist`（速度语义，仅基座）。`angular.{x,y,z}` 对应 roll / pitch / yaw（合成：`R' = RΔ(yaw)·RΔ(pitch)·RΔ(roll)·R`）。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:89
-#: 94b6c805e4c54f3fa58a027c191aefac
+#: dd04922c005441ab900438bb7a1636e8
 msgid "Body targets (whole-body OCS2)"
 msgstr "身体目标（全身 OCS2）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:91
-#: 95956c65c225461b9e655b84571a9897
+#: b9fc90c096ab48a4ad2545422e969035
 msgid "Publish to the `/body_target*` topics to control the torso in Cartesian space on the **whole-body / WBC** stack (`full_body.launch.py` with `body_target_enabled`)."
 msgstr "在**全身控制 / WBC** 栈（`full_body.launch.py`，`body_target_enabled`）上，向 `/body_target*` 话题发布指令，即可在笛卡尔空间控制身体。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 4ef5b11465d642079f5fb04a7cabd9a5
+#: 204b91250cd14f4ca63a1e3c031ff1fa
 msgid "`/body_target`"
 msgstr "`/body_target`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 5640bd2610fc4e6cb20893e96f711b47
+#: b8e7aca4d0c647ee9f0744b77f50aee9
 #, #
 msgid "Immediate absolute body pose"
 msgstr "立即绝对身体位姿"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: b66d45abe87a453387fcd1cbe17a541b
+#: 9b5c4ca4ada44f1e900078ee4b8af2e3
 msgid "`/body_target/stamped`"
 msgstr "`/body_target/stamped`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 9475e159f0804fed9e5b894a0f26bc10
+#: e232b55c76ff4a46abfeb86b0cd01043
 msgid "Absolute body **MoveL** (RViz TRACKING)"
 msgstr "绝对身体 **MoveL**（RViz TRACKING）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: a8a356d2267b48298b712240affe2f01
+#: 3da28ca2cd344188a5082b76ac7f6adb
 msgid "`/body_target/relative`"
 msgstr "`/body_target/relative`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: ec207bb9193d4bf8ba3b004d1d448d30
+#: eefc47d3125d4d678420d214968e0c5d
 msgid "Apply a one-shot relative body increment with **MoveL** (`frame_id` = base / `body_frame`)"
 msgstr "一次性的身体相对增量，按 **MoveL** 执行（`frame_id` 为 base / `body_frame`）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:43
-#: 721063184070457b9c304ee793318bc6
+#: cb0ebe7d8cd344ff906de172e76e07e7
 msgid "Read back the active body command (echo only)"
 msgstr "读回当前生效的身体指令（仅回显）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:100
-#: 6112ac76730d474db0c331a49f2f4685
+#: 8c7d788c04a34a3192a1819e15cf5f5c
 msgid "**Python helpers**: `send_body_target*` and `send_body_relative` automatically publish `BODY_TRACKING` to `/mode_command` (skipped if already in `BODY_TRACKING`)."
 msgstr "**Python 辅助函数**：`send_body_target*` 和 `send_body_relative` 会自动向 `/mode_command` 发布 `BODY_TRACKING`（如果已经处于 `BODY_TRACKING`，则不再重复发布）。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:101
-#: 54cfe69dc10c49d2a2bcca3ab009ae22
+#: 4ed0b3d904f840ea9bc5d5ae535ce7ad
 msgid "**Combined dual-arm target**: On WBC, `/dual_target/stamped` can carry an optional **third** pose for the body. In `MOVEJ`, dual-arm sends ignore that third pose."
 msgstr "**双臂合并目标**：在 WBC 下，`/dual_target/stamped` 可以额外带上**第三个**身体位姿。在 `MOVEJ` 下，双臂指令会忽略这个第三位姿。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:102
-#: 94d7d4d3b46d47cab5fd9e3fe16785d4
+#: 881bfbe37d5841c192c3858fbc845700
 #, #
 msgid "**Split-body waist**: Under **split-body** control (`split_body.launch.py`), control the waist through the [basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md) joint topics (such as `/body_joint_controller/target_joint_position`)."
 msgstr "**分体控制下的腰部**：**分体控制**（`split_body.launch.py`）下，通过 [basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md) 的关节话题（例如 `/body_joint_controller/target_joint_position`）控制腰部。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:104
-#: 725401cdafd444cdb883ea1417c7a506
+#: d123f287e47e42929500ec51b4c488e1
 msgid "Whole-body (WBC) prerequisites"
 msgstr "全身控制（WBC）前提条件"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:107
-#: 2ea7cffbf5db4b70aacb48b59a3b9117
+#: 2c36362f02fe420b824aa9215db07a21
 msgid "**Controller package**: `/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` (`/ocs2_wbc_controller/current_state`) require **`ocs2_wbc_controller`** (type `ocs2_wbc_controller/Ocs2WbcController`), available from the `ros-jazzy-arms-ros2-control` `.deb` package or a source checkout. Extra FSM states are listed in the source README."
 msgstr "**控制器软件包**：`/body_target*`、`/head_target*`、`/mode_command` 和 `WbcCurrentState`（`/ocs2_wbc_controller/current_state`）需要 **`ocs2_wbc_controller`**（类型为 `ocs2_wbc_controller/Ocs2WbcController`），可从 `ros-jazzy-arms-ros2-control` 这个 `.deb` 包或源码检出获得。额外的 FSM 状态列在源码 README 中。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:108
-#: 4d39e12c04344363bb1dc61bdb2e4a8a
+#: 79d159e8485f4ea0931001530a11822c
 msgid "**Whole-body launch**: These topics are available after starting the robot with the whole-body launch (`full_body.launch.py`) and `ocs2_wbc_controller` installed."
 msgstr "**全身启动入口**：安装 `ocs2_wbc_controller` 并用全身启动文件（`full_body.launch.py`）启动机器人后，即可使用这些话题。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:109
-#: c81982c08bfe4a5fb7355191c9f33329
+#: 0cf55a0d80f34c278841a0ad4aa7d3d7
 #, #
 msgid "**Robot capabilities**: Active constraints depend on the robot's `WbcCapability` flags (mobile base, body relative, head 6D, midpoint gaze; see the [msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md))."
 msgstr "**机器人能力**：哪些约束生效取决于这台机器人的 `WbcCapability` 标志（移动底盘、身体相对、头部 6D、中点注视等；见[消息 README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)）。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 8869ad6ac57a4b50b6ec6315462a8cfc
+#: b408d2f366c24a17b831ed2564608ebf
 msgid "Robot-specific notes: Taku"
 msgstr "机型说明：Taku"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:115
-#: 19fe0bf351d54211babdcecc87e74984
+#: ee18fda7015c4ac89b178128af877c27
 msgid "**Public mock**: Public Taku mock runs the split-body launch `split_body.launch.py robot:=taku` (arm MPC + body/head `basic_joint_controller` + `adaptive_gripper_controller`)."
 msgstr "**公开 mock**：公开的 Taku mock 运行分体启动文件 `split_body.launch.py robot:=taku`（手臂 MPC + 身体/头部 `basic_joint_controller` + `adaptive_gripper_controller`）。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:116
-#: 7d0bd7b942994b509971d59c0cb4aaaa
+#: 58bdf03ff5334047ae051b09e0f46ccb
 msgid "**Whole-body setup**: For whole-body control, run `full_body.launch.py robot:=taku` with `ocs2_wbc_controller` installed from `ros-jazzy-arms-ros2-control` or source, together with `config/ocs2/fixed_base_tcp.info` from the public description package."
 msgstr "**全身控制配置**：要使用全身控制，请安装 `ros-jazzy-arms-ros2-control` 或源码中的 `ocs2_wbc_controller`，并配合公开描述包中的 `config/ocs2/fixed_base_tcp.info`，运行 `full_body.launch.py robot:=taku`。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:117
-#: f4675ebfebac49aca9be7b3f5ddb3019
-msgid "**Default head behavior**: When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2. Split-body still teleoperates the head via `head_joint_controller`. Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`."
-msgstr "**默认头部行为**：装好 WBC 后，Taku 全身模式默认的 `headMode` 是 `HEAD_GAZE`（注视坐标系为 `head_camera_mid_optical_frame`），`target_manager.yaml` 里设置了 `enable_head_control: false`，因此头部跟随 OCS2。分体控制下通过 `head_joint_controller` 遥操作头部。头部 6D 跟踪（`HEAD_TRACKING`）在控制器报告 `head_tracking_ee_enabled` 时可用。"
+#: 01d42b1bc2394f04b250309d51522f73
+msgid "**Default head behavior**:"
+msgstr "**默认头部行为**："
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:118
-#: 329c7e368427453a9b155a4249d3fb34
+#: d0a3599a990b4718a0585ffab09f9fc6
+msgid "When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2."
+msgstr "装好 WBC 后，Taku 全身模式默认的 `headMode` 是 `HEAD_GAZE`（注视坐标系为 `head_camera_mid_optical_frame`），`target_manager.yaml` 里设置了 `enable_head_control: false`，因此头部跟随 OCS2。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:119
+#: b88eada7d2ff4e81b1b563b450c28b98
+msgid "Split-body still teleoperates the head via `head_joint_controller`."
+msgstr "分体控制下通过 `head_joint_controller` 遥操作头部。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:120
+#: 90348171acfa4521b881248c7ad120f9
+msgid "Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`."
+msgstr "头部 6D 跟踪（`HEAD_TRACKING`）在控制器报告 `head_tracking_ee_enabled` 时可用。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:121
+#: d067eecae69d4956ac8ec756df88959d
 msgid "**Body-relative rest pose**: Taku rests around `x ≈ −0.21` (unlike Bot2 at `[0, 0.25]`)."
 msgstr "**身体相对静止位置**：Taku 大约停在 `x ≈ −0.21`（Bot2 则是 `[0, 0.25]`）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:121
-#: 21fe7ba648cf4cab81f4f216c821ce30
+#: ../../source/3-concepts/4-fsm_and_topics.md:124
+#: bb58a6df8baf4f7bb075c06613bccb98
 msgid "Head 6D targets (whole-body OCS2)"
 msgstr "头部六维目标（全身 OCS2）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:123
-#: 550e0b60c4b743e8a82cd51737f9e2fe
+#: ../../source/3-concepts/4-fsm_and_topics.md:126
+#: 6caacad33cf94f438579120f002c0590
 msgid "Switch the WBC head mode to `HEAD_TRACKING` in **OCS2** and publish to `/head_target*` to command the head's 6D pose (XYZ + RPY)."
 msgstr "在 **OCS2** 下把 WBC 头部模式切到 `HEAD_TRACKING`，再向 `/head_target*` 发布指令，即可控制头部的六维位姿（XYZ + RPY）。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: b783e1eff8854a52beb464e5e0863b96
+#: 0342a79aceda46daae525acfe76e167d
 msgid "`/head_target`"
 msgstr "`/head_target`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: ed5f23ac2aed467a9d193b289716d0c3
+#: 491e545c35fd4da4bcb6fc2e630d4c93
 msgid "Stream continuous 6D head poses (final target)"
 msgstr "连续发布头部六维位姿（最终目标）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: c9a6b94324ad49e0ab2d8b9f0ee11238
+#: 358a440ee73445c5b65c92ebb44b33cc
 msgid "`/head_target/stamped`"
 msgstr "`/head_target/stamped`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: dae166c9342a4be89c974d41cd498e9b
+#: e85af4e2306f4998868852cccb0f3ac5
 msgid "Send a one-shot 6D head pose with trajectory interpolation"
 msgstr "一次性发送头部六维位姿，并做轨迹插值"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 8288d6b1399647a1bea181cfc87f264a
+#: f289e4695dc94917a19fb66dc731dbbd
 #, #
 msgid "Read back the final head target (`arms_target_manager` subscribes to this echo only)"
 msgstr "读回头部最终目标（只有 `arms_target_manager` 订阅这个回显）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:131
-#: 2ee2434663214c2c8ed93fa9951caef5
+#: ../../source/3-concepts/4-fsm_and_topics.md:134
+#: f91b6cccc19f4da4ac9b0aaca9a77abd
 msgid "**RViz 6D marker**: `arms_target_manager` shows the 6D head marker only while the FSM is **OCS2** and `WbcCurrentState.head_state` is **`HEAD_TRACKING`** (valid `head_state` constants: `HEAD_DISABLED`, `HEAD_TRACKING`, `HEAD_GAZE`, `HEAD_FORWARD`). Leaving `HEAD_TRACKING`—including switching to `HEAD_GAZE` (midpoint gaze)—removes the marker."
 msgstr "**RViz 六维标记**：只有 FSM 为 **OCS2** 且 `WbcCurrentState.head_state` 为 **`HEAD_TRACKING`** 时，`arms_target_manager` 才显示头部六维标记（`head_state` 的有效常量为 `HEAD_DISABLED`、`HEAD_TRACKING`、`HEAD_GAZE`、`HEAD_FORWARD`）。离开 `HEAD_TRACKING` 会移除标记，切到 `HEAD_GAZE`（中点注视）也一样。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:132
-#: 634667ba1ff0419daca4fced33074f0e
+#: ../../source/3-concepts/4-fsm_and_topics.md:135
+#: d45abfabd5174f0088227189679d3a8d
 msgid "**Split-body head joints**: Under split-body control (`split_body`), command the head joints on `/head_joint_controller/target_joint_position` (or via Python `send_head_joint_positions`, which drives the head joints)."
 msgstr "**分体控制下的头部关节**：分体控制（`split_body`）下，通过 `/head_joint_controller/target_joint_position` 控制头部关节（也可以用 Python 的 `send_head_joint_positions`，它驱动头部关节）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:134
-#: f57d178f466945a4a5a716da8d2170a1
+#: ../../source/3-concepts/4-fsm_and_topics.md:137
+#: e1921b0ffe2f4ab2a5f58f4ea248b4e8
 msgid "MOVEJ + stamped → IK MoveL"
 msgstr "MOVEJ + stamped → IK MoveL"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:136
-#: f2064fb5fe534af68e62337249793cde
-msgid "`PoseBasedReferenceManager` is the sole holder of `left` / `right` / `dual_target/stamped` and the TF buffer. While FSM is **OCS2**, stamped writes the Cartesian reference buffer. While FSM is **not** OCS2, stamped is forwarded to `StateMoveJ.startLinearTrajectory` (lina **MoveL** + per-point IK), same semantics as `execute_linear`. Empty vel/acc/jerk fall back to controller `cartesian_defaults` (README defaults: `max_linear_velocity=0.25`, `ik_type=AUTO`, `time_mode=false`). Without [lina_planning](../4-reference/controllers/5-lina_planning.md) the MOVEJ side is a no-op."
-msgstr "`PoseBasedReferenceManager` 是 `left` / `right` / `dual_target/stamped` 与 TF buffer 的唯一持有者。FSM 为 **OCS2** 时，stamped 写入笛卡尔参考缓冲；**非 OCS2** 时转给 `StateMoveJ.startLinearTrajectory`（lina **MoveL** + 逐点 IK），语义同 `execute_linear`。vel/acc/jerk 留空则回退控制器 `cartesian_defaults`（README 默认：`max_linear_velocity=0.25`，`ik_type=AUTO`，`time_mode=false`）。没有 [lina_planning](../4-reference/controllers/5-lina_planning.md) 时，MOVEJ 侧为空操作。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:139
+#: 43ac224ae0a24dc2abe36cdf261c5e2f
+msgid "`PoseBasedReferenceManager` is the sole holder of `left` / `right` / `dual_target/stamped` and the TF buffer."
+msgstr "`PoseBasedReferenceManager` 是 `left` / `right` / `dual_target/stamped` 与 TF buffer 的唯一持有者。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:138
-#: ed89e891f7014ee79d5158e547c4bc45
-msgid "This IK MoveL path is on **`ocs2_arm_controller`**. `ocs2_wbc_controller` MOVEJ is **joint-only** (no IK MoveL). `full_body.launch.py` sets `enable_movej_cartesian_markers:=false` on WBC, so MOVEJ arm markers stay hidden. Python `send_target_stamped` publishes the same stamped topic; keep FSM at MOVEJ (turn off pose auto-switch to OCS2) for the IK path. The RViz Joint panel MOVEJ path still publishes joint arrays only."
-msgstr "这条 IK MoveL 路径在 **`ocs2_arm_controller`**。`ocs2_wbc_controller` 的 MOVEJ **只有关节**（无 IK MoveL）。`full_body.launch.py` 在 WBC 下设 `enable_movej_cartesian_markers:=false`，MOVEJ 手臂 marker 保持隐藏。Python `send_target_stamped` 发同一条 stamped 话题；要走 IK 路径须保持 FSM=MOVEJ（关闭位姿类自动切 OCS2）。RViz Joint 面板的 MOVEJ 仍只发关节数组。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:141
+#: b8ad61a224014485a02e0078cfd7cc66
+msgid "**FSM is OCS2**: stamped writes the Cartesian reference buffer."
+msgstr "**FSM 为 OCS2**：stamped 写入笛卡尔参考缓冲。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:140
-#: 62cc9939eae840568c394704c61cc4e0
+#: ../../source/3-concepts/4-fsm_and_topics.md:142
+#: f963574590234d2daee4973aad03ed8a
+msgid "**FSM is not OCS2**: stamped is forwarded to `StateMoveJ.startLinearTrajectory` (lina **MoveL** + per-point IK), same semantics as `execute_linear`."
+msgstr "**FSM 非 OCS2**：stamped 转给 `StateMoveJ.startLinearTrajectory`（lina **MoveL** + 逐点 IK），语义同 `execute_linear`。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:143
+#: 09c08079cbf543bfabd4d848e4abf7b7
+msgid "Empty vel/acc/jerk fall back to controller `cartesian_defaults` (README defaults: `max_linear_velocity=0.25`, `ik_type=AUTO`, `time_mode=false`)."
+msgstr "vel/acc/jerk 留空则回退到控制器的 `cartesian_defaults`（README 默认：`max_linear_velocity=0.25`，`ik_type=AUTO`，`time_mode=false`）。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:144
+#: 3e1b9700586e4e88a7862e39af0c49fd
+msgid "Without [lina_planning](../4-reference/controllers/5-lina_planning.md) the MOVEJ side is a no-op."
+msgstr "没有 [lina_planning](../4-reference/controllers/5-lina_planning.md) 时，MOVEJ 侧为空操作。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:146
+#: 30d230c152fb4ebeafa3f527f0c093ee
+msgid "This IK MoveL path is on **`ocs2_arm_controller`**."
+msgstr "这条 IK MoveL 路径在 **`ocs2_arm_controller`** 上。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:147
+#: fdd1830248704c7281f6699da168a0fd
+msgid "`ocs2_wbc_controller` MOVEJ is **joint-only** (no IK MoveL). `full_body.launch.py` sets `enable_movej_cartesian_markers:=false` on WBC, so MOVEJ arm markers stay hidden."
+msgstr "`ocs2_wbc_controller` 的 MOVEJ **只接受关节目标**（无 IK MoveL）。`full_body.launch.py` 在 WBC 下设置 `enable_movej_cartesian_markers:=false`，因此 MOVEJ 手臂 marker 保持隐藏。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:148
+#: acd1f51d7a3540a18a742936953bbd50
+msgid "Python `send_target_stamped` publishes the same stamped topic; keep FSM at MOVEJ (turn off pose auto-switch to OCS2) for the IK path."
+msgstr "Python `send_target_stamped` 发布同一条 stamped 话题；要走 IK 路径，需保持 FSM 为 MOVEJ（关闭位姿类指令自动切换到 OCS2）。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:149
+#: a2e67f6eae47424e8da9af293e0be99e
+msgid "The RViz Joint panel MOVEJ path still publishes joint arrays only."
+msgstr "RViz Joint 面板的 MOVEJ 路径仍然只发布关节数组。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:151
+#: 257a1bda005846faa52039b1fe8c156c
 msgid "MoveJ"
 msgstr "MoveJ"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 91bfb83455544fceabaa3b3e2a1aaabd
+#: 6956c24573974a96bc487c216fe971ca
 msgid "`/ocs2_wbc_controller/target_joint_position/left` (and `/right`, `/body`, `/head`)"
 msgstr "`/ocs2_wbc_controller/target_joint_position/left` (and `/right`, `/body`, `/head`)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 0153d99d38a840eb9339858214715a25 2409e830b48d41cdafbf7cb61a1374fb
-#: 5b33cbcd2ef04dbcaaa14c2278c865eb 6fb437da43f34063bcb35796fe928fc3
-#: 86df5ba2c1dd47e1b653773e52b0ac5a bf1d90b18d4a4c8fbe5b97a11c0e51dd
-#: d9801c2de0714efba27c28e709f110b3
+#: 24d12cf0bcb64cb38e2c6da4c95136c4 28eded30975844128267cdf6f4ae300f
+#: 67cd4071571b403b9f561e4574948665 76bce05d176340bb80a531cfba98fa1f
+#: 7e10c158f26940bc87e46b9a23a5bfea 8688fc45ac684304ab19f15fd6e95c3d
+#: 93280e139c5f4802a7fd2b75ff0093b6
 msgid "`std_msgs/Float64MultiArray`"
 msgstr "`std_msgs/Float64MultiArray`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 659e3ef6fcfa42b7a8d11f5650e08246
+#: 81dacc25e144442c939504dd740d6f7c
 msgid "全身 / `full_body.launch.py`"
 msgstr "全身 / `full_body.launch.py`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: c0ae600117e446e0b52d79b2fe71a7e3
+#: 21829c81084a4aa7a72a12987d98a1de
 msgid "`/ocs2_arm_controller/target_joint_position/left` (and `/right`)"
 msgstr "`/ocs2_arm_controller/target_joint_position/left` (and `/right`)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: b8addd51a3ec4d66b0d962f43963b494
+#: 4dbf5a728c024f91a6849b238643d9a9
 msgid "分体 arms / `split_body.launch.py`"
 msgstr "分体手臂 / `split_body.launch.py`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 7680fef32efb4a63bba3eff9a23196e3
+#: d7ec6c1472594ddba798fa7075cfbbc9
 msgid "`/ocs2_arm_controller/target_joint_position`"
 msgstr "`/ocs2_arm_controller/target_joint_position`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 1fcd88e9dc144cf985a3b7de993d34d8
+#: da23668b28b34b6ead5ec8b3298aa987
 msgid "Single-arm OCS2"
 msgstr "单臂 OCS2"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: d4d1ae1c2c57400ea51d6ef0fda23330
+#: 81ad888332864e93a3bcc21739b439b1
 msgid "`/body_joint_controller/target_joint_position`"
 msgstr "`/body_joint_controller/target_joint_position`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 11910ffb88d949878aced8a2969dd1dc
+#: 6a4b16bb047b4711a037ebcd4e1df9e6
 msgid "分体 waist"
 msgstr "分体腰部"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 1ee76312807f4e2da191330c6e309409
+#: 8038d98bc5bb49ab97f2de942e1e7155
 msgid "`/head_joint_controller/target_joint_position`"
 msgstr "`/head_joint_controller/target_joint_position`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: caa7e28f378048fd8c87d510fe079ebd
+#: 911dd715b10545f9866139758aa18f39
 msgid "Head (`basic_joint_controller`)"
 msgstr "头部（`basic_joint_controller`）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: e5e74d53c1e14e0ab09885cd88e6c0b4
+#: 02a820b936e946ed9edb2b2ee0ff8bbb
 #, python-brace-format
 msgid "`/{controller}/target_joint_trajectory`"
 msgstr "`/{controller}/target_joint_trajectory`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 261fa5fc32b34d5cad6bc7cae8371c8a
+#: 4cc9d7598874492fa3cb4be9a5340055
 msgid "`trajectory_msgs/JointTrajectory`"
 msgstr "`trajectory_msgs/JointTrajectory`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: feee56a7d0244e31a7f4f15b60ec6b11
+#: 87fdcbca9ab34eb0815497a82cb4f4e8
 msgid "Multi-waypoint MoveJ. Split examples: `/body_joint_controller/…`, `/head_joint_controller/…`. WBC: `/ocs2_wbc_controller/target_joint_trajectory`"
 msgstr "多路点 MoveJ。分体示例：`/body_joint_controller/…`、`/head_joint_controller/…`。WBC：`/ocs2_wbc_controller/target_joint_trajectory`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:151
-#: ed4625c370d64f1f9db65e8d33aa2628
+#: ../../source/3-concepts/4-fsm_and_topics.md:162
+#: 19c54493696e4780970e60e75753784e
 msgid "Gripper (`adaptive_gripper_controller`)"
 msgstr "夹爪（`adaptive_gripper_controller`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:153
-#: 9fe6bf231d774f70a1d5ff812361f4a2
+#: ../../source/3-concepts/4-fsm_and_topics.md:164
+#: 61ce3b27e6d64177898a1d07bbbe1a0a
 msgid "Three independent channels; each command takes effect immediately. From the [adaptive_gripper_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/adaptive_gripper_controller/README.md). Example names: controller `left_gripper_controller`, joint `left_gripper_joint`."
 msgstr "三条独立通道，每条命令立即生效。摘自 [adaptive_gripper_controller README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/adaptive_gripper_controller/README.md)。示例名称：控制器 `left_gripper_controller`，关节 `left_gripper_joint`。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 65377d75c871431c959505e0669672b2
+#: 6c1483a948c849d4a956b5d9ff07343a
 msgid "`/left_gripper_joint/position_command`"
 msgstr "`/left_gripper_joint/position_command`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 1ddaced9d00b40808721bb38394090ed 3d0bbda7c27248f1b7361b85686b2120
-#: 56f373525f6140dcb3b622efa1abf3e6 89d38ba6a70a4d1db10afe4ec5752966
+#: 11a9542e16a44af89868adb7ce4c1657 ab0bfc2f99394f28bbdd3c8b141b70ee
+#: d0f517adf9754d7b82a9e2bf878e6f39 f6e9b85dfe8a4ec79a8fe5da96f0f048
 msgid "`std_msgs/Float64`"
 msgstr "`std_msgs/Float64`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 2101c137b5ec46bbaa441f60d0b18cf7
+#: ce562e870d214c5cb5db7bed8b53057e
 msgid "Direct stroke (rad or m). **No** force feedback. Clamped to URDF limits"
 msgstr "直接行程（弧度或米）。**无**力反馈。截断到 URDF 限位"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 7bafe5c13a6e4fafb493b01420da1096
+#: 0c4cb8701b6249249e35b3ea1fed5ac1
 msgid "`/left_gripper_controller/target_command`"
 msgstr "`/left_gripper_controller/target_command`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 6a7d39b4cd1a42358e51d08c73e47abe dd3247d42c41458f91e1feeae89198c8
+#: 081d2e514db744c78fe583a567fc13f6 2cb4803b24084e94805316f1256b4e94
 msgid "`std_msgs/Int32` (`0`/`1`)"
 msgstr "`std_msgs/Int32` (`0`/`1`)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: b99aed77d92c4335b3b5dd5743453bd8
+#: 7ca6d7b72a944d3a9bda797fb1ba585f
 msgid "`0` close **with** force feedback; `1` open, no feedback"
 msgstr "`0` 关闭并**启用力反馈**；`1` 打开、无力反馈"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 742f202ffd054499a05d04307888615d
+#: f40e72b43eff430db558964ec92228d5
 msgid "`/left_gripper_controller/target_percent`"
 msgstr "`/left_gripper_controller/target_percent`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 4a03f6d038aa43608535110f4044ef7e 9505b3ef747a4b90bc11e853e219f899
+#: 91e7495777f546339df8d98fb478afc8 af298589a7ad406c904bd2945e21cce0
 msgid "`std_msgs/Float64` (`0.0`–`1.0`)"
 msgstr "`std_msgs/Float64` (`0.0`–`1.0`)"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 824908aa171440c3acc45505ebbf0d70
+#: 1d7a03d4046e4776bb10002078c00ac0
 msgid "Linear blend closed↔open. Closing direction enables force feedback; opening does not"
 msgstr "在关闭↔打开之间线性混合。向关闭方向启用力反馈；向打开方向不启用"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:161
-#: b15a525a723a4e74b4ac4ea57dd3cdcc
-msgid "Force feedback runs only on the switch / percent channels, when `use_effort_interface` is true, the motion is **closing**, and `|effort| > force_threshold`. Then the remaining stroke is scaled by `force_feedback_ratio` (`0.0` stop here, `1.0` continue to the original target). Direct `position_command` never uses that path."
-msgstr "力反馈只在开关 / 比例通道上生效，且需 `use_effort_interface` 为 true、运动方向为**关闭**、以及 `|effort| > force_threshold`。随后剩余行程按 `force_feedback_ratio` 缩放（`0.0` 停在当前位置，`1.0` 继续到原始目标）。直接 `position_command` 从不走这条路径。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:172
+#: ab78c558d78443e6aab936f120b267a0
+msgid "Force feedback runs only on the switch / percent channels, and takes effect when all of the following hold:"
+msgstr "力反馈只在开关 / 比例通道上运行，并且在以下条件全部满足时生效："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:163
-#: 5f2d8f7939cd42039491b6f2a992108e
+#: ../../source/3-concepts/4-fsm_and_topics.md:174
+#: 30b647e5acd740bd91ff144fdd4aa9ba
+msgid "`use_effort_interface` is true"
+msgstr "`use_effort_interface` 为 true"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:175
+#: 9baa6653ab8d4bd9a9840f0b890b55ee
+msgid "the motion is **closing**"
+msgstr "运动方向为**关闭**"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:176
+#: 08918cceadc1413cba31f6b6d45b6f30
+msgid "`|effort| > force_threshold`"
+msgstr "`|effort| > force_threshold`"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:178
+#: b825ec2275d74e3fae34a1e7259bde3c
+msgid "Then the remaining stroke is scaled by `force_feedback_ratio` (`0.0` stop here, `1.0` continue to the original target). Direct `position_command` never uses that path."
+msgstr "随后剩余行程按 `force_feedback_ratio` 缩放（`0.0` 停在当前位置，`1.0` 继续到原始目标）。直接 `position_command` 不走这条路径。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:180
+#: bcdd3ddc329d4a73a7f77530f0313bd6
 msgid "Hand (`basic_joint_controller`)"
 msgstr "手（`basic_joint_controller`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:165
-#: ccd21921e935478c9522a1e97376aa31
+#: ../../source/3-concepts/4-fsm_and_topics.md:182
+#: 1cbb15f7823f440c892f671a2982504f
 msgid "Requires `target_command_enabled` and MOVEJ. Open/close poses are Home configurations."
 msgstr "需要 `target_command_enabled` 且处于 MOVEJ。开/合位姿来自 Home 构型。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 5af2c76f17de4fcbb86ae22b5d039ff9
+#: baf16b7ce3b5437c9b487a176b063076
 #, python-brace-format
 msgid "`/{hand_controller}/target_command`"
 msgstr "`/{hand_controller}/target_command`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 2677023387424c6eb84a679aaf282e3a
+#: b6a983383d3b4cc4bf3a5033388c09fa
 msgid "`0` close pose, `1` open pose"
 msgstr "`0` 闭合构型，`1` 打开构型"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 5360c5f7562f4142a7843a19bc6b2c24
+#: fa42e9a61197480c904b29607a98fa97
 #, python-brace-format
 msgid "`/{hand_controller}/target_percent`"
 msgstr "`/{hand_controller}/target_percent`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: e5a56d7a12bb4a3b93090ed6eee77bc5
+#: 869aa19b0d694ea3af9382bba28ac086
 msgid "Per-joint blend between those two Home configs"
 msgstr "在那两组 Home 构型之间按关节混合"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:172
-#: 2bfcc68dead94625ba3b671edb66c44e
+#: ../../source/3-concepts/4-fsm_and_topics.md:189
+#: ec80dea86da143df9f4750466964cc91
 #, python-brace-format
 msgid "Open/close and the percent blend are these two topics. A hand node that mirrors the operator, pauses with an arm, or follows the VR gripper’s percent vs open/close flag reads that from `teleop/mode_state` (`TeleopModeState`) in the same robot namespace. The change event is `teleop/controller_state`. {ref}`teleop-mode-status`."
 msgstr "开合和比例插值就是这两个话题。手节点若要跟随操作者做镜像、随某条臂暂停，或跟随 VR 扳机的比例与开合标志，就在同一机器人命名空间下读 `teleop/mode_state`（`TeleopModeState`）。修改事件是 `teleop/controller_state`。{ref}`teleop-mode-status`。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:174
-#: 138ff366b56d4149b70aad3285f048e2
+#: ../../source/3-concepts/4-fsm_and_topics.md:191
+#: 3058ef3dcee9480b8dd8973ac3a9e18e
 msgid "Waist (`basic_joint_controller`)"
 msgstr "腰部（`basic_joint_controller`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:176
-#: 29fff97962584b0ebe1529811b2a8960
+#: ../../source/3-concepts/4-fsm_and_topics.md:193
+#: dc3092463fb64b9481307fbb1c82ac87
 msgid "Requires `waist_lifting_enabled` and MOVEJ. README topics are namespaced to the controller (often `/body_joint_controller/…` on 分体). [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same names under `/ocs2_wbc_controller/…` on 全身."
 msgstr "需要 `waist_lifting_enabled` 且处于 MOVEJ。README 话题以控制器名为命名空间（分体上常见 `/body_joint_controller/…`）。[API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) 在全身上把同样名称映射到 `/ocs2_wbc_controller/…`。"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: c8f27d79f9884cd7b958f15e448eb33e
+#: 0f972819af5b49ba8181b64602dadad8
 #, python-brace-format
 msgid "`/{controller}/waist_lifting`"
 msgstr "`/{controller}/waist_lifting`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: b0489dd205984a95b88dd24533c39176
+#: 4a654a56e6c64dd58680a6212a0c7912
 msgid "Height delta (m) from the current pose"
 msgstr "相对当前位姿的高度增量（米）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 53fdce00597a41fa8b204beb80d38efa
+#: f079c21491024f8dbdea420e436c3c95
 #, python-brace-format
 msgid "`/{controller}/waist_lifting_pose_relative`"
 msgstr "`/{controller}/waist_lifting_pose_relative`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 627f3a2464b147c28b051f9ace1eef85
+#: 61db793470544d8a9c621a844f50227a
 msgid "Local `[dx, dz, dphi]` (no world/ground TF)"
 msgstr "局部 `[dx, dz, dphi]`（不做世界/地面 TF）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: d56b5d4070b24594824e8cd79adf6fdb
+#: 333d23686cbb402f9149c1930279e483
 #, python-brace-format
 msgid "`/{controller}/waist_lifting_pose_absolute`"
 msgstr "`/{controller}/waist_lifting_pose_absolute`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: fbcca32a9df546f8ad23e765531dd676
+#: 4a0b185818b34aa398d7a6b3c63b6e38
 msgid "Absolute `[x, z, phi]` (TF frames configurable)"
 msgstr "绝对 `[x, z, phi]`（TF 坐标系可配置）"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 900560be8be84ef4837880c53c4b93d7
+#: 239da4ff05494735b01678b5b7491da8
 #, python-brace-format
 msgid "`/{controller}/waist_lifting_command`"
 msgstr "`/{controller}/waist_lifting_command`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: 65d9a649eda24cbf84daafc6d763e8c6
+#: 1e68097b1fc14bb0ab10622fb6fa5b27
 msgid "Lifting velocity factor `[-1, 1]`"
 msgstr "升降速度系数 `[-1, 1]`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: f3cff0439712416f98a32bf059768d8e
+#: 78d4ab55706943e3bcda87e16ac2ed1e
 #, python-brace-format
 msgid "`/{controller}/waist_turning_command`"
 msgstr "`/{controller}/waist_turning_command`"
 
 #: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: fb8fed783e924fb5a1be16cc0ede9149
+#: 3ad8842b784547ee9bb208905e56144f
 msgid "Turning velocity factor `[-1, 1]`"
 msgstr "转向速度系数 `[-1, 1]`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:186
-#: 771f4dbe30aa40a791b0580d3af65fcf
+#: ../../source/3-concepts/4-fsm_and_topics.md:203
+#: 43e3accfabae415b9cbbdd9bde3570e4
 msgid "Waist absolute-pose defaults match **FiveAges W2** (`base_footprint` / `body_base`). README example for **ARX Lift / Lift 2S**: `waist_lifting_type: single_joint` with `base_link` / `lift_link`. Height-only commands (`waist_lifting`, `waist_lifting_command`, `target_joint_position`) do **not** use those frames."
 msgstr "腰部绝对位姿默认对齐 **FiveAges W2**（`base_footprint` / `body_base`）。README 中 **ARX Lift / Lift 2S** 示例：`waist_lifting_type: single_joint`，坐标系 `base_link` / `lift_link`。仅高度命令（`waist_lifting`、`waist_lifting_command`、`target_joint_position`）**不**使用这些坐标系。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:188
-#: 09ca90dd39c944c3a6d6912f8558ba22
+#: ../../source/3-concepts/4-fsm_and_topics.md:205
+#: 25aec12f202a4bd98747ea8e654539f4
 msgid "Python method names for every row that API_REFERENCE documents: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)."
 msgstr "API_REFERENCE 已记载的各行 Python 方法名：[ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 5e3a8dd8a4084ac280df479f0fa5de99
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 5bda80afa7fd417fb4834841f4e44cce
 msgid "Lift 2S vendor `/body_control`"
 msgstr "Lift 2S 厂商 `/body_control`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:193
-#: b00f8c63b12b4d668c98a082fd02d602
-msgid "ARX Lift 2S vendor chassis/lift (`/body_control`) is a **different** stack from these OCS2 / `basic_joint_controller` topics. `ros2_robot_interface` uses the body joint topics in the MoveJ table, not that vendor command."
-msgstr "ARX Lift 2S 厂商底盘/升降（`/body_control`）与这些 OCS2 / `basic_joint_controller` 话题是**另一套**栈。`ros2_robot_interface` 使用 MoveJ 表里的身体关节话题，而不是该厂商命令。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:210
+#: 835230128e484bad89d93c0d4dff89c6
+msgid "`ros2_robot_interface` uses the OCS2 / `basic_joint_controller` body joint topics in the MoveJ table; `/body_control` belongs to the separate ARX Lift 2S vendor chassis/lift stack."
+msgstr "`ros2_robot_interface` 使用 MoveJ 表中的 OCS2 / `basic_joint_controller` 身体关节话题；`/body_control` 属于独立的 ARX Lift 2S 厂商底盘/升降栈。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:197
-#: a9cdae8d95a4481588d45a44c30694b9
+#: ../../source/3-concepts/4-fsm_and_topics.md:214
+#: c45384cb53e248ca8a1f6d52c56cac79
 msgid "Teleop pose stream"
 msgstr "遥操位姿流"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:199
-#: b7c3e578b15445518a6db8c6f1be87d5
+#: ../../source/3-concepts/4-fsm_and_topics.md:216
+#: e94e2cb632614e8d9bc65526d168fa56
 #, python-brace-format
 msgid "The shared end-effector poses, the headset pose, sticks, and triggers are on {ref}`Teleop topics and data <teleop-pose-stream>`. The headset, the exoskeleton, and Vive Tracker publish the poses. The foot pedal sends the same event codes on `teleop/controller_state`."
 msgstr "共用的末端位姿、头显位姿、摇杆和扳机在 {ref}`遥操相关话题与数据说明 <teleop-pose-stream>`。头显、外骨骼和 Vive Tracker 发布这些位姿。脚踏板把同样的事件码发在 `teleop/controller_state` 上。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:201
-#: fbef091cfcac45299652129437681f52
+#: ../../source/3-concepts/4-fsm_and_topics.md:218
+#: 4ef469dd79084167a21262928b95773d
 msgid "Topic vs Action vs Service"
 msgstr "话题 vs Action vs Service"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:203
-#: 2aa5e627bafd4ac6ab95c0ba5ddae859
+#: ../../source/3-concepts/4-fsm_and_topics.md:220
+#: aef2b004aa824e67805441e564153bb8
 msgid "Same motion can exist as a **topic** (fire-and-forget), an **action** (goal, progress feedback, result), and sometimes a **service** (one-shot RPC). Definitions: [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md). Which names a controller actually advertises is on that controller; the tables below list the types in that README."
 msgstr "同一运动可以是**话题**（发出即走）、**Action**（目标、进度反馈、结果），有时还有**服务**（一次请求/响应）。定义见 [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)。控制器实际 advertise 哪些名字以该控制器为准；下表列出该 README 中的类型。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: a5472fe5b4df481ca62c785e6d906b14
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: c44b8ac8fc9340ea8ae06e1685303b77
 msgid "Kind"
 msgstr "种类"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 4bf7da63f01e4bb2944529dd6a83c10e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: eec6485495f7495bb755d99103ce0c98
 msgid "Behaviour"
 msgstr "行为"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 031f8bda5c894a3ea2a3c757ec0e9c0e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: cd91f05f507640b69bc3f676265cf984
 msgid "Example"
 msgstr "示例"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: a31e9978e4094999944823ed6b9e9cf1
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 91ab40b2b1f84f309484786f8df8d937
 msgid "Publish and continue; no result"
 msgstr "发出即继续；无结果"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: baf594c5a0d44a0ea05b252e6f79bac4
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 22ad7af928e04f2dac2ebc95029464f8
 #, python-brace-format
 msgid "`/left_target/stamped`, `/{controller}/target_joint_trajectory`"
 msgstr "`/left_target/stamped`、`/{controller}/target_joint_trajectory`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d4b43fb8c999403abbab05c903e7fb33
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 2d797f6c570943bea79957007a273836
 msgid "Action"
 msgstr "Action"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 6cbdc0f1d50945f4ae13bbeaa3fd11cd
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 39085a4c8a634d31a77c9eac2df86074
 msgid "Send a goal; wait for result (and optional `progress`)"
 msgstr "发送目标；等待结果（以及可选的 `progress`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 668839a15d814da9bc62b93129d0645a
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: da5dede4e74d47ff8a47ab6d94fba9cd
 msgid "`ExecuteLinear`, `JointTrajectory`, `WaistLiftingPose`"
 msgstr "`ExecuteLinear`、`JointTrajectory`、`WaistLiftingPose`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 17b9f51707ab4e63b2363d2d6006010a
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: a2d36c260aed40199e98b0fae55e9a11
 msgid "Service"
 msgstr "Service"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 42545435d55b4508b93e8081c5ba7329
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 1329e43c238f4e0487791a7cd2a2ed18
 msgid "One request / response"
 msgstr "一次请求 / 响应"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0673d924462741d398757eecd5def0cf
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 990cb2ae83dc4fb984aaff14814062dd
 msgid "`ExecutePath`, `KinematicsService`"
 msgstr "`ExecutePath`、`KinematicsService`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:211
-#: 7b4974efefc548e680e02b3ffb7b085c
+#: ../../source/3-concepts/4-fsm_and_topics.md:228
+#: 6bfc52209d9046a9864e008ce510e6f8
 #, #
 msgid "Python wrappers: [ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md). Several srv types in the msgs README have **no** Python method."
 msgstr "Python 封装：[ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)。msgs README 里若干 srv 类型**没有**对应 Python 方法。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:214
-#: 5b692205bf9447c991282b9cb1a8c310
+#: ../../source/3-concepts/4-fsm_and_topics.md:231
+#: 9ecbc72df6d140ccb1a8e415c570aed0
 msgid "Switch whole-body modes (`/mode_command`)"
 msgstr "切换全身模式（`/mode_command`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:216
-#: d67afe0cce08412ca8e3ee33e6966f1f
-msgid "Publish mode strings (`std_msgs/String`) to `/mode_command` to switch tasks and constraints on the **whole-body / WBC** stack (`ocs2_wbc_controller`). Switch the main FSM with `/fsm_command` (`std_msgs/msg/Int32`), and read `/ocs2_wbc_controller/current_state` to confirm mode changes."
-msgstr "在**全身控制 / WBC** 栈（`ocs2_wbc_controller`）上，向 `/mode_command` 发布模式字符串（`std_msgs/String`），即可切换任务和约束。用 `/fsm_command`（`std_msgs/msg/Int32`）切换主 FSM，再读 `/ocs2_wbc_controller/current_state` 确认模式是否切换成功。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:233
+#: dbfb84939a8842cfb12c596a8b978273
+msgid "Publish mode strings (`std_msgs/String`) to `/mode_command` to switch tasks and constraints on the **whole-body / WBC** stack (`ocs2_wbc_controller`). Read `/ocs2_wbc_controller/current_state` to confirm mode changes."
+msgstr "在**全身控制 / WBC** 栈（`ocs2_wbc_controller`）上，向 `/mode_command` 发布模式字符串（`std_msgs/String`），即可切换任务和约束。读取 `/ocs2_wbc_controller/current_state` 确认模式是否切换成功。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:218
-#: e6ba8d5f8dc648308682c2f4b5d8749e
+#: ../../source/3-concepts/4-fsm_and_topics.md:235
+#: 69e25fa456244c76bbf3a13030c1d6e2
 msgid "Follow this sequence to switch modes (adjust topic prefixes if the controller runs in a namespace):"
 msgstr "按下面的顺序切换模式（控制器带命名空间时，请相应调整话题前缀）："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:220
-#: 90681011bc6740dd8ca19d6a857d41c9
-msgid "**Check supported capabilities**: Inspect `/ocs2_wbc_controller/wbc_capabilities`. If a mode's `WbcCapability` bit is `false`, the controller ignores the command. These bits come from the robot's OCS2 task `.info` file (for example `headMidpointGaze`, `headTrackingEE`, `headCoupling`, and `homeJointReference`)."
-msgstr "**检查支持的能力**：查看 `/ocs2_wbc_controller/wbc_capabilities`。如果某个模式对应的 `WbcCapability` 位是 `false`，控制器会忽略这条命令。这些能力位来自机器人的 OCS2 任务 `.info` 文件（例如 `headMidpointGaze`、`headTrackingEE`、`headCoupling` 和 `homeJointReference`）。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:237
+#: c0221b13b9564d16a6081767b64a61c5
+msgid "Before you start, check the supported capabilities: inspect `/ocs2_wbc_controller/wbc_capabilities`. If a mode's `WbcCapability` bit is `false`, the controller ignores the command. These bits come from the robot's OCS2 task `.info` file (for example `headMidpointGaze`, `headTrackingEE`, `headCoupling`, and `homeJointReference`)."
+msgstr "开始前先检查支持的能力：查看 `/ocs2_wbc_controller/wbc_capabilities`。如果某个模式对应的 `WbcCapability` 位是 `false`，控制器会忽略这条命令。这些能力位来自机器人的 OCS2 任务 `.info` 文件（例如 `headMidpointGaze`、`headTrackingEE`、`headCoupling` 和 `homeJointReference`）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:222
-#: 14b53bbb39d8459bba2507c16a50e70c
+#: ../../source/3-concepts/4-fsm_and_topics.md:239
+#: eff7064cd477464988233adfb60d8e09
 msgid "ros2 topic echo /ocs2_wbc_controller/wbc_capabilities\n"
 msgstr "ros2 topic echo /ocs2_wbc_controller/wbc_capabilities\n"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:226
-#: 11ba8d46b00544bc8d2393c308a1f503
-msgid "**Enter OCS2 and request the mode**: Switch the FSM to **OCS2** (`3`) if needed, publish a command string from the tables below, and verify the matching field on `/ocs2_wbc_controller/current_state`:"
-msgstr "**进入 OCS2 并请求模式**：需要时先把 FSM 切到 **OCS2**（`3`），再从下表中选一条命令字符串发布，然后在 `/ocs2_wbc_controller/current_state` 上核对对应字段："
+#: ../../source/3-concepts/4-fsm_and_topics.md:243
+#: 05e70769249c4890a0db8e669421ae82
+msgid "**Confirm `ocs2_wbc_controller` is running.**"
+msgstr "**确认 `ocs2_wbc_controller` 正在运行。**"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:228
-#: 07927ca0e2da4fc4b614847b83f7bbff
-msgid ""
-"ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 3\"\n"
-"ros2 topic pub --once /mode_command std_msgs/msg/String \"data: 'BODY_TRACKING'\"\n"
-"ros2 topic echo /ocs2_wbc_controller/current_state\n"
-msgstr ""
-"ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 3\"\n"
-"ros2 topic pub --once /mode_command std_msgs/msg/String \"data: 'BODY_TRACKING'\"\n"
-"ros2 topic echo /ocs2_wbc_controller/current_state\n"
+#: ../../source/3-concepts/4-fsm_and_topics.md:245
+#: a0232d5b90f44e2295d13cc918a8ce57
+msgid "**Switch the FSM to OCS2 if needed**: If the FSM is not already in **OCS2** (`3`), switch it via `/fsm_command`:"
+msgstr "**需要时把 FSM 切到 OCS2**：如果 FSM 还不在 **OCS2**（`3`），通过 `/fsm_command` 切换："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:234
-#: 3593060e8fb64a25a933dc9eb5accc5b
-msgid "You can also publish `/mode_command` while in **HOLD** or **MOVEJ**; entering **OCS2** keeps the mode you pre-selected. Leaving **OCS2** or activating the controller restores the default mode."
-msgstr "也可以在 **HOLD** 或 **MOVEJ** 下先发布 `/mode_command`；进入 **OCS2** 时会保留你预先选好的模式。离开 **OCS2**，或激活控制器时，会恢复默认模式。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:247
+#: a0b1a98449ff4f728b88f2644035e0a0
+msgid "ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 3\"\n"
+msgstr "ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 3\"\n"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:236
-#: 4fc5155e540a4736bd52bbd8e3827937
-msgid "**Switch modes from Python (optional)**: Call `send_mode_command(...)`, then verify with `wait_until_mode_commands_applied(...)`. When changing multiple modes, publish all commands first and wait once on the combined list instead of waiting after each call. (The RViz OCS2 panel publishes the same strings when capabilities are enabled.)"
-msgstr "**用 Python 切换模式（可选）**：先调用 `send_mode_command(...)`，再用 `wait_until_mode_commands_applied(...)` 确认。要改多个模式时，先把所有命令都发出去，再对合并后的列表等待一次，不要每发一条就等一次。（能力开启时，RViz 的 OCS2 面板也会发布相同的字符串。）"
+#: ../../source/3-concepts/4-fsm_and_topics.md:251
+#: 32e4cb6b9d1a411f9a656cdff3283dbc
+msgid "**Publish the mode string**: Publish a command string from the tables below to `/mode_command`:"
+msgstr "**发布模式字符串**：从下表中选一条命令字符串，发布到 `/mode_command`："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:238
-#: ba4552c9cace4ed5bb9c8951b8583f8f
+#: ../../source/3-concepts/4-fsm_and_topics.md:253
+#: e7d44fcd17b642168c16d3e548c4d94f
+msgid "ros2 topic pub --once /mode_command std_msgs/msg/String \"data: 'BODY_TRACKING'\"\n"
+msgstr "ros2 topic pub --once /mode_command std_msgs/msg/String \"data: 'BODY_TRACKING'\"\n"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:257
+#: 8c3bc361633441308a9f57531dd7967a
+msgid "**Confirm on `current_state`**: Verify the matching field on `/ocs2_wbc_controller/current_state`:"
+msgstr "**在 `current_state` 上确认**：核对 `/ocs2_wbc_controller/current_state` 上对应的字段："
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:259
+#: ae2283c66c674ed4a13cf34418cfb78f
+msgid "ros2 topic echo /ocs2_wbc_controller/current_state\n"
+msgstr "ros2 topic echo /ocs2_wbc_controller/current_state\n"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:263
+#: 45d4533883ca42bca0ff1125db7886f1
+msgid "Timing notes:"
+msgstr "时机说明："
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:265
+#: ec160d1ba4464527aaa20b3d335c1ef9
+msgid "You can also publish `/mode_command` while in **HOLD** or **MOVEJ**; entering **OCS2** keeps the mode you pre-selected."
+msgstr "也可以在 **HOLD** 或 **MOVEJ** 下先发布 `/mode_command`；进入 **OCS2** 时会保留你预先选好的模式。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:266
+#: e916d74e1b6a4b91912513fbcc396804
+msgid "Leaving **OCS2** or activating the controller restores the default mode."
+msgstr "离开 **OCS2**，或激活控制器时，会恢复默认模式。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:268
+#: dbe5a00fc4ac440ea1e267499db8c89b
+msgid "**Switch modes from Python (optional)**"
+msgstr "**用 Python 切换模式（可选）**"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:270
+#: 7ca7ac9ea1824164afd97c54fa428b72
+msgid "Call `send_mode_command(...)`, then verify with `wait_until_mode_commands_applied(...)`."
+msgstr "先调用 `send_mode_command(...)`，再用 `wait_until_mode_commands_applied(...)` 确认。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:271
+#: 74ecf362560f434cada8058eb2b489aa
+msgid "When changing multiple modes, publish all commands first and wait once on the combined list instead of waiting after each call."
+msgstr "要改多个模式时，先把所有命令都发出去，再对合并后的列表等待一次，不要每发一条就等一次。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:272
+#: f47a487052ee482399d30ec51fe57977
+msgid "The RViz OCS2 panel publishes the same strings when capabilities are enabled."
+msgstr "能力开启时，RViz 的 OCS2 面板也会发布相同的字符串。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:274
+#: 9e9086f74c7e48e4857367aa5684cfb8
 msgid ""
 "interface.send_fsm_command(3)  # OCS2\n"
 "interface.send_mode_command(\"BODY_TRACKING\")\n"
@@ -1122,325 +1236,325 @@ msgstr ""
 "    timeout=5.0,\n"
 ")\n"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:248
-#: 3b6e9c9019ee41a2b0f1cfd0212d8f85
+#: ../../source/3-concepts/4-fsm_and_topics.md:284
+#: 2c28827b6e54482da657cb83eda8fef1
 msgid "A change in `current_state` confirms that the mode is selected or the task is active—not that the robot has reached its target pose. See the worked [mode-command check example](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/examples/test/01_mode_and_fsm/check_mode_commands.py) and the `MODE_COMMAND_TO_WBC_EXPECT` mapping in the [interface source](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/ros2_robot_interface/ros_interface.py)."
 msgstr "`current_state` 发生变化，说明模式已被选中或任务已激活，并不表示机器人已经到达目标位姿。完整示例见[模式命令检查脚本](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/examples/test/01_mode_and_fsm/check_mode_commands.py)，映射关系见[接口源码](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/ros2_robot_interface/ros_interface.py)中的 `MODE_COMMAND_TO_WBC_EXPECT`。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:250
-#: a8f3c4aa2da142efa60e43183b6cc1f5
+#: ../../source/3-concepts/4-fsm_and_topics.md:286
+#: a9f3fa2a71ef4e0bad0b848b134b0b93
 msgid "Body"
 msgstr "身体"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 1629300809e4413b803b3395eb7c8daa 4649aa85f860447f932bead3058832ae
-#: 5196ec0f1d244e7da6fc09d3e31575ae 572e8feec2f945659e196a910d2e1c28
-#: 892080e9962e4c84b7ced606bc93343a
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 2a5be4acec624336a0024b301948c254 2e2880e11dd24494978b468212404967
+#: 6017752b00b7416da3b51780085472f2 626c56b554c7482ba2d0c4e9f35573a9
+#: dba98f484e46429c96426a800526799a
 #, #
 msgid "`/mode_command`"
 msgstr "`/mode_command`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 139b9a5d26a14616a56a2d495553ca5e 1fd8624440f0454f8ab2caf7026b3924
-#: 2bf71c9129bf49b48b9d847033ca87c1 b2bba039914d4199804860848cb5d6f7
-#: f64563544d6d451ea2c74dd9400289ba
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0ad935b7f70648fb9a40d1a3322cfcd4 2cb9587ab2184c6c9ad99c5babafe15c
+#: 87af301b5bc74e91a129d05f4d2a3b18 8df7200a8b0c4e759c87b26a4e9003fa
+#: bea1adc7a52e44238547afe7f05b8041
 msgid "Feedback when accepted"
 msgstr "生效后的反馈"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 2289ff61ce6f41ff9023bf6d79ed442b 371037e41250468fb3d637f18d20ae25
-#: 38ef90de0b414bba883aa2bb44f4fb52 3d02646c46e5461dbfdfeb6c4e23a145
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 13f38d9e302a4c45808e6c26496ee16b 4b78fe41aa6e4a97927d642279a7fac9
+#: 62b29ebb3623439098965f8aa9d03d3e a9fd9bb3fe154e5683ffbf348b9a2142
 msgid "Capability"
 msgstr "能力"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 64e7f47edb73455aa6411d9fe26e7e3a
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d4491f23dac54eaca83c025859c4e2d9
 msgid "`BODY_FREE`"
 msgstr "`BODY_FREE`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: a4d3f2a0a6034478900fd15a767e34c8
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 3f89b9c14dd745b782b683bbcfbbfd04
 msgid "`body_state` = `0` (`BODY_FREE`)"
 msgstr "`body_state` = `0` (`BODY_FREE`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 35df21e24833482a83eab08dbfbd6587 4da2b62f037d4210817d18d993c068a9
-#: 70ec0e72fa844e5db5c8b99232040d99
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 6aff65d1750a434694ab2040dea5361d 775b3c8a1cf0434c91b069b3ee2ed7b3
+#: eb2accb4aa784b7ebb5983eb10848a98
 msgid "—"
 msgstr "—"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: e5e315814fab4f6baaa098512e428a66
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 1049c4c090e349e8bcc04d0f878a4b7e
 msgid "`BODY_RELATIVE`"
 msgstr "`BODY_RELATIVE`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 6e9da706c29e491bbb27492905ba90d0
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 1d1d2daaec71488fa5a65e5bea2bfc80
 msgid "`body_state` = `1` (`BODY_VERTICAL`)"
 msgstr "`body_state` = `1` (`BODY_VERTICAL`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: abf63d3c8e0f460b97562ab06b5c16b6
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 6a6a36da1fff47cc954c82072485c011
 msgid "`has_body_relative_constraint`. `BODY_VERTICAL` is a backward-compatible alias."
 msgstr "`has_body_relative_constraint`。`BODY_VERTICAL` 是向后兼容的别名。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b465596e94cc4a608be5cd4b513f40c3
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 5ee6913c32614722a8f84ad7db6948ce
 msgid "`BODY_TRACKING`"
 msgstr "`BODY_TRACKING`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: c3aef0e1506349958046c617e337a8f2
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4006667d8c9f466291cc65e7bd98f025
 msgid "`body_state` = `2` (`BODY_TRACKING`)"
 msgstr "`body_state` = `2` (`BODY_TRACKING`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: fd95ccc9fbfa44fabab942dcedc8f8cc
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 6089c6437345452a93131f435fd93a33
 msgid "`body_tracking_ee_enabled`"
 msgstr "`body_tracking_ee_enabled`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: e4ea89021f2e4deabcad0f8f7758091e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 52618363e75447fba52d09d35921fb0e
 msgid "`BODY_LOCK`"
 msgstr "`BODY_LOCK`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 1e645b165baf4e3186ede040bcba1e89
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 7efb60464ce74886891b3771d99a1721
 msgid "`body_state` = `3` (`BODY_LOCKED`)"
 msgstr "`body_state` = `3` (`BODY_LOCKED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 269dcc80d2104cdab53b318ca648a776
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: f3ba560866854d6b974ff3e1b93a794e
 msgid "`has_waist_lock`"
 msgstr "`has_waist_lock`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 3e95af6cfaa54bfca2b5b80253111407
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 7c863a94068d4e17a88cf592e50da47d
 msgid "`BODY_CUSTOM_LOCK`"
 msgstr "`BODY_CUSTOM_LOCK`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 76375029cbf94b7f8fe5e49eb704363c
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d2edb01172c14551a3fbc99eda0f59a8
 msgid "`body_state` = `5` (`BODY_CUSTOM_LOCKED`)"
 msgstr "`body_state` = `5` (`BODY_CUSTOM_LOCKED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 06053db999ea453b95c4cbf2c1b16b2d
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 678a467d8280440f9ab948ab76cb9de9
 msgid "`has_custom_joint_lock`"
 msgstr "`has_custom_joint_lock`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:260
-#: da33230e58184320b50510ef0fc8f027
+#: ../../source/3-concepts/4-fsm_and_topics.md:296
+#: 73f1d5d6c3684cf5b23e66a0f6cd2bd0
 msgid "Base"
 msgstr "底盘"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 7354c96d80d9490b86398ccfadc03825
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0b870703b5f044a4ac9afcf5bebda549
 msgid "`BASE_LOCK`"
 msgstr "`BASE_LOCK`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d37a25ef02994d63ac5c5bc1c93e45e7
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 65b960bb58414ec19c2052a444a9123c
 msgid "`base_state` = `0` (`BASE_LOCKED`)"
 msgstr "`base_state` = `0` (`BASE_LOCKED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 203fc011fd13475ea477d855ad940793 305a41b6bbbf4214adce9bf72b55d298
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d6d24b3e9c724a4ba984afffeb4a9117 e9cb94446fcc475cb38b2ab0ef34401d
 msgid "`has_mobile_base`"
 msgstr "`has_mobile_base`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: f1b154e05e854a13a31c3c10c24cad18
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: b87c4cfc773c4aed85de35d7e423d933
 msgid "`BASE_UNLOCK`"
 msgstr "`BASE_UNLOCK`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 32b3fe279ff843f98cfd05fb2b085f6c
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: c3ca12e43677486cb357d618a74c83dd
 msgid "`base_state` = `1` (`BASE_UNLOCKED`)"
 msgstr "`base_state` = `1` (`BASE_UNLOCKED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:267
-#: f63abcfa03be424eae8ea8756304e271
+#: ../../source/3-concepts/4-fsm_and_topics.md:303
+#: d7a7ec7b6e0b4e468713edff3838214b
 msgid "Head"
 msgstr "头部"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:269
-#: 191896a9e45148a785efcaaa97c130b6
+#: ../../source/3-concepts/4-fsm_and_topics.md:305
+#: 4b45a7bdd89f47e2a09dacd56985eab9
 msgid "Head modes are mutually exclusive and independent of the body mode. `head_midpoint_gaze_active` turns `true` while `HEAD_GAZE` is active; send `HEAD_DISABLE` to stop gaze."
 msgstr "头部模式彼此互斥，并且独立于身体模式。`HEAD_GAZE` 生效期间，`head_midpoint_gaze_active` 为 `true`；发送 `HEAD_DISABLE` 可停止注视。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b50b25075ed84ef6bf08b8bf4140ff60
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 351dc3deff794415a39b596ba60ba18e
 msgid "`HEAD_DISABLE`"
 msgstr "`HEAD_DISABLE`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 42254bab180c4addb59cd504f0327c45
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d3da7e6750324c609b4efdbfed79fe66
 msgid "`head_state` = `0` (`HEAD_DISABLED`); `head_midpoint_gaze_active` = `false`"
 msgstr "`head_state` = `0`（`HEAD_DISABLED`）；`head_midpoint_gaze_active` = `false`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 027ffbceefe748b29bff5ddff6f85023
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: e826fa11e1c0407e82a661d9191c2f2a
 msgid "`HEAD_TRACKING`"
 msgstr "`HEAD_TRACKING`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0fd52c77f0bb42839c76344fbd1eb7a8
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 922f3c1fb7664afba449b89cd1967290
 msgid "`head_state` = `1` (`HEAD_TRACKING`)"
 msgstr "`head_state` = `1` (`HEAD_TRACKING`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 027cf619bc4e4f288fc5a324f57f054b
-msgid "`head_tracking_ee_enabled` (`headTrackingEE` section). Publish a target on `/head_target` or `/head_target/stamped` afterward, or the head will not move."
-msgstr "`head_tracking_ee_enabled`（`headTrackingEE` 段）。进入该模式后，还要向 `/head_target` 或 `/head_target/stamped` 发布目标，否则头部不会运动。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d0b8d4c0d0624dd091a31ddd4d2f1629
+msgid "`head_tracking_ee_enabled` (`headTrackingEE` section). After entering this mode, publish a target on `/head_target` or `/head_target/stamped` to drive the head."
+msgstr "`head_tracking_ee_enabled`（`headTrackingEE` 段）。进入该模式后，向 `/head_target` 或 `/head_target/stamped` 发布目标，即可驱动头部运动。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: f4dbde5349704ed89ca8756b8a4af7d5
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4ac6f474f80d49668d90fab9f72881ea
 msgid "`HEAD_GAZE`"
 msgstr "`HEAD_GAZE`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 59ae2c10312c4abd93e3ef245166926f
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 10ffc3299c1c46818a1352dbb3383f06
 msgid "`head_state` = `2` (`HEAD_GAZE`); `head_midpoint_gaze_active` = `true`"
 msgstr "`head_state` = `2`（`HEAD_GAZE`）；`head_midpoint_gaze_active` = `true`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: f54788f7285b4116a8db4a5a1e379ba4
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d50877600cbe453c934a1a143b1f7c4f
 msgid "`head_midpoint_gaze_enabled` (top-level `headMidpointGaze` section: `activate`, `cameraFrame`, and camera parameters). Indicates an active task, not target alignment or reachability."
 msgstr "`head_midpoint_gaze_enabled`（顶层 `headMidpointGaze` 段：`activate`、`cameraFrame` 和相机参数）。这表示任务已激活，不表示头部已经对准目标，也不表示目标可达。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b286d1c122b946519763a3a49f1a2629
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4dfae44196b6439f994af8d98e307e89
 msgid "`HEAD_FORWARD`"
 msgstr "`HEAD_FORWARD`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 9560bc706e1845ca844a1af0b73438ee
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4edd5900947947a383bb76f45fceebde
 msgid "`head_state` = `3` (`HEAD_FORWARD`)"
 msgstr "`head_state` = `3` (`HEAD_FORWARD`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 471ef2a7ba654cc393bd9cc0eb0f0742
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d06aea87b5ba44c69874c6451c4a5b17
 msgid "`has_head_coupling` (`headCoupling` section). `body_state` still reports your selected body mode, while the former lock-head constraints temporarily override it. Leaving `HEAD_FORWARD` restores that body mode."
 msgstr "`has_head_coupling`（`headCoupling` 段）。在此模式下，`body_state` 仍回报你选择的身体模式，但原来的锁头约束会暂时覆盖它。退出 `HEAD_FORWARD` 后，会恢复你选择的身体模式。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:278
-#: 64766068e1024e948691df9f413bce4a
+#: ../../source/3-concepts/4-fsm_and_topics.md:314
+#: 61fb5490b34a47559decb73b04fe8e52
 msgid "Arms"
 msgstr "手臂"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:280
-#: e4b570ec4194441b9dd9906693a746ac
+#: ../../source/3-concepts/4-fsm_and_topics.md:316
+#: c80f55bd0fdd4575b4ac810362b7b27a
 msgid "Enable or disable individual arms only while the arms are independent; `LEFT_ARM_*` and `RIGHT_ARM_*` are ignored when coupled. `ARMS_COUPLED` requires both arms to be enabled."
 msgstr "只有双臂处于独立模式时，才能单独启用或禁用某一侧手臂；双臂已耦合时，`LEFT_ARM_*` 和 `RIGHT_ARM_*` 会被忽略。`ARMS_COUPLED` 要求左右臂都已启用。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: a5b1691a52fe41bdb42651a727cd9b36
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 6def8196a4404a2cb9e2ba003a315310
 msgid "`ARMS_INDEPENDENT`"
 msgstr "`ARMS_INDEPENDENT`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b2b0de3cdbdb4ee0bc1d28edb28cfc52
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 50c9e4f0decd4a4d9752f0d4f943f249
 msgid "`bimanual_state` = `0` (`BIMANUAL_INDEPENDENT`)"
 msgstr "`bimanual_state` = `0` (`BIMANUAL_INDEPENDENT`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 51842a9f372c4a97bb5391758639c90b
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9ea1b7d99c5248b99256f5f7b6660d1c
 msgid "`ARMS_COUPLED`"
 msgstr "`ARMS_COUPLED`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 40a3aa27d81e488781e06625409a8f97
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: c414564739574f4f9d9fdf0bdcfaa952
 msgid "`bimanual_state` = `1` (`BIMANUAL_COUPLED`)"
 msgstr "`bimanual_state` = `1` (`BIMANUAL_COUPLED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: cdb2dc882dce484594501226e9f8057f
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9e87dd8ad8dd41e38cf0de8b128d2325
 msgid "`has_bimanual_coupling`, with both arms enabled"
 msgstr "`has_bimanual_coupling`，且左右臂均已启用"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: a80624fe9d6148fc838811b9181c906b
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 79d9768bad8044d5bc6c7de821e9b510
 msgid "`LEFT_ARM_ENABLE` / `LEFT_ARM_DISABLE`"
 msgstr "`LEFT_ARM_ENABLE` / `LEFT_ARM_DISABLE`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d8a93fb13c0c493c9a9de2a16ec789e9
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 84eb74edca2f4264b944f1446298474a
 msgid "`left_arm_state` = `1` (`ARM_ENABLED`) or `0` (`ARM_DISABLED`)"
 msgstr "`left_arm_state` = `1` (`ARM_ENABLED`) or `0` (`ARM_DISABLED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0ded1609c28b4dcdbf46a5595f878bdb 519c9bdd998f4fcea28f05e35228c185
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 333bd563202b465f9f66d5d438c244d7 8b1106367ee74f69b23b9fb913d9549d
 msgid "Arms must be independent"
 msgstr "双臂必须处于独立模式"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 40d270fa9d4b4b12a3a822e96750036e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: e174cf4bfece47e0a44fd1cc5b6cdc76
 msgid "`RIGHT_ARM_ENABLE` / `RIGHT_ARM_DISABLE`"
 msgstr "`RIGHT_ARM_ENABLE` / `RIGHT_ARM_DISABLE`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 62ad8378ffe2489cb07aa8a0c8d2e2d5
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: d1dd5b36ba154fef8e2a0a0b15e91cd2
 msgid "`right_arm_state` = `1` (`ARM_ENABLED`) or `0` (`ARM_DISABLED`)"
 msgstr "`right_arm_state` = `1` (`ARM_ENABLED`) or `0` (`ARM_DISABLED`)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:289
-#: db1101fae9e44fab85bd7c2a031133e1
+#: ../../source/3-concepts/4-fsm_and_topics.md:325
+#: da5b34db9d014a0fba9dda1883b6f764
 msgid "HOME joint reference"
 msgstr "HOME 关节参考"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 491a9feeb79b4b53bdf324bf56962e1e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: ba66ff65a53749c99e846be3d3255607
 msgid "`HOME_JOINT_ON`"
 msgstr "`HOME_JOINT_ON`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b354efa00a274dc7b7ab9fe179652bb4
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4758e01852de42d19e7c21248f318bba
 msgid "`home_joint_reference_enabled` = `true`"
 msgstr "`home_joint_reference_enabled` = `true`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 300277c6bd8f487b8a0f10a528d1b83a
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 8fa67c1731ee4b06870cb7aba5cdc62a
 msgid "`HOME_JOINT_OFF`"
 msgstr "`HOME_JOINT_OFF`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 91a8891c9804446a854c4ed37df723bb
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 8cd43228e1584d96a7bf078e1f4353cf
 msgid "`home_joint_reference_enabled` = `false`"
 msgstr "`home_joint_reference_enabled` = `false`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:296
-#: 78f82918ad44449a8c5d126bfac5dbb5
+#: ../../source/3-concepts/4-fsm_and_topics.md:332
+#: 9695f13fdb48429aa60135968e79d44e
 msgid "**Constraint switch**: `HOME_JOINT_ON` and `HOME_JOINT_OFF` toggle the HOME joint-reference constraint. Confirm changes on `home_joint_reference_enabled`. You can toggle it in **HOLD**, **MOVEJ**, or **OCS2**, though entering **OCS2** first is standard."
 msgstr "**约束开关**：`HOME_JOINT_ON` 和 `HOME_JOINT_OFF` 用于打开或关闭 HOME 关节参考约束。是否切换成功，看 `home_joint_reference_enabled`。在 **HOLD**、**MOVEJ** 或 **OCS2** 下都可以切换，但通常建议先进入 **OCS2**。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:297
-#: 4c3419da63df40bba19ac045ea0d68d4
+#: ../../source/3-concepts/4-fsm_and_topics.md:333
+#: cc9a16f2bb204e0cbedaa560f7054e19
 msgid "**Capability and limits**: Requires `has_home_joint_reference` (`homeJointReference` section); if `false`, the controller ignores the command. If `HOME_JOINT_ON` is rejected (for example, when the current home reference lies outside URDF joint limits), `home_joint_reference_enabled` stays `false`."
 msgstr "**能力与限位**：需要 `has_home_joint_reference`（`homeJointReference` 段）；如果该位为 `false`，控制器会忽略这条命令。如果 `HOME_JOINT_ON` 被拒绝（例如当前 HOME 参考超出了 URDF 关节限位），`home_joint_reference_enabled` 会保持为 `false`。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:298
-#: d158b1ee357f4b7cae4f2f8d1fa6cabf
+#: ../../source/3-concepts/4-fsm_and_topics.md:334
+#: 0cfff8c9bd4a4b35bc534a268146fb67
 msgid "**Body presets**: The controller also accepts `PRESET:HM_*` strings, which set body, arms, and base modes together while leaving the head mode unchanged. Verify preset results on `current_state` (the Python helpers cover the individual mode strings in the tables above)."
 msgstr "**身体预设**：控制器也接受 `PRESET:HM_*` 形式的字符串，它们会一起设置身体、双臂和底盘的模式，头部模式保持不变。预设是否生效，在 `current_state` 上确认（Python 辅助函数覆盖的是上表中的单个模式字符串）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:301
-#: 08950626810c4041923b6d26ec5ad805
+#: ../../source/3-concepts/4-fsm_and_topics.md:337
+#: ff382bad1a4941b2baaecd4d937b464c
 msgid "Read the current WBC modes (`current_state`)"
 msgstr "查看当前全身控制模式（`current_state`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:303
-#: 73da7c34ffdc4024a0c764a587684d42
+#: ../../source/3-concepts/4-fsm_and_topics.md:339
+#: f7d30ed2e4fa4482ae7cffa452b1173c
 msgid "Subscribe to `/ocs2_wbc_controller/current_state` (`arms_ros2_control_msgs/msg/WbcCurrentState`) to monitor active WBC modes and constraints. The FSM state is reported on `/fsm_state`."
 msgstr "订阅 `/ocs2_wbc_controller/current_state`（`arms_ros2_control_msgs/msg/WbcCurrentState`），可以查看当前生效的 WBC 模式和约束。FSM 状态在 `/fsm_state` 上报告。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:305
-#: 0dec2b8b972e4462bb8eb8572243d254
+#: ../../source/3-concepts/4-fsm_and_topics.md:341
+#: 1e892987103d4dc081c530e27b0bd208
 msgid "With the whole-body controller running and the workspace sourced, inspect the live topic and message definition (adjusting for namespaces if needed):"
 msgstr "启动全身控制器并 source 对应工作空间后，可以查看实际话题和消息定义（控制器带命名空间时请相应调整）："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:307
-#: 8f698334f6414195bc83e71581795cd3
+#: ../../source/3-concepts/4-fsm_and_topics.md:343
+#: 4dfc4b9ca0244447ad837776e449137a
 msgid ""
 "ros2 topic echo /ocs2_wbc_controller/current_state\n"
 "ros2 interface show arms_ros2_control_msgs/msg/WbcCurrentState\n"
@@ -1448,383 +1562,393 @@ msgstr ""
 "ros2 topic echo /ocs2_wbc_controller/current_state\n"
 "ros2 interface show arms_ros2_control_msgs/msg/WbcCurrentState\n"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:312
-#: 12af250e04eb45628bdb97684e226a9e
+#: ../../source/3-concepts/4-fsm_and_topics.md:348
+#: d5064b3e3d824fc4855c1ead42e975f3
 msgid "The table below matches the current [`WbcCurrentState.msg` definition](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_ros2_control_msgs/msg/WbcCurrentState.msg) and [message package README](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_ros2_control_msgs/README.md):"
 msgstr "下表与当前的 [`WbcCurrentState.msg` 定义](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_ros2_control_msgs/msg/WbcCurrentState.msg)和[消息包 README](https://github.com/fiveages-sim/arms_ros2_control/blob/main/command/arms_ros2_control_msgs/README.md)一致："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: a0b209947da34625927924ca3858ef2b
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4c0624b5176a4daeb73fee9765eba3f6
 msgid "Field"
 msgstr "字段"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 9cce442a5f594a5c87a348b020b3072f
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: f4d22c9db7a04f1eb735938accb130bd
 msgid "Values and meaning"
 msgstr "取值与含义"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0225ccb3d1744f68a6a5e4f756b2039b
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9ad0ebca28884089beab51b5e80e5659
 msgid "`base_state`"
 msgstr "`base_state`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 3bf114dc84cc43faaa8d23a427292478 43a3eb1860234d4786a202acec63e3a1
-#: 8d3b984f668244d7864ce5094782d178 ac4bf42ec2474b31af987fae5d0ba9ad
-#: b369708d584548cf859112d68e55c350 d0467d045957427192f456d4ddf9216c
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0e52beae78d141edaa817450efe12f2d 3b799b44036443b688609d344faf1e2f
+#: 8a79cf0cdd14482ba09625757e74eaba 916e5669cb8443f4b7a35cf59be48bb8
+#: a272f927dee04d4e9d8070e13ca6ca4f ac9ae383048f42f0bb6e8fcfb2e5d33e
 msgid "`uint8`"
 msgstr "`uint8`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: cae3f60fecbb410d818e4685ac62b0a3
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: b13f7834c9ce44ca8f153073569b0c33
 msgid "Base mode: `0` = `BASE_LOCKED` (locked); `1` = `BASE_UNLOCKED` (unlocked)."
 msgstr "底盘模式：`0` 为 `BASE_LOCKED`（锁定），`1` 为 `BASE_UNLOCKED`（解锁）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 36d51ae48dbc4712b33be59e508af612
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: ad1449ba3e5344f2a53bd7c74326ea10
 #, #
 msgid "`body_state`"
 msgstr "`body_state`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 11239ef524a848c79d6b6a920eba07fb
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: e5f7a747da57437797ce3ce8e4c6ad29
 msgid "Selected body mode: `0` = `BODY_FREE` (free); `1` = `BODY_VERTICAL` (vertical); `2` = `BODY_TRACKING` (tracking); `3` = `BODY_LOCKED` (locked); `5` = `BODY_CUSTOM_LOCKED` (custom joint lock). Value `4` (former lock-head) is no longer published."
 msgstr "选择的身体模式：`0` 为 `BODY_FREE`（自由），`1` 为 `BODY_VERTICAL`（竖直），`2` 为 `BODY_TRACKING`（跟随），`3` 为 `BODY_LOCKED`（锁定），`5` 为 `BODY_CUSTOM_LOCKED`（自定义关节锁定）。值 `4`（旧的锁头模式）已不再发布。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 989e3ecbb7be408aa373c74a7cf2a486
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 7fa9ef08beb94393a06b3552b1af259f
 #, #
 msgid "`bimanual_state`"
 msgstr "`bimanual_state`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 6015e24f8bb54b8aa5371ee4640a4254
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0269989f8ef2425386147d87e4ce8871
 msgid "Arm coordination: `0` = `BIMANUAL_INDEPENDENT` (independent); `1` = `BIMANUAL_COUPLED` (coupled)."
 msgstr "双臂协同模式：`0` 为 `BIMANUAL_INDEPENDENT`（独立），`1` 为 `BIMANUAL_COUPLED`（耦合）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: e1a8027ae52144e8836342484ecb4864
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: b60610f2149f41ff976ece45cd79d154
 msgid "`left_arm_state`"
 msgstr "`left_arm_state`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 6763011f891d4bc68dc38f48b910fd02
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 5f00dfadcff2424f9e18fa9683141872
 msgid "Left arm in WBC: `0` = `ARM_DISABLED` (disabled); `1` = `ARM_ENABLED` (enabled)."
 msgstr "WBC 中的左臂状态：`0` 为 `ARM_DISABLED`（禁用），`1` 为 `ARM_ENABLED`（启用）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 828740a58cae44c79092e737cef96be0
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9e3770ce06aa44fcbde943b7b9b4bd68
 msgid "`right_arm_state`"
 msgstr "`right_arm_state`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d948871875384eb3b6c9ae499c6029a7
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 484f9a1572704f21b67b400cb13aa019
 msgid "Right arm in WBC: `0` = `ARM_DISABLED` (disabled); `1` = `ARM_ENABLED` (enabled)."
 msgstr "WBC 中的右臂状态：`0` 为 `ARM_DISABLED`（禁用），`1` 为 `ARM_ENABLED`（启用）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: c95e67b0722c48939d2433c0ef91277e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 34322589c1c646b3a10ee3244240736c
 msgid "`home_joint_reference_enabled`"
 msgstr "`home_joint_reference_enabled`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 15ba856f14f04b339a4ccdc05073c46a cea3953207a24b4197b62b7b8272cc01
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 3982adb05b1f4735b674e97fb970b8bf 58b3fcb44fc34695aeb068392655eaa4
 msgid "`bool`"
 msgstr "`bool`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d5cd3e181ba347a9af2571345d15a2ab
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 14a8088b3d6e43dc8fd0dd43628e83a3
 msgid "HOME joint-reference constraint switch: `true` = on; `false` = off."
 msgstr "HOME 关节参考约束开关：`true` 为打开，`false` 为关闭。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 5cd4bf8f77de42d7a90c9afa4168c7c1
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 1e23a7514d244ea597baab4060fd505d
 #, #
 msgid "`head_state`"
 msgstr "`head_state`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d45f2e9df7744b75a4c6e6b280444759
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: fa4ddc76b55c4245b74da9e0653ba309
 msgid "Head mode: `0` = `HEAD_DISABLED` (disabled); `1` = `HEAD_TRACKING` (6D pose tracking); `2` = `HEAD_GAZE` (gaze at the midpoint between the two end effectors); `3` = `HEAD_FORWARD` (former lock-head head/waist coupling and waist constraints)."
 msgstr "头部模式：`0` 为 `HEAD_DISABLED`（禁用），`1` 为 `HEAD_TRACKING`（六维位姿跟踪），`2` 为 `HEAD_GAZE`（注视双手末端中点），`3` 为 `HEAD_FORWARD`（原锁头模式的头腰联动及腰部约束）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b66ecb081e4143cf8313f66351f4d95d
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: cbf4f441bd67425d95920e58e5ef8855
 msgid "`head_midpoint_gaze_active`"
 msgstr "`head_midpoint_gaze_active`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 6f3c62d4d1e64e998ec6cd245958344c
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 0632777dd2de4cc2a0d046c09a553241
 msgid "Midpoint-gaze task status: `true` only while `HEAD_GAZE` is active, regardless of `body_state`. Does not guarantee target alignment or reachability."
 msgstr "中点注视任务状态：只有 `HEAD_GAZE` 生效时才为 `true`，与 `body_state` 无关。它不保证头部已经对准目标，也不保证目标可达。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:325
-#: fbcc7c9e30e84d35bd6e4386a414dd10
+#: ../../source/3-concepts/4-fsm_and_topics.md:361
+#: 8fb9a4792edd4d738b3fd2946a3dadf6
 msgid "Interpret the feedback"
 msgstr "怎样判断状态"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:327
-#: 4dfff672635f47f5a4843e31f12d7220
+#: ../../source/3-concepts/4-fsm_and_topics.md:363
+#: 7facc9cdc91b489c9e68f9219497d0ba
 msgid "**Read `head_state` and `body_state` together**: In `HEAD_FORWARD`, `body_state` continues to report your selected body mode while the former lock-head constraints temporarily override it. Leaving `HEAD_FORWARD` restores that body selection."
 msgstr "**把 `head_state` 和 `body_state` 放在一起看**：在 `HEAD_FORWARD` 下，`body_state` 仍会回报你选择的身体模式，但原来的锁头约束会暂时覆盖它。退出 `HEAD_FORWARD` 后，会恢复你选择的身体模式。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:328
-#: 4c3e0a718c0044e0b70f183ef1f1e4a4
+#: ../../source/3-concepts/4-fsm_and_topics.md:364
+#: 8d484230273b496c9a6c1bba7ac7e9dd
 msgid "**Capability vs. active state**: `WbcCapability` tells you whether a feature is configured, whereas `WbcCurrentState` tells you whether it is active right now (for example, `head_midpoint_gaze_enabled` vs. `head_midpoint_gaze_active`, and `has_home_joint_reference` vs. `home_joint_reference_enabled`)."
 msgstr "**能力配置与当前状态**：`WbcCapability` 说明某项功能是否已配置，`WbcCurrentState` 说明它现在是否生效（例如 `head_midpoint_gaze_enabled` 与 `head_midpoint_gaze_active`，以及 `has_home_joint_reference` 与 `home_joint_reference_enabled`）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:329
-#: 93c81d35954b4418ac36ecb0c7418673
+#: ../../source/3-concepts/4-fsm_and_topics.md:365
+#: 542a264c188f4008b67834e0a9570fb4
 msgid "**Verify command acceptance**: After publishing `/mode_command`, check `current_state` to confirm the request took effect. For example, `base_state: 0` reports a locked base, and `head_state: 2` with `head_midpoint_gaze_active: true` reports that the gaze task is active."
 msgstr "**确认命令是否生效**：发布 `/mode_command` 后，检查 `current_state` 确认请求已生效。例如，`base_state: 0` 表示底盘已锁定；`head_state: 2` 且 `head_midpoint_gaze_active: true` 表示注视任务已激活。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:330
-#: 4356404313d442b1b34d768bc9d34b13
-msgid "**Message version mismatches**: If your installed message differs from this table, check the `arms_ros2_control_msgs` version. After upgrading messages, rebuild dependent source packages, source the updated workspace, and restart all publishers and subscribers."
-msgstr "**消息版本不一致**：如果本机安装的消息定义与表格不同，请核对 `arms_ros2_control_msgs` 的版本。升级消息后，重新构建依赖它的源码包，source 更新后的工作空间，再重启所有发布端和订阅端。"
+#: ../../source/3-concepts/4-fsm_and_topics.md:366
+#: 461b9eb144b44e30b9ff7bb1701fb7c7
+msgid "**Message version mismatches**:"
+msgstr "**消息版本不一致**："
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:332
-#: 7a4c8caf39014f96bc5fbcb8db977b03
+#: ../../source/3-concepts/4-fsm_and_topics.md:367
+#: 222b5b28421148a29fd23a7f2b2b592a
+msgid "If your installed message differs from this table, check the `arms_ros2_control_msgs` version."
+msgstr "如果本机安装的消息定义与表格不同，请核对 `arms_ros2_control_msgs` 的版本。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:368
+#: 7561f1ba955e4e2383104e0538652fa6
+msgid "After upgrading messages, rebuild dependent source packages, source the updated workspace, and restart all publishers and subscribers."
+msgstr "升级消息后，重新构建依赖它的源码包，source 更新后的工作空间，再重启所有发布端和订阅端。"
+
+#: ../../source/3-concepts/4-fsm_and_topics.md:370
+#: f8c58418936a40908bd88d2ee00ae171
 msgid "Actions"
 msgstr "Action"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:334
-#: 168c0c3a21e54abc8245015b5b783372
+#: ../../source/3-concepts/4-fsm_and_topics.md:372
+#: 766d77c67af64362ba7ef9f1aa430664
 msgid "From the msgs README. Default **arm** action names on `ROS2RobotInterfaceConfig` point at `ocs2_arm_controller`; override the config if the controller has a namespace. Waist action name is auto-detected (`/ocs2_wbc_controller/waist_lifting_pose` or `/body_joint_controller/waist_lifting_pose`)."
 msgstr "来自 msgs README。`ROS2RobotInterfaceConfig` 上默认的**手臂** Action 名指向 `ocs2_arm_controller`；控制器带命名空间时请覆盖配置。腰部 Action 名会自动检测（`/ocs2_wbc_controller/waist_lifting_pose` 或 `/body_joint_controller/waist_lifting_pose`）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 2ac1d86be4d54f69a8b11c0cdb9fb707 c47f4eb1d90e4ce799477e1b8e0c6ef9
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 801bb2a798144be6a2f47bb4fdc854ae d80eea0aa92c460eb9777a3c40520fc2
 msgid "Name"
 msgstr "名称"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 9a16efb47fcf4c9a82b2621b6ca528b1
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 5ea6f58471174efd8657a3bbfa7fcf27
 #, #
 msgid "Typical path"
 msgstr "典型路径"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 4f55c51f0260442488647746ad3e1e05 9d8e5092a2c54ac8807ac185e9916e17
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 3c9ee6e03fe04f8bb80837aa6cf3cb62 62ed07fb03534070b7d81d0cee62b21e
 msgid "`ExecuteLinear`"
 msgstr "`ExecuteLinear`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0b40a26ff0634e5ea00b0726c2cbf5d4 0ea46a553fd74010a489e4571147ac5a
-#: 742bd7941e38440bb1d3fed501c022df f045f2a6ae364cb7833b0014488db2e2
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 140bf220d2da4c82bb047d6bfb39931f 5af0592ec51745b19870acb2e526cc49
+#: bbce7db1d388455ba85957d0eaa37ec7 e8fbe2ae721741728b7c42cfc959329b
 msgid "action"
 msgstr "action"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0803c9ab272343e589883592dbdc95f2
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9491b2616fe64cc8a009b90d6865b5a5
 #, #
 msgid "`/ocs2_arm_controller/execute_linear`"
 msgstr "`/ocs2_arm_controller/execute_linear`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 38a4e2f6d5f24513b87e2d901228d91e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 4eab4e4ffff74921985ca06a410bf431
 msgid "Parameterized MoveL (`LinearMessage` goal)"
 msgstr "参数化 MoveL（`LinearMessage` 目标）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 61c04d32a1054a87ada3b661f4414d88 90e628050a5f4679b9d5e43bddafcce8
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 1f44ddb6df3f41f58ee9c8606de28a3e 6e96ce65e2824602b2c664816248d81a
 msgid "`MovecUseIK`"
 msgstr "`MovecUseIK`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 5e7f4c35d81f4ba090a6159a603b86f8
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9d297b1873754465bff7b8491d4d29a3
 #, #
 msgid "`/ocs2_arm_controller/execute_circle_use_ik`"
 msgstr "`/ocs2_arm_controller/execute_circle_use_ik`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 744abfa188324a99a611914871f22316
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 3681a5fef6d64074a13b3cb55863f260
 msgid "MoveC (`CircleMessage`; three-point or parametric)"
 msgstr "MoveC（`CircleMessage`；三点法或参数法）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 45294a67b6134620808f4c7504315dfd 71c5a6c3fe54484aad408b19c14877e9
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 63893d31d9ce40d1802c197a024f9e4b e800e54a851f4f8aa14d87666f84a361
 #, #
 msgid "`JointTrajectory`"
 msgstr "`JointTrajectory`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 774d3c64cf084cd0bbfa20e6e1a76701
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 7b9d0089009b4f6c958e5db6ce2add55
 #, #
 msgid "`/ocs2_arm_controller/joint_trajectory_with_para`"
 msgstr "`/ocs2_arm_controller/joint_trajectory_with_para`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 37c3db205f64425b8dc54f7fd32e5e81
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 14d18618201349eb8ab9dff3a82c0cdf
 msgid "Parameterized MoveJ (`JointWaypoint[]`)"
 msgstr "参数化 MoveJ（`JointWaypoint[]`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: d1bfcbfeeb704db4a8e1baf3d626dcf8
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 5ba2cace88ff4e29ba266588d2b8792d
 msgid "`WaistLiftingPose`"
 msgstr "`WaistLiftingPose`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: bc61770cacdb47fda3fa0bfa5bff9403
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 26b93d9d58984acca05a58ae59e795ca
 msgid "`…/waist_lifting_pose`"
 msgstr "`…/waist_lifting_pose`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 21e9e45416754e1ebe8b755633b7fbfd
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 2ac25a6a9c954b22bad0534a612b1553
 msgid "Waist pose; goal `MODE_ABSOLUTE=0` / `MODE_RELATIVE=1`"
 msgstr "腰部位姿；目标 `MODE_ABSOLUTE=0` / `MODE_RELATIVE=1`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:343
-#: 5a2780f5068c41bebc984eee0d7a91ff
+#: ../../source/3-concepts/4-fsm_and_topics.md:381
+#: fb2e848f37204ca3ae0be4e3e157fff7
 msgid "Python: `execute_movel_action`, `execute_movec_action_three_point` / `execute_movec_action_parametric`, `execute_joint_trajectory_action` / `execute_dual_arm_movej_action`, `execute_waist_lifting_pose_absolute_action` / `execute_waist_lifting_pose_relative_action`. These block until a result or timeout. The matching topics (`*/stamped`, `target_joint_trajectory`, `waist_lifting_pose_*`) have **no** result."
 msgstr "Python：`execute_movel_action`、`execute_movec_action_three_point` / `execute_movec_action_parametric`、`execute_joint_trajectory_action` / `execute_dual_arm_movej_action`、`execute_waist_lifting_pose_absolute_action` / `execute_waist_lifting_pose_relative_action`。它们会阻塞直到有结果或超时。对应话题（`*/stamped`、`target_joint_trajectory`、`waist_lifting_pose_*`）**没有**结果。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:345
-#: cec90fb1bf7745f78947aa499e2ef70b
+#: ../../source/3-concepts/4-fsm_and_topics.md:383
+#: 5bd310aaa4e847fda63eb9b6c321d038
 msgid "`execute_movel_action` with `auto_switch_fsm=True` switches FSM to **MOVEJ**. Unstamped / stamped **topics** switch to **OCS2**."
 msgstr "`execute_movel_action` 在 `auto_switch_fsm=True` 时把 FSM 切到 **MOVEJ**。无 stamp / 有 stamp 的**话题**则切到 **OCS2**。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:347
-#: 02d204a5edb0472cb649de889e2a9760
+#: ../../source/3-concepts/4-fsm_and_topics.md:385
+#: 9ca17385600c416895a7a0165971f76a
 msgid "Services"
 msgstr "Service"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:349
-#: a4ad96c526324eb7ab7c33cea7c36baf
+#: ../../source/3-concepts/4-fsm_and_topics.md:387
+#: bdcaba5820624624851596ba2bdc8754
 msgid "From the msgs README. Service is a single request/response; action adds progress. Names a running controller advertises win."
 msgstr "来自 msgs README。Service 是一次请求/响应；Action 另有进度。以正在运行的控制器实际 advertise 的名字为准。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 0e65ac39a4184a50acc1abe27af86a6a 229bbfe85e1b4bb994915cadc27f69ff
-#: 554364a7f3414560a6924af15f12aeb1 6a134c1e9cc349218bf17b54f027d888
-#: 7e07463d244140a8a84c73830468b5c1 945294ea351c422fb2fa64b6f4fa2803
-#: dcf67ffbff6f45a5819946ec018cf063
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 031a2814e2b742e7a5bc1b5de1857254 62091b32b77d4e9b9a4a7f80af31d918
+#: 83da246ea40045bead4c4a75e6eb28ea b306cd83c935463ca9b5fddb05b0c2d8
+#: bf422e6741054341bdd487b9f2b0637f c032d43f0dff4ba1b7d5dcff8bcbee1f
+#: dc90202300db47a2b0242d2b23f6ec23
 msgid "srv"
 msgstr "srv"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 615922934959442a85e4851a9efe4f57
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 6c8ce7936c324b1ca4d6134206fce1a4
 msgid "Same `LinearMessage` as the action, without progress"
 msgstr "与 Action 相同的 `LinearMessage`，没有进度"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 2929fb5a39b04b2a951fcc79bb307acb
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 836ce99c46b0493c9ee804e4b2b40d66
 msgid "`ExecuteCircle`"
 msgstr "`ExecuteCircle`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 60729aecf1084bd0aa1a60e65d24465a
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: caf253d530864dcb9d53539a3be3e568
 msgid "`CircleMessage`"
 msgstr "`CircleMessage`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: ba641c76cecf4b6d9e0eebf28873aa0c
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9f5bd1ff6f1a435cb60b83a207096180
 msgid "`CircleMessage` (action of the same name has duration + progress)"
 msgstr "`CircleMessage`（同名 Action 另含时长与进度）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: f18ff4b5abdc4cbea96fbd2dd35c6f50
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 9b0fa9795df040138cae89053397f02f
 msgid "`joint_names` + `JointWaypoint[]`"
 msgstr "`joint_names` + `JointWaypoint[]`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 8f31d77316dc4de082d89fc8fb2c41f5
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 10be82a63344426a98eba1d727c859eb
 msgid "`ExecutePath`"
 msgstr "`ExecutePath`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: b67c936057a045c2b45cd8502dc40998
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: e9a8630dc97a4c698071405656d1c29c
 msgid "Left/right `nav_msgs/Path` + `trajectory_duration`"
 msgstr "左右臂 `nav_msgs/Path` + `trajectory_duration`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: cb1265808bc2415d9d7ddfa4f5038b3e
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 3b7b512e5d914a0b91e20e62260d89cc
 #, #
 msgid "`CartesianPath`"
 msgstr "`CartesianPath`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 3f723784a9aa43d8885c3eec2889fab9
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: f5a9c4ea241c492c87aaf0d5e365aa63
 msgid "Left/right `Path` + `duration`"
 msgstr "左右臂 `Path` + `duration`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: 493c328158b04611a30305395ccafb8f
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 29331268d0184be5bd716b96dcb4adbd
 msgid "`KinematicsService`"
 msgstr "`KinematicsService`"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:190
-#: f9df11fd5876453b99fd5283c199eeaf
+#: ../../source/3-concepts/4-fsm_and_topics.md:207
+#: 80b0fe8e9a564158be3b53b684c0aa7e
 msgid "FK / IK (`operation_type` `\"fk\"` / `\"ik\"`)"
 msgstr "正/逆运动学（`operation_type` `\"fk\"` / `\"ik\"`）"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:361
-#: daa129cc041c4189a7157fa05fe52ae2
+#: ../../source/3-concepts/4-fsm_and_topics.md:399
+#: 2ddb411b59b3417da51663ac4f80c094
 msgid "Python wraps **`ExecutePath`** as `execute_path` / `execute_left_path` / `execute_right_path` (service name `execute_path`). The other srv types in that README have no `ros2_robot_interface` method — call them with ROS 2 clients if the controller advertises them."
 msgstr "Python 把 **`ExecutePath`** 封装为 `execute_path` / `execute_left_path` / `execute_right_path`（服务名 `execute_path`）。该 README 中其余 srv 类型没有 `ros2_robot_interface` 方法——若控制器 advertise 了它们，请用 ROS 2 客户端直接调用。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:363
-#: 438d0607b00740fda90b780473634af1
+#: ../../source/3-concepts/4-fsm_and_topics.md:401
+#: 8a70ea37301d41c9b225c1547a2b825e
 msgid "Related"
 msgstr "相关"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:365
-#: 93b398826464464986bceaa572a92d7f
+#: ../../source/3-concepts/4-fsm_and_topics.md:403
+#: 294494051a03472b9677978d951bdde3
 msgid "[VR Teleoperation](../2-how_to/5-teleoperation/6-vr_teleop.md)"
 msgstr "[VR 遥操作](../2-how_to/5-teleoperation/6-vr_teleop.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:366
-#: 6d429f0111a04175ba88b2dc3a19cd28
+#: ../../source/3-concepts/4-fsm_and_topics.md:404
+#: e1440b171de24c388bb3240ecd67867d
 msgid "[Teleop topics and data](../4-reference/teleop/8-topics_and_data.md)"
 msgstr "[遥操相关话题与数据说明](../4-reference/teleop/8-topics_and_data.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:367
-#: 1142b2a2c23746dd8340ff48e462b19d
+#: ../../source/3-concepts/4-fsm_and_topics.md:405
+#: 328a5862b8334b0e9ad58b136a39c03f
 msgid "[vr_pose_publisher](../4-reference/teleop/1-vr_pose_publisher.md)"
 msgstr "[vr_pose_publisher](../4-reference/teleop/1-vr_pose_publisher.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:368
-#: a99f876304e5438b8bef53e48a61cb53
+#: ../../source/3-concepts/4-fsm_and_topics.md:406
+#: 062899f77f294512a54228ad5b863d80
 msgid "[Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md)"
 msgstr "[使用 Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:369
-#: 33975f3faef9422689acd10219b6156a
+#: ../../source/3-concepts/4-fsm_and_topics.md:407
+#: 858e60a18dbb4c918a3696666c9a325b
 msgid "[basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md)"
 msgstr "[basic_joint_controller](../4-reference/controllers/7-basic_joint_controller.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:370
-#: 5a1c6018d0f546d4948f2c7e2189bd95
+#: ../../source/3-concepts/4-fsm_and_topics.md:408
+#: 6546d98fa09a4af1b6b065e639a4dac1
 msgid "[ocs2_arm_controller](../4-reference/controllers/2-ocs2_arm_controller.md)"
 msgstr "[ocs2_arm_controller](../4-reference/controllers/2-ocs2_arm_controller.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:371
-#: e64c093bd94644238f76764d1e20209e
+#: ../../source/3-concepts/4-fsm_and_topics.md:409
+#: a7853fc3e26f47949ab580e5e4f2b352
 msgid "[ocs2-wbc-controller](../4-reference/controllers/3-ocs2_wbc.md)"
 msgstr "[ocs2-wbc-controller](../4-reference/controllers/3-ocs2_wbc.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:372
-#: 2751f4c34f2e495f97f0047a808ccabb
+#: ../../source/3-concepts/4-fsm_and_topics.md:410
+#: 2836ae9452464c2aa45be6ada0d68177
 msgid "[Adaptive Gripper Controller](../4-reference/controllers/6-gripper_teleop_plugins.md)"
 msgstr "[Adaptive Gripper Controller](../4-reference/controllers/6-gripper_teleop_plugins.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:373
-#: 9c15f116f0a6421eaa7deb78c3f6e75d
+#: ../../source/3-concepts/4-fsm_and_topics.md:411
+#: 5e76970f8db641b6931efdd69c019739
 msgid "[Controllers reference](../4-reference/controllers/0-index.md)"
 msgstr "[控制器参考](../4-reference/controllers/0-index.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:374
-#: 476ad37d43334e9a915b462b36042c0e
+#: ../../source/3-concepts/4-fsm_and_topics.md:412
+#: 2758e9c94f0f4c43994817b60f1ba1c6
 msgid "[ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)"
 msgstr "[ros2_robot_interface](../4-reference/python_apps/1-ros2_robot_interface.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:375
-#: 85b543f80f404accac52bf99083fc64f
+#: ../../source/3-concepts/4-fsm_and_topics.md:413
+#: 22a14f5aaafc437ca7c2899cd7f13734
 msgid "[arms_target_manager README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)"
 msgstr "[arms_target_manager README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:376
-#: f83cdf23a31b4f26a69ca59cfe9f8c32
+#: ../../source/3-concepts/4-fsm_and_topics.md:414
+#: b215e6f904a441c8b01a8e4d00040afe
 #, #
 msgid "[arms_ros2_control_msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md) — msg / srv / action types"
 msgstr "[arms_ros2_control_msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md) — msg / srv / action 类型"
@@ -2596,4 +2720,34 @@ msgstr "[arms_ros2_control_msgs README](https://github.com/fiveages-sim/arms_ros
 
 #~ msgid "**Whole-body launch**: Start the robot with `full_body.launch.py`. Default mock demos (`demo.launch.py`) and split-body launches (`split_body.launch.py`) do **not** provide WBC features."
 #~ msgstr "**全身启动入口**：用 `full_body.launch.py` 启动机器人。默认的 mock 演示（`demo.launch.py`）和分体控制启动（`split_body.launch.py`）**不**提供 WBC 功能。"
+
+#~ msgid "ARX Lift 2S vendor chassis/lift (`/body_control`) is a **different** stack from these OCS2 / `basic_joint_controller` topics. `ros2_robot_interface` uses the body joint topics in the MoveJ table, not that vendor command."
+#~ msgstr "ARX Lift 2S 厂商底盘/升降（`/body_control`）与这些 OCS2 / `basic_joint_controller` 话题是**另一套**栈。`ros2_robot_interface` 使用 MoveJ 表里的身体关节话题，而不是该厂商命令。"
+
+#~ msgid "**Enter OCS2 and request the mode**: Switch the FSM to **OCS2** (`3`) if needed, publish a command string from the tables below, and verify the matching field on `/ocs2_wbc_controller/current_state`:"
+#~ msgstr "**进入 OCS2 并请求模式**：需要时先把 FSM 切到 **OCS2**（`3`），再从下表中选一条命令字符串发布，然后在 `/ocs2_wbc_controller/current_state` 上核对对应字段："
+
+#~ msgid ""
+#~ "ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 3\"\n"
+#~ "ros2 topic pub --once /mode_command std_msgs/msg/String \"data: 'BODY_TRACKING'\"\n"
+#~ "ros2 topic echo /ocs2_wbc_controller/current_state\n"
+#~ msgstr ""
+#~ "ros2 topic pub --once /fsm_command std_msgs/msg/Int32 \"data: 3\"\n"
+#~ "ros2 topic pub --once /mode_command std_msgs/msg/String \"data: 'BODY_TRACKING'\"\n"
+#~ "ros2 topic echo /ocs2_wbc_controller/current_state\n"
+
+#~ msgid "**Switch modes from Python (optional)**: Call `send_mode_command(...)`, then verify with `wait_until_mode_commands_applied(...)`. When changing multiple modes, publish all commands first and wait once on the combined list instead of waiting after each call. (The RViz OCS2 panel publishes the same strings when capabilities are enabled.)"
+#~ msgstr "**用 Python 切换模式（可选）**：先调用 `send_mode_command(...)`，再用 `wait_until_mode_commands_applied(...)` 确认。要改多个模式时，先把所有命令都发出去，再对合并后的列表等待一次，不要每发一条就等一次。（能力开启时，RViz 的 OCS2 面板也会发布相同的字符串。）"
+
+#~ msgid "`PoseBasedReferenceManager` is the sole holder of `left` / `right` / `dual_target/stamped` and the TF buffer. While FSM is **OCS2**, stamped writes the Cartesian reference buffer. While FSM is **not** OCS2, stamped is forwarded to `StateMoveJ.startLinearTrajectory` (lina **MoveL** + per-point IK), same semantics as `execute_linear`. Empty vel/acc/jerk fall back to controller `cartesian_defaults` (README defaults: `max_linear_velocity=0.25`, `ik_type=AUTO`, `time_mode=false`). Without [lina_planning](../4-reference/controllers/5-lina_planning.md) the MOVEJ side is a no-op."
+#~ msgstr "`PoseBasedReferenceManager` 是 `left` / `right` / `dual_target/stamped` 与 TF buffer 的唯一持有者。FSM 为 **OCS2** 时，stamped 写入笛卡尔参考缓冲；**非 OCS2** 时转给 `StateMoveJ.startLinearTrajectory`（lina **MoveL** + 逐点 IK），语义同 `execute_linear`。vel/acc/jerk 留空则回退控制器 `cartesian_defaults`（README 默认：`max_linear_velocity=0.25`，`ik_type=AUTO`，`time_mode=false`）。没有 [lina_planning](../4-reference/controllers/5-lina_planning.md) 时，MOVEJ 侧为空操作。"
+
+#~ msgid "This IK MoveL path is on **`ocs2_arm_controller`**. `ocs2_wbc_controller` MOVEJ is **joint-only** (no IK MoveL). `full_body.launch.py` sets `enable_movej_cartesian_markers:=false` on WBC, so MOVEJ arm markers stay hidden. Python `send_target_stamped` publishes the same stamped topic; keep FSM at MOVEJ (turn off pose auto-switch to OCS2) for the IK path. The RViz Joint panel MOVEJ path still publishes joint arrays only."
+#~ msgstr "这条 IK MoveL 路径在 **`ocs2_arm_controller`**。`ocs2_wbc_controller` 的 MOVEJ **只有关节**（无 IK MoveL）。`full_body.launch.py` 在 WBC 下设 `enable_movej_cartesian_markers:=false`，MOVEJ 手臂 marker 保持隐藏。Python `send_target_stamped` 发同一条 stamped 话题；要走 IK 路径须保持 FSM=MOVEJ（关闭位姿类自动切 OCS2）。RViz Joint 面板的 MOVEJ 仍只发关节数组。"
+
+#~ msgid "**Switch the FSM to OCS2 if needed**: If the FSM is not already in **OCS2** (`3`), switch it:"
+#~ msgstr ""
+
+#~ msgid "**Publish the mode string**: Publish a command string from the tables below:"
+#~ msgstr ""
 
