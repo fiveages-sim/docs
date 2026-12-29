@@ -51,7 +51,7 @@ These are the only USD remotes in `robot_usds/.gitmodules` on `main`. Each gitli
 | Path | Repository | What is in the public tree |
 |------|------------|----------------------------|
 | `humanoid/FiveAges/Gen1` | [fiveages-gen1-robot-usds](https://github.com/fiveages-sim/fiveages-gen1-robot-usds) | W1 / Gen1 (public) |
-| `humanoid/FiveAges/Gen2` | [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | Public Gen2 assets: W2 / S2 (`W2/`, `S2/`, `components/`); W2R and S2R assets and their URDF repositories are private. |
+| `humanoid/FiveAges/Gen2` | [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | Public Gen2 assets: W2 / S2 (`W2/`, `S2/`, `components/`), including the W2R and S2R payloads (`W2/payloads/Robot/fiveages_w2r.usda`, `S2/payloads/Robot/fiveages_s2r.usda`). |
 | `humanoid/FiveAges/Gen3` | [fiveages-gen3-robot-usds](https://github.com/fiveages-sim/fiveages-gen3-robot-usds) | Gen3 (private remote; needs access) |
 | `humanoid/Galbot` | [galbot-usds](https://github.com/fiveages-sim/galbot-usds) | Galbot mobile manipulator USD |
 | `humanoid/Ubtech` | [ubtech-usds](https://github.com/fiveages-sim/ubtech-usds) | Ubtech humanoid USD (private remote; needs access) |

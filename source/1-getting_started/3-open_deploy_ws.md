@@ -40,7 +40,7 @@ On current open-deploy-ws `main`, `./init_repo.sh` rewrites GitHub `git@` URLs i
 
 `./init_repo.sh --help` lists the rest (see also the [open-deploy-ws README](https://github.com/fiveages-sim/open-deploy-ws/blob/main/README.EN.md)). Hosts that already have SSH keys (especially for private nested modules) keep the original SSH URLs unless `--https` is set.
 
-If your checkout predates these flags (no `--https` in `./init_repo.sh --help`), pull `main` or clone a fresh `open-deploy-ws`. For **Taku**, switch descriptions to `feature/agilex` after init (see [Taku / `feature/agilex`](#taku--featureagilex)).
+If your checkout predates these flags (no `--https` in `./init_repo.sh --help`), pull `main` or clone a fresh `open-deploy-ws`.
 
 ## Initialization
 
@@ -94,7 +94,7 @@ Command-line flags override the matching env vars. If `./init_repo.sh --help` do
 
 ### Lean Branches
 
-For a single product, clone the matching branch (README directory names). Use a lean branch when you only need that robot’s packages (smaller clone). **Taku has no lean `open-deploy-ws` branch** — stay on `main` and switch descriptions to `feature/agilex`.
+For a single product, clone the matching branch (README directory names). Use a lean branch when you only need that robot’s packages (smaller clone).
 
 :::{code-block} bash
 # Dobot CR5
@@ -125,22 +125,9 @@ open-deploy-ws/
 └── scripts/
 :::
 
-## Taku / `feature/agilex`
+## Taku
 
-[`open-deploy-ws` `.gitmodules`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/.gitmodules) pins `src/robot-descriptions` to **`main`**. **Taku is not on `main`.**
-
-The in-tree package lives at [`humanoid/Dyna/taku_description`](https://github.com/fiveages-sim/robot_descriptions/tree/feature/agilex/humanoid/Dyna/taku_description) on **`feature/agilex`** ([package README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md)). After a normal init (or the HTTPS clone of `robot_descriptions` on `main`):
-
-:::{code-block} bash
-cd src/robot-descriptions
-git fetch origin
-git checkout feature/agilex
-# common is required (sensor_models / robot_common_launch)
-git clone https://github.com/fiveages-sim/robot-descriptions-common.git common
-# or, if SSH works: git submodule update --init common
-:::
-
-If you are starting from a clean HTTPS tree, clone descriptions on that branch in one step: `git clone -b feature/agilex https://github.com/fiveages-sim/robot_descriptions.git src/robot-descriptions`.
+The in-tree package lives at [`humanoid/Dyna/taku_description`](https://github.com/fiveages-sim/robot_descriptions/tree/feature/agilex/humanoid/Dyna/taku_description) ([package README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md)).
 
 Verified launch keys from that package README (`robot:=taku` → `taku_description`):
 
@@ -150,7 +137,7 @@ source install/setup.bash
 ros2 launch robot_common_launch humanoid.launch.py robot:=taku
 :::
 
-Control launches from that package README §3.1 / §3.2 (after descriptions on `feature/agilex`). Default `hardware:=mock_components`. Layout has no chassis or per-arm basic controllers. Dynaclaw uses `adaptive_gripper_controller` (`left/right_gripper_controller`; joints `*_gripper_joint` with a mimic jaw in URDF). Meshes live under `meshes/{chassis,body,head,arm,dynaclaw}/`.
+Control launches from that package README §3.1 / §3.2. Default `hardware:=mock_components`. Layout has no chassis or per-arm basic controllers. Dynaclaw uses `adaptive_gripper_controller` (`left/right_gripper_controller`; joints `*_gripper_joint` with a mimic jaw in URDF). Meshes live under `meshes/{chassis,body,head,arm,dynaclaw}/`.
 
 :::{code-block} bash
 colcon build --packages-up-to ocs2_arm_controller taku_description
@@ -226,7 +213,7 @@ colcon build --packages-up-to ocs2_arm_controller
 | **ARX Lift 2S** | robot-descriptions-arx | arx-ros2-control | **Full-body** (arms + lift + chassis); branch `arx-lift2s` |
 | Galbot | robot-descriptions-galbot | (varies) | Simulation-oriented |
 | **HighTorque Panthera HT** | `panthera_ht_description` | ht-ros2-control | Dual-arm; branch `panthera-ht`; umbrella path `manipulator/HighTorque/panthera_ht_description` |
-| **Taku** (Dyna / DVT1) | `taku_description` | mock / gz / isaac in package xacro | In-tree on `robot_descriptions` **`feature/agilex`** at `humanoid/Dyna/taku_description`; visualize `humanoid.launch.py`; control `split_body.launch.py` / `full_body.launch.py` |
+| **Taku** (Dyna / DVT1) | `taku_description` | mock / gz / isaac in package xacro | In-tree in `robot_descriptions` at `humanoid/Dyna/taku_description`; visualize `humanoid.launch.py`; control `split_body.launch.py` / `full_body.launch.py` |
 | Quadruped | robot-descriptions-quadruped | unitree-ros2-control | Simulation-oriented |
 
 ```{admonition} Real Hardware Deployment
@@ -252,11 +239,11 @@ ros2 launch ocs2_arm_controller demo.launch.py
 # Acone (dual-arm, not Lift 2S). Omit hardware:= to keep mock_components.
 ros2 launch ocs2_arm_controller demo.launch.py robot:=arx_acone
 
-# Taku (descriptions on feature/agilex). RViz Fixed Frame: base_link (or base_footprint).
+# Taku. RViz Fixed Frame: base_link (or base_footprint).
 ros2 launch ocs2_arm_controller split_body.launch.py robot:=taku
 ```
 
-Taku visualize path (package README): `ros2 launch robot_common_launch humanoid.launch.py robot:=taku`. Control is `split_body.launch.py` / `full_body.launch.py` — see [Taku / `feature/agilex`](#taku--featureagilex) for the build, WBC, and Fixed Frame notes.
+Taku visualize path (package README): `ros2 launch robot_common_launch humanoid.launch.py robot:=taku`. Control is `split_body.launch.py` / `full_body.launch.py` — see [Taku](#taku) for the build, WBC, and Fixed Frame notes.
 
 ### End-effector (`type`)
 

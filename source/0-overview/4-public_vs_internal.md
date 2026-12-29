@@ -54,11 +54,11 @@ The workspace uses `submodules_visibility.conf` to control which **nested** subm
 # Format: parent_dir|relative_path|public or private
 src/robot-descriptions|common|public
 src/robot-descriptions|manipulator/Dobot|public
-src/robot-descriptions|manipulator/Tianji|private
+src/robot-descriptions|manipulator/Tianji|public
 src/arms_ros2_control|controller/ocs2_wbc_controller|private
 :::
 
-The conf still marks `manipulator/Tianji` and `manipulator/Rokae` as `private` for **init selection**. Those GitHub remotes ([robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji), [robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae)) are public; `./init_repo.sh` still does **not** pull them by default. See [Vendor arms](../4-reference/descriptions/6-vendor_arms.md) and [Submodules Visibility](../3-concepts/6-submodules_visibility.md).
+The conf marks `manipulator/Tianji` and `manipulator/Rokae` as `public`, matching their GitHub remotes ([robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji), [robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae)). See [Vendor arms](../4-reference/descriptions/6-vendor_arms.md) and [Submodules Visibility](../3-concepts/6-submodules_visibility.md).
 
 ### Lean Branches
 
@@ -86,7 +86,7 @@ This workspace requires private repository access. Contact your team lead if you
 ### Features
 
 - Internal workspace for FiveAges wheeled-arm humanoids (W2, W2R, S2, S2R) and dual-arm CCS
-- Description remotes live as gitlinks under [robot_descriptions `humanoid/FiveAges/`](../4-reference/descriptions/4-fiveages_umbrella.md). There is no separate `robot-descriptions-fiveages` umbrella. **Public:** W1, W2, S2, `fa-w2-components`, plus Gen1 and Gen2 USD. **Still private:** **W2R** and **S2R**. There is no `open-deploy-ws` Gen1 or Gen2 branch.
+- Description remotes live as gitlinks under [robot_descriptions `humanoid/FiveAges/`](../4-reference/descriptions/4-fiveages_umbrella.md). There is no separate `robot-descriptions-fiveages` umbrella. **Public:** W1, W2, W2R, S2, S2R, `fa-w2-components`, plus Gen1 and Gen2 USD. There is no `open-deploy-ws` Gen1 or Gen2 branch.
 - Running `ocs2_wbc_controller` uses the `ros-jazzy-arms-ros2-control` deb. A full source checkout of OCS2 or WBC is what that workspace’s README describes when you are changing the code.
 
 ```{admonition} Source of truth

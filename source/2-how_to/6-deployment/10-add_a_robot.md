@@ -8,11 +8,11 @@ Chapter 1 finishes the description package: source material, meshes, Xacro assem
 :class: important
 
 - Description layout: an existing `{robot}_description` package (example below: [arx_acone_description](https://github.com/fiveages-sim/robot-descriptions-arx/tree/main/arx_acone_description)) and its package README
-- Umbrella + submodule paths: [robot_descriptions README (`main`)](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md) (e.g. ARX at `manipulator/ARX`). Newer AgileX / Rokae INEX tables: [same README on `feature/agilex`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/README.md)
+- Umbrella + submodule paths: [robot_descriptions README](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md) (e.g. ARX at `manipulator/ARX`)
 - Launch / `hardware:=` / EEF: [robot_common_launch](../../4-reference/descriptions/2-common.md)
 - Workspace init: `./init_repo.sh` in [open-deploy-ws](https://github.com/fiveages-sim/open-deploy-ws/blob/main/README.EN.md) + [`submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf)
 - Isaac USD: FaSim-Isaac skill **`isaac-urdf-usda-ocs2`** (folder `USDA-OCS2-PhysX-Mujoco`) — [skill](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/.cursor/skills/USDA-OCS2-PhysX-Mujoco/SKILL.md) — plus `./init.sh` / `./run.sh` and [robot_usds](https://github.com/fiveages-sim/robot_usds/blob/main/README.md)
-- Description-side Cursor skills: **`robot_descriptions` branch `feature/agilex`** — [`.cursor/skills/README.md`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.cursor/skills/README.md). **`main` has no `.cursor/skills`**. `robot-descriptions-common` and `robot_usds` have none on `main`. The agilex index lists **only** `split-chassis-glb`.
+- Description-side Cursor skills: `robot_descriptions` [`.cursor/skills/README.md`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.cursor/skills/README.md). The index lists **only** `split-chassis-glb`.
 ```
 
 ## 1. Description package: configuration, split, and modularization
@@ -90,21 +90,19 @@ arx_acone_description/
 
 The company layout above is what a new description follows. Acone is a public package to copy patterns from: its component files are `arm_mount.xacro` and `component.xacro`, and the OCS2 task files live in `config/ocs2/` as `.info` files.
 
-**Package layout / submodules:** [README on `main`](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md) for the shared submodule table (`common`, `manipulator/ARX`, …). Use the [README on `feature/agilex`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/README.md) when the robot is newer AgileX or Rokae INEX. That branch currently tables (paths as written there):
+**Package layout / submodules:** [robot_descriptions README](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md) for the shared submodule table (`common`, `manipulator/ARX`, …). AgileX and Rokae INEX paths:
 
-| Kind | Path on `feature/agilex` |
+| Kind | Path |
 |------|--------------------------|
 | Mobile manipulator | `manipulator/AgileX/cobot_magic_v1_description` (Cobot Magic V1) |
 | Mobile manipulator | `manipulator/AgileX/split_aloha_description` (Split Aloha) |
 | Mobile manipulator | `manipulator/AgileX/cobot_magic_v2_description` (Cobot Magic V2) |
-| Manipulator | `manipulator/AgileX/piper_description` (Piper; also on `main`) |
+| Manipulator | `manipulator/AgileX/piper_description` (Piper) |
 | Manipulator | `manipulator/AgileX/nero_description` (Nero) |
 | Manipulator | `manipulator/AgileX/open_nero_description` (Open Nero) |
 | Wheel humanoid | `humanoid/Rokae/rokae_inex_description` (INEX; `split-chassis-glb` canonical) |
 
-`main` still lists AgileX Aloha at `manipulator/AgileX/agilex_aloha_description` and does **not** have the `.cursor/skills` directory.
-
-**Taku** (Dyna / DVT1) is also in-tree on `feature/agilex` at [`humanoid/Dyna/taku_description`](https://github.com/fiveages-sim/robot_descriptions/tree/feature/agilex/humanoid/Dyna/taku_description). Visualize with `robot_common_launch humanoid.launch.py robot:=taku`. Control is `split_body.launch.py` / `full_body.launch.py` with `robot:=taku` ([package README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md) §3.1 / §3.2) — not `demo.launch.py`. Public mock is **`split_body.launch.py`**. **`full_body.launch.py`** needs `ocs2_wbc_controller` from the `ros-jazzy-arms-ros2-control` deb, or from a source checkout. See [OCS2 WBC Controller](../../4-reference/controllers/3-ocs2_wbc.md). It is **not** a row in that branch’s README brand tables. There is no lean `open-deploy-ws` Taku branch — [open-deploy-ws Setup](../../1-getting_started/3-open_deploy_ws.md).
+**Taku** (Dyna / DVT1) is also in-tree at [`humanoid/Dyna/taku_description`](https://github.com/fiveages-sim/robot_descriptions/tree/feature/agilex/humanoid/Dyna/taku_description). Visualize with `robot_common_launch humanoid.launch.py robot:=taku`. Control is `split_body.launch.py` / `full_body.launch.py` with `robot:=taku` ([package README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md) §3.1 / §3.2) — not `demo.launch.py`. Public mock is **`split_body.launch.py`**. **`full_body.launch.py`** needs `ocs2_wbc_controller` from the `ros-jazzy-arms-ros2-control` deb, or from a source checkout. See [OCS2 WBC Controller](../../4-reference/controllers/3-ocs2_wbc.md). There is no lean `open-deploy-ws` Taku branch — [open-deploy-ws Setup](../../1-getting_started/3-open_deploy_ws.md).
 
 (split-and-reassembly)=
 ### 1.4 Split and reassembly
@@ -141,7 +139,7 @@ This is the export dialog with Limit to Selected Objects turned on.
 
 - [ ] When there is a steered wheel module, assign the components by the three relationships: fixed, following the steer, and rolling with the wheel. Put the local origin on the steer axis and on the wheel axis separately. In RViz, jog the steer once and the roll once, and check the axis, the parts that follow, and any mesh that shows up twice.
 
-On **`feature/agilex` only**, the skills index currently lists one skill: **`split-chassis-glb`** ([SKILL.md](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.cursor/skills/split-chassis-glb/SKILL.md)). Canonical example in that skill: `rokae_inex_description`. That is the public branch index. The company description repository lists further skills at the end of Chapter 3.
+The skills index currently lists one skill: **`split-chassis-glb`** ([SKILL.md](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.cursor/skills/split-chassis-glb/SKILL.md)). Canonical example in that skill: `rokae_inex_description`. The company description repository lists further skills at the end of Chapter 3.
 
 What it does (overview; follow the skill for the full procedure):
 
@@ -520,7 +518,7 @@ This screenshot shows the asset in place after import. Check that the position a
 
 These skills are there to consult and to help. Splitting meshes and assigning colors has to be done by hand in Blender. The other steps can use these skills, and you still check them on this page. The notes are under `.cursor/skills/` in the company description repository. Open `SKILL.md` in the matching directory.
 
-On the public `robot_descriptions` branch `feature/agilex`, that index lists only `split-chassis-glb`, and `main` has no `.cursor/skills`. The chassis procedure from that skill is in [1.4](#split-and-reassembly). The table below is the company description repository.
+In `robot_descriptions`, that index lists only `split-chassis-glb`. The chassis procedure from that skill is in [1.4](#split-and-reassembly). The table below is the company description repository.
 
 
 | Task at hand | Skill |

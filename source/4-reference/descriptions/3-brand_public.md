@@ -19,7 +19,7 @@ Brand **EN/ZH** labels follow [robot_usds README_zh-CN.md §3.1](https://github.
 | 珞石 | Rokae |
 | 优必选 | Ubtech |
 
-Tianji, Rokae, and Gento **description remotes** are public HTTPS repos; Fairino and Agibot G2 remotes stay private. See [Vendor arms](6-vendor_arms.md).
+Tianji, Rokae, Gento, and Agibot G2 **description remotes** are public HTTPS repos; the Fairino remote stays private. See [Vendor arms](6-vendor_arms.md).
 
 ## Dobot (越疆)
 
@@ -104,7 +104,7 @@ ros2 launch ocs2_arm_controller demo.launch.py robot:=galbot_g1
 
 ## HighTorque (高擎)
 
-**Repository:** [fiveages-sim/panthera_ht_description](https://github.com/fiveages-sim/panthera_ht_description) (umbrella path `manipulator/HighTorque/panthera_ht_description`)
+**Repository:** [fiveages-sim/robot-descriptions-ht](https://github.com/fiveages-sim/robot-descriptions-ht) (umbrella path `manipulator/HighTorque/panthera_ht_description`)
 
 ### Robots
 
