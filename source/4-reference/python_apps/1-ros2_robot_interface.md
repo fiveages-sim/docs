@@ -39,7 +39,7 @@ With `auto_switch_fsm_before_control=True` (the config default), pose publishes 
 
 ## Topic ↔ API map
 
-Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and the Python calls that publish or read them. Rows below are those [API_REFERENCE.md](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) names. Split body vs full body prefixes: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+The table below lists operator-facing topics on a running control stack and the Python methods that publish or read them. Method details: [API_REFERENCE.md](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md). Split body vs full body prefixes: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
 ### State
 
@@ -140,7 +140,7 @@ Implicit FSM → MOVEJ. Split prefix `/body_joint_controller/…`; WBC prefix `/
 
 ## Action ↔ API map
 
-These wait for an action result (or timeout). They are not the topic rows above. Default **arm** names on `ROS2RobotInterfaceConfig` point at `ocs2_arm_controller`; override the config if the controller is namespaced. Waist action name is auto-detected (`/ocs2_wbc_controller/waist_lifting_pose` or `/body_joint_controller/waist_lifting_pose`). Type definitions: [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md). Topic vs Action vs Service: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+Action calls wait for a result or a timeout. Default **arm** names on `ROS2RobotInterfaceConfig` point at `ocs2_arm_controller`; override the config if the controller is namespaced. Waist action name is auto-detected (`/ocs2_wbc_controller/waist_lifting_pose` or `/body_joint_controller/waist_lifting_pose`). Type definitions: [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md). Topic vs Action vs Service: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
 | Action | Typical path | Python | Notes |
 |--------|--------------|--------|-------|

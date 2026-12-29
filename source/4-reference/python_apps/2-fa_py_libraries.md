@@ -8,7 +8,7 @@ Python utilities umbrella for FiveAges Sim.
 
 Aggregates Python utilities:
 - ros2_robot_interface
-- ros2-viser (Viser 3D visualization)
+- ros2-viser (Viser 3D visualization; Python package `ros2_viser`)
 - VR pose publisher
 - xr_hand_retarget (optical hand → dexterous-hand joints)
 
@@ -67,7 +67,7 @@ fa-py-libraries/
 ├── .fa-env.toml
 ├── scripts/                 # fa-env.sh, vr-bag.sh
 ├── ros2_robot_interface/
-├── ros2_viser/
+├── ros2-viser/
 ├── vr_pose_publisher/
 └── xr_hand_retarget/
 :::
@@ -77,7 +77,7 @@ fa-py-libraries/
 | Package | Purpose |
 |---------|---------|
 | ros2_robot_interface | Robot control API |
-| ros2_viser | Viser library (start with `./run.sh viser`) |
+| ros2-viser | Viser library (start with `./run.sh viser`) |
 | vr_pose_publisher | VR tracking bridge |
 | xr_hand_retarget | Optical hand landmarks → dexterous-hand `q_des` |
 

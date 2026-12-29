@@ -123,7 +123,7 @@ More examples are under `examples/`. `lerobot_robot_ros2` depends on the local `
 
 ## Isaac workspace
 
-Shared steps: [`examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md). That README still lists Isaac Sim 6.0. FaSim `config/fa_sim.conf` is the version menu for this stack (fallback `6.2.0` / `6.1.0` / `6.0.1`).
+Shared steps: [`examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md). Supported versions follow FaSim `config/fa_sim.conf` (`6.2.0` / `6.1.0` / `6.0.1`).
 
 `motion-generation` runs in any directory that contains `robots/` or a project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project directory can be that workspace when you can open the repository, `LEROBOT_ROOT` points at this checkout, and `robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`.
 
@@ -142,7 +142,7 @@ In the public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](ht
 export LEROBOT_ROS2_DISABLE_CV_BRIDGE=1
 :::
 
-The uv path also expects system `ffmpeg` (for example `sudo apt install ffmpeg`). `install-plugins` additionally installs `scipy>=1.14` so `--system-site-packages` does not pick up a system SciPy that is incompatible with numpy 2.x.
+The uv path also expects system `ffmpeg` (for example `sudo apt install ffmpeg`). `./init.sh install-lerobot` (also available as `./init.sh install-plugins`) additionally installs `scipy>=1.14` so `--system-site-packages` does not pick up a system SciPy that is incompatible with numpy 2.x.
 
 ## In-repo docs (`main`)
 
@@ -159,6 +159,6 @@ Sim-grasp handoff / EE-align notes also live under `docs/SIM_GRASP_*.md`. Nav de
 
 - [ros2_robot_interface](1-ros2_robot_interface.md)
 - [robot_action_composer](5-robot_action_composer.md)
-- [Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md) — record/export only (no training)
+- [Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md) — dataset recording and export
 - [HUG](6-hug.md)
 - [wuji-retargeting](7-wuji_retargeting.md)

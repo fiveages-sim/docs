@@ -26,7 +26,7 @@ cd fa-py-libraries
 
 `./run.sh` with no arguments opens a menu; item 1 is `ros2-viser launch`. See [fa-py-libraries](2-fa_py_libraries.md).
 
-lerobot_ros2 / robot_action_composer may list a PyPI extra `viser>=0.2` for grasp-generation UI. That extra installs the upstream PyPI `viser` library for the grasp-generation UI. Run ros2-viser itself with `./run.sh viser` from fa-py-libraries.
+lerobot_ros2 and robot_action_composer declare an optional PyPI dependency `viser>=0.2`, which installs the upstream `viser` library for the grasp-generation UI. Run ros2-viser itself with `./run.sh viser` from fa-py-libraries.
 
 ## Library install (package development)
 

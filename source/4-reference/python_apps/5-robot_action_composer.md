@@ -97,7 +97,7 @@ ros2-stack status --robot fiveages_w2
 ros2-stack logs --robot fiveages_w2 -f
 ros2-stack stop --robot fiveages_w2
 
-# Grasp generation UI (does not replace the two CLIs above)
+# Interactive grasp-generation UI
 grasp-generation serve --robot fiveages_w2 --workspace .
 
 # Isaac Sim entity pose (needs /get_entity_state)
