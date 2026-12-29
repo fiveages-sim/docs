@@ -12,7 +12,7 @@ The datagen example README ([`examples/IsaacSim/README.md`](https://github.com/f
 
 Open the target robot or scene USD in Isaac and run the simulation. Enable Isaac’s ROS 2 simulation-control and prim services as in the [NVIDIA Isaac ROS 2 workspace docs](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_ros.html#setup-ros-2-workspaces) linked from the example README (`/set_simulation_state`, prim service for object pose).
 
-Workspace layout, Kit extensions, and in-process 运控: [FaSim-Isaac](../../4-reference/simulation/2-fasim_isaac.md).
+Workspace layout, Kit extensions, and in-process motion control: [FaSim-Isaac](../../4-reference/simulation/2-fasim_isaac.md).
 
 ## Which tree to open
 

@@ -155,9 +155,9 @@ Control launches from that package README §3.1 / §3.2 (after descriptions on `
 :::{code-block} bash
 colcon build --packages-up-to ocs2_arm_controller taku_description
 source install/setup.bash
-# 分体 — public mock path (arm MPC + body/head basic + grippers)
+# split body — public mock path (arm MPC + body/head basic + grippers)
 ros2 launch ocs2_arm_controller split_body.launch.py robot:=taku
-# 全身 — needs ocs2_wbc_controller from the arms deb, or from a source checkout
+# full body — needs ocs2_wbc_controller from the arms deb, or from a source checkout
 ros2 launch ocs2_arm_controller full_body.launch.py robot:=taku
 :::
 

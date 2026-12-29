@@ -622,21 +622,22 @@ msgid ""
 msgstr "**目标：** 在 Isaac Sim（FaSim）里跑物理仿真，而不是 mock 硬件。这是默认的仿真路径。"
 
 #: ../../source/0-overview/2-learning_path.md:151
-#: e92f99f2893a40358ac13dc471e9a1bb
+#: 5c9de3cd85824cf6a7273184b3b83f9d
 msgid ""
-"**FaSim** pairs NVIDIA Isaac Sim with the same ROS 2 运控 stack as the real"
-" robot. Follow [Isaac Sim](../2-how_to/2-simulation/4-isaac_sim.md): "
-"clone [FaSim-Isaac](https://github.com/fiveages-sim/FaSim-Isaac), run "
-"`./init.sh`, then `./run.sh`, and connect with **one** of the two paths "
-"on that page (`hardware:=isaac`, or Play on a `ROS2ControlLaunch` "
-"payload). Default Isaac path is `ISAACSIM_DIR` (`~/isaacsim`); override "
-"in `config/fa_sim.local.conf`."
+"**FaSim** pairs NVIDIA Isaac Sim with the same ROS 2 motion control stack as"
+" the real robot. Follow [Isaac "
+"Sim](../2-how_to/2-simulation/4-isaac_sim.md): clone [FaSim-"
+"Isaac](https://github.com/fiveages-sim/FaSim-Isaac), run `./init.sh`, then "
+"`./run.sh`, and connect with **one** of the two paths on that page "
+"(`hardware:=isaac`, or Play on a `ROS2ControlLaunch` payload). Default Isaac"
+" path is `ISAACSIM_DIR` (`~/isaacsim`); override in "
+"`config/fa_sim.local.conf`."
 msgstr ""
 "**FaSim** 把 NVIDIA Isaac Sim 和真机同一套 ROS 2 运控配在一起。按 [Isaac "
 "Sim](../2-how_to/2-simulation/4-isaac_sim.md) 做：克隆 [FaSim-"
 "Isaac](https://github.com/fiveages-sim/FaSim-Isaac)，跑 `./init.sh`，再 "
-"`./run.sh`，并只用那一页上的**一条**接入路径（`hardware:=isaac`，或在带 `ROS2ControlLaunch` 的"
-" payload 上按 Play）。Isaac 默认路径是 `ISAACSIM_DIR`（`~/isaacsim`）；在 "
+"`./run.sh`，并只用那一页上的**一条**接入路径（`hardware:=isaac`，或在带 `ROS2ControlLaunch` 的 "
+"payload 上按 Play）。Isaac 默认路径是 `ISAACSIM_DIR`（`~/isaacsim`）；在 "
 "`config/fa_sim.local.conf` 里覆盖。"
 
 #: ../../source/0-overview/2-learning_path.md:153
@@ -711,10 +712,11 @@ msgstr ""
 "Isaac)、[robot_usds](https://github.com/fiveages-sim/robot_usds)"
 
 #: ../../source/0-overview/2-learning_path.md:169
-#: 4e1825af177a49ddaf4cb81d536dcceb
+#: f685622f5df14acd91bf9cb47e6dd123
 msgid ""
-"**Outcome:** You can start FaSim and see the robot move in Isaac Sim with"
-" the same ROS 2 运控 as the real robot, plus simulation ground truth."
+"**Outcome:** You can start FaSim and see the robot move in Isaac Sim with "
+"the same ROS 2 motion control as the real robot, plus simulation ground "
+"truth."
 msgstr "**预期结果：** 能启动 FaSim，看到机器人在 Isaac Sim 中运动，运控与真机同一套 ROS 2 运控，并带仿真真值。"
 
 #: ../../source/0-overview/2-learning_path.md:171
@@ -784,15 +786,15 @@ msgid "Start here: VR"
 msgstr "从这里开始：VR"
 
 #: ../../source/0-overview/2-learning_path.md:193
-#: 1cc703cb499a40298183f07723153f6e
+#: efbf54c82adb440488bc0f54775cc111
 msgid ""
 "**What it is for.** Drive the arms from the headset controllers’ end-"
 "effector pose. Triggers operate the gripper or hand. Buttons handle FSM, "
-"pause, and — on 全身 — some arm enable/disable assists. Use this path when "
-"you have a Pico or Quest headset."
+"pause, and — on full body — some arm enable/disable assists. Use this path "
+"when you have a Pico or Quest headset."
 msgstr ""
-"**适合做什么。** 用头显配套手柄的末端位姿来带动手臂。扳机关夹爪或灵巧手。按键处理 FSM、暂停，以及在全身上的部分手臂使能/禁用辅助。有 "
-"Pico 或 Quest 头显时走这条路径。"
+"**适合做什么。** 用头显配套手柄的末端位姿来带动手臂。扳机关夹爪或灵巧手。按键处理 FSM、暂停，以及在全身上的部分手臂使能/禁用辅助。有 Pico"
+" 或 Quest 头显时走这条路径。"
 
 #: ../../source/0-overview/2-learning_path.md:195
 #: 43302e05382e4c83b970de8d30f277b0
@@ -897,14 +899,17 @@ msgid ""
 msgstr "这些是另外提供位姿、手指或辅助信号的方式。每一种的布置在对应页面上。"
 
 #: ../../source/0-overview/2-learning_path.md:224
-#: 33ffdd4b8bb34a6ea84fb197cda272f7
+#: 857d26a112874b9b929ebcbe674b9a94
 msgid ""
-"**Isomorphic teleop** (同构遥操作) — Master–slave joint following on "
-"HighTorque Panthera HT. On the `panthera-ht` branch, real-robot teleop is"
-" `./teleop_start.sh`: [HighTorque Panthera "
+"**Isomorphic teleop** — Master–slave joint following on HighTorque Panthera "
+"HT. On the `panthera-ht` branch, real-robot teleop is `./teleop_start.sh`: "
+"[HighTorque Panthera "
 "HT](../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md), "
 "[Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)."
-msgstr "**同构遥操作** — 在 HighTorque Panthera HT 上做主从关节跟随。`panthera-ht` 分支上，真机遥操作是 `./teleop_start.sh`：[HighTorque Panthera HT](../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)、[同构遥操作](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)。"
+msgstr ""
+"**同构遥操作** — 在 HighTorque Panthera HT 上做主从关节跟随。`panthera-ht` 分支上，真机遥操作是 "
+"`./teleop_start.sh`：[HighTorque Panthera "
+"HT](../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)、[同构遥操作](../2-how_to/5-teleoperation/7-isomorphic_teleop.md)。"
 
 #: ../../source/0-overview/2-learning_path.md:225
 #: 8288e3719dd64fe2a416c7370eeb824f
@@ -1513,12 +1518,12 @@ msgid "After the beginner path"
 msgstr "新手路径之后"
 
 #: ../../source/0-overview/2-learning_path.md:333
-#: 316812421a1e41bf8c8249e1df444d97
+#: c1d829903c5645fb9fdf64b205b2250a
 msgid ""
 "Continue by **role** in [More "
-"applications](../6-more_applications/0-index.md): field commissioning "
-"(现场调试), classical algorithm (传统方案算法工程师), VLA collect / train / deploy "
-"(VLA 采训推), simulation (仿真工程师)."
+"applications](../6-more_applications/0-index.md): field commissioning, "
+"classical algorithm engineer, VLA collect / train / deploy, simulation "
+"engineer."
 msgstr ""
 "按 **角色** 继续看[更多应用](../6-more_applications/0-index.md)：现场调试、传统方案算法工程师、VLA "
 "采训推、仿真工程师。"
@@ -2419,3 +2424,4 @@ msgstr "**提出问题** — 遇到缺陷或文档不清时，请在相应仓库
 #~ " vr-xrt`。Pico **Enterprise** 是更推荐的 Pico "
 #~ "规格（支持 USB 网络共享，并且和消费版 Pico 用的是**不同的 "
 #~ "App**）。"
+

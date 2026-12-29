@@ -25,13 +25,13 @@ msgid "FaSim-Isaac"
 msgstr "FaSim-Isaac"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:3
-#: eca74de4c03e4b6784dc0c4cc67723e6
+#: 90b7e8645f9c401a9044b21e786c9a2e
 msgid ""
-"FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and"
-" scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and "
-"installs two OmniGraph extensions: one starts 运控 inside Sim, and one "
-"computes swerve (舵轮) commands for a chassis. It is not only a launcher "
-"for opening a USD."
+"FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and "
+"scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and installs "
+"two OmniGraph extensions: one starts motion control inside Sim, and one "
+"computes swerve commands for a chassis. It is not only a launcher for "
+"opening a USD."
 msgstr ""
 "FaSim-Isaac 是 Isaac Sim 工作区：机器人和场景 USD、可选的 Isaac ROS 2 Jazzy 叠加，以及在 Sim "
 "里启动运控的扩展。"
@@ -330,19 +330,28 @@ msgid "ROS 2 Control extension"
 msgstr "ROS 2 Control 扩展"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:53
-#: 10c024494a6f4f4da5e4eb8728e1547b
+#: e010654d6f0c4557892bac1239a02668
 msgid ""
-"`fasim.ros2.nodes` is the in-process 运控 entry. After Play, "
-"`OgnROS2ControlLaunch` ([`OgnROS2ControlLaunch.ogn`](https://github.com"
-"/fiveages-sim/FaSim-"
+"`fasim.ros2.nodes` is the in-process motion control entry. After Play, "
+"`OgnROS2ControlLaunch` "
+"([`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-"
 "Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn))"
-" runs once and calls `emit_control`. That path sets `hardware=isaac_sim`,"
-" passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s "
-"ControllerManager in the same process. Examples on this path include G1D,"
-" G1, and W2. W2’s in-process payload is "
-"[`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim"
-"/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)."
-msgstr "`fasim.ros2.nodes` 是进程内运控的入口。Play 之后，`OgnROS2ControlLaunch`（[`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)）运行一次并调用 `emit_control`。这条路径会设置 `hardware=isaac_sim`，把 ArticulationRoot 作为 `isaac_prim_path` 传入，并在同一进程里启动 Isaac 的 ControllerManager。走这条路径的例子包括 G1D、G1 和 W2。W2 的进程内 payload 是 [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)。"
+" runs once and calls `emit_control`. That path sets `hardware=isaac_sim`, "
+"passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s "
+"ControllerManager in the same process. Examples on this path include G1D, "
+"G1, and W2. W2’s in-process payload is "
+"[`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-"
+"gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)."
+msgstr ""
+"`fasim.ros2.nodes` 是进程内运控的入口。Play "
+"之后，`OgnROS2ControlLaunch`（[`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-"
+"sim/FaSim-"
+"Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)）运行一次并调用"
+" `emit_control`。这条路径会设置 `hardware=isaac_sim`，把 ArticulationRoot 作为 "
+"`isaac_prim_path` 传入，并在同一进程里启动 Isaac 的 ControllerManager。走这条路径的例子包括 G1D、G1 和"
+" W2。W2 的进程内 payload 是 "
+"[`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-"
+"gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda)。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:55
 #: aa6e0bacb47742cabe5e4d80abbd5ad4
@@ -565,11 +574,11 @@ msgstr ""
 "`emit_control`，所以保留控制器默认值。除非这台机器人的 info 或 YAML 已经写成 false，否则默认仍是 true。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:85
-#: c58ffa2498944925ad9562d0540035e6
+#: 0b51ceb944774a52b56720d81ea64e14
 msgid ""
-"A simulated robot that runs 运控 inside Isaac starts faster for two "
-"reasons: the node reuses the description xacro, and it reuses this CppAD "
-"cache."
+"A simulated robot that runs motion control inside Isaac starts faster for "
+"two reasons: the node reuses the description xacro, and it reuses this CppAD"
+" cache."
 msgstr "仿真机器人在 Isaac 里跑运控时，启动更快有两个原因：节点复用描述 xacro，并且复用这份 CppAD 缓存。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:87
@@ -1730,3 +1739,4 @@ msgstr "[lerobot_ros2](../python_apps/4-lerobot_ros2.md)"
 #~ "这两个扩展的入口不同。不要把 `SwerveController` 图当成 ros2_control"
 #~ " 硬件键，也不要把 `ROS2ControlLaunch` 当成 "
 #~ "`hardware:=isaac`。"
+

@@ -85,9 +85,9 @@ msgid "dexcap_teleop_ws"
 msgstr "dexcap_teleop_ws"
 
 #: ../../source/4-reference/teleop/3-dexcap.md:5
-#: 0e6595e9b76e4e74aca467a10af2a0a4
-msgid "Workspace"
-msgstr "工作空间"
+#: 57d5c03f568f45598c212caba7f1244a
+msgid "Deployment workspace (includes `dexcap_teleop`)"
+msgstr "部署工作空间（包含 `dexcap_teleop`）"
 
 #: ../../source/4-reference/teleop/3-dexcap.md:5
 #: fa034eef547c4065b6116b8f2dbb1490
@@ -124,6 +124,16 @@ msgstr "夹爪和 LinkerHand O6 的映射启动"
 msgid "Topics"
 msgstr "主题"
 
+#: ../../source/4-reference/teleop/3-dexcap.md:30
+#: 2bcbf74b1b5346fd814d239eec3dcc2b
+msgid ""
+"The driver publishes one `sensor_msgs/msg/JointState` topic per joint group."
+" `teleop_joint_mapper` and `dexcap_cartesian_teleop` read the arm topics; "
+"`dexcap_cartesian_teleop` also reads the waist topic."
+msgstr ""
+"驱动为每个关节组发布一个 `sensor_msgs/msg/JointState` 话题。`teleop_joint_mapper` 和 "
+"`dexcap_cartesian_teleop` 读取手臂话题；`dexcap_cartesian_teleop` 还读取腰部话题。"
+
 #: ../../source/4-reference/teleop/3-dexcap.md:5
 #: ea5f76544e944e52a8e9dd16f507a27e
 msgid "Topic"
@@ -145,9 +155,11 @@ msgid "`/dexcap/waist`"
 msgstr "`/dexcap/waist`"
 
 #: ../../source/4-reference/teleop/3-dexcap.md:5
-#: 9b4e5f586031435ca6c8714dbfafd666
-msgid "`JointState`"
-msgstr "`JointState`"
+#: 18780f0e4ee740898a2510be5208a6fe 2c3ae302a9f044faa42ffbc6e45181bc
+#: 773859cbe86246a4a42fb8e7569f84af c35fdf2eaefc4bae9925adbf7ed1293a
+#: e0b7427da7b9479b81aa6773ef3a8107
+msgid "`sensor_msgs/msg/JointState`"
+msgstr "`sensor_msgs/msg/JointState`"
 
 #: ../../source/4-reference/teleop/3-dexcap.md:5
 #: 52e6e6be5bbc441a8428b6c087f03acd
@@ -332,3 +344,8 @@ msgstr "[teleop-joint-mapper](4-teleop_joint_mapper.md)"
 #~ msgstr ""
 #~ "ros2 launch dexcap_ros2_control driver.launch.py "
 #~ "publish_command:=false\n"
+
+
+#~ msgid "Workspace"
+#~ msgstr "工作空间"
+

@@ -85,8 +85,10 @@ msgstr ""
 "[robot_common_launch](../../4-reference/descriptions/2-common.md)）"
 
 #: ../../source/2-how_to/4-controllers/12-ros2_parameters.md
-#: 9f0727b88eac438b97c32f4918b3e81a
-msgid "Controller plugin types, `joints`, Home poses, MoveL limits, 夹爪 force keys"
+#: 8c812cd8f6ac425182bef4430dbdde51
+msgid ""
+"Controller plugin types, `joints`, Home poses, MoveL limits, gripper force "
+"keys"
 msgstr "控制器插件类型、`joints`、Home 构型、MoveL 限幅、夹爪力控键"
 
 #: ../../source/2-how_to/4-controllers/12-ros2_parameters.md
@@ -215,15 +217,15 @@ msgstr ""
 "ros2 param get /left_gripper_controller force_threshold"
 
 #: ../../source/2-how_to/4-controllers/12-ros2_parameters.md:33
-#: 8ae07afaa1814bc3badb46d6e40443cd
+#: 9b22621027d3486388610c319d4bf2ef
 msgid ""
-"Most hardware `<param>` values do **not** appear on `ros2 param list` — "
-"they are baked into `/robot_description` when xacro runs. Some public "
-"hardware interface plugins also `declare_parameter` the same names as "
-"node params (ARX, HighTorque, Marvin, some 灵巧手); those rows are marked "
+"Most hardware `<param>` values do **not** appear on `ros2 param list` — they"
+" are baked into `/robot_description` when xacro runs. Some public hardware "
+"interface plugins also `declare_parameter` the same names as node params "
+"(ARX, HighTorque, Marvin, some dexterous hand); those rows are marked "
 "**Runtime** on the matching driver page — [Hardware "
-"Interfaces](../../4-reference/hardware/0-index.md). Confirm the plugin "
-"with `ros2 control list_hardware_interfaces` and the xacro under "
+"Interfaces](../../4-reference/hardware/0-index.md). Confirm the plugin with "
+"`ros2 control list_hardware_interfaces` and the xacro under "
 "`xacro/ros2_control/`."
 msgstr ""
 "多数驱动层 `<param>` **不会**出现在 `ros2 param list` 上 — xacro 运行时已写入 "
@@ -466,15 +468,17 @@ msgstr ""
 "参考页上的共用 FSM 参数名（Home、Hold，以及 MoveJ 表在哪一节）：[共用 FSM "
 "参数](../../4-reference/controllers/8-ros2_parameters.md#shared-fsm-parameters)。"
 
-#: ../../source/2-how_to/4-controllers/12-ros2_parameters.md:71
-#: 69c8eedf2ab140fe9b96fe065ce2acfc
+#: ../../source/2-how_to/4-controllers/12-ros2_parameters.md:70
+#: eee6d17606cd4fd786d9c1133b487917
 msgid ""
-"运控 layering (controller vs hardware interface, 分体 vs 全身) stays on the "
-"existing pages — [Terminology](../../3-concepts/8-terminology.md), "
-"[ros2_control here](../../3-concepts/1-ros2_control_here.md), [分体控制 vs "
-"全身控制](../../3-concepts/7-split_vs_wbc.md), [Hardware "
+"motion control layering (controller vs hardware interface, split body vs "
+"full body) stays on the existing pages — "
+"[Terminology](../../3-concepts/8-terminology.md), [ros2_control "
+"here](../../3-concepts/1-ros2_control_here.md), [Split body vs full "
+"body](../../3-concepts/7-split_vs_wbc.md), [Hardware "
 "Interfaces](../../4-reference/hardware/0-index.md). The internal Feishu "
-"运控架构图 is whiteboard-only and is not redrawn here."
+"motion-control architecture diagram is whiteboard-only and is not redrawn "
+"here."
 msgstr ""
 "运控分层（控制器 vs 驱动层，分体 vs 全身）仍见既有页面 — "
 "[术语对照](../../3-concepts/8-terminology.md)、[本栈中的 "
@@ -502,13 +506,13 @@ msgid "Meaning of `3`"
 msgstr "`3` 的含义"
 
 #: ../../source/2-how_to/4-controllers/12-ros2_parameters.md:26
-#: acd829a5c3584c0d9e2c5b46b3e75b7d
+#: a22ecd395e4945b8a3d3abc79201e28a
 msgid ""
-"Mixed OCS2 / WBC stack (分体: **OCS2 Arm Controller** + body/head **Basic "
-"Joint**; 全身: **OCS2 WBC Controller**)"
+"Mixed OCS2 / WBC stack (split body: **OCS2 Arm Controller** + body/head "
+"**Basic Joint**; full body: **OCS2 WBC Controller**)"
 msgstr ""
-"混合 OCS2 / WBC 栈（分体：**OCS2 Arm Controller** + 身体/头部 **Basic "
-"Joint**；全身：**OCS2 WBC Controller**）"
+"混合 OCS2 / WBC 栈（分体：**OCS2 Arm Controller** + 身体/头部 **Basic Joint**；全身：**OCS2"
+" WBC Controller**）"
 
 #: ../../source/2-how_to/4-controllers/12-ros2_parameters.md:26
 #: 05be371f07734ea496956227bab6e3f4
@@ -832,4 +836,3 @@ msgstr ""
 #~ msgstr ""
 #~ "表中其余项（含 `basic_joint_controller` 与 "
 #~ "`adaptive_gripper_controller` 的键）均为**未核实**，除非脚注另有说明。"
-

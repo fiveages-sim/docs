@@ -13,7 +13,7 @@ DexCap components require private repository access.
 | Component | Repository | Purpose |
 |-----------|------------|---------|
 | dexcap-ros2-control | Private | V4 exoskeleton and glove driver |
-| dexcap_teleop_ws | Private | Workspace |
+| dexcap_teleop_ws | Private | Deployment workspace (includes `dexcap_teleop`) |
 | teleop-joint-mapper | Private | Joint mapping |
 
 ## dexcap-ros2-control
@@ -27,13 +27,15 @@ ROS 2 driver for the DexCap V4 exoskeleton and gloves:
 
 ### Topics
 
+The driver publishes one `sensor_msgs/msg/JointState` topic per joint group. `teleop_joint_mapper` and `dexcap_cartesian_teleop` read the arm topics; `dexcap_cartesian_teleop` also reads the waist topic.
+
 | Topic | Type | Description |
 |-------|------|-------------|
-| `/dexcap/waist` | `JointState` | Waist joints |
-| `/dexcap/left_arm` | `JointState` | Left arm joints |
-| `/dexcap/right_arm` | `JointState` | Right arm joints |
-| `/dexcap/left_hand` | `JointState` | Left glove, 21 joints |
-| `/dexcap/right_hand` | `JointState` | Right glove, 21 joints |
+| `/dexcap/waist` | `sensor_msgs/msg/JointState` | Waist joints |
+| `/dexcap/left_arm` | `sensor_msgs/msg/JointState` | Left arm joints |
+| `/dexcap/right_arm` | `sensor_msgs/msg/JointState` | Right arm joints |
+| `/dexcap/left_hand` | `sensor_msgs/msg/JointState` | Left glove, 21 joints |
+| `/dexcap/right_hand` | `sensor_msgs/msg/JointState` | Right glove, 21 joints |
 
 ### Usage
 

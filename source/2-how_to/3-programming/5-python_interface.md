@@ -87,7 +87,7 @@ The page starts as an empty scene. If only one robot is present, it loads automa
 
 `/fsm_command` is **`std_msgs/Int32`** (not strings such as `stand` / `walk`). Send integers with `send_fsm_command` (`1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE). Values and legal transitions depend on the running controller. See [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
-WBC body / arm / base strings go to `/mode_command` via `send_mode_command`, which is a different topic from `/fsm_command`. That path needs `ocs2_wbc_controller` and 全身 launch/config — default mock / 分体 demos do not imply it.
+WBC body / arm / base strings go to `/mode_command` via `send_mode_command`, which is a different topic from `/fsm_command`. That path needs `ocs2_wbc_controller` and full body launch/config — default mock / split body demos do not imply it.
 
 Parameterized MoveL / MoveC / MoveJ wait for a result with `execute_movel_action`, `execute_movec_action_*`, and `execute_joint_trajectory_action`. Dual-arm Cartesian path uses the `execute_path` **service** (not the deprecated `/target_path` topic).
 

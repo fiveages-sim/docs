@@ -8,7 +8,7 @@ Topic lists and FSM integers stay on the controller pages — this guide is **pa
 
 | Place | What it is | Typical contents |
 |-------|------------|------------------|
-| `{robot}_description/config/ros2_control/ros2_controllers.yaml` | Loaded by `controller_manager` (merged with `common.yaml` / `{hardware}.yaml` / EEF compose / profile `control.patch` — [robot_common_launch](../../4-reference/descriptions/2-common.md)) | Controller plugin types, `joints`, Home poses, MoveL limits, 夹爪 force keys |
+| `{robot}_description/config/ros2_control/ros2_controllers.yaml` | Loaded by `controller_manager` (merged with `common.yaml` / `{hardware}.yaml` / EEF compose / profile `control.patch` — [robot_common_launch](../../4-reference/descriptions/2-common.md)) | Controller plugin types, `joints`, Home poses, MoveL limits, gripper force keys |
 | `ros2 param set` / node CLI | Live ROS 2 parameter API on a running node | Same names as YAML once the node is up |
 | URDF / xacro `<ros2_control>` `<param>` | **Hardware interface** plugin arguments, not `ros2 param` | CAN device, topic names, `initialize_commands_from_state`, vendor IP — read at plugin load |
 | `{robot}_description/config/ocs2/*.info` | OCS2 **task files** | `baseFrame` / `eeFrame` defaults, MPC model. **Not** ROS 2 parameters |
@@ -30,7 +30,7 @@ ros2 param get /ocs2_arm_controller movel_duration
 ros2 param get /left_gripper_controller force_threshold
 :::
 
-Most hardware `<param>` values do **not** appear on `ros2 param list` — they are baked into `/robot_description` when xacro runs. Some public hardware interface plugins also `declare_parameter` the same names as node params (ARX, HighTorque, Marvin, some 灵巧手); those rows are marked **Runtime** on the matching driver page — [Hardware Interfaces](../../4-reference/hardware/0-index.md). Confirm the plugin with `ros2 control list_hardware_interfaces` and the xacro under `xacro/ros2_control/`.
+Most hardware `<param>` values do **not** appear on `ros2 param list` — they are baked into `/robot_description` when xacro runs. Some public hardware interface plugins also `declare_parameter` the same names as node params (ARX, HighTorque, Marvin, some dexterous hand); those rows are marked **Runtime** on the matching driver page — [Hardware Interfaces](../../4-reference/hardware/0-index.md). Confirm the plugin with `ros2 control list_hardware_interfaces` and the xacro under `xacro/ros2_control/`.
 
 ## Startup vs runtime
 
@@ -67,7 +67,7 @@ One place for behavior that several controllers share in `libraries/arms_control
 
 Shared FSM names on the reference page (Home, Hold, and which section holds the MoveJ table): [Shared FSM parameters](../../4-reference/controllers/8-ros2_parameters.md#shared-fsm-parameters).
 
-运控 layering (controller vs hardware interface, 分体 vs 全身) stays on the existing pages — [Terminology](../../3-concepts/8-terminology.md), [ros2_control here](../../3-concepts/1-ros2_control_here.md), [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md), [Hardware Interfaces](../../4-reference/hardware/0-index.md). The internal Feishu 运控架构图 is whiteboard-only and is not redrawn here.
+motion control layering (controller vs hardware interface, split body vs full body) stays on the existing pages — [Terminology](../../3-concepts/8-terminology.md), [ros2_control here](../../3-concepts/1-ros2_control_here.md), [Split body vs full body](../../3-concepts/7-split_vs_wbc.md), [Hardware Interfaces](../../4-reference/hardware/0-index.md). The internal Feishu motion-control architecture diagram is whiteboard-only and is not redrawn here.
 
 ### `/fsm_command` value `3`
 
@@ -75,7 +75,7 @@ Shared FSM names on the reference page (Home, Hold, and which section holds the 
 
 | Who is running | Meaning of `3` |
 |----------------|----------------|
-| Mixed OCS2 / WBC stack (分体: **OCS2 Arm Controller** + body/head **Basic Joint**; 全身: **OCS2 WBC Controller**) | **OCS2** on the arm / WBC node. Body/head **Basic Joint** instances still treat `3` as MOVEJ. |
+| Mixed OCS2 / WBC stack (split body: **OCS2 Arm Controller** + body/head **Basic Joint**; full body: **OCS2 WBC Controller**) | **OCS2** on the arm / WBC node. Body/head **Basic Joint** instances still treat `3` as MOVEJ. |
 | Standalone **Basic Joint Controller** (package demo, no OCS2 node) | **Legacy MOVEJ alias** (package README). Prefer `4`. |
 
 Do not send `3` expecting MOVEJ on the arm / WBC controller. Full integer table: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).

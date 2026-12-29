@@ -2,7 +2,7 @@
 
 This section is the reference for the simulation backends and their USD assets. It explains what each piece is, how the pieces fit, and which parameters or layouts are in the current trees. Step-by-step start, launch, and first checks live in the How-To pages.
 
-**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 运控 stack used on the real robot, so motion can match hardware while the sim supplies ground truth. FaSim-Isaac is more than a place to open a USD: it also installs the OmniGraph extensions that start 运控 inside Sim and that drive a swerve chassis.
+**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 motion control stack used on the real robot, so motion can match hardware while the sim supplies ground truth. FaSim-Isaac is more than a place to open a USD: it also installs the OmniGraph extensions that start motion control inside Sim and that drive a swerve chassis.
 
 ## Isaac Sim reading order
 

@@ -1,6 +1,6 @@
 # teleop-joint-mapper
 
-Maps DexCap joints to robot joints.
+Maps DexCap arm joints to robot arm joints.
 
 ```{admonition} Access Required
 :class: warning
@@ -12,23 +12,29 @@ This package requires private repository access.
 
 ## Purpose
 
-Translates DexCap glove joint angles to robot-specific joint commands:
-- Joint remapping
-- Scaling and limits
-- Smooth trajectory generation (ruckig)
+Translates the left and right DexCap arm joint angles into dual-arm joint targets for the robot:
+
+- Joint mapping with a per-joint sign and offset (`q_robot = sign * q_source + offset_k * pi/2`)
+- Joint limits
+- Trajectory interpolation (Ruckig or online)
+- MOVEJ gating: by default the node publishes only while the FSM is in MOVEJ (state `4`)
+
+The package maps the two arms only. It does not handle the waist, the gloves, grippers, or dexterous hands.
 
 ## Supported Mappings
 
 | Source | Target Robot |
 |--------|-------------|
-| DexCap | Tianji M6 |
-| DexCap | Other arms (configurable) |
+| DexCap left and right arms | Tianji M6 CCS dual arm (14 joints) |
+| DexCap left and right arms | Other arms, through a `profiles.<robot>` profile |
 
 ## Usage
 
 ```bash
-ros2 launch teleop_joint_mapper mapper.launch.py robot:=tianji_m6
+ros2 launch teleop_joint_mapper teleop_joint_mapper.launch.py
 ```
+
+The launch file takes a `config_file` argument. The default is the package `config/joint_mapper.yaml`.
 
 ## Topics
 
@@ -36,13 +42,16 @@ ros2 launch teleop_joint_mapper mapper.launch.py robot:=tianji_m6
 
 | Topic | Type | Description |
 |-------|------|-------------|
-| `/dexcap/joint_states` | `JointState` | Glove input |
+| `/dexcap/left_arm` | `sensor_msgs/msg/JointState` | Left DexCap arm joints |
+| `/dexcap/right_arm` | `sensor_msgs/msg/JointState` | Right DexCap arm joints |
+| `/joint_states` | `sensor_msgs/msg/JointState` | Current robot arm positions, used as the interpolation start |
+| `/fsm_state` | `std_msgs/msg/Int32` | FSM state for MOVEJ gating |
 
 ### Published
 
 | Topic | Type | Description |
 |-------|------|-------------|
-| `/target_joint_positions` | `JointState` | Robot targets |
+| `/ocs2_arm_controller/target_joint_position` | `std_msgs/msg/Float64MultiArray` | 14 dual-arm joint targets |
 
 ## Configuration
 
@@ -50,25 +59,33 @@ ros2 launch teleop_joint_mapper mapper.launch.py robot:=tianji_m6
 teleop_joint_mapper:
   ros__parameters:
     source: dexcap
-    target: tianji_m6
-    
-    joint_mapping:
-      dexcap_thumb_mcp: robot_thumb_base
-      dexcap_thumb_pip: robot_thumb_proximal
-      # ... more mappings
-    
-    scale_factors:
-      thumb: 1.0
-      index: 1.0
-      # ...
+    robot: tianji
+
+    left_arm_topic: /dexcap/left_arm
+    right_arm_topic: /dexcap/right_arm
+    robot_joint_states_topic: /joint_states
+    fsm_state_topic: /fsm_state
+    output_topic: /ocs2_arm_controller/target_joint_position
+    movej_state: 4
+    publish_rate: 1000.0
+    input_timeout: 0.2
+    require_robot_state: true
+
+    interpolation_type: ruckig  # online | ruckig
+
+    # q_robot = sign * q_source + offset_k * pi/2.
+    # Joint 7 uses sign * (source joints 7+8+9) + offset_k * pi/2.
+    profiles.tianji.left_sign: [-1.0, -1.0, -1.0, 1.0, -1.0, 1.0, 1.0]
+    profiles.tianji.left_offset_k: [1.0, -1.0, 0.0, 0.0, -1.0, 0.0, 0.0]
+    profiles.tianji.right_sign: [-1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0]
+    profiles.tianji.right_offset_k: [-1.0, -1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
 ```
+
+Each profile also sets `lower_limits` and `upper_limits` (14 values each). `robot` selects the profile.
 
 ## Trajectory Smoothing
 
-Uses ruckig for smooth trajectories:
-- Velocity limits
-- Acceleration limits
-- Jerk limits
+Ruckig generates the trajectory within the velocity, acceleration, and jerk limits. `interpolation_type: online` selects the online interpolator instead.
 
 ## Related
 

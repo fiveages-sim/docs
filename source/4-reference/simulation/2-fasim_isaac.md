@@ -1,6 +1,6 @@
 # FaSim-Isaac
 
-FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and installs two OmniGraph extensions: one starts 运控 inside Sim, and one computes swerve (舵轮) commands for a chassis. It is not only a launcher for opening a USD.
+FaSim-Isaac is the Isaac Sim workspace for this stack. It holds robot and scene USD, can install an optional Isaac ROS 2 Jazzy overlay, and installs two OmniGraph extensions: one starts motion control inside Sim, and one computes swerve commands for a chassis. It is not only a launcher for opening a USD.
 
 Use the [Isaac Sim How-To](../../2-how_to/2-simulation/4-isaac_sim.md) to install, start Sim, pick a launch, and run the first checks. This page explains the hardware keys, the two Kit extensions, and why a joint topic, a clock, or a TF edge behaves the way it does.
 
@@ -50,7 +50,7 @@ The two extensions have different entry points. `SwerveController` is the swerve
 
 ## ROS 2 Control extension
 
-`fasim.ros2.nodes` is the in-process 运控 entry. After Play, `OgnROS2ControlLaunch` ([`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)) runs once and calls `emit_control`. That path sets `hardware=isaac_sim`, passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s ControllerManager in the same process. Examples on this path include G1D, G1, and W2. W2’s in-process payload is [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda).
+`fasim.ros2.nodes` is the in-process motion control entry. After Play, `OgnROS2ControlLaunch` ([`OgnROS2ControlLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnROS2ControlLaunch.ogn)) runs once and calls `emit_control`. That path sets `hardware=isaac_sim`, passes the ArticulationRoot as `isaac_prim_path`, and starts Isaac’s ControllerManager in the same process. Examples on this path include G1D, G1, and W2. W2’s in-process payload is [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda).
 
 This is not the topic-bridge path. A stage that only uses `hardware:=isaac` does not go through this node.
 
@@ -82,7 +82,7 @@ Play does not rebuild a URDF from the stage on every start. The node reuses the 
 
 On the in-process path, `emit_control` then sets `recompile_libraries: false` on the main controller only: `ocs2_arm_controller` for `demo` and `split_body`, `ocs2_wbc_controller` for `full_body`. A topic-bridge launch (`hardware:=isaac`) does not run `emit_control`, so it keeps the controller default. That default stays true unless that robot’s info file or YAML already says false.
 
-A simulated robot that runs 运控 inside Isaac starts faster for two reasons: the node reuses the description xacro, and it reuses this CppAD cache.
+A simulated robot that runs motion control inside Isaac starts faster for two reasons: the node reuses the description xacro, and it reuses this CppAD cache.
 
 ### `infoFile` and `BASE_LOCK`
 
