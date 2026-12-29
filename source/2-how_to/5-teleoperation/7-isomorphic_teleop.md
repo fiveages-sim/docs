@@ -1,8 +1,8 @@
 # Isomorphic Teleop
 
-Master–slave **isomorphic teleop** (同构遥操作) for **HighTorque Panthera HT** dual-arm: move the master arm in joint space and the slave follows.
+Master–slave **isomorphic teleop** for **HighTorque Panthera HT** dual-arm: move the master arm in joint space and the slave follows.
 
-同构遥操作 uses [`drag_teleop_controller`](https://github.com/fiveages-sim/drag_teleop_controller). The package name is historical; it is not drag teaching.
+Isomorphic teleop uses [`drag_teleop_controller`](https://github.com/fiveages-sim/drag_teleop_controller). The package name is historical; it is not drag teaching.
 
 On the `panthera-ht` `open-deploy-ws` branch, prefer **`./teleop_start.sh`** (see [HighTorque Panthera HT](../6-deployment/9-go_real_hardware/2-panthera_ht.md) and that branch README). The launches below match the `drag_teleop_controller` README.
 

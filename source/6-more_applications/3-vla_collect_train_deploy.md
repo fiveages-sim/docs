@@ -12,12 +12,12 @@ Pico Enterprise vs consumer stays on the VR how-to.
 
 ## 2. Whole-body control with waist
 
-Whole-body here is **全身控制** (`full_body.launch.py` / Lift 2S **full body**), not a separate waist-only product.
+Whole-body here is **full-body control** (`full_body.launch.py` / Lift 2S **full body**), not a separate waist-only product.
 
-1. [分体控制 vs 全身控制](../3-concepts/7-split_vs_wbc.md) — `split_body.launch.py` vs `full_body.launch.py`.
+1. [Split body vs full body](../3-concepts/7-split_vs_wbc.md) — `split_body.launch.py` vs `full_body.launch.py`.
 2. [ARX Lift 2S](../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md) — `./quick_start.sh` menu: **full body**.
 3. [ocs2_wbc_controller](../4-reference/controllers/3-ocs2_wbc.md) — run it from the `ros-jazzy-arms-ros2-control` deb. The public loader is `full_body.launch.py`. Open the source repository to read topics and FSM values that are only in that README.
-4. Waist **joint** commands on the 分体 / Basic Joint Controller side: [Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md) (`waist_lifting_*`, `waist_turning_command`). How-to: [Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md).
+4. Waist **joint** commands on the split body / Basic Joint Controller side: [Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md) (`waist_lifting_*`, `waist_turning_command`). How-to: [Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md).
 
 Internal FA wheeled-arm humanoids: [fa-deploy-ws Setup](../1-getting_started/4-fa_deploy_ws.md) after access.
 
@@ -28,7 +28,7 @@ Pick the compliance path by robot: [How to use impedance control](../2-how_to/4-
 - **MIT / force-capable HI** — **Panthera HT** and **ARX** arms: HT `control_mode:=mit`, ARX `full_control` + `joint_k_gains` / `joint_d_gains`. Controller MIX: [ocs2_arm_controller](../4-reference/controllers/2-ocs2_arm_controller.md).
 - **Vendor joint impedance** — **Tianji** (天机) / **Rokae** (珞石): controller sends **position** only; HI `ctrl_mode` `JOINT_IMPEDANCE` on [marvin-ros2-control](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/README.md).
 
-**Payload identification (负载辨识)** is on the Tianji / Rokae path only. Public wizard: `ros2 run marvin_ros2_control tool_dyn_identify_wizard`. Internal on-site flow: [fa-deploy-ws Setup](../1-getting_started/4-fa_deploy_ws.md) README after access.
+**Payload identification** is on the Tianji / Rokae path only. Public wizard: `ros2 run marvin_ros2_control tool_dyn_identify_wizard`. Internal on-site flow: [fa-deploy-ws Setup](../1-getting_started/4-fa_deploy_ws.md) README after access.
 
 Master–slave `mode:=mit` / `effort` on Panthera HT: [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
 

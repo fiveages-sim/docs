@@ -10,7 +10,7 @@ Steps and topics below are from [basic_joint_controller/README.md](https://githu
 `/fsm_command` is **`std_msgs/Int32`**, not `String`.
 ```
 
-On the public `open-deploy-ws` **`arx-lift2s`** branch, `basic_joint_controller` is in the README’s `colcon build --packages-up-to` list (simulation and real-hardware). Lift2S **split body** / **full body** are chosen in `./quick_start.sh` — see [ARX Lift 2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md) and [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md).
+On the public `open-deploy-ws` **`arx-lift2s`** branch, `basic_joint_controller` is in the README’s `colcon build --packages-up-to` list (simulation and real-hardware). Lift2S **split body** / **full body** are chosen in `./quick_start.sh` — see [ARX Lift 2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md) and [Split body vs full body](../../3-concepts/7-split_vs_wbc.md).
 
 ## Prerequisites
 
@@ -71,5 +71,5 @@ Type is `std_msgs/Float64MultiArray`, not `sensor_msgs/JointState`. Optional tra
 - [Configure ROS 2 controller parameters](12-ros2_parameters.md) — YAML keys and Startup vs Runtime
 - [Basic Joint Controller](../../4-reference/controllers/7-basic_joint_controller.md)
 - [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)
-- [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)
+- [Split body vs full body](../../3-concepts/7-split_vs_wbc.md)
 - [ARX Lift 2S](../6-deployment/9-go_real_hardware/1-arx_lift2s.md)

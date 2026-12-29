@@ -39,7 +39,7 @@ With `auto_switch_fsm_before_control=True` (the config default), pose publishes 
 
 ## Topic ↔ API map
 
-Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and the Python calls that publish or read them. Rows below are those [API_REFERENCE.md](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) names. Split (分体) vs whole-body (全身) prefixes: [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and the Python calls that publish or read them. Rows below are those [API_REFERENCE.md](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) names. Split (split body) vs whole-body (full body) prefixes: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md). Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
 ### State
 
@@ -55,7 +55,7 @@ Operator-facing topics on a running OCS2 / `basic_joint_controller` stack, and t
 :::{admonition} Whole-body (WBC) availability
 :class: warning
 
-`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` need **`ocs2_wbc_controller`** and that robot’s 全身 launch/config. Default mock demos (`demo.launch.py`) and 分体 (`split_body.launch.py`) do **not** imply these features are present. The controller runs from the `ros-jazzy-arms-ros2-control` deb. Capability bits depend on the robot (`WbcCapability`). Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers). That is not WBC. `full_body.launch.py robot:=taku` needs `ocs2_wbc_controller` from that deb or from a source checkout. Shipping `config/ocs2/fixed_base_tcp.info` is not enough. When that config and the controller are installed, Taku full-body default `headMode` is `HEAD_GAZE`. Details: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
+`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` need **`ocs2_wbc_controller`** and that robot’s full body launch/config. Default mock demos (`demo.launch.py`) and split body (`split_body.launch.py`) do **not** imply these features are present. The controller runs from the `ros-jazzy-arms-ros2-control` deb. Capability bits depend on the robot (`WbcCapability`). Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers). That is not WBC. `full_body.launch.py robot:=taku` needs `ocs2_wbc_controller` from that deb or from a source checkout. Shipping `config/ocs2/fixed_base_tcp.info` is not enough. When that config and the controller are installed, Taku full-body default `headMode` is `HEAD_GAZE`. Details: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 :::
 
 ### FSM and WBC mode
@@ -91,17 +91,17 @@ On `ocs2_arm_controller`, the same `/left_target/stamped` topic in **MOVEJ** can
 
 | Topic | Python | When |
 |-------|--------|------|
-| `/ocs2_wbc_controller/target_joint_position/left` (or `/right`) | `left_arm_handler.send_joint_positions(...)` | 全身 / `full_body.launch.py` |
-| `/ocs2_arm_controller/target_joint_position/left` (or `/right`) | same handler | 分体 / `split_body.launch.py` |
+| `/ocs2_wbc_controller/target_joint_position/left` (or `/right`) | `left_arm_handler.send_joint_positions(...)` | full body / `full_body.launch.py` |
+| `/ocs2_arm_controller/target_joint_position/left` (or `/right`) | same handler | split body / `split_body.launch.py` |
 | `/ocs2_arm_controller/target_joint_position` | same, single-arm | Single-arm OCS2 (no `/left` suffix) |
 | `/ocs2_wbc_controller/target_joint_position` | `send_dual_arm_joint_positions(...)` | Unified dual-arm + body on WBC |
-| `/ocs2_wbc_controller/target_joint_position/body` | `send_body_joint_positions(...)` | 全身 waist / body |
-| `/body_joint_controller/target_joint_position` | `send_body_joint_positions(...)` | 分体 waist (`basic_joint_controller`) |
-| `/ocs2_wbc_controller/target_joint_position/head` | `send_head_joint_positions(...)` | 全身 head |
-| `/head_joint_controller/target_joint_position` | `send_head_joint_positions(...)` | 分体 / always-on head `basic_joint_controller` |
+| `/ocs2_wbc_controller/target_joint_position/body` | `send_body_joint_positions(...)` | full body waist / body |
+| `/body_joint_controller/target_joint_position` | `send_body_joint_positions(...)` | split body waist (`basic_joint_controller`) |
+| `/ocs2_wbc_controller/target_joint_position/head` | `send_head_joint_positions(...)` | full body head |
+| `/head_joint_controller/target_joint_position` | `send_head_joint_positions(...)` | split body / always-on head `basic_joint_controller` |
 | `/{arm_controller}/target_joint_trajectory` | `send_joint_trajectory(joint_names, waypoints, …)` | e.g. `/ocs2_wbc_controller/target_joint_trajectory`; controller name from the arm joint topic |
-| `/body_joint_controller/target_joint_trajectory` | `send_body_joint_trajectory(...)` | 分体 waist trajectory. WBC: same `send_joint_trajectory` with body joint names |
-| `/head_joint_controller/target_joint_trajectory` | `send_head_joint_trajectory(...)` | 分体 head trajectory |
+| `/body_joint_controller/target_joint_trajectory` | `send_body_joint_trajectory(...)` | split body waist trajectory. WBC: same `send_joint_trajectory` with body joint names |
+| `/head_joint_controller/target_joint_trajectory` | `send_head_joint_trajectory(...)` | split body head trajectory |
 
 ### Gripper and hand
 
@@ -165,6 +165,6 @@ ARX Lift 2S has a separate vendor chassis/lift command path (`/body_control`). T
 
 - [Python Interface How-To](../../2-how_to/3-programming/5-python_interface.md)
 - [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)
-- [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)
+- [Split body vs full body](../../3-concepts/7-split_vs_wbc.md)
 - [fa-py-libraries](2-fa_py_libraries.md)
 - [arms_ros2_control_msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md) — msg / srv / action types

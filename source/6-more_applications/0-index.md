@@ -4,14 +4,14 @@ After the [Learning Path](../0-overview/2-learning_path.md) and [Getting Started
 
 It does not repeat the beginner day-by-day path. Task recipes stay under [How-To](../2-how_to/0-index.md).
 
-Whatever role you follow, carefully learning how to use the **motion-control / robot control stack** (运控系统) helps later work:
+Whatever role you follow, carefully learning how to use the **motion-control / robot control stack** helps later work:
 
-- [Terminology](../3-concepts/8-terminology.md) — 驱动层 ↔ Hardware Interface; 分体 / 全身; 夹爪 / 灵巧手
+- [Terminology](../3-concepts/8-terminology.md) — Chinese ↔ English terms; split body / full body; gripper / dexterous hand
 - [ros2_control in This Stack](../3-concepts/1-ros2_control_here.md) — `hardware:=` and how this stack loads controllers
 - [FSM and Topics](../3-concepts/4-fsm_and_topics.md) — `/fsm_command` is `std_msgs/Int32`
-- [Controllers](../4-reference/controllers/0-index.md) — Basic Joint Controller, OCS2 Arm Controller, OCS2 WBC Controller; 分体 / 全身
-- [Hardware Interfaces](../4-reference/hardware/0-index.md) — ros2_control plugins (Chinese: 驱动层)
-- [分体控制 vs 全身控制](../3-concepts/7-split_vs_wbc.md)
+- [Controllers](../4-reference/controllers/0-index.md) — Basic Joint Controller, OCS2 Arm Controller, OCS2 WBC Controller; split body / full body
+- [Hardware Interfaces](../4-reference/hardware/0-index.md) — ros2_control plugins
+- [Split body vs full body](../3-concepts/7-split_vs_wbc.md)
 
 Hands-on: [Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md).
 
@@ -19,10 +19,10 @@ Hands-on: [Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.
 
 | Role | Start here |
 |------|------------|
-| **Field commissioning** (现场调试) | [Field commissioning](1-field_commissioning.md) — zip deploy, fa-py-libraries, VR teleop, Viser |
-| **Classical algorithm engineer** (传统方案算法工程师) | [Classical algorithm engineer](2-classical_algorithm.md) — Python API for your own vision / control loop |
-| **VLA collect / train / deploy** (VLA 采训推) | [VLA collect / train / deploy](3-vla_collect_train_deploy.md) — VR collection, whole-body + waist, force-related pages |
-| **Simulation engineer** (仿真工程师) | [Simulation engineer](4-simulation_engineer.md) — USD / Isaac assets, robot config, action composition |
+| **Field commissioning** | [Field commissioning](1-field_commissioning.md) — zip deploy, fa-py-libraries, VR teleop, Viser |
+| **Classical algorithm engineer** | [Classical algorithm engineer](2-classical_algorithm.md) — Python API for your own vision / control loop |
+| **VLA collect / train / deploy** | [VLA collect / train / deploy](3-vla_collect_train_deploy.md) — VR collection, whole-body + waist, force-related pages |
+| **Simulation engineer** | [Simulation engineer](4-simulation_engineer.md) — USD / Isaac assets, robot config, action composition |
 
 ## How to use this chapter
 

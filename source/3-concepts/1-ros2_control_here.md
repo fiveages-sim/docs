@@ -36,12 +36,12 @@ From [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control) READ
 
 | Package | Role |
 |---------|------|
-| [Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md) | HOME / HOLD / MOVEJ; body/head/灵巧手 in 分体控制 (`basic_joint_controller`) |
+| [Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md) | HOME / HOLD / MOVEJ; body/head/dexterous hand in split-body control (`basic_joint_controller`) |
 | [OCS2 Arm Controller](../4-reference/controllers/2-ocs2_arm_controller.md) | Arm MPC; `demo.launch.py` / `split_body.launch.py` (`ocs2_arm_controller`) |
-| [OCS2 WBC Controller](../4-reference/controllers/3-ocs2_wbc.md) | 全身控制 via `full_body.launch.py` (`ocs2_wbc_controller`) |
-| [Adaptive Gripper Controller](../4-reference/controllers/6-gripper_teleop_plugins.md) | 夹爪 (`adaptive_gripper_controller`) |
+| [OCS2 WBC Controller](../4-reference/controllers/3-ocs2_wbc.md) | full-body control via `full_body.launch.py` (`ocs2_wbc_controller`) |
+| [Adaptive Gripper Controller](../4-reference/controllers/6-gripper_teleop_plugins.md) | gripper (`adaptive_gripper_controller`) |
 
-分体 vs 全身: [分体控制 vs 全身控制](7-split_vs_wbc.md). How-to: [Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md).
+split body vs full body: [Split body vs full body](7-split_vs_wbc.md). How-to: [Use Basic Joint Controller](../2-how_to/4-controllers/11-basic_joint.md).
 
 ## Command / state interfaces (OCS2 arm README)
 
@@ -62,6 +62,6 @@ There is no stack-wide `/target_pose` or `/target_joint_positions` (`JointState`
 - [How to use impedance control](../2-how_to/4-controllers/13-force_control.md) — MIT-mode force control, vendor joint impedance, payload identification
 - [Configure ROS 2 controller parameters](../2-how_to/4-controllers/12-ros2_parameters.md) — YAML vs xacro `<param>`
 - [Controller ROS 2 parameters](../4-reference/controllers/8-ros2_parameters.md)
-- [Terminology](8-terminology.md) — 驱动层 ↔ Hardware Interface
+- [Terminology](8-terminology.md) — hardware interface ↔ Hardware Interface
 - [Hardware Interfaces](../4-reference/hardware/0-index.md) — per-driver plugin and `<param>` tables
 - [Controllers reference](../4-reference/controllers/0-index.md)
