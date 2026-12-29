@@ -12,12 +12,12 @@ FaSim-Isaac/
 └── environment/
     ├── fiveages_env/            # → fiveages-env-usds
     ├── fa-project-usd/          # private project scenes
-    ├── artvip-usd/              # ArtVIP components
+    ├── artvip-usd/              # ArtVIP components (private)
     ├── labutopia-usd/           # LabUtopia components (private)
     └── ArtVIP/                  # official ArtVIP download (gitignore)
 :::
 
-Top-level URLs: [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/.gitmodules). `./init.sh` operation 1 uses `submodules_visibility.conf`. `environment/fa-project-usd` and `environment/labutopia-usd` are marked private, so they stay unchecked until you have access. `environment/artvip-usd` is unlisted, so operation 1 checks it with the public items. The [artvip-usd](https://github.com/fiveages-sim/artvip-usd) GitHub repository is private, so cloning it needs access.
+Top-level URLs: [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/.gitmodules). `./init.sh` operation 1 uses `submodules_visibility.conf`. `environment/fa-project-usd` and `environment/labutopia-usd` are marked private, so they stay unchecked until you have access. The [artvip-usd](https://github.com/fiveages-sim/artvip-usd) repository is also private. If you do not have access to it, uncheck `environment/artvip-usd` in `./init.sh` operation 1.
 
 ## fiveages_env
 

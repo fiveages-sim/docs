@@ -1119,11 +1119,9 @@ msgstr ""
 "  -r /tf:=/<ns>/tf -r /tf_static:=/<ns>/tf_static"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:187
-#: 7bd6b2f679e74c37aa458412099ecfd0
-msgid ""
-"`<ns>` is the string on that graph’s `namespace` input. A stage with one "
-"graph and one controller manager per robot has been run."
-msgstr "`<ns>` 是该图 `namespace` 输入上的字符串。一个舞台、每台机器人一张图和一个控制器管理器，已经跑通过。"
+#: b74ad062f8fa417b87b99de2443cc570
+msgid "`<ns>` is the string on that graph’s `namespace` input."
+msgstr "`<ns>` 是该图 `namespace` 输入上的字符串。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:182
 #: 88d84caa017a4401a1d3a8c95c37c13c
@@ -1146,22 +1144,21 @@ msgstr ""
 " `enabled` 为 true 时，于播放后启动 `ros2 launch robot_common_launch "
 "navigation_isaac_gt.launch.py`。W2 的 fiveages 图把 `enabled` 留为 false。"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:186
-#: 1d6eff2023894524aadb0c95e7a3d564
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:195
+#: 5547317d9d25474facff75d5fc34def6
 msgid ""
-"`map` and `paramsFile` are paths relative to the opened stage root, so an"
-" `env/` layer can point at `../../maps/<name>/map.yaml` stored in the "
-"same [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) "
-"project. The node does not call composer `ros2-stack`. Default "
-"`nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map drawn"
-" in USD world). `publishMapOdomTf` defaults false because odometry comes "
-"from Isaac."
+"`map` and `paramsFile` are paths relative to the opened stage root, so an "
+"`env/` layer can point at `../../maps/<name>/map.yaml` stored in the same "
+"[fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project. "
+"Default `nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map "
+"drawn in USD world). `publishMapOdomTf` defaults false because odometry "
+"comes from Isaac."
 msgstr ""
 "`map` 和 `paramsFile` 相对已打开的舞台根解析，因此 `env/` 层可以指向同一 [fa-project-"
 "usd](https://github.com/fiveages-sim/fa-project-usd) 项目里的 "
-"`../../maps/<name>/map.yaml`。该节点不调用编排器的 `ros2-stack`。默认 `nav2Profile` 是 "
-"`map_only`。`publishMapWorldTf` 默认 true（地图画在 USD 世界里）。`publishMapOdomTf` "
-"默认 false，因为里程计来自 Isaac。"
+"`../../maps/<name>/map.yaml`。默认 `nav2Profile` 是 "
+"`map_only`。`publishMapWorldTf` 默认 true（地图画在 USD 世界里）。`publishMapOdomTf` 默认 "
+"false，因为里程计来自 Isaac。"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:197
 #: 7f3e3a1ef34b4ff486a8b0b2abf8d547
@@ -1175,8 +1172,8 @@ msgstr "项目场景及其布局见 [环境资产](5-env_assets.md#fa-project-us
 msgid "Layout"
 msgstr "Layout"
 
-#: ../../source/4-reference/simulation/2-fasim_isaac.md:194
-#: d5c2cb703e4f4410ab7fa68497c5b0a9
+#: ../../source/4-reference/simulation/2-fasim_isaac.md:203
+#: 70d150b01582462c9a3c783772b2b3a8
 msgid ""
 "FaSim-Isaac/\n"
 "├── init.sh\n"
@@ -1184,15 +1181,14 @@ msgid ""
 "├── run_headless.sh\n"
 "├── config/                         # fa_sim.conf + optional "
 "fa_sim.local.conf\n"
-"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch"
-"\n"
+"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch\n"
 "├── exts/fasim.steering.nodes/      # SwerveController\n"
 "├── tools/audit_mimic_joint_drives.py\n"
 "├── robots/                         # → robot_usds\n"
 "└── environment/\n"
 "    ├── fiveages_env/\n"
 "    ├── fa-project-usd/             # private\n"
-"    ├── artvip-usd/\n"
+"    ├── artvip-usd/              # private\n"
 "    └── labutopia-usd/              # private"
 msgstr ""
 "FaSim-Isaac/\n"
@@ -1201,15 +1197,14 @@ msgstr ""
 "├── run_headless.sh\n"
 "├── config/                         # fa_sim.conf + optional "
 "fa_sim.local.conf\n"
-"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch"
-"\n"
+"├── exts/fasim.ros2.nodes/          # ROS2ControlLaunch, NavigationLaunch\n"
 "├── exts/fasim.steering.nodes/      # swerve graph node\n"
 "├── tools/audit_mimic_joint_drives.py\n"
 "├── robots/                         # → robot_usds\n"
 "└── environment/\n"
 "    ├── fiveages_env/\n"
 "    ├── fa-project-usd/             # private\n"
-"    ├── artvip-usd/\n"
+"    ├── artvip-usd/              # private\n"
 "    └── labutopia-usd/"
 
 #: ../../source/4-reference/simulation/2-fasim_isaac.md:211
@@ -1834,3 +1829,11 @@ msgstr "[lerobot_ros2](../python_apps/4-lerobot_ros2.md)"
 #~ " `ROS_Clock`。本页在 W2 上核对过。里程计图保留自己的 "
 #~ "`ReadSimTime`（`resetOnStop=1`），这样 `odom` "
 #~ "的时间戳仍然有效。相机放在场景载荷上，不要放在这个时钟图上。"
+
+
+#~ msgid ""
+#~ "`<ns>` is the string on that graph’s"
+#~ " `namespace` input. A stage with one "
+#~ "graph and one controller manager per "
+#~ "robot has been run."
+#~ msgstr "`<ns>` 是该图 `namespace` 输入上的字符串。一个舞台、每台机器人一张图和一个控制器管理器，已经跑通过。"

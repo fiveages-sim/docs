@@ -184,7 +184,7 @@ ros2 run tf2_ros tf2_echo world base_link --ros-args \
   -r /tf:=/<ns>/tf -r /tf_static:=/<ns>/tf_static
 :::
 
-`<ns>` is the string on that graph’s `namespace` input. A stage with one graph and one controller manager per robot has been run.
+`<ns>` is the string on that graph’s `namespace` input.
 
 (fasim-navigation)=
 
@@ -192,7 +192,7 @@ ros2 run tf2_ros tf2_echo world base_link --ros-args \
 
 `NavigationLaunch` ([`OgnNavigationLaunch.ogn`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/exts/fasim.ros2.nodes/fasim/ros2/nodes/ogn/python/nodes/OgnNavigationLaunch.ogn)) starts `ros2 launch robot_common_launch navigation_isaac_gt.launch.py` on Play when `enabled` is true. W2’s fiveages graph leaves `enabled` false.
 
-`map` and `paramsFile` are paths relative to the opened stage root, so an `env/` layer can point at `../../maps/<name>/map.yaml` stored in the same [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project. The node does not call composer `ros2-stack`. Default `nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map drawn in USD world). `publishMapOdomTf` defaults false because odometry comes from Isaac.
+`map` and `paramsFile` are paths relative to the opened stage root, so an `env/` layer can point at `../../maps/<name>/map.yaml` stored in the same [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project. Default `nav2Profile` is `map_only`. `publishMapWorldTf` defaults true (map drawn in USD world). `publishMapOdomTf` defaults false because odometry comes from Isaac.
 
 Project scenes and their layout: [Environment assets](5-env_assets.md#fa-project-usd).
 
@@ -213,7 +213,7 @@ FaSim-Isaac/
 └── environment/
     ├── fiveages_env/
     ├── fa-project-usd/             # private
-    ├── artvip-usd/
+    ├── artvip-usd/              # private
     └── labutopia-usd/              # private
 :::
 
