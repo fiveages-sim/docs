@@ -26,54 +26,72 @@ msgid "Vendor Arms"
 msgstr "厂商机械臂"
 
 #: ../../source/4-reference/descriptions/6-vendor_arms.md:3
-#: aba70c2c92ed4dc590bdee9fa4e08c65
+#: 7eb981b70e9d44a3a80f2328d43dfe3f
 msgid ""
-"Brand trees that the public [robot_descriptions "
-"README](https://github.com/fiveages-"
-"sim/robot_descriptions/blob/main/README.md) lists as submodules. **Public"
-" remotes** (browse HTTPS): [robot-descriptions-tianji](https://github.com"
-"/fiveages-sim/robot-descriptions-tianji), [robot-descriptions-"
-"rokae](https://github.com/fiveages-sim/robot-descriptions-rokae), [robot-"
-"descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-"
-"gento). **Still private** (404 without access; no browseable links): "
-"Fairino (`robot-descriptions-fairino`) and Agibot G2 "
-"(`agibot-g2-description`). After access to a private remote, follow "
-"**those package READMEs**. Public `hardware:=` keys remain "
-"`mock_components` / `gz` / `isaac` / `real` (there is **no** "
-"`hardware:=mock`)."
+"Vendor description packages registered in "
+"[robot_descriptions](https://github.com/fiveages-"
+"sim/robot_descriptions/blob/main/README.md): standalone manipulators and "
+"vendor wheeled humanoids."
 msgstr ""
-"公开 [robot_descriptions README](https://github.com/fiveages-"
-"sim/robot_descriptions/blob/main/README.md) 列为子模块的品牌树。**公开远端**（可浏览 HTTPS）："
-"[robot-descriptions-tianji](https://github.com/fiveages-sim/robot-"
-"descriptions-tianji)、[robot-descriptions-rokae](https://github.com"
-"/fiveages-sim/robot-descriptions-rokae)、[robot-descriptions-"
-"gento](https://github.com/fiveages-sim/robot-descriptions-gento)。**仍为私有**"
-"（无权限 404；不提供可浏览链接）：Fairino（`robot-descriptions-fairino`）与智元 G2"
-"（`agibot-g2-description`）。开通私有远端后以**那些包 README** 为准。公开 `hardware:=` 键仍是 "
-"`mock_components` / `gz` / `isaac` / `real`（**没有** `hardware:=mock`）。"
+"[robot_descriptions](https://github.com/fiveages-"
+"sim/robot_descriptions/blob/main/README.md) 中登记的厂商描述包：独立机械臂和厂商轮式人形机器人。"
 
 #: ../../source/4-reference/descriptions/6-vendor_arms.md:5
-#: cc110013445543f3a0ab2f456a9b14fd
-msgid "Init selection vs GitHub remotes"
-msgstr "初始化选择与 GitHub 远端"
-
-#: ../../source/4-reference/descriptions/6-vendor_arms.md:8
-#: 632ea9923eac4fd698aafb55872802df
+#: 66dc04dd851446f5a4d09070c26831e5
 msgid ""
-"[`open-deploy-ws` `submodules_visibility.conf`](https://github.com"
-"/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf) still "
-"marks `manipulator/Tianji` and `manipulator/Rokae` as `private`, so "
-"`./init_repo.sh` does **not** pull them by default. That is **init "
-"selection**, not GitHub visibility — those remotes are public. The conf "
-"has no Gento line (Gento is on `robot_descriptions` `feature/agilex` "
-"only). Do not recursive-init from `open-deploy-ws`."
+"**Public remotes:** [robot-descriptions-tianji](https://github.com/fiveages-"
+"sim/robot-descriptions-tianji), [robot-descriptions-"
+"rokae](https://github.com/fiveages-sim/robot-descriptions-rokae), and "
+"[robot-descriptions-gento](https://github.com/fiveages-sim/robot-"
+"descriptions-gento)."
 msgstr ""
-"[`open-deploy-ws` `submodules_visibility.conf`](https://github.com"
-"/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf) 仍把 "
-"`manipulator/Tianji` 与 `manipulator/Rokae` 标为 `private`，因此 "
-"`./init_repo.sh` **默认不会**拉取它们。这是**初始化选择**，不是 GitHub 可见性——那些远端已公开。该配置没有 "
-"Gento 行（Gento 只在 `robot_descriptions` 的 `feature/agilex`）。不要从 "
-"`open-deploy-ws` 递归初始化。"
+"**公开远端：** [robot-descriptions-tianji](https://github.com/fiveages-sim/robot-"
+"descriptions-tianji)、[robot-descriptions-rokae](https://github.com/fiveages-"
+"sim/robot-descriptions-rokae) 和 [robot-descriptions-"
+"gento](https://github.com/fiveages-sim/robot-descriptions-gento)。"
+
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:6
+#: b0c1fefea53b44e9bafc015d8d5db0f2
+msgid ""
+"**Private remotes:** Fairino (`robot-descriptions-fairino`) and Agibot G2 "
+"(`agibot-g2-description`). After access, follow that package README."
+msgstr ""
+"**私有远端：** 法奥（`robot-descriptions-fairino`）和智元 "
+"G2（`agibot-g2-description`）。获得访问权限后，按该包 README 操作。"
+
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:7
+#: 0e3addb09d2d4e4e91e6e6ab4d6e7d68
+msgid ""
+"**`hardware:=`:** `mock_components`, `gz`, `isaac`, `isaac_sim`, "
+"`motrix_sim`, or `real`. See [robot_common_launch](2-common.md)."
+msgstr ""
+"**`hardware:=`：** `mock_components`、`gz`、`isaac`、`isaac_sim`、`motrix_sim` 或 "
+"`real`。见 [robot_common_launch](2-common.md)。"
+
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:9
+#: 7d77f58aa0864ebbacae19077666f2bb
+msgid "Checkout in open-deploy-ws"
+msgstr "在 open-deploy-ws 中检出"
+
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:12
+#: c9ade15f775747d7b2da56e89de78a65
+msgid ""
+"In [`open-deploy-ws` "
+"`submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-"
+"ws/blob/main/submodules_visibility.conf), `manipulator/Tianji` and "
+"`manipulator/Rokae` are in the `private` init tier, so `./init_repo.sh` "
+"skips them by default even though their GitHub remotes are public. To check "
+"them out, run `git submodule update --init <path>` inside `src/robot-"
+"descriptions/`. `humanoid/Gento` is a gitlink on the `robot_descriptions` "
+"`feature/agilex` branch."
+msgstr ""
+"在 [`open-deploy-ws` "
+"`submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-"
+"ws/blob/main/submodules_visibility.conf) 中，`manipulator/Tianji` 和 "
+"`manipulator/Rokae` 属于 `private` 初始化层级，因此 `./init_repo.sh` 默认跳过它们，尽管它们的 "
+"GitHub 远端是公开的。要检出它们，在 `src/robot-descriptions/` 中运行 `git submodule update "
+"--init <path>`。`humanoid/Gento` 是 `robot_descriptions` 的 `feature/agilex` "
+"分支上的 gitlink。"
 
 #: ../../source/4-reference/descriptions/6-vendor_arms.md:11
 #: d182005ca2534a458e91ad2f72e6c45f
@@ -266,15 +284,19 @@ msgstr "Rokae INEX"
 msgid "`humanoid/Rokae/rokae_inex_description`"
 msgstr "`humanoid/Rokae/rokae_inex_description`"
 
-#: ../../source/4-reference/descriptions/6-vendor_arms.md:11
-#: b68138ceff664002a526eff37a3c53e8
-msgid "in-tree on `feature/agilex`; `split-chassis-glb` canonical"
-msgstr "`feature/agilex` 仓内；`split-chassis-glb` 规范例"
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:15
+#: 8568f019557a40e7b7f9aba793e8b9d2
+msgid ""
+"[robot_descriptions (`feature/agilex`)](https://github.com/fiveages-"
+"sim/robot_descriptions/tree/feature/agilex)"
+msgstr ""
+"[robot_descriptions（`feature/agilex`）](https://github.com/fiveages-"
+"sim/robot_descriptions/tree/feature/agilex)"
 
-#: ../../source/4-reference/descriptions/6-vendor_arms.md:11
-#: 79fd958f72f146229e398f5e815cb6e0
-msgid "in-tree"
-msgstr "仓内"
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:15
+#: 198638bef8fd400f97f7d613a13fd9b4
+msgid "In-tree on `feature/agilex`"
+msgstr "在 `feature/agilex` 仓内"
 
 #: ../../source/4-reference/descriptions/6-vendor_arms.md:29
 #: 77f8eedfbffa48a88da1de21cee85d4a
@@ -315,12 +337,12 @@ msgstr "法奥：ART7 双臂（私有远端）"
 msgid "Agibot G2: private humanoid description"
 msgstr "智元 G2：私有人形描述"
 
-#: ../../source/4-reference/descriptions/6-vendor_arms.md:37
-#: 0fc771b147db4f2ca9e1187140748377
+#: ../../source/4-reference/descriptions/6-vendor_arms.md:41
+#: 52e6815d5017446b8177ef29ffbedee9
 msgid ""
-"Launch / xacro: the public package READMEs above. After access to a "
-"private remote, follow that package README."
-msgstr "Launch / xacro 见上面的公开包 README。开通私有远端后，以该包 README 为准。"
+"Launch and xacro details are in the public package READMEs above. For a "
+"private remote, follow that package README after access."
+msgstr "启动和 xacro 细节见上面的公开包 README。私有远端在获得访问权限后按该包 README 操作。"
 
 #: ../../source/4-reference/descriptions/6-vendor_arms.md:39
 #: 92821548f39f4655bb2196765fee3a23
@@ -346,3 +368,38 @@ msgstr "[添加机器人](../../2-how_to/6-deployment/10-add_a_robot.md)"
 #: 7b70477df60c4095ba2ab3151ff34ad9
 msgid "[Hardware Interfaces](../hardware/0-index.md)"
 msgstr "[驱动层](../hardware/0-index.md)"
+
+
+#~ msgid ""
+#~ "Brand trees that the public [robot_descriptions "
+#~ "README](https://github.com/fiveages-"
+#~ "sim/robot_descriptions/blob/main/README.md) lists as submodules. **Public "
+#~ "remotes** (browse HTTPS): [robot-descriptions-"
+#~ "tianji](https://github.com/fiveages-sim/robot-descriptions-tianji), [robot-"
+#~ "descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-"
+#~ "rokae), [robot-descriptions-gento](https://github.com/fiveages-sim/robot-"
+#~ "descriptions-gento). **Still private** (404 without access; no browseable "
+#~ "links): Fairino (`robot-descriptions-fairino`) and Agibot G2 "
+#~ "(`agibot-g2-description`). After access to a private remote, follow **those "
+#~ "package READMEs**. Public `hardware:=` keys remain `mock_components` / `gz` "
+#~ "/ `isaac` / `real` (there is **no** `hardware:=mock`)."
+#~ msgstr ""
+#~ "公开 [robot_descriptions README](https://github.com/fiveages-"
+#~ "sim/robot_descriptions/blob/main/README.md) 列为子模块的品牌树。**公开远端**（可浏览 "
+#~ "HTTPS）：[robot-descriptions-tianji](https://github.com/fiveages-sim/robot-"
+#~ "descriptions-tianji)、[robot-descriptions-rokae](https://github.com/fiveages-"
+#~ "sim/robot-descriptions-rokae)、[robot-descriptions-"
+#~ "gento](https://github.com/fiveages-sim/robot-descriptions-"
+#~ "gento)。**仍为私有**（无权限 404；不提供可浏览链接）：Fairino（`robot-descriptions-fairino`）与智元 "
+#~ "G2（`agibot-g2-description`）。开通私有远端后以**那些包 README** 为准。公开 `hardware:=` 键仍是 "
+#~ "`mock_components` / `gz` / `isaac` / `real`（**没有** `hardware:=mock`）。"
+
+#~ msgid "Init selection vs GitHub remotes"
+#~ msgstr "初始化选择与 GitHub 远端"
+
+#~ msgid "in-tree on `feature/agilex`; `split-chassis-glb` canonical"
+#~ msgstr "`feature/agilex` 仓内；`split-chassis-glb` 规范例"
+
+#~ msgid "in-tree"
+#~ msgstr "仓内"
+
