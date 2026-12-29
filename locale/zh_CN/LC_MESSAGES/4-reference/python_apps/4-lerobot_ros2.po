@@ -463,17 +463,6 @@ msgstr ""
 "Isaac Sim 6.0。本栈的版本菜单是 FaSim 的 `config/fa_sim.conf`（回退 `6.2.0` / `6.1.0` "
 "/ `6.0.1`）。"
 
-#: ../../source/4-reference/python_apps/4-lerobot_ros2.md:124
-#: 6384c661c7a844a1aaaef642cf2a7833
-msgid ""
-"export LEROBOT_ROOT=/path/to/lerobot_ros2\n"
-"cd \"/path/to/fa-project-usd/Aimbo/2026-04 Bosch German&Poland POC\"\n"
-"motion-generation --robot fiveages_w2 --task-key poc_port4_bimanual_carry"
-msgstr ""
-"export LEROBOT_ROOT=/path/to/lerobot_ros2\n"
-"cd \"/path/to/fa-project-usd/Aimbo/2026-04 Bosch German&Poland POC\"\n"
-"motion-generation --robot fiveages_w2 --task-key poc_port4_bimanual_carry"
-
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:130
 #: c500910ff10c4e628570914d743980d6
 msgid ""
@@ -705,13 +694,12 @@ msgid ""
 "project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim"
 "/fa-project-usd) project directory can be that workspace when you can "
 "open the repository, `LEROBOT_ROOT` points at this checkout, and "
-"`robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`. The "
-"public example in that README is:"
+"`robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`."
 msgstr ""
 "`motion-generation` 可以在任何包含 `robots/` 或项目 `robot.yaml` 的目录里跑。你能打开 [fa-"
 "project-usd](https://github.com/fiveages-sim/fa-project-usd) 时，只要 "
 "`LEROBOT_ROOT` 指向这次检出，并且 `robot.yaml` 用 `extends` 指向 "
-"`examples/IsaacSim/robots/` 下的一份配置，项目目录就可以当工作区。该 README 里的公开例子是："
+"`examples/IsaacSim/robots/` 下的一份配置，项目目录就可以当工作区。"
 
 #: ../../source/4-reference/python_apps/4-lerobot_ros2.md:132
 #: d739495a7d204c599c4f6dad7875cddd
@@ -738,3 +726,4 @@ msgstr ""
 "`false`，`args.hardware` 是 `isaac`，因为场景 USD 在你按 Play 时已经启动了进程内运控。YAML 里的 "
 "`hardware: isaac` 是编排器的栈预设，不是进程内插件名 `isaac_sim`。如果留成 `required: "
 "true`，会再启动一个控制器管理器。"
+
