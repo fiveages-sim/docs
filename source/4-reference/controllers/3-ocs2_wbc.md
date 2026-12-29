@@ -66,15 +66,6 @@ Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_
 - **Robot-dependent capabilities**: Capability bits (`WbcCapability`) depend on the specific robot configuration.
 :::
 
-## Robot-specific notes: Taku
-
-- **Split-body mock**: Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers).
-- **Whole-body launch**: Run `full_body.launch.py robot:=taku` (requires `ocs2_wbc_controller` and `config/ocs2/fixed_base_tcp.info`).
-- **Head modes**:
-  - Default `headMode`: `HEAD_GAZE` (gaze on `head_camera_mid_optical_frame`), with `enable_head_control: false` in `target_manager.yaml`.
-  - Head 6D tracking (`HEAD_TRACKING`): available when `head_tracking_ee_enabled` is `true`.
-- **Rest position**: Taku’s body-relative rest is around x≈−0.21; Bot2 uses `[0, 0.25]`.
-
 ## Related
 
 - [Controller ROS 2 parameters](8-ros2_parameters.md#ocs2-wbc-controller) — WBC parameter table
