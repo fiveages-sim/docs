@@ -20,5 +20,5 @@ English page titles and sidebar labels use **Hardware Interface(s)** — the off
 
 - [ros2_control in This Stack](1-ros2_control_here.md)
 - [Hardware Interfaces](../4-reference/hardware/0-index.md)
-- [分体控制 vs 全身控制](7-split_vs_wbc.md)
+- [Split body vs full body](7-split_vs_wbc.md)
 - [Naming Conventions](3-naming_conventions.md)
