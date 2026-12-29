@@ -26,9 +26,9 @@ msgid "teleop-joint-mapper"
 msgstr "teleop-joint-mapper"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:3
-#: 6f9b8d4198a6473da9b2956c9421dde1
-msgid "Maps DexCap joints to robot joints."
-msgstr "将 DexCap 关节映射到机器人关节。"
+#: 7c412afa799d4587ab1176be65b17502
+msgid "Maps DexCap arm joints to robot arm joints."
+msgstr "将 DexCap 手臂关节映射到机器人手臂关节。"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
 #: ce4c201bd8ff43e1a940a74ac9fd0c2b
@@ -51,24 +51,42 @@ msgid "Purpose"
 msgstr "用途"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:15
-#: a6661d153b8d49788b7b92b163cb6be9
-msgid "Translates DexCap glove joint angles to robot-specific joint commands:"
-msgstr "将 DexCap 手套关节角转换为特定机器人的关节指令："
-
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:16
-#: bbcefaab455240648ac4f0237d9a217e
-msgid "Joint remapping"
-msgstr "关节重映射"
+#: ce95c36dac0e403194a1d3b3f9466712
+msgid ""
+"Translates the left and right DexCap arm joint angles into dual-arm joint "
+"targets for the robot:"
+msgstr "将 DexCap 左右臂关节角转换为机器人的双臂关节目标："
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:17
-#: cb8c6cabeb144906ae802ffccdb1d820
-msgid "Scaling and limits"
-msgstr "缩放与限位"
+#: 44fb1baec91c4c509f577606fc3fa735
+msgid ""
+"Joint mapping with a per-joint sign and offset (`q_robot = sign * q_source +"
+" offset_k * pi/2`)"
+msgstr "按关节设置符号和偏置的关节映射（`q_robot = sign * q_source + offset_k * pi/2`）"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:18
-#: b0547ec984984db29e52f2081cdf5083
-msgid "Smooth trajectory generation (ruckig)"
-msgstr "平滑轨迹生成（ruckig）"
+#: 32b5a556b52f4e56b14582afe82f7973
+msgid "Joint limits"
+msgstr "关节限位"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:19
+#: d341363628f9407b9e3e1a48f0e0bb1e
+msgid "Trajectory interpolation (Ruckig or online)"
+msgstr "轨迹插值（Ruckig 或 online）"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:20
+#: c836200265f84ddf8ab2d7abd3bf7b69
+msgid ""
+"MOVEJ gating: by default the node publishes only while the FSM is in MOVEJ "
+"(state `4`)"
+msgstr "MOVEJ 门控：默认情况下，节点只在 FSM 处于 MOVEJ（状态 `4`）时发布"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:22
+#: 8c61372fed7740f79823c3ad3dd9146d
+msgid ""
+"The package maps the two arms only. It does not handle the waist, the "
+"gloves, grippers, or dexterous hands."
+msgstr "本包只映射双臂，不处理腰部、手套、夹爪或灵巧手。"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:20
 #: 91db0bbbd1f64bd195935e9c55c79540
@@ -86,29 +104,36 @@ msgid "Target Robot"
 msgstr "目标 机器人"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: 9815ca3fcc3643969651bdbea5ac83fc aad6d142cc8e413d97b75c471bda6d99
-msgid "DexCap"
-msgstr "DexCap"
+#: c7cff9e8d4c74320bca770ad8eb75c41 ecc7820457f045c9be2aee431fcd0cfa
+msgid "DexCap left and right arms"
+msgstr "DexCap 左右臂"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: 54cd4bccefc048fcb56372e85f63d1a6
-msgid "Tianji M6"
-msgstr "Tianji M6"
+#: 7c2d89bfba204ea8bc9f8bcf00cd9889
+msgid "Tianji M6 CCS dual arm (14 joints)"
+msgstr "天机 M6 CCS 双臂（14 个关节）"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: 7bc3725369b04ab793e902a11bca8a35
-msgid "Other arms (configurable)"
-msgstr "其他机械臂（可配置）"
+#: 5bbe98643df34ebfbdc30ad971b722e8
+msgid "Other arms, through a `profiles.<robot>` profile"
+msgstr "其他机械臂，通过 `profiles.<robot>` 配置档"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:27
 #: fb07b512d32f4ff9b28577318847c6ab
 msgid "Usage"
 msgstr "使用方法"
 
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:29
-#: 3773483e8be9474c8ca3f46051156d8b
-msgid "ros2 launch teleop_joint_mapper mapper.launch.py robot:=tianji_m6\n"
-msgstr "ros2 launch teleop_joint_mapper mapper.launch.py robot:=tianji_m6\n"
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:33
+#: b7efea87146c4595bdc696f5328985e9
+msgid "ros2 launch teleop_joint_mapper teleop_joint_mapper.launch.py\n"
+msgstr "ros2 launch teleop_joint_mapper teleop_joint_mapper.launch.py\n"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:37
+#: 6212142bf149455e85f8f0495017916c
+msgid ""
+"The launch file takes a `config_file` argument. The default is the package "
+"`config/joint_mapper.yaml`."
+msgstr "启动文件接受 `config_file` 参数，默认为软件包内的 `config/joint_mapper.yaml`。"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:33
 #: d85bb45007b44d7cb9d94df60247534d
@@ -136,19 +161,55 @@ msgid "Description"
 msgstr "描述"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: c88799ef06f840ba8e649f90c5868850
-msgid "`/dexcap/joint_states`"
-msgstr "`/dexcap/joint_states`"
+#: 2af070a04e684443a7941762cf7cde27
+msgid "`/dexcap/left_arm`"
+msgstr "`/dexcap/left_arm`"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: a2acf4552bb649a68bfd45ebfe9d8425 b91bdb62cc3f4baa92ffe29ee7616651
-msgid "`JointState`"
-msgstr "`JointState`"
+#: 5c1a9b63f41c48739e96643f26934fa4 ab80036b5e3a4057a6f26b41f200aee1
+#: e535b33c095d4bfe9e6fe7bc9c337a37
+msgid "`sensor_msgs/msg/JointState`"
+msgstr "`sensor_msgs/msg/JointState`"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: 782b7f7282b04d1e8e14979fe0882c9d
-msgid "Glove input"
-msgstr "手套输入"
+#: 6636a3b6e8af47ebb4571c7278b35db3
+msgid "Left DexCap arm joints"
+msgstr "DexCap 左臂关节"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: f8c18eee5d3a4ca586e5df1ae95b4d51
+msgid "`/dexcap/right_arm`"
+msgstr "`/dexcap/right_arm`"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: 77826fcb63624035b133328c1926ea71
+msgid "Right DexCap arm joints"
+msgstr "DexCap 右臂关节"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: 2d1173cca8094c46b8bbba030de643b3
+msgid "`/joint_states`"
+msgstr "`/joint_states`"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: 31e229cd7ba64054a6f87a67a898fef1
+msgid "Current robot arm positions, used as the interpolation start"
+msgstr "机器人当前手臂位置，用作插值起点"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: 54568621bc45410a8e953a343b160d0c
+msgid "`/fsm_state`"
+msgstr "`/fsm_state`"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: c6742c1c6e9549a79463817e3524e8b1
+msgid "`std_msgs/msg/Int32`"
+msgstr "`std_msgs/msg/Int32`"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: 8932f3c5ebe14520adb41539cdfe3b01
+msgid "FSM state for MOVEJ gating"
+msgstr "用于 MOVEJ 门控的 FSM 状态"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:41
 #: 7c7f01ee990d48bdb7db06f5e450aeb2
@@ -156,77 +217,95 @@ msgid "Published"
 msgstr "发布"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: 04d5784d15d14e45bcfbbf41660073fa
-msgid "`/target_joint_positions`"
-msgstr "`/target_joint_positions`"
+#: 90ee5239e37b45c1941c1d7511940fd5
+msgid "`/ocs2_arm_controller/target_joint_position`"
+msgstr "`/ocs2_arm_controller/target_joint_position`"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
-#: 775706dcf76e4121b9afe597e083d7f0
-msgid "Robot targets"
-msgstr "机器人目标"
+#: ce039043ce6f47988ec2acf6f60afc66
+msgid "`std_msgs/msg/Float64MultiArray`"
+msgstr "`std_msgs/msg/Float64MultiArray`"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:5
+#: 17fa53d62e174b978bcf5ac93780f311
+msgid "14 dual-arm joint targets"
+msgstr "14 个双臂关节目标"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:47
 #: 5223ae860e7a457fb78dfa2cb13f2a22
 msgid "Configuration"
 msgstr "配置"
 
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:49
-#: d712ef79da054c188bd8fa20fbae75fc
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:58
+#: d683088130734062846dce8de2192094
 msgid ""
 "teleop_joint_mapper:\n"
 "  ros__parameters:\n"
 "    source: dexcap\n"
-"    target: tianji_m6\n"
-"    \n"
-"    joint_mapping:\n"
-"      dexcap_thumb_mcp: robot_thumb_base\n"
-"      dexcap_thumb_pip: robot_thumb_proximal\n"
-"      # ... more mappings\n"
-"    \n"
-"    scale_factors:\n"
-"      thumb: 1.0\n"
-"      index: 1.0\n"
-"      # ...\n"
+"    robot: tianji\n"
+"\n"
+"    left_arm_topic: /dexcap/left_arm\n"
+"    right_arm_topic: /dexcap/right_arm\n"
+"    robot_joint_states_topic: /joint_states\n"
+"    fsm_state_topic: /fsm_state\n"
+"    output_topic: /ocs2_arm_controller/target_joint_position\n"
+"    movej_state: 4\n"
+"    publish_rate: 1000.0\n"
+"    input_timeout: 0.2\n"
+"    require_robot_state: true\n"
+"\n"
+"    interpolation_type: ruckig  # online | ruckig\n"
+"\n"
+"    # q_robot = sign * q_source + offset_k * pi/2.\n"
+"    # Joint 7 uses sign * (source joints 7+8+9) + offset_k * pi/2.\n"
+"    profiles.tianji.left_sign: [-1.0, -1.0, -1.0, 1.0, -1.0, 1.0, 1.0]\n"
+"    profiles.tianji.left_offset_k: [1.0, -1.0, 0.0, 0.0, -1.0, 0.0, 0.0]\n"
+"    profiles.tianji.right_sign: [-1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0]\n"
+"    profiles.tianji.right_offset_k: [-1.0, -1.0, 0.0, 0.0, 1.0, 0.0, 0.0]\n"
 msgstr ""
 "teleop_joint_mapper:\n"
 "  ros__parameters:\n"
 "    source: dexcap\n"
-"    target: tianji_m6\n"
-"    \n"
-"    joint_mapping:\n"
-"      dexcap_thumb_mcp: robot_thumb_base\n"
-"      dexcap_thumb_pip: robot_thumb_proximal\n"
-"      # ... more mappings\n"
-"    \n"
-"    scale_factors:\n"
-"      thumb: 1.0\n"
-"      index: 1.0\n"
-"      # ...\n"
+"    robot: tianji\n"
+"\n"
+"    left_arm_topic: /dexcap/left_arm\n"
+"    right_arm_topic: /dexcap/right_arm\n"
+"    robot_joint_states_topic: /joint_states\n"
+"    fsm_state_topic: /fsm_state\n"
+"    output_topic: /ocs2_arm_controller/target_joint_position\n"
+"    movej_state: 4\n"
+"    publish_rate: 1000.0\n"
+"    input_timeout: 0.2\n"
+"    require_robot_state: true\n"
+"\n"
+"    interpolation_type: ruckig  # online | ruckig\n"
+"\n"
+"    # q_robot = sign * q_source + offset_k * pi/2.\n"
+"    # Joint 7 uses sign * (source joints 7+8+9) + offset_k * pi/2.\n"
+"    profiles.tianji.left_sign: [-1.0, -1.0, -1.0, 1.0, -1.0, 1.0, 1.0]\n"
+"    profiles.tianji.left_offset_k: [1.0, -1.0, 0.0, 0.0, -1.0, 0.0, 0.0]\n"
+"    profiles.tianji.right_sign: [-1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0]\n"
+"    profiles.tianji.right_offset_k: [-1.0, -1.0, 0.0, 0.0, 1.0, 0.0, 0.0]\n"
+
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:84
+#: e252462d042d477ba46015899d850d0f
+msgid ""
+"Each profile also sets `lower_limits` and `upper_limits` (14 values each). "
+"`robot` selects the profile."
+msgstr "每个配置档还设置 `lower_limits` 和 `upper_limits`（各 14 个值）。`robot` 选择配置档。"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:66
 #: c6e5ee31cf854700a15b3013752d53c1
 msgid "Trajectory Smoothing"
 msgstr "轨迹平滑"
 
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:68
-#: 299eece8572a4c2091acbf0c20eec97c
-msgid "Uses ruckig for smooth trajectories:"
-msgstr "使用 ruckig 生成平滑轨迹："
-
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:69
-#: f4c55c33d01d47aa85a4f2d8087a9926
-msgid "Velocity limits"
-msgstr "速度限制"
-
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:70
-#: 19e8f77a1caf46168fa6239e6e5b0ad8
-msgid "Acceleration limits"
-msgstr "加速度限制"
-
-#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:71
-#: 0b96b4ee4082454c914cf973f4b9c3de
-msgid "Jerk limits"
-msgstr "加加速度（jerk）限制"
+#: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:88
+#: d0bfcb38020146a7b49a859a0dbce230
+msgid ""
+"Ruckig generates the trajectory within the velocity, acceleration, and jerk "
+"limits. `interpolation_type: online` selects the online interpolator "
+"instead."
+msgstr "Ruckig 在速度、加速度和加加速度限制内生成轨迹。`interpolation_type: online` 则改用在线插值器。"
 
 #: ../../source/4-reference/teleop/4-teleop_joint_mapper.md:73
 #: b2022359ce794ae9ab23fb28ecaec19d
@@ -242,4 +321,68 @@ msgstr "[DexCap 系统](3-dexcap.md)"
 #: ccf6c678aafc46989bb38458a6d2e43d
 msgid "[DexCap Teleop How-To](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)"
 msgstr "[DexCap 遥操作指南](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)"
+
+#~ msgid "Translates DexCap glove joint angles to robot-specific joint commands:"
+#~ msgstr "将 DexCap 手套关节角转换为特定机器人的关节指令："
+
+#~ msgid "Joint remapping"
+#~ msgstr "关节重映射"
+
+#~ msgid "Scaling and limits"
+#~ msgstr "缩放与限位"
+
+#~ msgid "DexCap"
+#~ msgstr "DexCap"
+
+#~ msgid "Tianji M6"
+#~ msgstr "Tianji M6"
+
+#~ msgid "Other arms (configurable)"
+#~ msgstr "其他机械臂（可配置）"
+
+#~ msgid "Glove input"
+#~ msgstr "手套输入"
+
+#~ msgid "Robot targets"
+#~ msgstr "机器人目标"
+
+#~ msgid ""
+#~ "teleop_joint_mapper:\n"
+#~ "  ros__parameters:\n"
+#~ "    source: dexcap\n"
+#~ "    target: tianji_m6\n"
+#~ "    \n"
+#~ "    joint_mapping:\n"
+#~ "      dexcap_thumb_mcp: robot_thumb_base\n"
+#~ "      dexcap_thumb_pip: robot_thumb_proximal\n"
+#~ "      # ... more mappings\n"
+#~ "    \n"
+#~ "    scale_factors:\n"
+#~ "      thumb: 1.0\n"
+#~ "      index: 1.0\n"
+#~ "      # ...\n"
+#~ msgstr ""
+#~ "teleop_joint_mapper:\n"
+#~ "  ros__parameters:\n"
+#~ "    source: dexcap\n"
+#~ "    target: tianji_m6\n"
+#~ "    \n"
+#~ "    joint_mapping:\n"
+#~ "      dexcap_thumb_mcp: robot_thumb_base\n"
+#~ "      dexcap_thumb_pip: robot_thumb_proximal\n"
+#~ "      # ... more mappings\n"
+#~ "    \n"
+#~ "    scale_factors:\n"
+#~ "      thumb: 1.0\n"
+#~ "      index: 1.0\n"
+#~ "      # ...\n"
+
+#~ msgid "Uses ruckig for smooth trajectories:"
+#~ msgstr "使用 ruckig 生成平滑轨迹："
+
+#~ msgid "Acceleration limits"
+#~ msgstr "加速度限制"
+
+#~ msgid "Jerk limits"
+#~ msgstr "加加速度（jerk）限制"
 

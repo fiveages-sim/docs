@@ -12,8 +12,8 @@ Available through fa-py-libraries (public) or as standalone (private).
 
 | Headset | Support Level | Notes |
 |---------|---------------|-------|
-| **Pico Enterprise** | **Recommended** | USB 网络共享; **different App** from consumer Pico |
-| **Pico consumer** | Supported | Own App (not the Enterprise App); no USB-tether path here |
+| **Pico Enterprise** | **Recommended** | USB tethering (`USB 网络共享`); its own headset app, separate from the consumer Pico app |
+| **Pico consumer** | Supported | Consumer headset app; connects over Wi-Fi |
 | **Meta Quest** | Supported | Good consumer availability |
 
 ```{admonition} Pico Enterprise vs consumer
@@ -24,7 +24,7 @@ Pico **Enterprise** and Pico **consumer** are separate SKUs:
 1. Enterprise supports **USB shared networking (USB 网络共享)**.
 2. Each edition has its own headset App. Install the App that matches the headset.
 
-fa-py-libraries documents XRoboToolkit as “XRoboToolkit App + PC Service” and WebXR as the browser path (`./run.sh vr` / `./run.sh vr-xrt`). Store listings and ADB steps are in the headset and fa-py-libraries READMEs when they document them.
+fa-py-libraries documents XRoboToolkit as “XRoboToolkit App + PC Service” and WebXR as the browser path (`./run.sh vr` / `./run.sh vr-xrt`). See the **fa-py-libraries** README and the headset documentation for app installation.
 ```
 
 ## Purpose
@@ -36,7 +36,7 @@ Bridges VR tracking data to ROS 2 topics:
 
 ## Modes
 
-Both Pico and Meta Quest support **WebXR (Vuer)** and **XRoboToolkit** backends. Launch from **fa-py-libraries** (`./init.sh all` first). There is no `./run.sh vr --mode` flag.
+Both Pico and Meta Quest support **WebXR (Vuer)** and **XRoboToolkit** backends. Launch from **fa-py-libraries** (`./init.sh all` first). Select the backend with the `run.sh` subcommand (`vr` or `vr-xrt`).
 
 ### Web Mode (WebXR/Vuer)
 
@@ -70,8 +70,8 @@ Robot-side VR insertion is separate: set `enable_vr: true` in the description’
 
 ## Network Setup
 
-- **Pico Enterprise:** USB shared networking (USB 网络共享) can put the headset and PC on one network. Use the headset UI; no ADB steps here.
-- **Pico consumer / Quest:** Wi-Fi (or other IP) only for this doc.
+- **Pico Enterprise:** Enable USB tethering (`USB 网络共享`) in the headset settings to put the headset and the host PC on one network.
+- **Pico consumer / Meta Quest:** Connect the headset and the host PC to the same Wi-Fi or LAN.
 
 If the VR device is on a different network: Zenoh or DDS discovery, firewall, matching Domain IDs.
 

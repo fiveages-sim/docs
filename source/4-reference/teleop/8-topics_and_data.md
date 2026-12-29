@@ -42,7 +42,7 @@ Headset pose, stick axes, trigger pull, and the shared end-effector poses are th
 | `enabled` | `bool` | Event-bus handler is enabled |
 | `update_mode` | `bool` | `true` = UPDATE (follow); `false` = STORAGE |
 | `chassis_mode` | `bool` | `true` = chassis teleop (event 20); `false` = end-effector sticks |
-| `yb_pause_semantics` | `bool` | 全身 Y/B latch. `false` = WBC single-arm disable (停单臂). `true` = teleop pause (停发指令) |
+| `yb_pause_semantics` | `bool` | Full-body (`TOPOLOGY_FULL_BODY`) Y/B latch. `false` = WBC single-arm disable. `true` = teleop pause (stops sending commands) |
 | `left_arm_paused` / `right_arm_paused` | `bool` | That arm’s teleop pause |
 | `left_stick_plane` / `right_stick_plane` | `uint8` | Arm stick: `PLANE_XY` = `0`, `PLANE_Z_YAW` = `1` |
 | `body_stick_plane` | `uint8` | Waist left stick: `0` = XY, `1` = forward + roll |
@@ -50,17 +50,17 @@ Headset pose, stick axes, trigger pull, and the shared end-effector poses are th
 | `left_gripper_percent_mode` / `right_gripper_percent_mode` | `bool` | `true` = percent; `false` = open/close |
 | `mirror_movement` | `bool` | Mirror on or off |
 | `mirror_profile` | `uint8` | `MIRROR_PROFILE_A` = `0`, `MIRROR_PROFILE_B` = `1`. Used when `mirror_movement` is true |
-| `topology` | `uint8` | `TOPOLOGY_UNKNOWN` = `0`, `TOPOLOGY_SPLIT_BODY` = `1` (分体), `TOPOLOGY_FULL_BODY` = `2` (全身) |
+| `topology` | `uint8` | `TOPOLOGY_UNKNOWN` = `0`, `TOPOLOGY_SPLIT_BODY` = `1` (split-body), `TOPOLOGY_FULL_BODY` = `2` (full-body) |
 
-`mirror_movement` is the mirror latch. Pause, the gripper-mode flags, `update_mode`, and `topology` are on this message for the hand and the UI. The latched gripper mode is `left_gripper_percent_mode` / `right_gripper_percent_mode`. The open/close or percent command is on `*/target_command` and `*/target_percent`.
+Downstream hand nodes and UIs read the latched mode flags (mirror, pause, `update_mode`, `topology`, and `*_gripper_percent_mode`) from `TeleopModeState`. Gripper motion commands are sent separately on `*/target_command` and `*/target_percent`.
 
 ### 3.1 Arm pause and WBC arm enable
 
 `left_arm_paused` and `right_arm_paused` are the event-bus teleop pause for that arm. The headset, the foot pedal, and the exoskeleton all write this latch. WBC arm enable is `left_arm_state` and `right_arm_state` on `/ocs2_wbc_controller/current_state` (`WbcCurrentState`). Teleop pause and WBC enable are separate bits: an arm can be paused here while its WBC state is `ARM_ENABLED`.
 
-On 全身, event 16 switches what left **Y** / right **B** mean. After the switch, `yb_pause_semantics` holds the current meaning. `left_arm_state` and `right_arm_state` are the WBC enable bits. The button chord is on {ref}`Stop one arm vs stop sending VR commands <stop-one-arm-vs-stop-sending-vr-commands>`.
+On full-body topologies, event 16 switches what left **Y** / right **B** mean. After the switch, `yb_pause_semantics` holds the current meaning. `left_arm_state` and `right_arm_state` are the WBC enable bits. The button chord is on {ref}`Stop one arm vs stop sending VR commands <stop-one-arm-vs-stop-sending-vr-commands>`.
 
-Field values for `WbcCurrentState`: {ref}`wbc-current-state`. Mode strings on `/mode_command`: {ref}`wbc-mode-command`. `/mode_command` (`std_msgs/String` on the 全身 stack) switches the mode. `current_state` is the status you read.
+Field values for `WbcCurrentState`: {ref}`wbc-current-state`. Mode strings on `/mode_command`: {ref}`wbc-mode-command`. `/mode_command` (`std_msgs/String` on the full-body stack) switches the mode. `current_state` is the status you read.
 
 ### 3.2 When VR publishes arm and gripper targets
 
@@ -104,7 +104,7 @@ Only the joystick publishes `/fsm_command`.
 
 `VRInputHandler` in `arms_target_manager` reads this stream. In UPDATE it drives arm targets from `/teleop/left_ee_pose` and `/teleop/right_ee_pose`.
 
-`/teleop/left_ee_pose` and `/teleop/right_ee_pose` are `geometry_msgs/Pose` with no `header`. One node publishes that pair for a session:
+`/teleop/left_ee_pose` and `/teleop/right_ee_pose` use `geometry_msgs/Pose`, expressed in the robot world frame. One node publishes that pair for a session:
 
 | Node | Where it runs | What it publishes |
 |------|---------------|------------------------|
@@ -112,17 +112,21 @@ Only the joystick publishes `/fsm_command`.
 | `dexcap_cartesian_teleop` | `dexcap_teleop` | Both arms from exoskeleton forward kinematics. Default 100 Hz. Stale input (default 0.1 s) stops the pair |
 | `tracker_openvr` | [vive_tracker_teleop](6-vive_tracker.md) | Absolute Vive Tracker poses. Default `publish_rate_hz` is 120. A side with no tracker publishes an identity pose while any live side is enabled |
 
-With Wuji gloves (`wuji_glove_teleop`), arm pose on this pair comes from `tracker_openvr`. The glove node reads `/teleop/controller_state` and `/teleop/mirror_mode`, and publishes finger commands on its own topics. [wuji_glove_teleop](5-wuji_glove.md).
+With Wuji gloves (`wuji_glove_teleop`), arm pose on this pair comes from `tracker_openvr`. The glove command node (`hand_command_sink`) reads `/teleop/controller_state` and `/teleop/mirror_mode`, and publishes finger commands on `/{side}_hand_controller/target_joint_position`. See [wuji_glove_teleop](5-wuji_glove.md).
 
-`dexcap_cartesian_teleop` reads `/teleop/controller_state` and rebases its virtual pose when the code becomes `4`. Headset pose, sticks, triggers, and `/teleop/xrt_diag` come from `xr_target_node`. In a DexCap-only session, publish a zero `Twist` on `/teleop/thumbstick_axes` so `VRInputHandler` can finish a pending stick-centered check. The command is in the [dexcap_teleop README](https://github.com/fiveages-sim/dexcap_teleop_ws/blob/main/src/dexcap_teleop/README.md). Run that zero publisher by itself on `/teleop/thumbstick_axes`.
+- **DexCap pose rebasing:** `dexcap_cartesian_teleop` reads `/teleop/controller_state` and rebases its virtual pose when the code becomes `4`.
+- **Headset stream:** headset pose, sticks, triggers, and `/teleop/xrt_diag` come from `xr_target_node`.
+- **DexCap-only sessions (no VR headset):** `VRInputHandler` uses the continuous `/teleop/thumbstick_axes` stream to confirm that the stick is centered. A DexCap-only session has no VR controller, so publish a zero `geometry_msgs/msg/Twist` on `/teleop/thumbstick_axes` for the whole session, and keep it the only publisher on that topic:
 
-The field layout is [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md).
+:::{code-block} bash
+ros2 topic pub -r 20 /teleop/thumbstick_axes geometry_msgs/msg/Twist '{}'
+:::
 
 | Topic | Type | Who publishes | Contents |
 |-------|------|---------------|----------|
 | `/teleop/head_pose` | `geometry_msgs/Pose` | `xr_target_node`, every frame | Headset 6-DOF pose |
-| `/teleop/left_ee_pose` | `geometry_msgs/Pose` | `xr_target_node`, `dexcap_cartesian_teleop`, or `tracker_openvr` | Left 6-DOF pose, no `header` |
-| `/teleop/right_ee_pose` | `geometry_msgs/Pose` | `xr_target_node`, `dexcap_cartesian_teleop`, or `tracker_openvr` | Right 6-DOF pose, no `header` |
+| `/teleop/left_ee_pose` | `geometry_msgs/Pose` | `xr_target_node`, `dexcap_cartesian_teleop`, or `tracker_openvr` | Left 6-DOF pose |
+| `/teleop/right_ee_pose` | `geometry_msgs/Pose` | `xr_target_node`, `dexcap_cartesian_teleop`, or `tracker_openvr` | Right 6-DOF pose |
 | `/teleop/controller_state` | `std_msgs/Int32` | `xr_target_node`, every frame | Button event code. `0` means no edge this frame. The foot pedal sends the same codes on namespaced `teleop/controller_state` |
 | `/teleop/thumbstick_axes` | `geometry_msgs/Twist` | `xr_target_node`, every frame | Left stick in `linear.x` / `linear.y`, right stick in `angular.x` / `angular.y` (about −1 to 1). Inside the 0.1 deadzone the value is `0.0`. A DexCap-only session adds a zero `Twist` here |
 | `/teleop/trigger_values` | `geometry_msgs/Twist` | `xr_target_node`, every frame | Left trigger pull in `linear.x`, right trigger pull in `angular.x`. `0.0` is released, `1.0` is full |
@@ -138,7 +142,11 @@ These `/teleop/...` names are root topics. `teleop/mode_state` follows the robot
 
 The fa-py-libraries `./run.sh vr-record` bag records the headset pose, button, stick, and trigger topics: `/teleop/head_pose`, both end-effector poses, `/teleop/controller_state`, `/teleop/thumbstick_axes`, and `/teleop/trigger_values`.
 
-Optical wrist presets also publish `/teleop/optical_r0_caps`, `/teleop/optical_r0_request`, `/teleop/optical_r0_ready`, and `/teleop/mirror_mode`. The handshake is in [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md). The dexterous-hand joint command on that path is `q_des` ([xr_hand_retarget README](https://github.com/fiveages-sim/xr_hand_retarget/blob/main/README.md)). Launch and the headset panel: {ref}`Hand tracking <vr-hand-tracking>`.
+**Optical hand tracking:**
+
+- Optical wrist presets also publish `/teleop/optical_r0_caps`, `/teleop/optical_r0_request`, `/teleop/optical_r0_ready`, and `/teleop/mirror_mode`.
+- The dexterous-hand joint command on that path is `q_des` ([xr_hand_retarget README](https://github.com/fiveages-sim/xr_hand_retarget/blob/main/README.md)).
+- Launch and the headset panel: {ref}`Hand tracking <vr-hand-tracking>`.
 
 (teleop-event-codes)=
 ## 6. VR teleop event codes (`/teleop/controller_state`)

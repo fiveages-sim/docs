@@ -234,9 +234,12 @@ msgid "`yb_pause_semantics`"
 msgstr "`yb_pause_semantics`"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
-#: 50106ae5b4894797857494b6839660b5
-msgid "全身 Y/B latch. `false` = WBC single-arm disable (停单臂). `true` = teleop pause (停发指令)"
-msgstr "全身下 Y/B 锁存。`false` 为 WBC 停单臂。`true` 为遥操暂停（停发指令）"
+#: eb1f7e6266f24454a6d252023dea2432
+msgid ""
+"Full-body (`TOPOLOGY_FULL_BODY`) Y/B latch. `false` = WBC single-arm "
+"disable. `true` = teleop pause (stops sending commands)"
+msgstr ""
+"全身（`TOPOLOGY_FULL_BODY`）Y/B 锁存。`false` = WBC 停单臂。`true` = 遥操作暂停（停止发送指令）"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
 #: 136b700e2e674aec974f468ef20d0f20
@@ -321,14 +324,25 @@ msgid "`topology`"
 msgstr "`topology`"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
-#: e9aa41ae5ccc47c390b212afafe3aa02
-msgid "`TOPOLOGY_UNKNOWN` = `0`, `TOPOLOGY_SPLIT_BODY` = `1` (分体), `TOPOLOGY_FULL_BODY` = `2` (全身)"
-msgstr "`TOPOLOGY_UNKNOWN` = `0`，`TOPOLOGY_SPLIT_BODY` = `1`（分体），`TOPOLOGY_FULL_BODY` = `2`（全身）"
+#: abbd2ea65d374538adba4a73fb05cb61
+msgid ""
+"`TOPOLOGY_UNKNOWN` = `0`, `TOPOLOGY_SPLIT_BODY` = `1` (split-body), "
+"`TOPOLOGY_FULL_BODY` = `2` (full-body)"
+msgstr ""
+"`TOPOLOGY_UNKNOWN` = `0`，`TOPOLOGY_SPLIT_BODY` = "
+"`1`（分体），`TOPOLOGY_FULL_BODY` = `2`（全身）"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:55
-#: 43f08d0ffa0a4f7ea6d2c2ed967650ae
-msgid "`mirror_movement` is the mirror latch. Pause, the gripper-mode flags, `update_mode`, and `topology` are on this message for the hand and the UI. The latched gripper mode is `left_gripper_percent_mode` / `right_gripper_percent_mode`. The open/close or percent command is on `*/target_command` and `*/target_percent`."
-msgstr "`mirror_movement` 是镜像锁存。暂停、夹爪模式、`update_mode` 和 `topology` 也在这条消息上，给手和界面读。锁存的夹爪模式是 `left_gripper_percent_mode` / `right_gripper_percent_mode`。开合或比例命令在 `*/target_command` 和 `*/target_percent` 上。"
+#: 97161e526a9b4f5d98993be4dadb1000
+msgid ""
+"Downstream hand nodes and UIs read the latched mode flags (mirror, pause, "
+"`update_mode`, `topology`, and `*_gripper_percent_mode`) from "
+"`TeleopModeState`. Gripper motion commands are sent separately on "
+"`*/target_command` and `*/target_percent`."
+msgstr ""
+"下游手部节点和 UI 从 `TeleopModeState` 读取锁存的模式标志（镜像、暂停、`update_mode`、`topology` 和 "
+"`*_gripper_percent_mode`）。夹爪运动命令另行通过 `*/target_command` 和 `*/target_percent`"
+" 发送。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:57
 #: d4da7e8c64a3414c938deac50b133bc8
@@ -341,16 +355,31 @@ msgid "`left_arm_paused` and `right_arm_paused` are the event-bus teleop pause f
 msgstr "`left_arm_paused` 和 `right_arm_paused` 是这条手臂在事件总线上的遥操暂停。头显、脚踏板和外骨骼都会写这个锁存。WBC 手臂使能是 `/ocs2_wbc_controller/current_state`（`WbcCurrentState`）上的 `left_arm_state` 和 `right_arm_state`。遥操暂停和 WBC 使能是两组位：手臂可以在这里暂停，同时 WBC 状态仍是 `ARM_ENABLED`。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:61
-#: a461c53f4a9440199abf9e20399e6e55
+#: 56a4689415d6477582a4eee50490d546
 #, python-brace-format
-msgid "On 全身, event 16 switches what left **Y** / right **B** mean. After the switch, `yb_pause_semantics` holds the current meaning. `left_arm_state` and `right_arm_state` are the WBC enable bits. The button chord is on {ref}`Stop one arm vs stop sending VR commands <stop-one-arm-vs-stop-sending-vr-commands>`."
-msgstr "在全身下，事件 16 切换左 **Y** / 右 **B** 的含义。切换之后，当前含义记在 `yb_pause_semantics`。`left_arm_state` 和 `right_arm_state` 是 WBC 的使能位。按键组合见 {ref}`停单臂 vs 停发指令 <stop-one-arm-vs-stop-sending-vr-commands>`。"
+msgid ""
+"On full-body topologies, event 16 switches what left **Y** / right **B** "
+"mean. After the switch, `yb_pause_semantics` holds the current meaning. "
+"`left_arm_state` and `right_arm_state` are the WBC enable bits. The button "
+"chord is on {ref}`Stop one arm vs stop sending VR commands <stop-one-arm-vs-"
+"stop-sending-vr-commands>`."
+msgstr ""
+"在全身拓扑上，事件 16 切换左 **Y** / 右 **B** 的含义。切换后，`yb_pause_semantics` "
+"保存当前含义。`left_arm_state` 和 `right_arm_state` 是 WBC 使能位。按键组合见 {ref}`停单臂与停止发送 "
+"VR 指令 <stop-one-arm-vs-stop-sending-vr-commands>`。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:63
-#: a3c93767bafa4bc7a18fae23cb98719d
+#: e6fe3e2e1a8a4035ae38ddfc266faabd
 #, python-brace-format
-msgid "Field values for `WbcCurrentState`: {ref}`wbc-current-state`. Mode strings on `/mode_command`: {ref}`wbc-mode-command`. `/mode_command` (`std_msgs/String` on the 全身 stack) switches the mode. `current_state` is the status you read."
-msgstr "`WbcCurrentState` 各字段的取值见 {ref}`wbc-current-state`。`/mode_command` 上的模式字符串见 {ref}`wbc-mode-command`。`/mode_command`（全身栈上的 `std_msgs/String`）用来切换模式。`current_state` 是读回来的状态。"
+msgid ""
+"Field values for `WbcCurrentState`: {ref}`wbc-current-state`. Mode strings "
+"on `/mode_command`: {ref}`wbc-mode-command`. `/mode_command` "
+"(`std_msgs/String` on the full-body stack) switches the mode. "
+"`current_state` is the status you read."
+msgstr ""
+"`WbcCurrentState` 的字段取值见 {ref}`wbc-current-state`。`/mode_command` 上的模式字符串见 "
+"{ref}`wbc-mode-command`。`/mode_command`（全身栈上的 "
+"`std_msgs/String`）用于切换模式。`current_state` 是读取的状态。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:65
 #: 9f5df9619e5046e692334c5e891a4a80
@@ -524,9 +553,14 @@ msgid "`VRInputHandler` in `arms_target_manager` reads this stream. In UPDATE it
 msgstr "`arms_target_manager` 里的 `VRInputHandler` 读取这条流。UPDATE 时，它用 `/teleop/left_ee_pose` 和 `/teleop/right_ee_pose` 驱动手臂目标。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:107
-#: 3c2e0b56e6984c6883c28d72d8f4fb36
-msgid "`/teleop/left_ee_pose` and `/teleop/right_ee_pose` are `geometry_msgs/Pose` with no `header`. One node publishes that pair for a session:"
-msgstr "`/teleop/left_ee_pose` 和 `/teleop/right_ee_pose` 是不带 `header` 的 `geometry_msgs/Pose`。一次会话里，这对话题由一个节点发布："
+#: a5f027ea74ba4d03904a21b47f6b739d
+msgid ""
+"`/teleop/left_ee_pose` and `/teleop/right_ee_pose` use `geometry_msgs/Pose`,"
+" expressed in the robot world frame. One node publishes that pair for a "
+"session:"
+msgstr ""
+"`/teleop/left_ee_pose` 和 `/teleop/right_ee_pose` 使用 "
+"`geometry_msgs/Pose`，在机器人世界坐标系中表示。一次会话里，这对话题由一个节点发布："
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
 #: df063fac761c465f8e5d370b1507f79f
@@ -590,19 +624,58 @@ msgid "Absolute Vive Tracker poses. Default `publish_rate_hz` is 120. A side wit
 msgstr "Vive Tracker 的绝对位姿。默认 `publish_rate_hz` 为 120。只要还有一侧在发，没装 Tracker 的那一侧就发单位位姿"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:115
-#: 17a1e459e8e64e5f9d6b1f158573159d
-msgid "With Wuji gloves (`wuji_glove_teleop`), arm pose on this pair comes from `tracker_openvr`. The glove node reads `/teleop/controller_state` and `/teleop/mirror_mode`, and publishes finger commands on its own topics. [wuji_glove_teleop](5-wuji_glove.md)."
-msgstr "舞肌手套（`wuji_glove_teleop`）跟臂时，这对话题上的手臂位姿来自 `tracker_openvr`。手套节点读取 `/teleop/controller_state` 和 `/teleop/mirror_mode`，手指命令发在它自己的话题上。[wuji_glove_teleop](5-wuji_glove.md)。"
+#: e36aef6e2c55421b900a1d70c17322b6
+#, python-brace-format
+msgid ""
+"With Wuji gloves (`wuji_glove_teleop`), arm pose on this pair comes from "
+"`tracker_openvr`. The glove command node (`hand_command_sink`) reads "
+"`/teleop/controller_state` and `/teleop/mirror_mode`, and publishes finger "
+"commands on `/{side}_hand_controller/target_joint_position`. See "
+"[wuji_glove_teleop](5-wuji_glove.md)."
+msgstr ""
+"使用舞肌手套（`wuji_glove_teleop`）时，这对话题上的手臂位姿来自 "
+"`tracker_openvr`。手套命令节点（`hand_command_sink`）读取 `/teleop/controller_state` 和 "
+"`/teleop/mirror_mode`，并将手指命令发布在 "
+"`/{side}_hand_controller/target_joint_position` 上。见 "
+"[wuji_glove_teleop](5-wuji_glove.md)。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:117
-#: c0a84fc6559342cabdc3a3ab38dcfa93
-msgid "`dexcap_cartesian_teleop` reads `/teleop/controller_state` and rebases its virtual pose when the code becomes `4`. Headset pose, sticks, triggers, and `/teleop/xrt_diag` come from `xr_target_node`. In a DexCap-only session, publish a zero `Twist` on `/teleop/thumbstick_axes` so `VRInputHandler` can finish a pending stick-centered check. The command is in the [dexcap_teleop README](https://github.com/fiveages-sim/dexcap_teleop_ws/blob/main/src/dexcap_teleop/README.md). Run that zero publisher by itself on `/teleop/thumbstick_axes`."
-msgstr "`dexcap_cartesian_teleop` 读取 `/teleop/controller_state`，事件码变为 `4` 时重设虚拟位姿的基准。头显位姿、摇杆、扳机和 `/teleop/xrt_diag` 由 `xr_target_node` 发布。只跑 DexCap 时，在 `/teleop/thumbstick_axes` 上发一条全零 `Twist`，让 `VRInputHandler` 做完待处理的摇杆回中检查。命令写在 [dexcap_teleop README](https://github.com/fiveages-sim/dexcap_teleop_ws/blob/main/src/dexcap_teleop/README.md)。这条零值发布单独占着 `/teleop/thumbstick_axes`。"
+#: a583b0eb35aa4150a73a49ae39a35610
+msgid ""
+"**DexCap pose rebasing:** `dexcap_cartesian_teleop` reads "
+"`/teleop/controller_state` and rebases its virtual pose when the code "
+"becomes `4`."
+msgstr ""
+"**DexCap 位姿重置：** `dexcap_cartesian_teleop` 读取 "
+"`/teleop/controller_state`，在事件码变为 `4` 时重置其虚拟位姿。"
+
+#: ../../source/4-reference/teleop/8-topics_and_data.md:118
+#: 75ea33467f134abfb097987520232597
+msgid ""
+"**Headset stream:** headset pose, sticks, triggers, and `/teleop/xrt_diag` "
+"come from `xr_target_node`."
+msgstr "**头显数据流：** 头显位姿、摇杆、扳机和 `/teleop/xrt_diag` 来自 `xr_target_node`。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:119
-#: cf2823c789834738a04cd005ee4413b6
-msgid "The field layout is [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md)."
-msgstr "字段排布见 [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md)。"
+#: 5f074a5a934548f4a098217918f46949
+msgid ""
+"**DexCap-only sessions (no VR headset):** `VRInputHandler` uses the "
+"continuous `/teleop/thumbstick_axes` stream to confirm that the stick is "
+"centered. A DexCap-only session has no VR controller, so publish a zero "
+"`geometry_msgs/msg/Twist` on `/teleop/thumbstick_axes` for the whole "
+"session, and keep it the only publisher on that topic:"
+msgstr ""
+"**仅 DexCap 的会话（无 VR 头显）：** `VRInputHandler` 依赖持续的 `/teleop/thumbstick_axes` "
+"数据确认摇杆已回中。仅 DexCap 的会话没有 VR 手柄，因此在整个会话期间向 `/teleop/thumbstick_axes` 发布全零的 "
+"`geometry_msgs/msg/Twist`，并让它成为该话题的唯一发布者："
+
+#: ../../source/4-reference/teleop/8-topics_and_data.md:121
+#: 7a433e118d06499286cfc7e629cca336
+#, python-brace-format
+msgid ""
+"ros2 topic pub -r 20 /teleop/thumbstick_axes geometry_msgs/msg/Twist '{}'"
+msgstr ""
+"ros2 topic pub -r 20 /teleop/thumbstick_axes geometry_msgs/msg/Twist '{}'"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
 #: 64f50cede9784163b5338421d4e2d304
@@ -651,20 +724,20 @@ msgstr "`/teleop/left_ee_pose`"
 msgid "`xr_target_node`, `dexcap_cartesian_teleop`, or `tracker_openvr`"
 msgstr "`xr_target_node`、`dexcap_cartesian_teleop` 或 `tracker_openvr`"
 
-#: ../../source/4-reference/teleop/8-topics_and_data.md:27
-#: adda7975b4f949a8b42d8a30da4e317b
-msgid "Left 6-DOF pose, no `header`"
-msgstr "左侧 6 自由度位姿，无 `header`"
+#: ../../source/4-reference/teleop/8-topics_and_data.md:121
+#: 942bc491bb7c4beca27d6c8c0ae62706
+msgid "Left 6-DOF pose"
+msgstr "左侧 6 自由度位姿"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
 #: 8785e29ec69246278bb1f42796e63ae5
 msgid "`/teleop/right_ee_pose`"
 msgstr "`/teleop/right_ee_pose`"
 
-#: ../../source/4-reference/teleop/8-topics_and_data.md:27
-#: 83e0e84e28524d019dae251cfe41932e
-msgid "Right 6-DOF pose, no `header`"
-msgstr "右侧 6 自由度位姿，无 `header`"
+#: ../../source/4-reference/teleop/8-topics_and_data.md:121
+#: 4d82259f81c342d69313daa08313d3d9
+msgid "Right 6-DOF pose"
+msgstr "右侧 6 自由度位姿"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:27
 #: 786bc68633ed47e382d34624ef2f5a8c
@@ -752,11 +825,37 @@ msgstr "这些 `/teleop/...` 名称是根话题。`teleop/mode_state` 跟随机�
 msgid "The fa-py-libraries `./run.sh vr-record` bag records the headset pose, button, stick, and trigger topics: `/teleop/head_pose`, both end-effector poses, `/teleop/controller_state`, `/teleop/thumbstick_axes`, and `/teleop/trigger_values`."
 msgstr "fa-py-libraries 的 `./run.sh vr-record` 录包包含头显位姿、按键、摇杆和扳机：`/teleop/head_pose`、左右末端位姿、`/teleop/controller_state`、`/teleop/thumbstick_axes` 和 `/teleop/trigger_values`。"
 
-#: ../../source/4-reference/teleop/8-topics_and_data.md:141
-#: 527a887decff44a7a7b6ec498b88046e
+#: ../../source/4-reference/teleop/8-topics_and_data.md:145
+#: be2af0c28cdc44e88bf8eba4be796e29
+msgid "**Optical hand tracking:**"
+msgstr "**光学手部追踪：**"
+
+#: ../../source/4-reference/teleop/8-topics_and_data.md:147
+#: 7e1127da65be443b9c8471f45d1c9727
+msgid ""
+"Optical wrist presets also publish `/teleop/optical_r0_caps`, "
+"`/teleop/optical_r0_request`, `/teleop/optical_r0_ready`, and "
+"`/teleop/mirror_mode`."
+msgstr ""
+"光学腕预设还会发布 "
+"`/teleop/optical_r0_caps`、`/teleop/optical_r0_request`、`/teleop/optical_r0_ready`"
+" 和 `/teleop/mirror_mode`。"
+
+#: ../../source/4-reference/teleop/8-topics_and_data.md:148
+#: f806ec04948942e896d85e820c0fbdcb
+msgid ""
+"The dexterous-hand joint command on that path is `q_des` ([xr_hand_retarget "
+"README](https://github.com/fiveages-"
+"sim/xr_hand_retarget/blob/main/README.md))."
+msgstr ""
+"该路径上的灵巧手关节命令是 `q_des`（[xr_hand_retarget README](https://github.com/fiveages-"
+"sim/xr_hand_retarget/blob/main/README.md)）。"
+
+#: ../../source/4-reference/teleop/8-topics_and_data.md:149
+#: 1411a272892e40969d0641dbecf12323
 #, python-brace-format
-msgid "Optical wrist presets also publish `/teleop/optical_r0_caps`, `/teleop/optical_r0_request`, `/teleop/optical_r0_ready`, and `/teleop/mirror_mode`. The handshake is in [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md). The dexterous-hand joint command on that path is `q_des` ([xr_hand_retarget README](https://github.com/fiveages-sim/xr_hand_retarget/blob/main/README.md)). Launch and the headset panel: {ref}`Hand tracking <vr-hand-tracking>`."
-msgstr "光学腕预设还会发布 `/teleop/optical_r0_caps`、`/teleop/optical_r0_request`、`/teleop/optical_r0_ready` 和 `/teleop/mirror_mode`。握手在 [PROTOCOL_CN.md](https://github.com/fiveages-sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md)。这条路径上的灵巧手关节命令是 `q_des`（[xr_hand_retarget README](https://github.com/fiveages-sim/xr_hand_retarget/blob/main/README.md)）。启动和头显面板见 {ref}`手部追踪 <vr-hand-tracking>`。"
+msgid "Launch and the headset panel: {ref}`Hand tracking <vr-hand-tracking>`."
+msgstr "启动和头显面板见 {ref}`手部追踪 <vr-hand-tracking>`。"
 
 #: ../../source/4-reference/teleop/8-topics_and_data.md:144
 #: 5502fbfdf89e4e238b61ed3e57f4e3da
@@ -1391,4 +1490,65 @@ msgstr "[vr_pose_publisher](1-vr_pose_publisher.md)"
 
 #~ msgid "Diagnostic. Downstream control can skip it"
 #~ msgstr "诊断信息。下游控制可以不订"
+
+#~ msgid ""
+#~ "`mirror_movement` is the mirror latch. Pause, the gripper-mode flags, "
+#~ "`update_mode`, and `topology` are on this message for the hand and the UI. "
+#~ "The latched gripper mode is `left_gripper_percent_mode` / "
+#~ "`right_gripper_percent_mode`. The open/close or percent command is on "
+#~ "`*/target_command` and `*/target_percent`."
+#~ msgstr ""
+#~ "`mirror_movement` 是镜像锁存。暂停、夹爪模式、`update_mode` 和 `topology` "
+#~ "也在这条消息上，给手和界面读。锁存的夹爪模式是 `left_gripper_percent_mode` / "
+#~ "`right_gripper_percent_mode`。开合或比例命令在 `*/target_command` 和 "
+#~ "`*/target_percent` 上。"
+
+#~ msgid ""
+#~ "`dexcap_cartesian_teleop` reads `/teleop/controller_state` and rebases its "
+#~ "virtual pose when the code becomes `4`. Headset pose, sticks, triggers, and "
+#~ "`/teleop/xrt_diag` come from `xr_target_node`. In a DexCap-only session, "
+#~ "publish a zero `Twist` on `/teleop/thumbstick_axes` so `VRInputHandler` can "
+#~ "finish a pending stick-centered check. The command is in the [dexcap_teleop "
+#~ "README](https://github.com/fiveages-"
+#~ "sim/dexcap_teleop_ws/blob/main/src/dexcap_teleop/README.md). Run that zero "
+#~ "publisher by itself on `/teleop/thumbstick_axes`."
+#~ msgstr ""
+#~ "`dexcap_cartesian_teleop` 读取 `/teleop/controller_state`，事件码变为 `4` "
+#~ "时重设虚拟位姿的基准。头显位姿、摇杆、扳机和 `/teleop/xrt_diag` 由 `xr_target_node` 发布。只跑 DexCap "
+#~ "时，在 `/teleop/thumbstick_axes` 上发一条全零 `Twist`，让 `VRInputHandler` "
+#~ "做完待处理的摇杆回中检查。命令写在 [dexcap_teleop README](https://github.com/fiveages-"
+#~ "sim/dexcap_teleop_ws/blob/main/src/dexcap_teleop/README.md)。这条零值发布单独占着 "
+#~ "`/teleop/thumbstick_axes`。"
+
+#~ msgid ""
+#~ "The field layout is [PROTOCOL_CN.md](https://github.com/fiveages-"
+#~ "sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md)."
+#~ msgstr ""
+#~ "字段排布见 [PROTOCOL_CN.md](https://github.com/fiveages-"
+#~ "sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md)。"
+
+#~ msgid "Left 6-DOF pose, no `header`"
+#~ msgstr "左侧 6 自由度位姿，无 `header`"
+
+#~ msgid "Right 6-DOF pose, no `header`"
+#~ msgstr "右侧 6 自由度位姿，无 `header`"
+
+#~ msgid ""
+#~ "Optical wrist presets also publish `/teleop/optical_r0_caps`, "
+#~ "`/teleop/optical_r0_request`, `/teleop/optical_r0_ready`, and "
+#~ "`/teleop/mirror_mode`. The handshake is in "
+#~ "[PROTOCOL_CN.md](https://github.com/fiveages-"
+#~ "sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md). The dexterous-hand "
+#~ "joint command on that path is `q_des` ([xr_hand_retarget "
+#~ "README](https://github.com/fiveages-"
+#~ "sim/xr_hand_retarget/blob/main/README.md)). Launch and the headset panel: "
+#~ "{ref}`Hand tracking <vr-hand-tracking>`."
+#~ msgstr ""
+#~ "光学腕预设还会发布 "
+#~ "`/teleop/optical_r0_caps`、`/teleop/optical_r0_request`、`/teleop/optical_r0_ready`"
+#~ " 和 `/teleop/mirror_mode`。握手在 [PROTOCOL_CN.md](https://github.com/fiveages-"
+#~ "sim/vr_pose_publisher/blob/main/docs/PROTOCOL_CN.md)。这条路径上的灵巧手关节命令是 "
+#~ "`q_des`（[xr_hand_retarget README](https://github.com/fiveages-"
+#~ "sim/xr_hand_retarget/blob/main/README.md)）。启动和头显面板见 {ref}`手部追踪 <vr-hand-"
+#~ "tracking>`。"
 

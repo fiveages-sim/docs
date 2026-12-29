@@ -71,9 +71,11 @@ msgid "**Recommended**"
 msgstr "**推荐**"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:5
-#: 9592b15c1c04432a93ae0ef0cc177dee
-msgid "USB 网络共享; **different App** from consumer Pico"
-msgstr "USB 网络共享；**App 与消费版 Pico 不同**"
+#: a83b953d0c6e4cfca8ea2ab3670f7afa
+msgid ""
+"USB tethering (`USB 网络共享`); its own headset app, separate from the consumer "
+"Pico app"
+msgstr "USB 网络共享（`USB 网络共享`）；使用自己的头显 App，与消费版 Pico 的 App 分开"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:5
 #: 048a13aeb3734b41992682493d58b8b0
@@ -86,9 +88,9 @@ msgid "Supported"
 msgstr "支持"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:5
-#: b18ebf8f9ade42879ce310189827fab8
-msgid "Own App (not the Enterprise App); no USB-tether path here"
-msgstr "使用自己的 App（不是企业版 App）；本文不记录 USB 网络共享路径"
+#: 4685fcc9e2f1472183d71266c9a3838e
+msgid "Consumer headset app; connects over Wi-Fi"
+msgstr "消费版头显 App；通过 Wi-Fi 连接"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:5
 #: d1cfc06e72554199b77de88002b8aa3c
@@ -123,13 +125,16 @@ msgid ""
 msgstr "每个版本有自己的头显 App。安装与头显对应的 App。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:27
-#: 72e4e818de3d4fbaba42b75cb7e62ebe
+#: 5a54cf818a3048d6b14861fc9ffff8f3
 msgid ""
-"fa-py-libraries documents XRoboToolkit as “XRoboToolkit App + PC Service”"
-" and WebXR as the browser path (`./run.sh vr` / `./run.sh vr-xrt`). Store"
-" listings and ADB steps are in the headset and fa-py-libraries READMEs "
-"when they document them."
-msgstr "fa-py-libraries 把 XRoboToolkit 写成「XRoboToolkit App + PC Service」，把 WebXR 写成浏览器路径（`./run.sh vr` / `./run.sh vr-xrt`）。商店条目和 ADB 步骤以头显和 fa-py-libraries README 里写到的为准。"
+"fa-py-libraries documents XRoboToolkit as “XRoboToolkit App + PC Service” "
+"and WebXR as the browser path (`./run.sh vr` / `./run.sh vr-xrt`). See the "
+"**fa-py-libraries** README and the headset documentation for app "
+"installation."
+msgstr ""
+"fa-py-libraries 把 XRoboToolkit 写成「XRoboToolkit App + PC Service」，把 WebXR "
+"写成浏览器路径（`./run.sh vr` / `./run.sh vr-xrt`）。App 安装见 **fa-py-libraries** "
+"README 和头显文档。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:30
 #: fcadf31866f74d49bdcdca7ae84e2979
@@ -162,14 +167,14 @@ msgid "Modes"
 msgstr "模式"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:39
-#: 864ec876291d427d8d64e32074de672a
+#: c115d1d9f65749029e925edf6c767ff0
 msgid ""
 "Both Pico and Meta Quest support **WebXR (Vuer)** and **XRoboToolkit** "
-"backends. Launch from **fa-py-libraries** (`./init.sh all` first). There "
-"is no `./run.sh vr --mode` flag."
+"backends. Launch from **fa-py-libraries** (`./init.sh all` first). Select "
+"the backend with the `run.sh` subcommand (`vr` or `vr-xrt`)."
 msgstr ""
 "Pico 和 Meta Quest 都支持 **WebXR (Vuer)** 和 **XRoboToolkit** 后端。从 **fa-py-"
-"libraries** 启动（先 `./init.sh all`）。没有 `./run.sh vr --mode` 参数。"
+"libraries** 启动（先 `./init.sh all`）。用 `run.sh` 子命令（`vr` 或 `vr-xrt`）选择后端。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:41
 #: 265645a87ba04ce08081435589a919ba
@@ -272,16 +277,18 @@ msgid "Network Setup"
 msgstr "网络设置"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:73
-#: fbbaa2c0ccc040768352884d0ef7482b
+#: 83dec5bc6b8e48ad85e4e12c2376febb
 msgid ""
-"**Pico Enterprise:** USB shared networking (USB 网络共享) can put the headset"
-" and PC on one network. Use the headset UI; no ADB steps here."
-msgstr "**Pico 企业版：** USB 网络共享可将头显与电脑放在同一网络。使用头显界面；此处不写 ADB 步骤。"
+"**Pico Enterprise:** Enable USB tethering (`USB 网络共享`) in the headset "
+"settings to put the headset and the host PC on one network."
+msgstr "**Pico 企业版：** 在头显设置中开启 USB 网络共享（`USB 网络共享`），让头显与主机处于同一网络。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:74
-#: 916c989bd06d4107aabcd0d3eda200cf
-msgid "**Pico consumer / Quest:** Wi-Fi (or other IP) only for this doc."
-msgstr "**Pico 消费版 / Quest：** 本文仅记录 Wi-Fi（或其他 IP）。"
+#: 9bfbb66291dd4973a737a9d68c597bb3
+msgid ""
+"**Pico consumer / Meta Quest:** Connect the headset and the host PC to the "
+"same Wi-Fi or LAN."
+msgstr "**Pico 消费版 / Meta Quest：** 将头显和主机连接到同一 Wi-Fi 或局域网。"
 
 #: ../../source/4-reference/teleop/1-vr_pose_publisher.md:76
 #: 3fc96eabbd2348a895caa780ba6c2c79
@@ -462,3 +469,14 @@ msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 #~ " do not install one App and "
 #~ "expect it to cover both."
 #~ msgstr "它们使用**不同的头显 App** — 不要安装一个 App 就期望同时覆盖两者。"
+
+
+#~ msgid "USB 网络共享; **different App** from consumer Pico"
+#~ msgstr "USB 网络共享；**App 与消费版 Pico 不同**"
+
+#~ msgid "Own App (not the Enterprise App); no USB-tether path here"
+#~ msgstr "使用自己的 App（不是企业版 App）；本文不记录 USB 网络共享路径"
+
+#~ msgid "**Pico consumer / Quest:** Wi-Fi (or other IP) only for this doc."
+#~ msgstr "**Pico 消费版 / Quest：** 本文仅记录 Wi-Fi（或其他 IP）。"
+
