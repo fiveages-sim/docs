@@ -57,7 +57,7 @@ In whole-body control, use the following public interfaces to send targets, swit
 | `/ocs2_wbc_controller/current_state` | `WbcCurrentState` | Report current active modes and state feedback | {ref}`current-state fields and values <wbc-current-state>` |
 | Shared actions / services | — | Shared action and service definitions across controllers | [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md) |
 
-Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_topics.md). Additional controller-specific FSM states are documented in the private `ocs2-wbc-controller` package README.
+Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
 :::{admonition} Whole-body (WBC) availability
 :class: warning
