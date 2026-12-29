@@ -44,7 +44,7 @@ ros2 launch ocs2_arm_controller demo.launch.py robot:=cr5
 |-----------|--------|
 | `robot` | `cr5` (`demo.launch.py` default). Package: `dobot_cr5_description` |
 
-End-effectors: `type` / `left_type` / `right_type` via [robot_common_launch](2-common.md). Not `gripper:=`.
+End-effectors: `type` / `left_type` / `right_type` via [robot_common_launch](2-common.md).
 
 ## ARX (方舟无限)
 
@@ -55,7 +55,7 @@ End-effectors: `type` / `left_type` / `right_type` via [robot_common_launch](2-c
 | Robot | Package | Type | Real Hardware |
 |-------|---------|------|---------------|
 | X5 | `arx_x5_description` | Arm | Co-debug in `arx-lift2s` |
-| **Acone** / **AC One** | `arx_acone_description` | **Dual-arm** | Not Lift 2S; `quick_start` co-debug |
+| **Acone** / **AC One** | `arx_acone_description` | **Dual-arm** | `quick_start` co-debug |
 | **Lift 2S** | `arx_lift2s_description` | Full-body (arms + lift + chassis) | Branch `arx-lift2s` |
 
 ```{admonition} Real Hardware Ready
@@ -67,7 +67,7 @@ End-effectors: `type` / `left_type` / `right_type` via [robot_common_launch](2-c
 ### Usage
 
 ```bash
-# Acone (dual-arm, not Lift 2S). Full-body ARX Lift 2S: see the dedicated how-to.
+# Acone (dual-arm). For the full-body ARX Lift 2S, see the dedicated how-to.
 ros2 launch ocs2_arm_controller demo.launch.py robot:=arx_acone
 ```
 
@@ -134,14 +134,22 @@ ros2 launch ocs2_arm_controller demo.launch.py robot:=panthera_ht
 
 **Repository:** [fiveages-sim/robot-descriptions-quadruped](https://github.com/fiveages-sim/robot-descriptions-quadruped)
 
-### Robots
+Umbrella path: `quadruped/`.
 
-Quadruped robot descriptions for legged locomotion.
+| Brand | Models | Package |
+|-------|--------|---------|
+| Unitree | A1, Aliengo, Go1, Go2, B2 | `unitree/*_description` |
+| Deep Robotics | Lite3, X30 | `deep_robotics/lite3_description`, `deep_robotics/x30_description` |
+| Xiaomi | CyberDog | `magiclab/cyberdog_description` |
+| MagicLab | MagicDog | `magiclab/magicdog_description` |
+| ZsiBot | ZSL-1 | `zsibot/zsl1_description` |
 
-### Usage
+Each package can be visualized on its own:
 
-Typically used with separate quadruped controller stacks.
+:::{code-block} bash
+ros2 launch <robot_description_package> display.launch.py
+:::
 
 ## Package layout
 
-Copy a real package (Acone: `xacro/`, `xacro/ros2_control/`, `config/ocs2/`) — [Add a Robot](../../2-how_to/6-deployment/10-add_a_robot.md). Umbrella submodule paths: [robot_descriptions](1-robot_descriptions.md).
+Brand packages such as `arx_acone_description` keep their files under `xacro/`, `xacro/ros2_control/`, and `config/ocs2/`. To create a package, see [Add a Robot](../../2-how_to/6-deployment/10-add_a_robot.md). Umbrella submodule paths: [robot_descriptions](1-robot_descriptions.md).

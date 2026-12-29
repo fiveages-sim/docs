@@ -26,14 +26,11 @@ msgid "robot_descriptions"
 msgstr "robot_descriptions"
 
 #: ../../source/4-reference/descriptions/1-robot_descriptions.md:3
-#: 98b1941105e54620881220224b96f233
+#: 151aeadbf1994675bf7c2eab0d6cf14c
 msgid ""
-"Public umbrella repository. Brand trees are **git submodules** at the "
-"paths in the official README (not a flat list of `robot-descriptions-*` "
-"folders)."
-msgstr ""
-"公开伞形仓。品牌树是官方 README 里那些路径上的 **git 子模块**（不是一排扁平的 `robot-descriptions-*` "
-"目录）。"
+"Public umbrella repository. Brand trees are **git submodules** at the paths "
+"listed in the official README."
+msgstr "公开伞形仓。品牌树是官方 README 所列路径上的 **git 子模块**。"
 
 #: ../../source/4-reference/descriptions/1-robot_descriptions.md:5
 #: 0067d22d64fc43d5a896c8d45eff3d5a
@@ -59,83 +56,80 @@ msgstr ""
 "sim/robot_descriptions/blob/main/README.md)"
 
 #: ../../source/4-reference/descriptions/1-robot_descriptions.md:11
-#: 3888155e8752486cafc61f120a8e8efc
+#: 50425e07df0347b9923efe92bca9a99c
 msgid ""
-"In `open-deploy-ws` the checkout is `src/robot-descriptions/` after "
-"**`./init_repo.sh`**. Do not recursive-init there."
+"In `open-deploy-ws`, `./init_repo.sh` checks out the descriptions into "
+"`src/robot-descriptions/`."
 msgstr ""
-"在 `open-deploy-ws` 里，**`./init_repo.sh`** 之后检出在 `src/robot-"
-"descriptions/`。不要在那里递归 init。"
+"在 `open-deploy-ws` 中，`./init_repo.sh` 会把描述检出到 `src/robot-descriptions/`。"
 
 #: ../../source/4-reference/descriptions/1-robot_descriptions.md:12
-#: 9e3effd64c374bbfbae42cf9cb0bb975
+#: 8d292fe0e3814452a921ca75959906ac
+msgid ""
+"The `feature/agilex` branch adds AgileX and Rokae INEX entries: [README on "
+"`feature/agilex`](https://github.com/fiveages-"
+"sim/robot_descriptions/blob/feature/agilex/README.md)."
+msgstr ""
+"`feature/agilex` 分支增加了 AgileX 和珞石 INEX "
+"条目：[README（`feature/agilex`）](https://github.com/fiveages-"
+"sim/robot_descriptions/blob/feature/agilex/README.md)。"
+
+#: ../../source/4-reference/descriptions/1-robot_descriptions.md:13
+#: 2140621d3bf1475591626467d25c620f
 #, python-brace-format
 msgid ""
-"Description-side Cursor skills: **`feature/agilex` only** (`split-"
-"chassis-glb`) — [Add a "
-"Robot](../../2-how_to/6-deployment/10-add_a_robot.md). **`main` has no "
-"`.cursor/skills`**. Newer AgileX / Rokae INEX rows: [README on "
-"`feature/agilex`](https://github.com/fiveages-"
-"sim/robot_descriptions/blob/feature/agilex/README.md). **Taku** is in-"
-"tree on that branch at `humanoid/Dyna/taku_description` ([package "
+"**Taku** is in-tree on `feature/agilex` at `humanoid/Dyna/taku_description` "
+"([package README](https://github.com/fiveages-"
+"sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md)"
+" §3.1 / §3.2). Its meshes are under "
+"`meshes/{chassis,body,head,arm,dynaclaw}/`. Launch it with "
+"`split_body.launch.py` or `full_body.launch.py` and `robot:=taku`."
+msgstr ""
+"**Taku** 在 `feature/agilex` 分支仓内的 `humanoid/Dyna/taku_description`（[包 "
 "README](https://github.com/fiveages-"
 "sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md)"
-" §3.1 / §3.2); meshes under `meshes/{chassis,body,head,arm,dynaclaw}/`. "
-"Launch it with `split_body.launch.py` or `full_body.launch.py` and "
-"`robot:=taku`. The package lives on that `feature/agilex` branch."
-msgstr "描述侧 Cursor skill：**仅 `feature/agilex`**（`split-chassis-glb`）— [添加机器人](../../2-how_to/6-deployment/10-add_a_robot.md)。**`main` 没有 `.cursor/skills`**。更新的 AgileX / 珞石 INEX 行：[README（`feature/agilex`）](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/README.md)。**Taku** 在该分支仓内 `humanoid/Dyna/taku_description`（[包 README](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/README.md) §3.1 / §3.2）；网格在 `meshes/{chassis,body,head,arm,dynaclaw}/`。用 `split_body.launch.py` 或 `full_body.launch.py` 启动，并传 `robot:=taku`。这个包在 `feature/agilex` 分支上。"
+" §3.1 / §3.2）。网格位于 `meshes/{chassis,body,head,arm,dynaclaw}/`。用 "
+"`split_body.launch.py` 或 `full_body.launch.py` 并传 `robot:=taku` 启动。"
 
 #: ../../source/4-reference/descriptions/1-robot_descriptions.md:15
 #: 21224c8e082342bf8b44392fbc4615af
 msgid "Layout (README)"
 msgstr "布局（README）"
 
-#: ../../source/4-reference/descriptions/1-robot_descriptions.md:17
-#: c7c6a66519e34c849840b530d0637ca8
+#: ../../source/4-reference/descriptions/1-robot_descriptions.md:18
+#: 6495a80a926940d592ed071a826ee4fc
 msgid ""
 "robot_descriptions/\n"
 "├── common/                              # robot-descriptions-common\n"
 "├── quadruped/                           # robot-descriptions-quadruped\n"
-"├── humanoid/                            # in-tree wheeled / leg "
-"humanoids\n"
-"│   ├── FiveAges/                        # gitlinks (not in README "
-"tables); W1/W2/S2 public, W2R/S2R not open\n"
-"│   ├── Dyna/taku_description            # in-tree on feature/agilex only"
-"\n"
+"├── humanoid/                            # in-tree wheeled / leg humanoids\n"
+"│   ├── FiveAges/                        # gitlinks listed in .gitmodules; W1/W2/S2 public, W2R/S2R private\n"
+"│   ├── Dyna/taku_description            # in-tree on feature/agilex only\n"
 "│   ├── Galbot/                          # robot-descriptions-galbot\n"
-"│   ├── Gento/                           # robot-descriptions-gento "
-"(feature/agilex gitlink; public remote)\n"
+"│   ├── Gento/                           # robot-descriptions-gento (feature/agilex gitlink; public remote)\n"
 "│   └── Agibot/agibot_g2_description     # private\n"
 "├── manipulator/\n"
 "│   ├── Dobot/                           # robot-descriptions-dobot\n"
 "│   ├── ARX/                             # robot-descriptions-arx\n"
-"│   ├── Tianji/                          # robot-descriptions-tianji "
-"(public remote)\n"
-"│   ├── Rokae/                           # robot-descriptions-rokae "
-"(public remote)\n"
+"│   ├── Tianji/                          # robot-descriptions-tianji (public remote)\n"
+"│   ├── Rokae/                           # robot-descriptions-rokae (public remote)\n"
 "│   └── HighTorque/panthera_ht_description\n"
 "└── … in-tree packages (see README tables)"
 msgstr ""
 "robot_descriptions/\n"
 "├── common/                              # robot-descriptions-common\n"
 "├── quadruped/                           # robot-descriptions-quadruped\n"
-"├── humanoid/                            # in-tree wheeled / leg "
-"humanoids\n"
-"│   ├── FiveAges/                        # gitlinks (not in README "
-"tables); W1/W2/S2 public, W2R/S2R not open\n"
-"│   ├── Dyna/taku_description            # in-tree on feature/agilex only"
-"\n"
+"├── humanoid/                            # in-tree wheeled / leg humanoids\n"
+"│   ├── FiveAges/                        # gitlinks listed in .gitmodules; W1/W2/S2 public, W2R/S2R private\n"
+"│   ├── Dyna/taku_description            # in-tree on feature/agilex only\n"
 "│   ├── Galbot/                          # robot-descriptions-galbot\n"
-"│   ├── Gento/                           # robot-descriptions-gento "
-"(feature/agilex gitlink; public remote)\n"
+"│   ├── Gento/                           # robot-descriptions-gento (feature/agilex gitlink; public remote)\n"
 "│   └── Agibot/agibot_g2_description     # private\n"
 "├── manipulator/\n"
 "│   ├── Dobot/                           # robot-descriptions-dobot\n"
 "│   ├── ARX/                             # robot-descriptions-arx\n"
-"│   ├── Tianji/                          # robot-descriptions-tianji "
-"(public remote)\n"
-"│   ├── Rokae/                           # robot-descriptions-rokae "
-"(public remote)\n"
+"│   ├── Tianji/                          # robot-descriptions-tianji (public remote)\n"
+"│   ├── Rokae/                           # robot-descriptions-rokae (public remote)\n"
 "│   └── HighTorque/panthera_ht_description\n"
 "└── … in-tree packages (see README tables)"
 
@@ -368,29 +362,27 @@ msgid ""
 "humanoids. Brand folders are those listed there."
 msgstr "README 还用表格列出了**仓内**轮式人形、移动操作臂、操作臂（含上面的高擎 Panthera HT 路径）和足式人形。品牌目录以该表为准。"
 
-#: ../../source/4-reference/descriptions/1-robot_descriptions.md:54
-#: fe415ed06fbf4fc6b171fd69a8c7003c
+#: ../../source/4-reference/descriptions/1-robot_descriptions.md:55
+#: 0532b1bdc02240cbbb059aedfa15a972
 msgid ""
-"FiveAges URDF packages are gitlinks under `humanoid/FiveAges/` in "
+"FiveAges URDF packages are gitlinks under `humanoid/FiveAges/`, listed in "
 "[`.gitmodules`](https://github.com/fiveages-"
-"sim/robot_descriptions/blob/main/.gitmodules). They are not in the README"
-" brand tables, and there is no separate `robot-descriptions-fiveages` "
-"umbrella. **Public:** W1, W2, S2, `fa-w2-components`. **Still private:** "
-"**W2R** and **S2R**. Paths and remotes: [FiveAges robot "
-"descriptions](4-fiveages_umbrella.md)."
+"sim/robot_descriptions/blob/main/.gitmodules). **Public:** W1, W2, S2, "
+"`fa-w2-components`. **Private:** **W2R** and **S2R**. Paths and remotes: "
+"[FiveAges robot descriptions](4-fiveages_umbrella.md)."
 msgstr ""
-"第五纪的 URDF 包是 [`.gitmodules`](https://github.com/fiveages-"
-"sim/robot_descriptions/blob/main/.gitmodules) 里 `humanoid/FiveAges/` 下的 "
-"gitlink。它们不在 README 的品牌表里，也没有单独的 `robot-descriptions-fiveages` "
-"伞形仓。**公开：** W1、W2、S2、`fa-w2-components`。**仍私有：** **W2R** 和 **S2R**。路径和远端见"
-" [第五纪机器人描述](4-fiveages_umbrella.md)。"
+"第五纪 URDF 包是 `humanoid/FiveAges/` 下的 gitlink，列在 "
+"[`.gitmodules`](https://github.com/fiveages-"
+"sim/robot_descriptions/blob/main/.gitmodules) 中。**公开：** "
+"W1、W2、S2、`fa-w2-components`。**私有：** **W2R** 和 **S2R**。路径与远端见 "
+"[第五纪机器人描述](4-fiveages_umbrella.md)。"
 
-#: ../../source/4-reference/descriptions/1-robot_descriptions.md:56
-#: ffa80fc2bd904e19928c660aa9adc0d1
+#: ../../source/4-reference/descriptions/1-robot_descriptions.md:57
+#: a96bc67016594cbeb8b8a4b148939778
 msgid ""
-"Standalone clone (README). In `open-deploy-ws`, prefer `./init_repo.sh` "
+"Standalone clone (README). In `open-deploy-ws`, use `./init_repo.sh` "
 "instead:"
-msgstr "独立克隆（README）。在 `open-deploy-ws` 里请改用 `./init_repo.sh`："
+msgstr "单独克隆（README）。在 `open-deploy-ws` 中改用 `./init_repo.sh`："
 
 #: ../../source/4-reference/descriptions/1-robot_descriptions.md:58
 #: bcc0c6f62c864ed9a7e1fbf4ae08eb62
@@ -625,3 +617,12 @@ msgstr "[添加机器人](../../2-how_to/6-deployment/10-add_a_robot.md)"
 #~ msgstr ""
 #~ "[agibot-g2-description](https://github.com/fiveages-"
 #~ "sim/agibot-g2-description) (private)"
+
+
+#~ msgid ""
+#~ "In `open-deploy-ws` the checkout is `src/robot-descriptions/` after "
+#~ "**`./init_repo.sh`**. Do not recursive-init there."
+#~ msgstr ""
+#~ "在 `open-deploy-ws` 里，**`./init_repo.sh`** 之后检出在 `src/robot-"
+#~ "descriptions/`。不要在那里递归 init。"
+

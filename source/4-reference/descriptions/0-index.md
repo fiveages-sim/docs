@@ -13,10 +13,10 @@ FiveAges humanoid descriptions in this set (W1, W2, W2R, S2, S2R) are wheeled-ar
 Robot descriptions are organized in a hierarchy:
 
 :::{code-block} none
-robot_descriptions/                 # umbrella paths from its README
+robot_descriptions/                 # umbrella repository
 ├── common/                         # robot-descriptions-common
 ├── quadruped/
-├── humanoid/                       # in-tree + Galbot; FiveAges = public W1/W2/S2 + private W2R/S2R gitlinks
+├── humanoid/                       # in-tree packages + Galbot, FiveAges gitlinks
 └── manipulator/                    # Dobot, ARX, Tianji, Rokae, HighTorque, …
 :::
 
@@ -39,5 +39,5 @@ robot_descriptions/                 # umbrella paths from its README
 | [robot_descriptions](1-robot_descriptions.md) | Umbrella | Public |
 | [robot-descriptions-common](2-common.md) | Grippers, hands, sensors, `robot_common_launch` (path `common`) | Public |
 | [Brand packages](3-brand_public.md) | Dobot, ARX, Galbot, HighTorque | Public |
-| [FiveAges descriptions](4-fiveages_umbrella.md) | `humanoid/FiveAges/*` URDF gitlinks + Gen1/Gen2 USD | Public W1/W2/S2 + components + Gen1/Gen2 USD; W2R and S2R still private |
-| [Vendor arms](6-vendor_arms.md) | Tianji, Rokae, Gento (public remotes); Fairino, Agibot G2 (private) | Public remotes + private remotes |
+| [FiveAges descriptions](4-fiveages_umbrella.md) | `humanoid/FiveAges/*` URDF gitlinks + Gen1/Gen2 USD | Public: W1, W2, S2, components, Gen1/Gen2 USD. Private: W2R, S2R |
+| [Vendor arms](6-vendor_arms.md) | Tianji, Rokae, Gento, Rokae INEX; Fairino, Agibot G2 | Public: Tianji, Rokae, Gento, Rokae INEX. Private: Fairino, Agibot G2 |

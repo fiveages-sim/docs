@@ -82,18 +82,16 @@ msgstr ""
 "/fiveages-sim/robot-descriptions-common)"
 
 #: ../../source/4-reference/descriptions/2-common.md:13
-#: d1a7ebeb4e234fb59dc3c22dcc461305
-msgid ""
-"**No** `.cursor/skills` on `main`. Package names are the folders in that "
-"README / repo tree."
-msgstr "`main` 上**没有** `.cursor/skills`。包名就是该 README / 仓库树里的目录。"
+#: ee137a7c2ca44125b791193ccf816d68
+msgid "Package names are the folder names in the repository tree."
+msgstr "包名就是仓库目录树中的文件夹名。"
 
 #: ../../source/4-reference/descriptions/2-common.md:16
-#: 6b9987a295e9447ab4ff5ccd9904809e
+#: 87195e51cd204e29b4356397c7046a51
 msgid ""
-"There is no `gripper:=` launch argument. Attach an end-effector with "
-"`type` / `left_type` / `right_type` (below)."
-msgstr "没有 `gripper:=` 启动参数。用 `type` / `left_type` / `right_type` 挂末端（见下）。"
+"Attach an end-effector with the `type`, `left_type`, and `right_type` launch"
+" arguments (see below)."
+msgstr "用 `type`、`left_type` 和 `right_type` 启动参数安装末端执行器（见下文）。"
 
 #: ../../source/4-reference/descriptions/2-common.md:18
 #: 23c117b6abe14ed3ac81289b42771b35
@@ -106,14 +104,13 @@ msgid "Folders on `main` (browse the repo):"
 msgstr "`main` 上的目录（浏览仓库）："
 
 #: ../../source/4-reference/descriptions/2-common.md:22
-#: b16eae7e27ae40cca3fe69c76868467f
+#: 10f7c025647d4d45a29e5172dde7960f
 msgid ""
 "common/                          # umbrella checkout path\n"
 "├── gripper/                     # one ROS package per brand\n"
 "├── dexhands/\n"
 "├── sensor_models/               # single package: meshes + URDF\n"
-"├── component_models/            # single package: meshes + xacro (not "
-"tabulated in the README)\n"
+"├── component_models/            # single package: shared component meshes + xacro\n"
 "└── robot_common_launch/\n"
 "    ├── config/                  # RViz, Nav2, …\n"
 "    ├── launch/\n"
@@ -124,8 +121,7 @@ msgstr ""
 "├── gripper/                     # one ROS package per brand\n"
 "├── dexhands/\n"
 "├── sensor_models/               # single package: meshes + URDF\n"
-"├── component_models/            # single package: meshes + xacro (not "
-"tabulated in the README)\n"
+"├── component_models/            # single package: shared component meshes + xacro\n"
 "└── robot_common_launch/\n"
 "    ├── config/                  # RViz, Nav2, …\n"
 "    ├── launch/\n"
@@ -133,11 +129,11 @@ msgstr ""
 "    └── xacro/"
 
 #: ../../source/4-reference/descriptions/2-common.md:35
-#: 8ff95354c5874048995582f00d8899f4
+#: 5a96998fe6564809acbe6696c753361d
 msgid ""
-"README package-structure tree also lists `xhand1_description` under "
-"`dexhands/` (not in the Dexterous Hands table)."
-msgstr "README 的包结构树还在 `dexhands/` 下列了 `xhand1_description`（灵巧手表里没有）。"
+"The `dexhands/` directory also contains `xhand1_description` and "
+"`ruiyan_description`."
+msgstr "`dexhands/` 目录还包含 `xhand1_description` 和 `ruiyan_description`。"
 
 #: ../../source/4-reference/descriptions/2-common.md:37
 #: 88c89b38ef904367a54fac49bda9dbc2
@@ -798,17 +794,16 @@ msgstr ""
 "right）。`end_effectors` / `ft` / `tcp_offset` 都支持对称键并展开到左右；缺侧回退对称值。"
 
 #: ../../source/4-reference/descriptions/2-common.md:161
-#: 0ebd06b4a0d9474f89bfecbe8042b617
+#: 0cb5caab64954453b760ff912c22e10f
 #, python-brace-format
 msgid ""
-"TCP strings are evaluated **before** xacro (`${PI/2}`, `pi/2`, "
-"`radians(90)`, numbers). Failed evaluation errors; they are not written "
-"silently. Virtual tip also needs `left_ee_frame` / `right_ee_frame` in "
-"`control.patch` (or controller params), e.g. `left_tcp_offset`."
+"TCP strings (`${PI/2}`, `pi/2`, `radians(90)`, numbers) are evaluated "
+"**before** xacro. An expression that fails to evaluate raises an error. "
+"Virtual tip also needs `left_ee_frame` / `right_ee_frame` in `control.patch`"
+" (or controller params), e.g. `left_tcp_offset`."
 msgstr ""
-"TCP 字符串在写入 xacro "
-"**之前**求值（`${PI/2}`、`pi/2`、`radians(90)`、纯数字）。求值失败会报错，不会静默写入。选用虚拟 tip "
-"时，还需在 `control.patch`（或控制器参数）中设置 `left_ee_frame` / `right_ee_frame`（例如 "
+"TCP 字符串（`${PI/2}`、`pi/2`、`radians(90)`、纯数字）在 xacro **之前**求值。求值失败的表达式会报错。选用虚拟"
+" tip 时，还需在 `control.patch`（或控制器参数）中设置 `left_ee_frame` / `right_ee_frame`（例如 "
 "`left_tcp_offset`）。"
 
 #: ../../source/4-reference/descriptions/2-common.md:163
@@ -1016,32 +1011,126 @@ msgstr ""
 "与分侧模板做 **EEF compose**（`control_compose.py`）。"
 
 #: ../../source/4-reference/descriptions/2-common.md:210
-#: c0fa8e0761d84b02becf02ec77b73a70
+#: 972d928b33f34193932e81cb369a6e4f
 msgid ""
-"`hardware:=` values in that README: `mock_components` / `gz` / `isaac` / "
-"`isaac_sim` / `real`. `isaac_sim` is the in-process Isaac hardware "
-"interface ([`simulation_hardware.xacro`](https://github.com/fiveages-sim"
-"/robot-descriptions-"
-"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro));"
-" FaSim sets it from `ROS2ControlLaunch`, not from `demo.launch.py`. "
-"Overlay YAML is merged **only if the file exists**. `isaac_sim` can reuse"
-" `isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`). Profile YAML"
-" `hardware:` (serial, `arm_ctrl_mode`) is a different layer and applies "
-"only when `hardware:=real`. `use_sim_time` defaults true for `gz`, "
-"`isaac`, and `isaac_sim` ([#42](https://github.com/fiveages-sim/robot-"
+"`hardware:=` selects the ros2_control hardware plugin through "
+"[`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-"
+"descriptions-"
+"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)."
+" The values are `mock_components`, `gz`, `isaac`, `isaac_sim`, `motrix_sim`,"
+" and `real`:"
+msgstr ""
+"`hardware:=` 通过 [`simulation_hardware.xacro`](https://github.com/fiveages-"
+"sim/robot-descriptions-"
+"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)"
+" 选择 ros2_control 硬件插件。取值为 "
+"`mock_components`、`gz`、`isaac`、`isaac_sim`、`motrix_sim` 和 `real`："
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 7244b15dda904e19981836775b154a37
+msgid "`hardware:=`"
+msgstr "`hardware:=`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 6d2e0779062543c1b46eca8549347754
+msgid "Plugin"
+msgstr "插件"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: a2e0c200cb854c89a721887173435099
+msgid "`mock_components`"
+msgstr "`mock_components`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 24d1e259de494f138ae2241d151b4fa6
+msgid "`mock_components/GenericSystem`"
+msgstr "`mock_components/GenericSystem`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 0fb58128abbd40969307e2aecbcff8f5
+msgid "`gz`"
+msgstr "`gz`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 7ab8d4275f804144a331b884416e365e
+msgid "`gz_ros2_control/GazeboSimSystem`"
+msgstr "`gz_ros2_control/GazeboSimSystem`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 0b9f1527c0a842b6b20225f69d810db0
+msgid "`isaac`"
+msgstr "`isaac`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 531aa1b1e5f74a71aa7426f405070da4
+msgid ""
+"`topic_based_ros2_control/TopicBasedSystem` (topic bridge `/isaac/joint_*`)"
+msgstr "`topic_based_ros2_control/TopicBasedSystem`（话题桥 `/isaac/joint_*`）"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: b22a47609eea4b9f9d33536124f4dc2d
+msgid "`isaac_sim`"
+msgstr "`isaac_sim`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 2d59f1030fce4260b5d580aceac267ce
+msgid "`isaacsim_ros2_control/IsaacSimSystem` (in-process)"
+msgstr "`isaacsim_ros2_control/IsaacSimSystem`（进程内）"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 63f23238cf7a412bad35d65ec007d960
+msgid "`motrix_sim`"
+msgstr "`motrix_sim`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 852a74c7907f4669a7054926ded59f60
+msgid "`motrix_ros2_control/MotrixSystem` (in-process MotrixSim)"
+msgstr "`motrix_ros2_control/MotrixSystem`（进程内 MotrixSim）"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 9f8abc9966bd4486965e008596b2d29e
+msgid "`real`"
+msgstr "`real`"
+
+#: ../../source/4-reference/descriptions/2-common.md:194
+#: 233401d1d00d410d9e6933e9963130fe
+msgid "The robot's own real-hardware block"
+msgstr "该机器人自己的真机硬件块"
+
+#: ../../source/4-reference/descriptions/2-common.md:221
+#: eb4d9bc1539b46e485e4e96faee447c8
+msgid ""
+"**`isaac_sim`:** FaSim sets it from `ROS2ControlLaunch`. It can reuse "
+"`isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`)."
+msgstr ""
+"**`isaac_sim`：** FaSim 通过 `ROS2ControlLaunch` 设置它。它可以复用 "
+"`isaac.yaml`（`emit_control` 传入 `hardware_yaml=isaac`）。"
+
+#: ../../source/4-reference/descriptions/2-common.md:222
+#: 171da679fdd545078b2121ece9c37fdd
+msgid ""
+"**Simulation time:** `use_sim_time` defaults to `true` for `gz`, `isaac`, "
+"`isaac_sim`, and `motrix_sim` ([#42](https://github.com/fiveages-sim/robot-"
 "descriptions-common/pull/42))."
 msgstr ""
-"该 README 中的 `hardware:=` 取值：`mock_components` / `gz` / `isaac` / "
-"`isaac_sim` / `real`。`isaac_sim` 是进程内 Isaac "
-"驱动层（[`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-"
-"descriptions-"
-"common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)）；FaSim"
-" 从 `ROS2ControlLaunch` 设置它，而不是从 `demo.launch.py`。覆盖 YAML "
-"**仅在文件存在时**合并。`isaac_sim` 可以复用 `isaac.yaml`（`emit_control` 传入 "
-"`hardware_yaml=isaac`）。配置里的 `hardware:`（串口、`arm_ctrl_mode`）是另一层，只在 "
-"`hardware:=real` 时生效。`gz`、`isaac`、`isaac_sim` 的 `use_sim_time` 默认 "
-"true（[#42](https://github.com/fiveages-sim/robot-descriptions-"
+"**仿真时间：** `gz`、`isaac`、`isaac_sim` 和 `motrix_sim` 下 `use_sim_time` 默认为 "
+"`true`（[#42](https://github.com/fiveages-sim/robot-descriptions-"
 "common/pull/42)）。"
+
+#: ../../source/4-reference/descriptions/2-common.md:223
+#: ad92e98ec47a48abb9fec8a9fae4f713
+#, python-brace-format
+msgid "**Overlays:** `{hardware}.yaml` is merged when the file exists."
+msgstr "**覆盖文件：** 文件存在时合并 `{hardware}.yaml`。"
+
+#: ../../source/4-reference/descriptions/2-common.md:224
+#: 7f7dc265ed0e41928c9c6c52640e85ad
+msgid ""
+"**Profile `hardware:` block:** serial, `arm_ctrl_mode`, and similar keys in "
+"a machine profile are a separate layer and apply when `hardware:=real`."
+msgstr ""
+"**配置文件的 `hardware:` 块：** 机器配置文件中的串口、`arm_ctrl_mode` 等键属于另一层，在 "
+"`hardware:=real` 时生效。"
 
 #: ../../source/4-reference/descriptions/2-common.md:212
 #: 78e078287ae94ca8889332e274d105d5
@@ -1113,10 +1202,10 @@ msgid ""
 "`navigation/navigation_slam.launch.py`, `navigation/amr_rctk.launch.py`"
 msgstr "`navigation/navigation.launch.py`、`navigation/cartographer.launch.py`、`navigation/navigation_slam.launch.py`、`navigation/amr_rctk.launch.py`"
 
-#: ../../source/4-reference/descriptions/2-common.md:223
-#: e8ab5de2d3a84c2ea99c39759dfda738
-msgid "Also on `main` under `launch/` (not named in that README table):"
-msgstr "`main` 的 `launch/` 下还有这些文件（README 表没点名）："
+#: ../../source/4-reference/descriptions/2-common.md:237
+#: 71cb655770234c488fa6eb71b07366c7
+msgid "Additional launch files under `robot_common_launch/launch/`:"
+msgstr "`robot_common_launch/launch/` 下的其他启动文件："
 
 #: ../../source/4-reference/descriptions/2-common.md:194
 #: c7d4b615c2964454b5ca423298b89312
@@ -1256,20 +1345,22 @@ msgstr ""
 msgid "GitHub Release `.deb`"
 msgstr "GitHub Release `.deb`"
 
-#: ../../source/4-reference/descriptions/2-common.md:261
-#: 3c1282519a644c45b1d282a68f36944e
+#: ../../source/4-reference/descriptions/2-common.md:275
+#: 33b5d2ce0e9543ad92e70aa77b72db8e
 msgid ""
-"`ros-jazzy-robot-descriptions-common` is **not** on Debian / ROS apt. "
-"Workflow: [`.github/workflows/build-common-deb.yml`](https://github.com"
-"/fiveages-sim/robot-descriptions-common/blob/main/.github/workflows"
-"/build-common-deb.yml). Rules: [README.deb.md](https://github.com"
-"/fiveages-sim/robot-descriptions-common/blob/main/README.deb.md)."
+"`ros-jazzy-robot-descriptions-common` is distributed as a GitHub Release "
+"`.deb`. Workflow: [`.github/workflows/build-common-"
+"deb.yml`](https://github.com/fiveages-sim/robot-descriptions-"
+"common/blob/main/.github/workflows/build-common-deb.yml). Rules: "
+"[README.deb.md](https://github.com/fiveages-sim/robot-descriptions-"
+"common/blob/main/README.deb.md)."
 msgstr ""
-"`ros-jazzy-robot-descriptions-common` **不在** Debian / ROS "
-"apt。工作流：[`.github/workflows/build-common-deb.yml`](https://github.com"
-"/fiveages-sim/robot-descriptions-common/blob/main/.github/workflows"
-"/build-common-deb.yml)。规则：[README.deb.md](https://github.com/fiveages-sim"
-"/robot-descriptions-common/blob/main/README.deb.md)。"
+"`ros-jazzy-robot-descriptions-common` 以 GitHub Release `.deb` "
+"形式分发。工作流：[`.github/workflows/build-common-"
+"deb.yml`](https://github.com/fiveages-sim/robot-descriptions-"
+"common/blob/main/.github/workflows/build-common-"
+"deb.yml)。规则：[README.deb.md](https://github.com/fiveages-sim/robot-"
+"descriptions-common/blob/main/README.deb.md)。"
 
 #: ../../source/4-reference/descriptions/2-common.md:263
 #: 567be590a2ab40078437e99d05d3f92b
@@ -1683,4 +1774,38 @@ msgstr "[命名规范](../../3-concepts/3-naming_conventions.md)"
 #~ " YAML **仅当文件存在时**才合并。Profile YAML 的 "
 #~ "`hardware:`（串口、`arm_ctrl_mode`）是另一层，只在 `hardware:=real` "
 #~ "时生效。"
+
+#~ msgid ""
+#~ "README package-structure tree also lists `xhand1_description` under "
+#~ "`dexhands/` (not in the Dexterous Hands table)."
+#~ msgstr "README 的包结构树还在 `dexhands/` 下列了 `xhand1_description`（灵巧手表里没有）。"
+
+#~ msgid ""
+#~ "`hardware:=` values in that README: `mock_components` / `gz` / `isaac` / "
+#~ "`isaac_sim` / `real`. `isaac_sim` is the in-process Isaac hardware interface"
+#~ " ([`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-"
+#~ "descriptions-"
+#~ "common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro));"
+#~ " FaSim sets it from `ROS2ControlLaunch`, not from `demo.launch.py`. Overlay "
+#~ "YAML is merged **only if the file exists**. `isaac_sim` can reuse "
+#~ "`isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`). Profile YAML "
+#~ "`hardware:` (serial, `arm_ctrl_mode`) is a different layer and applies only "
+#~ "when `hardware:=real`. `use_sim_time` defaults true for `gz`, `isaac`, and "
+#~ "`isaac_sim` ([#42](https://github.com/fiveages-sim/robot-descriptions-"
+#~ "common/pull/42))."
+#~ msgstr ""
+#~ "该 README 中的 `hardware:=` 取值：`mock_components` / `gz` / `isaac` / `isaac_sim`"
+#~ " / `real`。`isaac_sim` 是进程内 Isaac "
+#~ "驱动层（[`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-"
+#~ "descriptions-"
+#~ "common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)）；FaSim"
+#~ " 从 `ROS2ControlLaunch` 设置它，而不是从 `demo.launch.py`。覆盖 YAML "
+#~ "**仅在文件存在时**合并。`isaac_sim` 可以复用 `isaac.yaml`（`emit_control` 传入 "
+#~ "`hardware_yaml=isaac`）。配置里的 `hardware:`（串口、`arm_ctrl_mode`）是另一层，只在 "
+#~ "`hardware:=real` 时生效。`gz`、`isaac`、`isaac_sim` 的 `use_sim_time` 默认 "
+#~ "true（[#42](https://github.com/fiveages-sim/robot-descriptions-"
+#~ "common/pull/42)）。"
+
+#~ msgid "Also on `main` under `launch/` (not named in that README table):"
+#~ msgstr "`main` 的 `launch/` 下还有这些文件（README 表没点名）："
 
