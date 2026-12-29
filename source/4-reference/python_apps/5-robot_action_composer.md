@@ -115,7 +115,7 @@ check-robot-status --robot fiveages_w2 --workspace .
 
 Without `ee_tip`, it reads live TF from `ee_target_frame` to `ee_command_frame`. Public G1D ([`robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)) goes from `{arm}_eef` to `{arm}_tcp`.
 
-With `ee_tip`, it first walks the USD chain from the tip prim to its parent (`tip_prim` to `parent_prim`), then can apply a live TF from that parent frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef`, not `{arm}_tcp`. A project `robot.yaml` on [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) branch `feature/sinopec-test-tube-picking` uses this second path. Open that file for the prim paths. You need access to the repository.
+With `ee_tip`, it first walks the USD chain from the tip prim to its parent (`tip_prim` to `parent_prim`), then can apply a live TF from that parent frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef`, not `{arm}_tcp`.
 
 Empty frame names leave the pose unchanged.
 
