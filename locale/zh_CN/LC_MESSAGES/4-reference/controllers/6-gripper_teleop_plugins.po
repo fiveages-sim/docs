@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-09 11:09+0000\n"
+"POT-Creation-Date: 2026-12-29 15:24+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,19 +18,19 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:1
-#: d292f1b4f7a2480a8e5bc52191f556d9
+#: c4f737f77c5b42479d8c40522d9bb6f1
 msgid "Adaptive Gripper Controller"
 msgstr "Adaptive Gripper Controller"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:3
-#: 58f46d5bae7340b1ae0461bee614aaa3
+#: 37b23d807d894dc2a20ae585e40ff908
 msgid ""
-"夹爪 controller (`adaptive_gripper_controller`) and related teleop command "
-"nodes."
+"Gripper controller (`adaptive_gripper_controller`) and related teleop "
+"command nodes."
 msgstr "夹爪控制器（`adaptive_gripper_controller`）及相关遥操作命令节点。"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:5
-#: cce95f8b00a94f2cbf71d1b1f7bba3a6
+#: c99ddb2477874ebb8a12f1735c124752
 msgid ""
 "**Repository:** [fiveages-sim/arms_ros2_control](https://github.com"
 "/fiveages-sim/arms_ros2_control)"
@@ -39,26 +39,28 @@ msgstr ""
 "sim/arms_ros2_control)"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:7
-#: 6d49ebfee9254ae9801645ad84f730cb
+#: 4e695e6096454a05ad87efec6ed8e454
 msgid "adaptive_gripper_controller"
 msgstr "adaptive_gripper_controller"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:9
-#: 1cf426276f004530bd3aa386f7f9e52a
+#: f07704856d7c4880be966a4a3da8026e
 msgid ""
 "Listed in the [arms_ros2_control README](https://github.com/fiveages-"
-"sim/arms_ros2_control/blob/main/README.md). The launch stack does **not**"
-" take `gripper:=`. Attach an end-effector with `type` / `left_type` / "
-"`right_type` (and optional `robot_profile` / `use_profile_eef`) from "
-"[robot_common_launch](../descriptions/2-common.md)."
+"sim/arms_ros2_control/blob/main/README.md). Attach a gripper at launch "
+"with `type` / `left_type` / `right_type` (and optional `robot_profile` / "
+"`use_profile_eef`) from "
+"[robot_common_launch](../descriptions/2-common.md); see [End-effectors on"
+" OCS2 Arm Controller](2-ocs2_arm_controller.md)."
 msgstr ""
-"launch 栈**没有** `gripper:=`。用 "
+"列在 [arms_ros2_control README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/main/README.md) 中。启动时用 "
 "[robot_common_launch](../descriptions/2-common.md) 的 `type` / `left_type`"
-" / `right_type`（以及可选的 `robot_profile` / "
-"`use_profile_eef`）挂载末端。本控制器能加载的手/夹爪由这些末端键拉起，而不是单独的 `gripper` 参数。"
+" / `right_type`（以及可选的 `robot_profile` / `use_profile_eef`）挂载夹爪；见 [OCS2 "
+"Arm Controller 的末端执行器](2-ocs2_arm_controller.md)。"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:11
-#: a7620626655e4e3db112b89969db0776
+#: 5ea8d8aaf7b5420c828d0b07573c661b
 msgid ""
 "Pin: [`9a1da3ba`](https://github.com/fiveages-"
 "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/adaptive_gripper_controller/README.md)."
@@ -72,12 +74,12 @@ msgstr ""
 "#vendored-upstream-readme)。"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:13
-#: de4f0a7199164c49b4087363b3b3218d
+#: 06c418e696ad4b8687ab8dea0859b87d
 msgid "Three command channels"
 msgstr "三条命令通道"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:15
-#: e07b8f5c01b7408ca34d45c3784a05ac
+#: 3af3141ce829485095a4aef41b14abbb
 msgid ""
 "Each channel takes effect immediately. Joint limits and open/close "
 "positions come from `/robot_description` (closer URDF limit to the "
@@ -88,206 +90,210 @@ msgstr ""
 "`left_gripper_controller`，关节 `left_gripper_joint`。"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 5e07f35d4c2442e082e82f7d468a190b
+#: 20c7bf5b4e844aceadb31ef4a4e8df23
 msgid "Topic"
 msgstr "话题"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 7727e7e29a304150a67a690261646d0a
+#: 3ededfa66be34b699bba7746754c66bd
 msgid "Type"
 msgstr "类型"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:30
-#: 79023e44fad744eab1ea5c63bb56466d eefc3f9662e8424f9dc2a6a00ec3de22
+#: 04fe73afaf9746ec8436fbde696d8dab 418859980d3a4ae9818cee61f219ded7
 msgid "Force feedback"
 msgstr "力反馈"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 70819dbe20f14c91a738ad8751f1c247
+#: 29deb2325cc54c1e8c7452bf19e29a8f
 msgid "Typical use"
 msgstr "典型用途"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 57cc75be8ade4c6a87b1423d708f200e a4dd249087004e8a8952f4232cdb689f
+#: 03cc6b195a9743d7b795685c1f7718a0 d8bf12d555284c99abc089bca3905edd
 msgid "`/left_gripper_joint/position_command`"
 msgstr "`/left_gripper_joint/position_command`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 95215b14c9264cacbe03d22878bec9a5
+#: c1d655eca39b4d3eb2f4270e511d78cb
 msgid "`std_msgs/Float64`"
 msgstr "`std_msgs/Float64`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: aa1aa849c4a247e4ad25a73d229a9291
+#: 398b0e5074274c0b81a9321c5c00c7ce
 msgid "Off"
 msgstr "关"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 5dc0ba490a5d4613ad80844d9c1157e3
+#: 2fc029d7d77e4579b9d5f0083d82b3a0
 msgid "Direct stroke (rad or m), clamped to URDF limits"
 msgstr "直接行程（弧度或米），截断到 URDF 限位"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 2093de4cfd204e3c878124084cec48fc bc25bfe41d4847048e6afd4da232f013
+#: 1a1db0d203784c6789661c468e8ba949 f64d53ebca6343e8be520e9b7d9f288f
 msgid "`/left_gripper_controller/target_command`"
 msgstr "`/left_gripper_controller/target_command`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 7f297ea8aef24c4e84ca13535c5e5d5b
+#: 6963676e80d64abf884ba2e5e134b25b
 msgid "`std_msgs/Int32`"
 msgstr "`std_msgs/Int32`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 454d12428fd64a39b2e0ca91dd5bbe9b
+#: dbf402fb66ff4aadab963ec30594f5c0
 msgid "On when closing (`0`)"
 msgstr "关闭（`0`）时启用"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 62a1484db8fc4f1ba1a58179b9f2f008
+#: 610722e5bd0f4269a02427f4ecd57851
 msgid "`0` fully closed; `1` fully open (no feedback)"
 msgstr "`0` fully closed; `1` fully open (no feedback)"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 8c52a571e1f34aacb40f5a155c10cbe8 a7483d41b5854d04bdf4fa40c9a24379
+#: 37d017633d244ee3937a7b79b1d923ed a23f0a30133a4d32ab20f6cf2ca88cf0
 msgid "`/left_gripper_controller/target_percent`"
 msgstr "`/left_gripper_controller/target_percent`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: d9780a36e2214affbc58cd285dda3903
+#: 0468838155394a509fe7e71add964788
 msgid "`std_msgs/Float64` (`0.0`–`1.0`)"
 msgstr "`std_msgs/Float64` (`0.0`–`1.0`)"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 7be4d829c97640459147e922cfad7b2f
+#: 8473b6e6ba20470bb571b3f72090552b
 msgid "Auto: on while closing, off while opening"
 msgstr "自动：关闭时启用，打开时关闭"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md
-#: 402e33925e9d4fe9a219df53f384af3e
+#: 17166fa8910c444ba0b47e769b425a49
 msgid "Linear blend closed↔open"
 msgstr "关闭↔打开线性混合"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:23
-#: 960a71a8d3d442408686b653914c39a0
+#: 3eb595d1167f4811a33afdb70ed92d8d
 msgid "The README topic summary (Chinese source, same commit):"
 msgstr "README 话题汇总（中文原文，同一提交）："
 
 #: ../../source/_vendored/arms_ros2_control/adaptive_gripper_controller/README.md:172
-#: fe2687bb0e4e4891a38eb454ede9c85e
+#: fbde2a324b384d14a7e212ddae3de1c1
 msgid "以下假设控制器名称为 `left_gripper_controller`，关节名称为 `left_gripper_joint`："
 msgstr "以下假设控制器名称为 `left_gripper_controller`，关节名称为 `left_gripper_joint`："
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 327a5b4bcd6f4820a15bedfad4129d67
+#: 37db835e513646b1bbda8a249298a778
 msgid "话题"
 msgstr "话题"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 70530d2b3c17494986d7e2db776c8c24
+#: 0aea0aad6b3b40aba8ccaa16f742104d
 msgid "消息类型"
 msgstr "消息类型"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 7351e63842e9459d8f6bf4536f557993
+#: 886454d92aad42cdba7b42ecdadf945d
 msgid "方向"
 msgstr "方向"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 66cac923e8f14f71b71351de5c026810
+#: 74b68de05f2d4cce822067b6a2b1a3f6
 msgid "说明"
 msgstr "说明"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 24b7817677d14100b8bb7bd593ee58bc 9afd68291dee46cda5bb9b65a609db5d
+#: 22e4a9b2101d462195ee8f10b77c934e fc5ca8fb8ee6479ba74e7ecd82a3b016
 msgid "`Float64`"
 msgstr "`Float64`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 36649d4957c445d99769307c5cce7fb7 3dc76994c43945b6be76b1379c0f0e98
-#: 54feb2f682a7447a85f347529d51c940 d9388a117cae4dbc99b96b755f9a2903
+#: 003e3da59f964bf9908add460f293cd6 1325e41500164afe936e90bdf7cd07f7
+#: 5490fcb178c84b1e88e677ff2a48e7be ab714e0abde847bebaf5f0374fc948cb
 msgid "订阅"
 msgstr "订阅"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 0845b4fc5c4e446bae6e840ea2b348b9
+#: cc7414a8d4074f579dce2466798791c4
 msgid "直接位置控制（无力反馈）"
 msgstr "直接位置控制（无力反馈）"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 10edf5086fb449078310162e9785ec35
+#: 033246daab6043b98f3939938e91f71d
 msgid "`Int32`"
 msgstr "`Int32`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: b239e8b0bb42496e8bd8a941ac7d50e6
+#: 39b86f2084b649c7ae36f9490523cba5
 msgid "开关控制（0=关/力反馈，1=开）"
 msgstr "开关控制（0=关/力反馈，1=开）"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 94842e1e0dc44d4d9ba06312efb88864
+#: 81162a76a54341a08a406c77d9ae9196
 msgid "比例控制（0.0~1.0，自动力反馈）"
 msgstr "比例控制（0.0~1.0，自动力反馈）"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 67a57d8800d8495698071ffff5719277
+#: 018a7e30718c4d7fbc0337082359294f
 msgid "`/robot_description`"
 msgstr "`/robot_description`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 62cc771f4cba4929821cd7df8fab0f16
+#: 501dcb898ae34bd0ba530381141f0133
 msgid "`String`"
 msgstr "`String`"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:25
-#: 32764c5700234b4b9009d9c13be6b359
+#: edf29d4285e04798a5425277a5497612
 msgid "自动解析限位和初始值"
 msgstr "自动解析限位和初始值"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:32
-#: 48c738a5683344e2b6fdefbd20da1ad4
+#: 57b8e538024f4c4eb6afa828bab2dc5b
 msgid "Applies only when all of these hold (README):"
 msgstr "仅当同时满足以下条件时生效（README）："
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:34
-#: 66592f4da9844d11aa5144e9d6488245
+#: 66dbe267176646b1822b669fa775b2e3
 msgid ""
 "The command used the switch or percent channel (not direct "
 "`position_command`)"
 msgstr "命令走的是开关或比例通道（不是直接 `position_command`）"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:35
-#: 4111c02f7d38460abc2f46b4279f7d65
+#: b4442e35c27f4cb0b903577bc3c45110
 msgid "`use_effort_interface: true` and the hardware effort interface is bound"
 msgstr "`use_effort_interface: true` 且硬件 effort 接口已绑定"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:36
-#: 33b92c7309b944aea2d255891bc74b99
+#: d5a8e51ee3de4130a1fb68d642fc46d7
 msgid "Motion is in the **closing** direction"
 msgstr "运动方向为**关闭**"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:37
-#: 8a183d975f084a948b2a604ce447a523
+#: 524698266c7b4617bfca6481322cb020
 msgid ""
 "Feedback has not already fired for this command (a new command resets the"
 " flag)"
 msgstr "本条命令尚未触发过力反馈（新命令会重置该标志）"
 
 #: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:39
-#: c7ae4ac7adb04095be883f7be6d63e28
-msgid ""
-"Trigger: `|current_effort| > force_threshold`. New target = current + "
-"(original − current) × `force_feedback_ratio`. `0.0` stops here; `1.0` "
-"continues to the original target; default `0.5`."
-msgstr ""
-"触发：`|current_effort| > force_threshold`。新目标 = 当前位置 +（原始目标 − 当前位置）× "
-"`force_feedback_ratio`。`0.0` 停在此处；`1.0` 继续到原始目标；默认 `0.5`。"
+#: d27355450b594f919ea16af89f66dd83
+msgid "**Trigger**: `|current_effort| > force_threshold`."
+msgstr "**触发条件**：`|current_effort| > force_threshold`。"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:41
-#: 47f5e3597b314ed29e23d8456e31f93f
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:40
+#: fdcdd35831854272aad391d52c0036e4
+msgid ""
+"**New target**: current + (original − current) × `force_feedback_ratio`. "
+"`0.0` stops here; `1.0` continues to the original target; default `0.5`."
+msgstr ""
+"**新目标**：当前位置 +（原始目标 − 当前位置）× `force_feedback_ratio`。`0.0` 停在此处；`1.0` "
+"继续到原始目标；默认 `0.5`。"
+
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:42
+#: 9596df7c61494b5392593af9e6054c2c
 msgid ""
 "YAML keys in the README: `joint`, `use_effort_interface` (default "
 "`true`), `force_threshold` (default `0.1`), `force_feedback_ratio` "
@@ -298,41 +304,56 @@ msgstr ""
 "`true`）、`force_threshold`（默认 `0.1`）、`force_feedback_ratio`（默认 `0.5`）。启动时 "
 "vs 运行时：[控制器 ROS 2 参数](8-ros2_parameters.md)。"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:43
-#: 48bd040e7b274b16b8e7b4ff078f42d8
-msgid ""
-"Python: `left_gripper_handler.send_joint_positions` (direct stroke, "
-"**no** feedback), `send_target_command` (0/1), `send_position_percent` "
-"(0–1). Same `target_command` / `target_percent` names on a 灵巧手 go to "
-"[Basic Joint Controller](7-basic_joint_controller.md) Home-config blend, "
-"not this force path. Map: "
-"[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)."
-msgstr ""
-"Python：`left_gripper_handler.send_joint_positions`（直接行程，**无力反馈**）、`send_target_command`（0/1）、`send_position_percent`（0–1）。灵巧手上同名的"
-" `target_command` / `target_percent` 走 [Basic Joint "
-"Controller](7-basic_joint_controller.md) 的 Home "
-"构型混合，而不是这条力反馈路径。对照表：[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)。"
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:44
+#: cc306fe31b624694b12711c892bd4015
+msgid "Python ([ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)):"
+msgstr "Python（[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)）："
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:45
-#: 624d753cbc4c4242b4d334e78a90fcec
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:46
+#: 0317c1c7de9a47e7945dc56efe9824bc
+msgid ""
+"`left_gripper_handler.send_joint_positions`: direct stroke (force "
+"feedback off)"
+msgstr "`left_gripper_handler.send_joint_positions`：直接控制行程（不启用力反馈）"
+
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:47
+#: 1dfb82f66a6f4055a14d9975d9cf8d19
+msgid "`send_target_command`: `0` / `1`"
+msgstr "`send_target_command`：`0` / `1`"
+
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:48
+#: 9348e78fea5743fd9c5505b44067365c
+msgid "`send_position_percent`: `0`–`1`"
+msgstr "`send_position_percent`：`0`–`1`"
+
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:49
+#: 9b5a6f5fadf74aea8a4b4e71fbd23d2c
+msgid ""
+"On a dexterous hand, the same `target_command` / `target_percent` names go "
+"to the [Basic Joint Controller](7-basic_joint_controller.md) Home-config "
+"blend."
+msgstr ""
+"在灵巧手上，同名的 `target_command` / `target_percent` 会交给 [Basic Joint "
+"Controller](7-basic_joint_controller.md) 的 Home 配置混合。"
+
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:51
+#: a9c40017ef35467980229a8dda005a9d
 msgid "Teleop command nodes"
 msgstr "遥操作命令节点"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:47
-#: 39fc466973a44ad1963d12501ee55f5f
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:53
+#: 0df009e750c04ec88b50c901e84a057c
 msgid ""
-"The command package in the same repo is `command/` "
-"(`arms_target_manager`, `arms_teleop`, …). There is no "
-"`arms_teleop_controller` / `target_manager_controller`. Demo launch "
-"starts `arms_target_manager` when `enable_arms_target_manager` is `true`."
+"Teleop and target management run as standalone ROS 2 nodes in `command/` "
+"(`arms_target_manager`, `arms_teleop`, …). Demo launch starts "
+"`arms_target_manager` when `enable_arms_target_manager` is `true`."
 msgstr ""
-"同一仓库的 command 包在 `command/`（`arms_target_manager`、`arms_teleop` 等）。没有 "
-"`arms_teleop_controller` / `target_manager_controller`。当 "
-"`enable_arms_target_manager` 为 `true` 时，演示 launch 会启动 "
-"`arms_target_manager`。"
+"遥操作和目标管理以独立的 ROS 2 节点形式运行在 `command/` "
+"中（`arms_target_manager`、`arms_teleop` 等）。当 `enable_arms_target_manager` 为"
+" `true` 时，演示 launch 会启动 `arms_target_manager`。"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:49
-#: b4f17d51cd3f4635a77d355b0bb22ebf
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:55
+#: 07a7fdc09abc4bfcb0f2f10c7cb6f8ed
 #, #
 msgid ""
 "`arms_target_manager` owns `/left_target` / `/stamped` / `/twist` / "
@@ -340,50 +361,50 @@ msgid ""
 "Topics](../../3-concepts/4-fsm_and_topics.md). README: "
 "[arms_target_manager](https://github.com/fiveages-"
 "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)."
-" WBC body/head Cartesian topics need `ocs2_wbc_controller` and 全身 "
-"launch/config — not default mock / 分体."
+" WBC body/head Cartesian topics are available with `ocs2_wbc_controller` and"
+" the full body launch/config."
 msgstr ""
-"`arms_target_manager` 拥有 `/left_target` / `/stamped` / `/twist` / "
-"`/relative`（以及右侧 / 双臂 / WBC 身体-头部）。表格：[FSM "
-"与话题](../../3-concepts/4-fsm_and_topics.md)。README：[arms_target_manager](https://github.com"
-"/fiveages-"
-"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)。WBC"
-" 身体/头部笛卡尔话题需要 `ocs2_wbc_controller` 以及全身启动/配置——不是默认 mock / 分体。"
+"`arms_target_manager` 负责 `/left_target` / `/stamped` / `/twist` / "
+"`/relative`（以及右侧 / 双臂 / WBC 身体-"
+"头部）。表格：[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。README：[arms_target_manager](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)。安装"
+" `ocs2_wbc_controller` 并使用全身启动/配置后，可以使用 WBC 身体/头部笛卡尔话题。"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:51
-#: fb46d9fdb11d4a278bb8c175254b2f9b
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:57
+#: b09a5f136e374db3a592e39380fe16ed
 msgid "Related"
 msgstr "相关"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:53
-#: e895c6af79d24a9688f63acd842012ed
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:59
+#: 71cd3db75fd544b5b9bb52a90baa4632
 msgid ""
-"[Controller ROS 2 parameters](8-ros2_parameters.md) — 夹爪 keys and "
+"[Controller ROS 2 parameters](8-ros2_parameters.md) — gripper keys and "
 "`arms_target_manager` node params"
-msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md) — 夹爪键与 `arms_target_manager` 节点参数"
+msgstr ""
+"[控制器 ROS 2 参数](8-ros2_parameters.md) — 夹爪键与 `arms_target_manager` 节点参数"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:54
-#: ca618641300046b391d8580fdbb1f581
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:60
+#: cfbff99fafd94a58894eb4b94b1fdd78
 msgid "[OCS2 Arm Controller](2-ocs2_arm_controller.md)"
 msgstr "[OCS2 Arm Controller](2-ocs2_arm_controller.md)"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:55
-#: f4e86ad2bd5445b2893fef1ab54b7eed
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:61
+#: 074541a84dcc4c658dd43b383e6957b4
 msgid "[Basic Joint Controller](7-basic_joint_controller.md)"
 msgstr "[Basic Joint Controller](7-basic_joint_controller.md)"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:56
-#: bdaf03e5a9ab4c8592ae4fa419f8a98e
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:62
+#: 0fce787f57b2415e87574da59fcb96f9
 msgid "[ros2_control here](../../3-concepts/1-ros2_control_here.md)"
 msgstr "[本技术栈中的 ros2_control](../../3-concepts/1-ros2_control_here.md)"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:57
-#: 827c7be350904a98a33b626cd545c521
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:63
+#: 36aae3c2387a46cb82acfe5d9c3f0835
 msgid "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 
-#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:58
-#: 68b5194400404cad889205965507a266
+#: ../../source/4-reference/controllers/6-gripper_teleop_plugins.md:64
+#: 05bbf06f89c1428b883c72a6dcd87adf
 msgid "[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)"
 msgstr "[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)"
 
@@ -672,4 +693,21 @@ msgstr "[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)"
 
 #~ msgid "Controller plugins for grippers and teleoperation."
 #~ msgstr "用于夹爪和遥操作的控制器插件。"
+
+#~ msgid ""
+#~ "Python: `left_gripper_handler.send_joint_positions` "
+#~ "(direct stroke, **no** feedback), "
+#~ "`send_target_command` (0/1), `send_position_percent` "
+#~ "(0–1). Same `target_command` / "
+#~ "`target_percent` names on a 灵巧手 go "
+#~ "to [Basic Joint "
+#~ "Controller](7-basic_joint_controller.md) Home-config "
+#~ "blend, not this force path. Map: "
+#~ "[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)."
+#~ msgstr ""
+#~ "Python：`left_gripper_handler.send_joint_positions`（直接行程，**无力反馈**）、`send_target_command`（0/1）、`send_position_percent`（0–1）。灵巧手上同名的"
+#~ " `target_command` / `target_percent` 走 "
+#~ "[Basic Joint Controller](7-basic_joint_controller.md) "
+#~ "的 Home "
+#~ "构型混合，而不是这条力反馈路径。对照表：[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)。"
 

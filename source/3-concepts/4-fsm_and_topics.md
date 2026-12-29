@@ -34,7 +34,7 @@ Exact transitions depend on the **running controller**:
 |------------|--------|----------|
 | [Basic Joint Controller](../4-reference/controllers/7-basic_joint_controller.md) | HOME / HOLD / MOVEJ | README: `1` HOME, `2` HOLD, `4` MOVEJ (canonical); `3` is a **legacy MOVEJ alias** when this controller is standalone, and means **OCS2** on mixed OCS2/WBC stacks |
 | [OCS2 Arm Controller](../4-reference/controllers/2-ocs2_arm_controller.md) | HOME / OCS2 / HOLD | README integers: `1` HOME, `2` HOLD, `3` **OCS2**. Operators and `ros2_robot_interface` send them on **`/fsm_command`**. Starts in HOLD; OCS2 returns only to HOLD. Shared `FSMCommandPublisher` also defines `4` MOVEJ |
-| [OCS2 WBC Controller](../4-reference/controllers/3-ocs2_wbc.md) | 全身 stack | Binary in `ros-jazzy-arms-ros2-control`. Extra states are in the source README. Public Python still uses the same `/fsm_command` integers plus `/mode_command` strings |
+| [OCS2 WBC Controller](../4-reference/controllers/3-ocs2_wbc.md) | Full-body stack | Binary in `ros-jazzy-arms-ros2-control`. Public Python still uses the same `/fsm_command` integers plus `/mode_command` strings |
 
 On mixed stacks, head / split-waist `basic_joint_controller` treats **`3` and `4` as MOVEJ**, while the arm / WBC controller treats **`3` as OCS2** and **`4` as MOVEJ**.
 
@@ -44,7 +44,7 @@ The [ocs2_arm_controller README](https://github.com/fiveages-sim/arms_ros2_contr
 ros2 topic pub --once /fsm_command std_msgs/msg/Int32 "data: 2"   # HOLD
 :::
 
-Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [分体控制 vs 全身控制](7-split_vs_wbc.md). Teleop uses a separate interface — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
+Split vs whole-body launches (and the Lift2S `quick_start` **split body** / **full body** menu) are on [Split body vs full body](7-split_vs_wbc.md). Teleop uses a separate interface — [Isomorphic Teleop](../2-how_to/5-teleoperation/7-isomorphic_teleop.md).
 
 ## Status and command topics
 
@@ -104,7 +104,7 @@ Publish to the `/body_target*` topics to control the torso in Cartesian space on
 :::{admonition} Whole-body (WBC) prerequisites
 :class: warning
 
-- **Controller package**: `/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` (`/ocs2_wbc_controller/current_state`) require **`ocs2_wbc_controller`** (type `ocs2_wbc_controller/Ocs2WbcController`), available from the `ros-jazzy-arms-ros2-control` `.deb` package or a source checkout. Extra FSM states are listed in the source README.
+- **Controller package**: `/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` (`/ocs2_wbc_controller/current_state`) require **`ocs2_wbc_controller`** (type `ocs2_wbc_controller/Ocs2WbcController`), available from the `ros-jazzy-arms-ros2-control` `.deb` package or a source checkout.
 - **Whole-body launch**: These topics are available after starting the robot with the whole-body launch (`full_body.launch.py`) and `ocs2_wbc_controller` installed.
 - **Robot capabilities**: Active constraints depend on the robot's `WbcCapability` flags (mobile base, body relative, head 6D, midpoint gaze; see the [msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)).
 :::
@@ -152,10 +152,10 @@ Switch the WBC head mode to `HEAD_TRACKING` in **OCS2** and publish to `/head_ta
 
 | Topic | Type | Typical use |
 |-------|------|-------------|
-| `/ocs2_wbc_controller/target_joint_position/left` (and `/right`, `/body`, `/head`) | `std_msgs/Float64MultiArray` | 全身 / `full_body.launch.py` |
-| `/ocs2_arm_controller/target_joint_position/left` (and `/right`) | `std_msgs/Float64MultiArray` | 分体 arms / `split_body.launch.py` |
+| `/ocs2_wbc_controller/target_joint_position/left` (and `/right`, `/body`, `/head`) | `std_msgs/Float64MultiArray` | Full body / `full_body.launch.py` |
+| `/ocs2_arm_controller/target_joint_position/left` (and `/right`) | `std_msgs/Float64MultiArray` | Split-body arms / `split_body.launch.py` |
 | `/ocs2_arm_controller/target_joint_position` | `std_msgs/Float64MultiArray` | Single-arm OCS2 |
-| `/body_joint_controller/target_joint_position` | `std_msgs/Float64MultiArray` | 分体 waist |
+| `/body_joint_controller/target_joint_position` | `std_msgs/Float64MultiArray` | Split-body waist |
 | `/head_joint_controller/target_joint_position` | `std_msgs/Float64MultiArray` | Head (`basic_joint_controller`) |
 | `/{controller}/target_joint_trajectory` | `trajectory_msgs/JointTrajectory` | Multi-waypoint MoveJ. Split examples: `/body_joint_controller/…`, `/head_joint_controller/…`. WBC: `/ocs2_wbc_controller/target_joint_trajectory` |
 
@@ -186,11 +186,11 @@ Requires `target_command_enabled` and MOVEJ. Open/close poses are Home configura
 | `/{hand_controller}/target_command` | `std_msgs/Int32` (`0`/`1`) | `0` close pose, `1` open pose |
 | `/{hand_controller}/target_percent` | `std_msgs/Float64` (`0.0`–`1.0`) | Per-joint blend between those two Home configs |
 
-Open/close and the percent blend are these two topics. A hand node that mirrors the operator, pauses with an arm, or follows the VR gripper’s percent vs open/close flag reads that from `teleop/mode_state` (`TeleopModeState`) in the same robot namespace. The change event is `teleop/controller_state`. {ref}`teleop-mode-status`.
+Open/close and the percent blend are these two topics. The Wuji glove command node reads mirror from `/teleop/mirror_mode` and event codes from `/teleop/controller_state`. {ref}`teleop-mode-status`.
 
 ### Waist (`basic_joint_controller`)
 
-Requires `waist_lifting_enabled` and MOVEJ. README topics are namespaced to the controller (often `/body_joint_controller/…` on 分体). [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same names under `/ocs2_wbc_controller/…` on 全身.
+Requires `waist_lifting_enabled` and MOVEJ. README topics are namespaced to the controller (often `/body_joint_controller/…` on split body). [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same names under `/ocs2_wbc_controller/…` on full body.
 
 | Topic | Type | Typical use |
 |-------|------|-------------|
