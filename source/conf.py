@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -117,8 +118,38 @@ def _inject_language_switcher(
     context["language_switcher_hrefs"] = switcher_hrefs(pagename, lang)
 
 
+def _patch_literal_block_translation() -> None:
+    # Sphinx wraps a translated literal block as ``::`` plus a three-space
+    # indent and parses it with the page's own parser. MyST reads that as a
+    # paragraph ``::`` (and ``   # comment`` as a heading), so any code block
+    # with a translated comment renders as ``::`` on zh_CN. Build the
+    # literal block directly instead.
+    import sphinx.transforms.i18n as i18n
+    from docutils import nodes
+
+    original = i18n.publish_msgstr
+    prefix = "::\n\n"
+
+    def publish_msgstr(app, source, source_path, source_line, config, settings):
+        if source.startswith(prefix):
+            lines = source[len(prefix):].split("\n")
+            text = "\n".join(line[3:] if line.startswith("   ") else line for line in lines)
+            return nodes.literal_block(text, text)
+        # A translated title arrives as ``msgstr`` plus an ``===`` underline.
+        # A numbered title such as ``8. 目录结构`` is read by MyST as an
+        # ordered list, so Sphinx drops the translation. Escape the dot.
+        title = re.match(r"(\d+)\. (.*\n=+)$", source)
+        if title:
+            source = f"{title.group(1)}\\. {title.group(2)}"
+        return original(app, source, source_path, source_line, config, settings)
+
+    i18n.publish_msgstr = publish_msgstr
+
+
 def setup(app: Any) -> dict[str, Any]:
     from sphinx.transforms import SphinxTransform
+
+    _patch_literal_block_translation()
 
     class RestoreMystSlugs(SphinxTransform):
         # MyST stores heading anchors in env.metadata[docname]["myst_slugs"].

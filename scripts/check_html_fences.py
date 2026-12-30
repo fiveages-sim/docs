@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Fail if built HTML contains leaked Markdown fences (```).
+"""Fail if built HTML contains leaked Markdown fences (```) or bare ``::``.
 
 Broken MyST nesting (especially inside admonitions) leaks fence markers
 into ordinary page text. Examples inside <pre>/<code> are allowed.
+A translated literal block that Sphinx re-parses as RST shows up as a
+``<pre>`` or ``<p>`` whose whole text is ``::``.
 """
 
 from __future__ import annotations
@@ -15,6 +17,8 @@ from pathlib import Path
 PRE_RE = re.compile(r"<pre\b[^>]*>.*?</pre>", re.IGNORECASE | re.DOTALL)
 CODE_RE = re.compile(r"<code\b[^>]*>.*?</code>", re.IGNORECASE | re.DOTALL)
 SCRIPT_RE = re.compile(r"<script\b[^>]*>.*?</script>", re.IGNORECASE | re.DOTALL)
+TAG_RE = re.compile(r"<[^>]+>")
+BARE_COLONS_RE = re.compile(r"<(pre|p)\b[^>]*>(.*?)</\1>", re.IGNORECASE | re.DOTALL)
 STYLE_RE = re.compile(r"<style\b[^>]*>.*?</style>", re.IGNORECASE | re.DOTALL)
 
 
@@ -30,6 +34,10 @@ def find_literal_fences(html_root: Path) -> list[str]:
     hits: list[str] = []
     for path in sorted(html_root.rglob("*.html")):
         text = path.read_text(encoding="utf-8", errors="replace")
+        for match in BARE_COLONS_RE.finditer(text):
+            if TAG_RE.sub("", match.group(2)).strip() == "::":
+                line = text.count("\n", 0, match.start()) + 1
+                hits.append(f"{path.as_posix()}:{line}: bare :: in <{match.group(1)}>")
         cleaned = strip_allowed(text)
         if "```" not in cleaned:
             continue
@@ -51,7 +59,7 @@ def main() -> int:
         return 1
     hits = find_literal_fences(html_root)
     if hits:
-        print("ERROR: literal ``` found in built HTML (broken Markdown/MyST fences):")
+        print("ERROR: literal ``` or bare :: found in built HTML (broken Markdown/MyST fences):")
         for hit in hits[:50]:
             print(f"  {hit}")
         if len(hits) > 50:
