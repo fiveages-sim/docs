@@ -2,9 +2,16 @@
 
 This section documents the teleoperation systems.
 
-## Overview
+## 1. Overview
 
-The stack supports several teleoperation inputs. Each one has its own role: some supply **end-effector pose**, some follow in **joint space**, some drive **fingers or grippers**, and some send **enable / pause / FSM** assists. For a first run, use [VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) or a [game controller](../../2-how_to/5-teleoperation/9-joystick_teleop.md).
+The stack supports several teleoperation inputs, each with its own role:
+
+- Supplying **end-effector pose**
+- Following in **joint space**
+- Driving **fingers or grippers**
+- Sending **enable / pause / FSM** assists
+
+For a first run, use [VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) or a [game controller](../../2-how_to/5-teleoperation/9-joystick_teleop.md).
 
 | Method | Input | Role |
 |--------|-------|------|
@@ -19,10 +26,13 @@ The stack supports several teleoperation inputs. Each one has its own role: some
 ```{admonition} VR Headset Recommendation
 :class: tip
 
-For VR teleoperation, **Pico** and **Meta Quest** are the primary tested headsets. Both can use **WebXR** (`./run.sh vr`) and **XRoboToolkit** (`./run.sh vr-xrt`). **Pico Enterprise** is the preferred Pico SKU: it supports **USB tethering** (`USB 网络共享` in the headset UI) and uses its own headset app, separate from the Pico consumer app.
+For VR teleoperation:
+
+- **Pico** and **Meta Quest** are the primary tested headsets. Both can use **WebXR** (`./run.sh vr`) and **XRoboToolkit** (`./run.sh vr-xrt`).
+- **Pico Enterprise** is the preferred Pico SKU. It supports **USB tethering** (`USB 网络共享` in the headset UI) and uses its own dedicated headset app, separate from the Pico consumer app.
 ```
 
-## In This Section
+## 2. In This Section
 
 ```{toctree}
 :maxdepth: 1
@@ -37,6 +47,8 @@ For VR teleoperation, **Pico** and **Meta Quest** are the primary tested headset
 7-wuji_hand_hi
 ```
 
-## Topic contracts
+## 3. Topic contracts
 
-Topic, type, QoS, namespace, and fields: {ref}`Teleop topics and data <teleop-topics-and-data>`. The shared end-effector poses are {ref}`teleop-pose-stream`. Wuji glove finger topics are on [wuji_glove_teleop](5-wuji_glove.md).
+- Topic, type, QoS, namespace, and fields: {ref}`Teleop topics and data <teleop-topics-and-data>`
+- Shared end-effector poses: {ref}`teleop-pose-stream`
+- Wuji glove finger topics: [wuji_glove_teleop](5-wuji_glove.md)

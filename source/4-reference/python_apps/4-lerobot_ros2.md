@@ -6,7 +6,7 @@ LeRobot ↔ ROS 2 integration monorepo. LeRobot talks to the robot over ROS 2 to
 
 **README:** [README.md](https://github.com/fiveages-sim/lerobot_ros2/blob/main/README.md)
 
-## Purpose
+## 1. Purpose
 
 This monorepo bundles the ROS 2 interface, motion orchestration, and LeRobot plugins:
 
@@ -17,13 +17,13 @@ This monorepo bundles the ROS 2 interface, motion orchestration, and LeRobot plu
 
 The LeRobot core library is installed from PyPI. The default pin is `lerobot==0.5.1` in `.fa-env.toml` (first created from [`.fa-env.toml.example`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/.fa-env.toml.example)).
 
-## Requirements
+## 2. Requirements
 
 - ROS 2 (tested: **Jazzy**)
 - **Python 3.12**
 - [uv](https://docs.astral.sh/uv/) (recommended) or Conda
 
-## Installation
+## 3. Installation
 
 Clone with submodules, then run `init.sh` to set up the environment and subpackages.
 
@@ -69,7 +69,12 @@ Runtime config lives in local `.fa-env.toml` (gitignored; copied from the exampl
 | `[lerobot].version` | PyPI LeRobot version (default `0.5.1`) |
 | `[ros2].workspace` | ROS 2 workspace; sourced when the env is activated |
 
-Personal overrides: `.fa-env.local.toml`. Env notes: [docs/ENV_THIS_CHECKOUT.md](https://github.com/fiveages-sim/lerobot_ros2/blob/main/docs/ENV_THIS_CHECKOUT.md). Use `uv pip` inside this checkout's `.venv`, not system `pip` (PEP 668). Do not install `ros2-stack` / `grasp-generation` into `submodules/hug/.venv` (HUG's Python 3.10 env).
+Additional environment rules:
+
+- Personal overrides live in `.fa-env.local.toml`.
+- Environment notes: [docs/ENV_THIS_CHECKOUT.md](https://github.com/fiveages-sim/lerobot_ros2/blob/main/docs/ENV_THIS_CHECKOUT.md).
+- Use `uv pip` inside this checkout's `.venv`; system `pip` is restricted by PEP 668.
+- Do not install `ros2-stack` or `grasp-generation` into `submodules/hug/.venv` (HUG's Python 3.10 env).
 
 :::{admonition} Manual fallback
 :class: note
@@ -97,7 +102,7 @@ uv pip install -e lerobot_camera_ros2 --no-deps
 :::
 :::
 
-## Usage: `ROS2Robot`
+## 4. Usage: `ROS2Robot`
 
 Import the robot plugin from `lerobot_robot_ros2`. Example from the README:
 
@@ -121,20 +126,24 @@ robot.disconnect()
 
 More examples are under `examples/`. `lerobot_robot_ros2` depends on the local `ros2-robot-interface` install (`submodules/ros2_robot_interface` first).
 
-## Isaac workspace
+## 5. Isaac workspace
 
 Shared steps: [`examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md). Supported versions follow FaSim `config/fa_sim.conf` (`6.2.0` / `6.1.0` / `6.0.1`).
 
-`motion-generation` runs in any directory that contains `robots/` or a project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project directory can be that workspace when you can open the repository, `LEROBOT_ROOT` points at this checkout, and `robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`.
+`motion-generation` runs in any directory that contains `robots/` or a project `robot.yaml`. A [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) project directory can serve as that workspace when all of the following conditions hold:
+
+- You can open the repository.
+- `LEROBOT_ROOT` points at this checkout.
+- `robot.yaml` `extends` a profile under `examples/IsaacSim/robots/`.
 
 `ros2-stack`, `check-robot-status`, and `record_datasets.py --workspace <project>` take the same directory.
 
 In the public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml):
 
-- **End-effector frames:** `ee_target_frame` is `{arm}_eef` and `ee_command_frame` is `{arm}_tcp`. See [End-effector frames](5-robot_action_composer.md#end-effector-frames).
+- **End-effector frames:** `ee_target_frame` is `{arm}_eef` and `ee_command_frame` is `{arm}_tcp`. See [End-effector frames](5-robot_action_composer.md#7-end-effector-frames).
 - **In-process Isaac control:** `ros2_stack.motion.required` is `false` and `args.hardware` is `isaac` (the composer stack preset), because the scene USD already starts in-process control when you press Play. Keeping `required: false` prevents a second controller manager from starting.
 
-## Camera plugin
+## 6. Camera plugin
 
 `lerobot_camera_ros2` defaults to **manual image conversion** (no `cv_bridge`) so it can run with `lerobot==0.5.1` and numpy 2.x. If `cv_bridge` is usable it may be selected automatically. Force the manual path with:
 
@@ -142,9 +151,12 @@ In the public G1D profile [`examples/IsaacSim/robots/Unitree/G1D/robot.yaml`](ht
 export LEROBOT_ROS2_DISABLE_CV_BRIDGE=1
 :::
 
-The uv path also expects system `ffmpeg` (for example `sudo apt install ffmpeg`). `./init.sh install-lerobot` (also available as `./init.sh install-plugins`) additionally installs `scipy>=1.14` so `--system-site-packages` does not pick up a system SciPy that is incompatible with numpy 2.x.
+Additional dependencies for the uv path:
 
-## In-repo docs (`main`)
+- System `ffmpeg` is expected (for example, `sudo apt install ffmpeg`).
+- `./init.sh install-lerobot` (also available as `./init.sh install-plugins`) installs `scipy>=1.14` so `--system-site-packages` does not pick up a system SciPy that is incompatible with numpy 2.x.
+
+## 7. In-repo docs (`main`)
 
 | Doc | Role |
 |-----|------|
@@ -153,9 +165,12 @@ The uv path also expects system `ffmpeg` (for example `sudo apt install ffmpeg`)
 | [docs/WUJI_RETARGETING.md](https://github.com/fiveages-sim/lerobot_ros2/blob/main/docs/WUJI_RETARGETING.md) | Wuji retargeting |
 | Composer [GRASP_GENERATION.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/GRASP_GENERATION.md) | Motion + grasp smoke (linked from the lerobot README) |
 
-Sim-grasp handoff / EE-align notes also live under `docs/SIM_GRASP_*.md`. Nav deploy notes: `docs/INTERNAV_W2_SUBMODULE.md`, `docs/INTERNAV_ARX_LIFT2S_SUBMODULE.md`, `docs/LIGHTNAV_W2_SUBMODULE.md`.
+Additional notes under `docs/`:
 
-## Related
+- Sim-grasp handoff and EE-align: `docs/SIM_GRASP_*.md`
+- Nav deploy notes: `docs/INTERNAV_W2_SUBMODULE.md`, `docs/INTERNAV_ARX_LIFT2S_SUBMODULE.md`, `docs/LIGHTNAV_W2_SUBMODULE.md`
+
+## 8. Related
 
 - [ros2_robot_interface](1-ros2_robot_interface.md)
 - [robot_action_composer](5-robot_action_composer.md)

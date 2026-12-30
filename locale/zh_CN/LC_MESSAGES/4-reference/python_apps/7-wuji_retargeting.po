@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 14:37+0000\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,99 +18,115 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:1
-#: 91680ee935e74c63acca9b056518932b
+#: 0089d138894a40fbb390cc63b9ba9d4d
 msgid "wuji-retargeting"
 msgstr "wuji-retargeting"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:3
-#: bac201c74470414b9331092070234baa
+#: b3f83b2e1a18452ab0833fa2360fe38a
 msgid "Hand pose retargeting for Wuji hands."
 msgstr "面向 Wuji 灵巧手的手部姿态重定向。"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:5
-#: 344348e53f0543d1b33ea5a6d8861417
+#: 7c4654fd86c84159908939aad6b7eeef
 msgid ""
-"**Repository:** [fiveages-sim/wuji-retargeting](https://github.com/fiveages-"
-"sim/wuji-retargeting) (company mirror of [wuji-technology/wuji-"
+"**Repository:** [fiveages-sim/wuji-retargeting](https://github.com"
+"/fiveages-sim/wuji-retargeting) (company mirror of [wuji-technology/wuji-"
 "retargeting](https://github.com/wuji-technology/wuji-retargeting))"
 msgstr ""
-"**仓库：** [fiveages-sim/wuji-retargeting](https://github.com/fiveages-sim/wuji-"
-"retargeting)（[wuji-technology/wuji-retargeting](https://github.com/wuji-"
-"technology/wuji-retargeting) 的公司镜像）"
+"**仓库：** [fiveages-sim/wuji-retargeting](https://github.com/fiveages-sim"
+"/wuji-retargeting)（[wuji-technology/wuji-retargeting](https://github.com"
+"/wuji-technology/wuji-retargeting) 的公司镜像）"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:7
-#: 9ca669e6e29b49ab9cadb0b4992f44b9
-msgid "Purpose"
-msgstr "用途"
+#: 96570dc4cdaf4d51ab7ecc2181d9d522
+msgid "1. Purpose"
+msgstr "1. 用途"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:9
-#: 88ca63c95d3b4c24bc80ad170cda7368
+#: bf69351b5c684f45bb7158c92bf4e49d
 msgid ""
 "wuji-retargeting maps human hand keypoints to Wuji Hand joint angles. It "
-"takes 21 MediaPipe-ordered keypoints `(21, 3)` and returns 20 joint angles "
-"`(20,)` through an optimization-based `Retargeter`."
+"takes 21 MediaPipe-ordered keypoints `(21, 3)` and returns 20 joint "
+"angles `(20,)` through an optimization-based `Retargeter`."
 msgstr ""
-"wuji-retargeting 把人手关键点映射为 Wuji 灵巧手的关节角。它接收按 MediaPipe 顺序排列的 21 个关键点 `(21, "
-"3)`，通过基于优化的 `Retargeter` 返回 20 个关节角 `(20,)`。"
+"wuji-retargeting 把人手关键点映射为 Wuji 灵巧手的关节角。它接收按 MediaPipe 顺序排列的 21 个关键点 "
+"`(21, 3)`，通过基于优化的 `Retargeter` 返回 20 个关节角 `(20,)`。"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:11
-#: d240383fe47e4eb2aff90d697d3fb1e8
-msgid ""
-"In the [lerobot_ros2](4-lerobot_ros2.md) grasp pipeline, [HUG](6-hug.md) "
-"outputs MANO landmarks, and retargeting converts them to the joint angles "
-"sent to the hand controller. The reference hand is Wuji Hand2."
-msgstr ""
-"在 [lerobot_ros2](4-lerobot_ros2.md) 抓取流程中，[HUG](6-hug.md) 输出 MANO "
-"关键点，重定向再把它们转换成发送给手部控制器的关节角。参考手型是 Wuji Hand2。"
+#: 682e706896184086b45eb1d87d60064b
+msgid "In the [lerobot_ros2](4-lerobot_ros2.md) grasp pipeline:"
+msgstr "在 [lerobot_ros2](4-lerobot_ros2.md) 抓取流程中："
+
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:13
+#: 61269fd28c4347b38b5a327c67159497
+msgid "[HUG](6-hug.md) outputs MANO landmarks."
+msgstr "[HUG](6-hug.md) 输出 MANO 关键点。"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:14
-#: c1d68123b7d4402ab8312561fbb4ecf2
-msgid "Installation"
-msgstr "安装"
+#: 810fbd5e21e24fa8882ee587eeaf3f1f
+msgid ""
+"Retargeting converts the landmarks to the joint angles sent to the hand "
+"controller."
+msgstr "重定向把关键点转换成发送给手部控制器的关节角。"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:15
-#: 09292a8bf3d34ca8959a7f0377cc1f1a
-msgid ""
-"The repository is registered as the optional submodule `submodules/wuji-"
-"retargeting` in lerobot_ros2. Runtime retargeting in the grasp pipeline uses "
-"the PyPI package `wuji-sdk`, which `./init.sh install-grasp` (or `./init.sh "
-"all-grasp`) installs into the lerobot_ros2 environment:"
-msgstr ""
-"该仓库作为可选 submodule `submodules/wuji-retargeting` 登记在 lerobot_ros2 "
-"中。抓取流程的运行时重定向使用 PyPI 包 `wuji-sdk`，由 `./init.sh install-grasp`（或 `./init.sh "
-"all-grasp`）安装到 lerobot_ros2 环境："
+#: 8c060d46fc864f27bf956d23dfa707b0
+msgid "The reference hand is Wuji Hand2."
+msgstr "参考手型是 Wuji Hand2。"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:17
-#: 15588d026a2344e299d07f29214afebb
+#: 147b56e6add84842af9540313d2f868d
+msgid "2. Installation"
+msgstr "2. 安装"
+
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:19
+#: 33e5fc1e105a4d9c837ad11646275eec
+msgid "In `lerobot_ros2`, this package is set up as follows:"
+msgstr "在 `lerobot_ros2` 中，本包的配置方式如下："
+
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:21
+#: 1d0d044876c24a19ab15671c9427a8d6
 msgid ""
-"cd lerobot_ros2\n"
-"./init.sh all-grasp\n"
+"The repository is registered as the optional submodule `submodules/wuji-"
+"retargeting` (initialized without its nested MuJoCo repositories `mujoco-"
+"sim` and `wuji-description`, which are only needed to tune the open-"
+"source algorithm)."
 msgstr ""
-"cd lerobot_ros2\n"
-"./init.sh all-grasp\n"
+"该仓库作为可选 submodule `submodules/wuji-retargeting` 登记（初始化时不会拉取其中嵌套的 MuJoCo "
+"仓库 `mujoco-sim` 和 `wuji-description`，这些仓库只在调试开源算法时需要）。"
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:22
-#: edbb899d85644f83a583ea8bf8fc3a34
+#: fa695e4aa41f45699e47576259c7af91
 msgid ""
-"The submodule is initialized without its nested MuJoCo repositories (`mujoco-"
-"sim`, `wuji-description`). Those are only needed to tune the open-source "
-"algorithm."
+"Runtime retargeting in the grasp pipeline uses the PyPI package `wuji-"
+"sdk`, which `./init.sh install-grasp` (or `./init.sh all-grasp`) installs"
+" into the `lerobot_ros2` environment:"
 msgstr ""
-"初始化该 submodule 时不会拉取其中嵌套的 MuJoCo 仓库（`mujoco-sim`、`wuji-"
-"description`）。这些仓库只在调试开源算法时需要。"
+"抓取流程的运行时重定向使用 PyPI 包 `wuji-sdk`，由 `./init.sh install-grasp`（或 `./init.sh "
+"all-grasp`）安装到 `lerobot_ros2` 环境："
 
 #: ../../source/4-reference/python_apps/7-wuji_retargeting.md:24
-#: fec01375ed684f74ba5810e40b9c6ae7
+#: 406538741ef44c03bd60f7f118051b32
 msgid ""
-"To work on the wuji-retargeting package itself, install it inside a project "
-"virtual environment:"
+"cd lerobot_ros2\n"
+"./init.sh all-grasp\n"
+msgstr ""
+"cd lerobot_ros2\n"
+"./init.sh all-grasp\n"
+
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:29
+#: 331ad186e64e48f08473de0877c8f9aa
+msgid ""
+"To work on the wuji-retargeting package itself, install it inside a "
+"project virtual environment:"
 msgstr "如需开发 wuji-retargeting 包本身，请在项目虚拟环境中安装："
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:16
-#: f695d164d5b449bfa7c9d228d6911eaa
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:31
+#: 68a7208e91174070a4803bed441b7fcd
 msgid ""
 "git clone https://github.com/fiveages-sim/wuji-retargeting.git\n"
 "cd wuji-retargeting\n"
@@ -120,50 +136,52 @@ msgstr ""
 "cd wuji-retargeting\n"
 "pip install -e .\n"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:22
-#: bfe900cc89aa4584ac6a66720db81fb0
-msgid "Usage"
-msgstr "使用方法"
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:37
+#: 61ed614ebd34494bbfd9ed670cec6dcc
+msgid "3. Usage"
+msgstr "3. 使用方法"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:34
-#: 06c2d1db706e46d9a631e2eccfa2bb87
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:39
+#: 96c1e55ecaee49ffbb264b7f28d87b11
 msgid "Load a `Retargeter` from a YAML config and retarget keypoints:"
 msgstr "从 YAML 配置加载 `Retargeter` 并重定向关键点："
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:36
-#: 10c57fdd3ec044a3b8ade02be6df4ba8
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:41
+#: cd1d605b2e3b4e07a17dbd983db1e347
 msgid ""
 "from wuji_retargeting import Retargeter\n"
 "\n"
 "retargeter = "
 "Retargeter.from_yaml(\"example/config/adaptive_analytical_wuji_glove_right.yaml\","
 " \"right\")\n"
-"qpos = retargeter.retarget(keypoints)  # keypoints: (21, 3) -> qpos: (20,)\n"
+"qpos = retargeter.retarget(keypoints)  # keypoints: (21, 3) -> qpos: "
+"(20,)\n"
 msgstr ""
 "from wuji_retargeting import Retargeter\n"
 "\n"
 "retargeter = "
 "Retargeter.from_yaml(\"example/config/adaptive_analytical_wuji_glove_right.yaml\","
 " \"right\")\n"
-"qpos = retargeter.retarget(keypoints)  # keypoints: (21, 3) -> qpos: (20,)\n"
+"qpos = retargeter.retarget(keypoints)  # keypoints: (21, 3) -> qpos: "
+"(20,)\n"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:43
-#: f29eae5c91004d059fbad92d9e982564
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:48
+#: b6893c0ee33d4daebea06076fca9110d
 msgid "Example configs are under `example/config/`."
 msgstr "示例配置位于 `example/config/`。"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:45
-#: 4c136d6375014c6b87b82d7954195c3b
-msgid "Runtime integration (`wuji-sdk`)"
-msgstr "运行时集成（`wuji-sdk`）"
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:50
+#: 424fe8b0ef934680abb2e92c5018e25d
+msgid "4. Runtime integration (`wuji-sdk`)"
+msgstr "4. 运行时集成（`wuji-sdk`）"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:47
-#: af82581d38094ce69389d4f0b627bda6
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:52
+#: 8bbc9159c93d45218fa0138f6198c233
 msgid "For runtime retargeting in lerobot_ros2, use `wuji-sdk`:"
 msgstr "lerobot_ros2 中的运行时重定向使用 `wuji-sdk`："
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:49
-#: f43378eac3d74d10805ab4ab426dbd16
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:54
+#: 3dbfebeaf5514d91ab74c7fd28d1d90b
 msgid ""
 "from wuji_sdk import Handedness, HandModel, RetargetSession\n"
 "\n"
@@ -177,40 +195,39 @@ msgstr ""
 "side=Handedness.Right)\n"
 "q = session.step(keypoints_21x3)  # -> (20,)\n"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:56
-#: 28750564f3df4c31ab36d8418f35da12
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:61
+#: 5896bf3bea0e425e8919ed64873bb7c2
 msgid ""
 "Details: [docs/WUJI_RETARGETING.md](https://github.com/fiveages-"
 "sim/lerobot_ros2/blob/main/docs/WUJI_RETARGETING.md) in lerobot_ros2."
 msgstr ""
-"详见 lerobot_ros2 中的 [docs/WUJI_RETARGETING.md](https://github.com/fiveages-"
-"sim/lerobot_ros2/blob/main/docs/WUJI_RETARGETING.md)。"
+"详见 lerobot_ros2 中的 [docs/WUJI_RETARGETING.md](https://github.com"
+"/fiveages-sim/lerobot_ros2/blob/main/docs/WUJI_RETARGETING.md)。"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:58
-#: e13b0e1dcc194c05a3a2ab275956ad3b
-msgid "Related"
-msgstr "相关内容"
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:63
+#: 30c83c2da6c24b46b794557592f890f7
+msgid "5. Related"
+msgstr "5. 相关内容"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:60
-#: 1ffea4967edd442f9702bcbfabf727d6
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:65
+#: 7db3005fcdde42d4b6b8184e2f278ceb
 msgid "[lerobot_ros2](4-lerobot_ros2.md)"
 msgstr "[lerobot_ros2](4-lerobot_ros2.md)"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:61
-#: ac1c53d220ee437484ae837c29643b44
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:66
+#: e1f844cbefa24151a78d046819ccd825
 msgid "[HUG](6-hug.md)"
 msgstr "[HUG](6-hug.md)"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:60
-#: 9b58c15aaf404998aa50795ba4b2ace1
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:67
+#: e17c918bc639480685d4dbc4254d9bfc
 msgid "[wuji_glove_teleop](../teleop/5-wuji_glove.md)"
 msgstr "[wuji_glove_teleop](../teleop/5-wuji_glove.md)"
 
-#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:61
-#: 8f137a619b7944d2a6092b63a194a455
+#: ../../source/4-reference/python_apps/7-wuji_retargeting.md:68
+#: 45f449ca269642399f86e7ab79724ddd
 msgid "[wuji-ros2-control](../teleop/7-wuji_hand_hi.md)"
 msgstr "[wuji-ros2-control](../teleop/7-wuji_hand_hi.md)"
-
 
 #~ msgid "Retargets hand motion between different hand models:"
 #~ msgstr "在不同手部模型之间重定向手部运动："
@@ -280,5 +297,20 @@ msgstr "[wuji-ros2-control](../teleop/7-wuji_hand_hi.md)"
 #~ msgid "SDK Preference"
 #~ msgstr "SDK 选用建议"
 
-#~ msgid "For best results, prefer wuji-sdk for direct hand control where available."
+#~ msgid ""
+#~ "For best results, prefer wuji-sdk "
+#~ "for direct hand control where available."
 #~ msgstr "为获得最佳效果，在可用时应优先使用 wuji-sdk 直接控制灵巧手。"
+
+#~ msgid ""
+#~ "In the [lerobot_ros2](4-lerobot_ros2.md) grasp "
+#~ "pipeline, [HUG](6-hug.md) outputs MANO "
+#~ "landmarks, and retargeting converts them "
+#~ "to the joint angles sent to the"
+#~ " hand controller. The reference hand "
+#~ "is Wuji Hand2."
+#~ msgstr ""
+#~ "在 [lerobot_ros2](4-lerobot_ros2.md) 抓取流程中，[HUG](6-hug.md)"
+#~ " 输出 MANO 关键点，重定向再把它们转换成发送给手部控制器的关节角。参考手型是 Wuji"
+#~ " Hand2。"
+

@@ -10,7 +10,7 @@ This package requires private repository access.
 
 **Repository:** wuji_glove_teleop (private)
 
-## Purpose
+## 1. Purpose
 
 Maps Wuji glove skeletons to dexterous-hand joint commands:
 - Glove skeleton input for one or both hands
@@ -26,14 +26,14 @@ Supported hand models (`hand_model`):
 | `linkerhand_l6` / `l6` | 6 |
 | `linkerhand_o7` / `o7` | 7 |
 
-## Components
+## 2. Components
 
 | Component | Purpose |
 |-----------|---------|
 | `glove_adapter` | Reads the glove and publishes the hand skeleton |
 | `hand_command_sink` | Retargets the skeleton and publishes hand joint commands |
 
-## Usage
+## 3. Usage
 
 Start the dexterous-hand controllers first, then the gloves:
 
@@ -44,7 +44,7 @@ Start the dexterous-hand controllers first, then the gloves:
 
 Both entries start `wuji_glove_teleop_bringup` `teleop.launch.py`.
 
-## Topics
+## 4. Topics
 
 | Topic | Type | Direction | Description |
 |-------|------|-----------|-------------|
@@ -57,11 +57,13 @@ Both entries start `wuji_glove_teleop_bringup` `teleop.launch.py`.
 
 When mirror is on, `hand_command_sink` publishes to the other side's command topic.
 
-## Configuration
+## 5. Configuration
 
-Device and calibration settings are in `teleop_devices.yaml`. The gloves are found by scanning and matched by left/right side. The calibration user is `sdk_user_name` or `sdk_user_id`; `sdk_user_id` takes priority when both are set.
+Device and calibration settings are in `teleop_devices.yaml`:
+- Gloves are found by scanning and matched by left/right side.
+- Set the calibration user via `sdk_user_name` or `sdk_user_id`; `sdk_user_id` takes priority when both are set.
 
-## Related
+## 6. Related
 
 - [wuji-ros2-control](7-wuji_hand_hi.md)
 - [Vive Tracker](6-vive_tracker.md)

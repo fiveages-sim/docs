@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 06:57+0000\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -21,20 +21,19 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:1
-#: bb266b4761fe4525b54658165f816308
+#: 00ba415555dd40f2881335da9ab52af1
 msgid "Isomorphic teleop (`drag_teleop_controller`)"
 msgstr "同构遥操作（`drag_teleop_controller`）"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:3
-#: 67ce46be5fbe4966b9f6be7d942bb01b
+#: c5e10d0e6ab14eb186d4460e062650f4
 msgid ""
-"Master–slave **isomorphic teleop** for the **HighTorque Panthera HT** dual "
-"arm, implemented in the `drag_teleop_controller` package."
-msgstr ""
-"面向 **高擎 Panthera HT** 双臂的主从 **同构遥操作**，由 `drag_teleop_controller` 软件包实现。"
+"Master–slave **isomorphic teleop** for the **HighTorque Panthera HT** "
+"dual arm, implemented in the `drag_teleop_controller` package."
+msgstr "面向 **高擎 Panthera HT** 双臂的主从 **同构遥操作**，由 `drag_teleop_controller` 软件包实现。"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:5
-#: 7473025b491e41a2ba90dbbac6494a8d
+#: 11a8e4a6691a496aa446d6f6a77cf71f
 msgid ""
 "**Repository:** [fiveages-sim/drag_teleop_controller](https://github.com"
 "/fiveages-sim/drag_teleop_controller)"
@@ -43,7 +42,7 @@ msgstr ""
 "/fiveages-sim/drag_teleop_controller)"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:7
-#: a28e0b47e9b44c3d8b4b2b51af0e8ca9
+#: f17c54494adc402c92d1e065af726be7
 msgid ""
 "**README:** [README.md](https://github.com/fiveages-"
 "sim/drag_teleop_controller/blob/main/README.md)"
@@ -52,53 +51,65 @@ msgstr ""
 "sim/drag_teleop_controller/blob/main/README.md)"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:9
-#: 9e02cd14750f4e3ebfba4dd5fb874120
-msgid "Purpose"
-msgstr "用途"
+#: c05422854b464e17bae1ca33e4d8d2e5
+msgid "1. Purpose"
+msgstr "1. 用途"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:11
-#: 688a163fb856446db5de78821947cdc1
-msgid "One `ros2_control` controller plugin, started twice:"
-msgstr "同一个 `ros2_control` 控制器插件，启动两次："
+#: 48345f62ab3644208ef2c1b21c5803ed
+msgid "This package provides one `ros2_control` controller plugin, started twice:"
+msgstr "本软件包提供同一个 `ros2_control` 控制器插件，启动两次："
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:13
-#: f9fe4116bf6c460b9a7da3b04f0010ae
+#: 6d94d625593048a999783ae33a39952e
 msgid ""
 "`role:=master` — operator arm with Pinocchio gravity compensation (`τ_G ="
-" rnea(q, 0, 0)`); optional force feedback"
-msgstr "`role:=master` — 操作者臂，Pinocchio 重力补偿（`τ_G = rnea(q, 0, 0)`）；可选力反馈"
+" rnea(q, 0, 0)`) and optional force feedback."
+msgstr "`role:=master` — 操作者臂，带 Pinocchio 重力补偿（`τ_G = rnea(q, 0, 0)`）和可选的力反馈。"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:14
-#: 1fdd74c1fbc647a882ac23f1ed34bd6b
+#: 4517d7584a994a8ca21926e344adf9ca
 msgid ""
-"`role:=slave` — follower; tracks mapped master joints (`position` / `mit`"
-" / `effort`)"
-msgstr "`role:=slave` — 从臂；跟踪映射后的主臂关节（`position` / `mit` / `effort`）"
+"`role:=slave` — follower arm that tracks mapped master joints (`position`"
+" / `mit` / `effort`)."
+msgstr "`role:=slave` — 从臂，跟踪映射后的主臂关节（`position` / `mit` / `effort`）。"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:16
-#: 9ef2d6b9cfe34276a8b393d6996d7ba5
-msgid ""
-"Joint mapping (and effort mapping under power conservation) is applied "
-"**before** publishing `teleop_states`. Arm joints (12) are commanded by "
-"this controller; grippers use `adaptive_gripper_controller`."
-msgstr ""
-"关节映射（以及功率守恒下的力矩映射）在发布 `teleop_states` **之前**完成。12 个臂关节由本控制器命令；夹爪使用 "
-"`adaptive_gripper_controller`。"
+#: 2b6a3d7a73a24028b8f20155461b01d4
+msgid "Signal mapping and joint control operate as follows:"
+msgstr "信号映射与关节控制方式如下："
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:18
-#: 5cb016774d4d41bbbc3de80885c9cc6d
-msgid "Launch"
-msgstr "启动文件"
+#: 9127a3f6904b4f859c13606350bbd2a6
+msgid ""
+"Joint mapping and power-conserving effort mapping are applied **before** "
+"publishing `teleop_states`."
+msgstr "关节映射与功率守恒下的力矩映射在发布 `teleop_states` **之前**完成。"
+
+#: ../../source/4-reference/teleop/2-drag_teleop.md:19
+#: 59b56ffabc0a4adebc2f077cdee83da1
+msgid "Arm joints (12) are commanded by this controller."
+msgstr "12 个臂关节由本控制器命令。"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md:20
-#: c31f20c7ba264cdaaa23a25914d9596d
+#: 16b2695ef0564a5bb5a0065c96655553
+msgid "Grippers use `adaptive_gripper_controller`."
+msgstr "夹爪使用 `adaptive_gripper_controller`。"
+
+#: ../../source/4-reference/teleop/2-drag_teleop.md:22
+#: 705ede473d8d4b2dac1875c19fc6ab3f
+msgid "2. Launch"
+msgstr "2. 启动文件"
+
+#: ../../source/4-reference/teleop/2-drag_teleop.md:24
+#: a52f1a7ee8a5404aa4ca466289171bab
 msgid ""
 "Start the master and slave instances with "
 "`drag_teleop_controller.launch.py`:"
 msgstr "用 `drag_teleop_controller.launch.py` 启动主臂和从臂实例："
 
-#: ../../source/4-reference/teleop/2-drag_teleop.md:22
-#: f08efd69fbc2412a935426b44ad98371
+#: ../../source/4-reference/teleop/2-drag_teleop.md:26
+#: eb4ba3c5851b44faa818e3af8b872168
 msgid ""
 "# Mock\n"
 "ros2 launch drag_teleop_controller drag_teleop_controller.launch.py \\\n"
@@ -126,262 +137,268 @@ msgstr ""
 "ros2 launch drag_teleop_controller drag_teleop_controller.launch.py \\\n"
 "  role:=slave hardware:=real mode:=mit\n"
 
-#: ../../source/4-reference/teleop/2-drag_teleop.md:37
-#: b4de993327e549dcb0bf3fe75ce0cdcc
+#: ../../source/4-reference/teleop/2-drag_teleop.md:41
+#: 00b7565e29b0466fb00a44c366f35f8e
 #, python-brace-format
-msgid "Default `robot` is `panthera_ht`. Namespaces are `/drag_teleop_{role}`."
-msgstr "默认 `robot` 为 `panthera_ht`。命名空间为 `/drag_teleop_{role}`。"
+msgid ""
+"The default `robot` is `panthera_ht`. Namespaces use "
+"`/drag_teleop_{role}`."
+msgstr "默认 `robot` 为 `panthera_ht`。命名空间使用 `/drag_teleop_{role}`。"
 
-#: ../../source/4-reference/teleop/2-drag_teleop.md:39
-#: a9c5484e10074749aa18d565a3325d92
-msgid "Services"
-msgstr "服务"
+#: ../../source/4-reference/teleop/2-drag_teleop.md:43
+#: 7d495f3e4f8d4da39cca548fe15265be
+msgid "3. Services"
+msgstr "3. 服务"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 3ccd5bfb3e914f109abb718a2a123928
+#: 38062e126607453c9466c42fa6163630
 msgid "Service"
 msgstr "服务"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 10448dac8be84d02961a583126223823
+#: 077e81c930194dffb216e1182de8dea3
 msgid "Type"
 msgstr "类型"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: ef409c1e0f3e4d66880791961eb56ad9
+#: 0a2cf9bb17434f53a86f97e2c6151083 3bfa7255ef494319b18bcfc8acf03274
 msgid "Description"
 msgstr "描述"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 9ae5859c7e5b4195bd06d3ab5e861143
+#: ce7c88b06a5e46219e4c54c6ab726fdf
 #, python-brace-format
 msgid "`/drag_teleop_{role}/teleop_mode`"
 msgstr "`/drag_teleop_{role}/teleop_mode`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 6ecf599cd18c489c8eeae719eb44fb9e
+#: 8ec8b107e8574a079eceea8f10c9298c
 msgid "`drag_teleop_controller/srv/TeleopMode`"
 msgstr "`drag_teleop_controller/srv/TeleopMode`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: fc9c41c35b8f4a4f8f4ac804b2eb8448
+#: f482d2664b164ea6b345bab50a0302d0
 msgid "Runtime `position` / `mit` / `effort`"
 msgstr "运行时 `position` / `mit` / `effort`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: e5d656cdf4ff43abb0e3d1fd64154e38
+#: 96fe72d0031847569739bac454d0de16
 #, python-brace-format
 msgid "`/drag_teleop_{role}/teleop_feedback`"
 msgstr "`/drag_teleop_{role}/teleop_feedback`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: f9b0e38a86b7433dab8017a099742c63
+#: fb1454f8e84342719b275edb4f05cc46
 msgid "`drag_teleop_controller/srv/TeleopFeedback`"
 msgstr "`drag_teleop_controller/srv/TeleopFeedback`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 7b5617960636419a9c148f1fd209b73e
+#: 18dbef97fcd843ed88bda6c10a521dbf
 msgid "Master-only: `false` / `position` / `effort`"
 msgstr "仅主臂：`false` / `position` / `effort`"
 
-#: ../../source/4-reference/teleop/2-drag_teleop.md:46
-#: f99f7ac45c8b4d48ba3c689f1e78306b
-msgid "Topics"
-msgstr "主题"
+#: ../../source/4-reference/teleop/2-drag_teleop.md:50
+#: b4b5abd222ed478b98ac55ef89cfb52e
+msgid "4. Topics"
+msgstr "4. 主题"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: a20f719424b54da08b46f9e041420070
+#: 8e6742c7e6da40babfeeecb9d80788fb
 msgid "Topic"
 msgstr "话题"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: ed1c63e96a204ef0b1b20a96660d2bdd
+#: 5a94ee72d122445f959beff14b3b6817
 msgid "Direction"
 msgstr "方向"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 5201912062bb4bdaaa60832ad738a47e
+#: 50c8e391bcc241d6a3bbb329e52854bc
 msgid "`/drag_teleop_master/teleop_states`"
 msgstr "`/drag_teleop_master/teleop_states`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 867518ab196f4adab267db61e52de681
+#: 9d0ee4f28aac40ce8e2d8bdff9cddce3
 msgid "Publish (master) / Subscribe (slave)"
 msgstr "发布（主）/ 订阅（从）"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: d1491421ca314555b6a3564ddd941274
+#: f4bf6649f3bf4c2f897a067cbd73e318
 msgid "Forward-mapped master state"
 msgstr "正映射后的主臂状态"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 29aa18736f814406aff55beec97c4eab
+#: 0af7c60fe7964400a757928e5e4174e9
 msgid "`/drag_teleop_slave/teleop_states`"
 msgstr "`/drag_teleop_slave/teleop_states`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: cd16aeccfdff48c5a506f5eb5ae70843
+#: c70e73e5bb45472f89703c41e8859a57
 msgid "Publish (slave) / Subscribe (master)"
 msgstr "发布（从）/ 订阅（主）"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: ce1550ca306a443285a24227aa7a96b0
+#: 636f8427e96c4c2285b7ce6ceaf62e69
 msgid "Inverse-mapped slave state"
 msgstr "逆映射后的从臂状态"
 
-#: ../../source/4-reference/teleop/2-drag_teleop.md:53
-#: 7a1f3fb4de954f0cb13c41b131d515ce
-msgid "Launch arguments"
-msgstr "启动参数"
+#: ../../source/4-reference/teleop/2-drag_teleop.md:57
+#: 9f50c3acc8c44c6dad3cdeacb6ea1072
+msgid "5. Launch arguments"
+msgstr "5. 启动参数"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: f39cded12c2f46558618dd790cbb100f
+#: a003f5f4afb5490cbadcad0a7fa2f257
 msgid "Argument"
 msgstr "参数"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 76360fe8af054035be4d101bfcb2e54b
+#: 749a59a97bd547fba0dfb8a02f7a2a8a
 msgid "Default"
 msgstr "默认值"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: defe1bba4b5746a995be660c07e5017a
+#: 2ecb74b6992a4016aaee3430dc97e6a1
 msgid "Meaning"
 msgstr "含义"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 601648a2f6264aaba552bc7f00346d59
+#: 5fd12c5558c342379cb7096ad098e5c5
 msgid "`role`"
 msgstr "`role`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 061ab346d76f441daaceebf2f6032671
+#: 58f1e347fb3d4b7b9c949eff40711378
 msgid "(required)"
 msgstr "（必选）"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 22b700bc479e408bb522cef30259247b
+#: b8cae9b9720f4b488d4c52d268b9dbef
 msgid "`master` | `slave`"
 msgstr "`master` | `slave`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 45491994f06f46ca995778494b5b023a
+#: c5a3bfad118f478faaa9171eb0c1b72c
 msgid "`robot`"
 msgstr "`robot`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 432c730935d44b34906144d6d396d46f
+#: 93cc77411c574d1bad07543d5b6be80d
 msgid "`panthera_ht`"
 msgstr "`panthera_ht`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 113bc5f79d28465ca3db9cabe33ad0e4
+#: b993a5106cea4788be7e1993abdce4f8
 #, python-brace-format
 msgid "`{robot}_description` package"
 msgstr "`{robot}_description` 软件包"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 01e4f5557781449ca69316bb0bcfc76c
+#: af0a7416df204beaab1d21a96a124f93
 msgid "`type`"
 msgstr "`type`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 15b007a7ec35482b9a8575fc44523081
+#: 39b87d6ad0ba430fa7bc758bf36ba827
 msgid "`dual`"
 msgstr "`dual`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 47d74393eebb4abfa0197cd0c375f943
+#: 240c46d45c534c11a0592075289da596
 msgid "`single` | `left` | `right` | `dual`"
 msgstr "`single` | `left` | `right` | `dual`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 5fdbe6cf7579409a839338dc448bbe6b
+#: 171ad04a067c49c6991dc62b8553eea1
 msgid "`hardware`"
 msgstr "`hardware`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 8b093348570a401097f87a65fa2e121f
+#: 1504b99df64d4a75b2075e532d55d5b7
 msgid "`mock_components`"
 msgstr "`mock_components`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 5bef07ce3c084559a9abee7326ed87b1
+#: 998dd7e57632484493d083fde766e835
 msgid "`real` | `real_usb` | `mock_components` | `gz` | `isaac`"
 msgstr "`real` | `real_usb` | `mock_components` | `gz` | `isaac`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: a5998ceeddd94a5690beb23c97eb2d88
+#: 064337eaf3cd4db7bf1cced8a7d3422c
 msgid "`mode`"
 msgstr "`mode`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: ba9568d0efc8403e8657fa7bcc239e96
+#: 9ed4dfca4e744da0908a2c989595a48d c02209aa6e2f44a88ef2cbd8cea4328c
 msgid "(yaml)"
 msgstr "（yaml）"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 8f2129ae70a64725a3b7a3e7308917c2
+#: d32f59fbc7c7474286576d1b38f3e731
 msgid "`position` (slave only) | `mit` | `effort`"
 msgstr "`position`（仅从臂） | `mit` | `effort`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 8cf03e71ec5c4625a6ba5e4b7417a5ba
+#: 24a04c9f38a448a9afec8133f8cb2d38
 msgid "`feedback`"
 msgstr "`feedback`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: bd017d2091444313a827171e6cf132a4
+#: 5d46631297da42f3b70e09e529af8092
 msgid "`false` | `position` | `effort` (master)"
 msgstr "`false` | `position` | `effort`（主臂）"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: f02bc4e6a38c4644af81909555160f6e
+#: b89664f7b80448229cde24d05b3b9532
 msgid "`moveJ_pub`"
 msgstr "`moveJ_pub`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 531628158a254c3fab8256770c3a9aa2
+#: bdc180a0b6c54a71967596c27a186b41
 msgid "`false`"
 msgstr "`false`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: f38a5ac5565d45e1a3cb8c0177c2f6be
+#: b97cd00411444919a8d8191bd1ec7d51
 msgid "Master publishes OCS2 moveJ + gripper commands"
 msgstr "主臂发布 OCS2 moveJ 与夹爪命令"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: e67fa1a8bb714c6097d187abfc32fd2e
+#: 4cfb03474b144e119c6c575436a4f11e
 msgid "`controller_params`"
 msgstr "`controller_params`"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 59f8c5ba3bbe4d4f8322b2cd6ce95290
+#: d1cc8eb7568b430ba6ca97b674228870
 msgid "package yaml"
 msgstr "软件包 yaml"
 
 #: ../../source/4-reference/teleop/2-drag_teleop.md
-#: 542d6ee1b405477e83f9238d72f19fe8
+#: bde8246885264091bf10e5fc5304a9e2
 msgid "e.g. `panthera_ht_2_panthera_ht.yaml`"
 msgstr "例如 `panthera_ht_2_panthera_ht.yaml`"
 
-#: ../../source/4-reference/teleop/2-drag_teleop.md:66
-#: aac06762ed214b1c88022d65ccc936bf
-msgid ""
-"Mode × hardware command-interface matrix, control laws, and YAML keys: "
-"read the README. DexCap mapping is a separate package: [`teleop-joint-"
-"mapper`](4-teleop_joint_mapper.md)."
-msgstr ""
-"模式 × 硬件命令接口矩阵、控制律和 YAML 键：请读 README。不要把 DexCap 的 [`teleop-joint-"
-"mapper`](4-teleop_joint_mapper.md) 当成本软件包。"
-
-#: ../../source/4-reference/teleop/2-drag_teleop.md:68
-#: bc099e5fbe1d41fdafaf2f18b93b14f0
-msgid "Related"
-msgstr "相关"
-
 #: ../../source/4-reference/teleop/2-drag_teleop.md:70
-#: 96ca978e075c453fb652e5555373fc0d
+#: fe118fdef4c34aee90e11f5d7511aae1
+msgid ""
+"Read the README for the mode × hardware command-interface matrix, control"
+" laws, and YAML keys."
+msgstr "模式 × 硬件命令接口矩阵、控制律和 YAML 键请阅读 README。"
+
+#: ../../source/4-reference/teleop/2-drag_teleop.md:71
+#: a808c50c336741db9ea6c17835ebd237
+msgid ""
+"DexCap mapping is provided in a separate package: [`teleop-joint-"
+"mapper`](4-teleop_joint_mapper.md)."
+msgstr "DexCap 映射由另一个软件包提供：[`teleop-joint-mapper`](4-teleop_joint_mapper.md)。"
+
+#: ../../source/4-reference/teleop/2-drag_teleop.md:73
+#: f6a499dc2c4648f297cec7230b37cf9a
+msgid "6. Related"
+msgstr "6. 相关"
+
+#: ../../source/4-reference/teleop/2-drag_teleop.md:75
+#: b31ad8b88aaf4eb8b85af593876d38b6
 msgid ""
 "[Isomorphic Teleop How-"
 "To](../../2-how_to/5-teleoperation/7-isomorphic_teleop.md)"
@@ -545,7 +562,17 @@ msgstr "[同构遥操作指南](../../2-how_to/5-teleoperation/7-isomorphic_tele
 #~ msgstr "**没有** `enter_teach_mode`、`/start_recording` 或 `/playback` 服务。"
 
 #~ msgid ""
-#~ "Launch file: `drag_teleop_controller.launch.py` (not "
-#~ "`drag_teleop.launch.py`)."
+#~ "Launch file: `drag_teleop_controller.launch.py` (not"
+#~ " `drag_teleop.launch.py`)."
 #~ msgstr "启动文件：`drag_teleop_controller.launch.py`（不是 `drag_teleop.launch.py`）。"
+
+#~ msgid ""
+#~ "Joint mapping (and effort mapping under"
+#~ " power conservation) is applied **before**"
+#~ " publishing `teleop_states`. Arm joints "
+#~ "(12) are commanded by this controller;"
+#~ " grippers use `adaptive_gripper_controller`."
+#~ msgstr ""
+#~ "关节映射（以及功率守恒下的力矩映射）在发布 `teleop_states` **之前**完成。12 "
+#~ "个臂关节由本控制器命令；夹爪使用 `adaptive_gripper_controller`。"
 

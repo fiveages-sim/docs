@@ -8,7 +8,7 @@ VR pose bridge for teleoperation.
 Available through fa-py-libraries (public) or as standalone (private).
 ```
 
-## Supported Headsets
+## 1. Supported Headsets
 
 | Headset | Support Level | Notes |
 |---------|---------------|-------|
@@ -21,24 +21,26 @@ Available through fa-py-libraries (public) or as standalone (private).
 
 Pico **Enterprise** and Pico **consumer** are separate SKUs:
 
-1. Enterprise supports **USB shared networking (USB 网络共享)**.
-2. Each edition has its own headset App. Install the App that matches the headset.
+- Enterprise supports **USB shared networking (USB 网络共享)**.
+- Each edition has its own headset App. Install the App that matches the headset.
 
 fa-py-libraries documents XRoboToolkit as “XRoboToolkit App + PC Service” and WebXR as the browser path (`./run.sh vr` / `./run.sh vr-xrt`). See the **fa-py-libraries** README and the headset documentation for app installation.
 ```
 
-## Purpose
+## 2. Purpose
 
 Bridges VR tracking data to ROS 2 topics:
 - Head tracking
 - Controller poses
 - Button states
 
-## Modes
+## 3. Modes
 
-Both Pico and Meta Quest support **WebXR (Vuer)** and **XRoboToolkit** backends. Launch from **fa-py-libraries** (`./init.sh all` first). Select the backend with the `run.sh` subcommand (`vr` or `vr-xrt`).
+- Both Pico and Meta Quest support **WebXR (Vuer)** and **XRoboToolkit** backends.
+- Launch from **fa-py-libraries** (run `./init.sh all` first).
+- Select the backend with the `run.sh` subcommand (`vr` or `vr-xrt`).
 
-### Web Mode (WebXR/Vuer)
+### 3.1 Web Mode (WebXR/Vuer)
 
 :::{code-block} bash
 cd fa-py-libraries
@@ -47,7 +49,7 @@ cd fa-py-libraries
 
 Opens a WebXR session accessible from the VR headset browser.
 
-### XRoboToolkit Mode
+### 3.2 XRoboToolkit Mode
 
 Native application — lower latency, recommended for production:
 
@@ -58,9 +60,10 @@ Native application — lower latency, recommended for production:
 ./run.sh vr-xrt
 :::
 
-Requires the **edition-matching** XRoboToolkit App on the headset (Enterprise ≠ consumer Pico App). `./run.sh vr-xrt-service stop` shuts down the PC Service.
+- Requires the **edition-matching** XRoboToolkit App on the headset (Enterprise ≠ consumer Pico App).
+- Run `./run.sh vr-xrt-service stop` to shut down the PC Service.
 
-## Topics Published
+## 4. Topics Published
 
 `xr_target_node` publishes these root topics for both backends:
 
@@ -76,18 +79,26 @@ Requires the **edition-matching** XRoboToolkit App on the headset (Enterprise �
 
 Fields and rates are in {ref}`the teleop pose stream <teleop-pose-stream>`. The status latch is {ref}`Teleop topics and data <teleop-topics-and-data>`.
 
-## Configuration
+## 5. Configuration
 
-Robot-side VR insertion is separate: set `enable_vr: true` in the description’s `config/ocs2/target_manager.yaml` (most robots default off). Same file: `vr_update_rate`, `vr_follow_frame`. Button map (including WBC stop-one-arm vs VR pause) and follow-frame troubleshooting: {ref}`stop-one-arm-vs-stop-sending-vr-commands`. The latched mode for that session is `teleop/mode_state`: {ref}`teleop-mode-status`.
+Robot-side VR insertion is configured separately:
 
-## Network Setup
+- Set `enable_vr: true` in the description’s `config/ocs2/target_manager.yaml` (most robots default to off).
+- Configure `vr_update_rate` and `vr_follow_frame` in the same file.
+- Button map (including WBC stop-one-arm vs VR pause) and follow-frame troubleshooting: {ref}`stop-one-arm-vs-stop-sending-vr-commands`.
+- The latched mode for that session is `teleop/mode_state`: {ref}`teleop-mode-status`.
+
+## 6. Network Setup
 
 - **Pico Enterprise:** Enable USB tethering (`USB 网络共享`) in the headset settings to put the headset and the host PC on one network.
 - **Pico consumer / Meta Quest:** Connect the headset and the host PC to the same Wi-Fi or LAN.
 
-If the VR device is on a different network: Zenoh or DDS discovery, firewall, matching Domain IDs.
+If the VR device is on a different network, check:
+- Zenoh or DDS discovery
+- Firewall settings
+- Matching Domain IDs
 
-## Certificates
+## 7. Certificates
 
 ```{admonition} Security Note
 :class: important
@@ -95,7 +106,7 @@ If the VR device is on a different network: Zenoh or DDS discovery, firewall, ma
 WebXR requires HTTPS. Certificates are user-generated and should not be committed to version control.
 ```
 
-## Related
+## 8. Related
 
 - [VR Teleop How-To](../../2-how_to/5-teleoperation/6-vr_teleop.md)
 - [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)

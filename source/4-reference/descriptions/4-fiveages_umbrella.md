@@ -13,16 +13,16 @@ These remotes are public (HTTPS):
 Launch names and xacro details are in those **public package READMEs**.
 ```
 
-```{admonition} Private repositories: W2R and S2R
+```{admonition} Private repository: fa-deploy-ws
 :class: warning
 
-These remotes require repository access: **W2R** ([fa-w2r-description](https://github.com/fiveages-sim/fa-w2r-description)), **S2R** ([fa-s2r-description](https://github.com/fiveages-sim/fa-s2r-description)), and [fa-deploy-ws](https://github.com/fiveages-sim/fa-deploy-ws). After access, follow that package README.
+[fa-deploy-ws](https://github.com/fiveages-sim/fa-deploy-ws) requires repository access. After access, follow its README.
 ```
 
 ```{admonition} Source of truth
 :class: important
 
-- URDF gitlinks: [robot_descriptions `.gitmodules` on `main`](https://github.com/fiveages-sim/robot_descriptions/blob/main/.gitmodules) and the [same file on `feature/agilex`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/.gitmodules)
+- URDF gitlinks: [robot_descriptions `.gitmodules`](https://github.com/fiveages-sim/robot_descriptions/blob/main/.gitmodules)
 - On-disk path: `humanoid/FiveAges/` inside the public [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions) umbrella
 - Public USD: [robot_usds README](https://github.com/fiveages-sim/robot_usds/blob/main/README.md) §3.1 Humanoid → FiveAges, [fiveages-gen1-robot-usds](https://github.com/fiveages-sim/fiveages-gen1-robot-usds), [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds)
 - Workspace setup script: [fa-deploy-ws Setup](../../1-getting_started/4-fa_deploy_ws.md) — `./init_repo.sh`. Extra flags and robot IDs are in that private README after access.
@@ -31,42 +31,27 @@ These remotes require repository access: **W2R** ([fa-w2r-description](https://g
 
 FiveAges platforms in this docs set (W1, W2, W2R, S2, S2R) are wheeled-arm robots: a mobile base plus arms.
 
-## URDF packages (`robot_descriptions`)
+## 1. URDF packages (`robot_descriptions`)
 
 FiveAges descriptions live as **git submodules** of the public umbrella. Checkout names and remotes below are from `.gitmodules`.
 
-W1 reuses Rokae `ar5_*` descriptions ([robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae)). W2 and S2 reuse Tianji `m6_ccs_description` ([robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji)). Both vendor repositories are public.
+Arm vendor descriptions come from two public repositories:
 
-In [`open-deploy-ws` `submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf), the FiveAges description paths are in the `private` init tier, so `./init_repo.sh` skips them by default. To check one out, run `git submodule update --init <path>` inside `src/robot-descriptions/`.
+- W1 reuses Rokae `ar5_*` descriptions ([robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae)).
+- W2 and S2 reuse Tianji `m6_ccs_description` ([robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji)).
 
-### `main` (flat under `humanoid/FiveAges/`)
-
-| Path | Package dir | Remote | Visibility |
-|------|-------------|--------|------------|
-| `humanoid/FiveAges/fiveages_w1_description` | `fiveages_w1_description` | [fa-w1-description](https://github.com/fiveages-sim/fa-w1-description) | Public |
-| `humanoid/FiveAges/fiveages_w2_description` | `fiveages_w2_description` | [fa-w2-description](https://github.com/fiveages-sim/fa-w2-description) | Public |
-| `humanoid/FiveAges/fiveages_w2r_description` | `fiveages_w2r_description` | [fa-w2r-description](https://github.com/fiveages-sim/fa-w2r-description) | Private |
-| `humanoid/FiveAges/fiveages_s2_description` | `fiveages_s2_description` | [fa-s2-description](https://github.com/fiveages-sim/fa-s2-description) | Public |
-| `humanoid/FiveAges/fiveages_w2_common_description` | `fiveages_w2_common_description` | [fa-w2-components](https://github.com/fiveages-sim/fa-w2-components) | Public |
-
-The `fiveages_s2r_description` gitlink is on `feature/agilex` only.
-
-### `feature/agilex` (grouped like the USD tree: Gen1 / Gen2)
+The gitlinks are grouped by generation:
 
 | Gen | Path | Package dir | Remote | Visibility |
 |-----|------|-------------|--------|------------|
 | Gen1 | `humanoid/FiveAges/Gen1/fiveages_w1_description` | `fiveages_w1_description` | [fa-w1-description](https://github.com/fiveages-sim/fa-w1-description) | Public |
 | Gen2 | `humanoid/FiveAges/Gen2/fiveages_w2_description` | `fiveages_w2_description` | [fa-w2-description](https://github.com/fiveages-sim/fa-w2-description) | Public |
-| Gen2 | `humanoid/FiveAges/Gen2/fiveages_w2r_description` | `fiveages_w2r_description` | [fa-w2r-description](https://github.com/fiveages-sim/fa-w2r-description) | Private |
+| Gen2 | `humanoid/FiveAges/Gen2/fiveages_w2r_description` | `fiveages_w2r_description` | [fa-w2r-description](https://github.com/fiveages-sim/fa-w2r-description) | Public |
 | Gen2 | `humanoid/FiveAges/Gen2/fiveages_s2_description` | `fiveages_s2_description` | [fa-s2-description](https://github.com/fiveages-sim/fa-s2-description) | Public |
-| Gen2 | `humanoid/FiveAges/Gen2/fiveages_s2r_description` | `fiveages_s2r_description` | [fa-s2r-description](https://github.com/fiveages-sim/fa-s2r-description) | Private |
+| Gen2 | `humanoid/FiveAges/Gen2/fiveages_s2r_description` | `fiveages_s2r_description` | [fa-s2r-description](https://github.com/fiveages-sim/fa-s2r-description) | Public |
 | Gen2 | `humanoid/FiveAges/Gen2/fiveages_w2_common_description` | `fiveages_w2_common_description` | [fa-w2-components](https://github.com/fiveages-sim/fa-w2-components) | Public |
 
-`feature/agilex` groups the gitlinks by generation and adds the Gen2 **S2R** gitlink.
-
-After access to a private remote, init the path named in `.gitmodules` (or let `fa-deploy-ws` `./init_repo.sh` do it).
-
-## Isaac USD (`robot_usds`)
+## 2. Isaac USD (`robot_usds`)
 
 [robot_usds](https://github.com/fiveages-sim/robot_usds) maps FiveAges assets under `humanoid/FiveAges/` as **Git submodules**. From that README and the Gen1 / Gen2 USD READMEs:
 
@@ -77,9 +62,13 @@ After access to a private remote, init the path named in `.gitmodules` (or let `
 
 Gen2 USD covers **W2 and S2**.
 
-Checkout: standalone `git submodule update --init humanoid/FiveAges/Gen2` (and `…/Gen1`) as in the [robot_usds README](https://github.com/fiveages-sim/robot_usds/blob/main/README.md) §2.1, or FaSim-Isaac **`./init.sh`** (operation 1 inits `robots/` via `submodules_visibility.conf`), then **`./run.sh`**. On FaSim-Isaac `main`, Gen1 and Gen2 are marked `public` in `submodules_visibility.conf`, so operation 1 selects them by default. Gen3 is private and requires access. See [robot_usds](../simulation/3-robot_usds.md).
+Checkout options and visibility details (see [robot_usds](../simulation/3-robot_usds.md)):
 
-## Private: deploy
+- **Standalone**: run `git submodule update --init humanoid/FiveAges/Gen2` (and `…/Gen1`) as in the [robot_usds README](https://github.com/fiveages-sim/robot_usds/blob/main/README.md) §2.1.
+- **FaSim-Isaac**: run **`./init.sh`** (operation 1 initializes `robots/` via `submodules_visibility.conf`), then **`./run.sh`**.
+- **Visibility**: on FaSim-Isaac `main`, Gen1 and Gen2 are marked `public` in `submodules_visibility.conf`, so operation 1 selects them by default. Gen3 is private and requires access.
+
+## 3. Private: deploy
 
 `fa-deploy-ws` is private. Its README lists the `./init_repo.sh` flags and robot IDs.
 
@@ -87,12 +76,12 @@ After access:
 
 1. Follow the setup instructions in the private package README.
 2. In `fa-deploy-ws`, run **`./init_repo.sh`**.
-3. `colcon build`, then `source install/setup.bash` in the launch terminal (or that repo’s official quick-start script if it has one).
+3. Run `colcon build`, then `source install/setup.bash` in the launch terminal (or run that repo’s official quick-start script if it has one).
 4. Set end-effectors with `type` / `left_type` / `right_type` and choose `hardware:=` as described in [robot_common_launch](2-common.md). For task orchestration with the action composer, `--robot fiveages_w2` is a robot key ([robot_action_composer ROS2_STACK.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROS2_STACK.md)).
 
 An existing public `{robot}_description` shows the package layout. To create a package, see [Add a Robot](../../2-how_to/6-deployment/10-add_a_robot.md).
 
-## Related
+## 4. Related
 
 - [fa-deploy-ws Setup](../../1-getting_started/4-fa_deploy_ws.md)
 - [robot_usds](../simulation/3-robot_usds.md)

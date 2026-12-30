@@ -37,7 +37,7 @@ cd FaSim-Isaac
 2. Update submodules you already checked out (`./init.sh --update`). This does not pull the FaSim repository itself.
 3. Download ArtVIP into `environment/ArtVIP/` (`tools/artvip_kitchen.py`).
 4. Optionally add an Isaac ROS 2 Jazzy overlay under `isaac_jazzy_ws/`. The menu asks GitHub for stable tags. If that query fails, `config/fa_sim.conf` falls back to `6.2.0`, `6.1.0`, and `6.0.1`. Override with `ISAAC_SIM_VERSION=… ./init.sh`.
-5. Install the FaSim extensions into this Isaac (`exts/fasim.steering.nodes`, `exts/fasim.ros2.nodes`) and quiet the script warnings. Run this again after you reinstall Isaac, then restart Isaac so the extensions load. What each extension does: [FaSim Kit extensions](../../4-reference/simulation/2-fasim_isaac.md#fasim-kit-extensions).
+5. Install the FaSim extensions into this Isaac (`exts/fasim.steering.nodes`, `exts/fasim.ros2.nodes`) and quiet the script warnings. Run this again after you reinstall Isaac, then restart Isaac so the extensions load. What each extension does: [FaSim Kit extensions](../../4-reference/simulation/2-fasim_isaac.md#2-fasim-kit-extensions).
 
 `./run.sh` shows the saved backend, then asks PhysX or Newton, CPU governor, and which ROS 2 workspace to source. `./run_headless.sh` is the same menu for Headless Streaming. Non-interactive examples from the README:
 
@@ -87,7 +87,7 @@ A joint command on the matching command topic moves the articulation. There is n
 
 Use this when the USD contains `fasim.ros2.nodes.ROS2ControlLaunch`. W2’s in-process payload is [`W2/payloads/ROS/fiveages.usda`](https://github.com/fiveages-sim/fiveages-gen2-robot-usds/blob/main/W2/payloads/ROS/fiveages.usda). Press Play. The node calls `emit_control`, which sets `hardware=isaac_sim`, passes the ArticulationRoot as `isaac_prim_path`, and starts the controller manager inside Isaac.
 
-The description package still has to exist. Its ros2_control xacro includes `simulation_hardware_plugin` for `isaac_sim` ([robot_common_launch README](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/README.md)). Graph inputs, CppAD cache, and `infoFile`: [ROS 2 Control extension](../../4-reference/simulation/2-fasim_isaac.md#ros-2-control-extension). An empty `robot` reads the USD `Robot` variant. That string is the description package stem.
+The description package still has to exist. Its ros2_control xacro includes `simulation_hardware_plugin` for `isaac_sim` ([robot_common_launch README](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/README.md)). Graph inputs, CppAD cache, and `infoFile`: [ROS 2 Control extension](../../4-reference/simulation/2-fasim_isaac.md#3-ros-2-control-extension). An empty `robot` reads the USD `Robot` variant. That string is the description package stem.
 
 After Play, check:
 
@@ -99,11 +99,11 @@ ros2 topic hz /clock
 
 `/joint_states` here is the controller’s `joint_state_broadcaster`, not the topic-bridge pair. `/clock` should tick near the physics rate. Arm degrees of freedom are not also bridged on `/isaac/joint_command`.
 
-`namespace` on the graph (empty for one robot) is how a second articulation gets `/<ns>/controller_manager`. Frame ids stay `world`, `odom`, and `base_link` / `base_footprint`. See [TF](../../4-reference/simulation/2-fasim_isaac.md#tf).
+`namespace` on the graph (empty for one robot) is how a second articulation gets `/<ns>/controller_manager`. Frame ids stay `world`, `odom`, and `base_link` / `base_footprint`. See [TF](../../4-reference/simulation/2-fasim_isaac.md#6-tf).
 
 Whole-body mode (`mode` `full_body`) loads `ocs2_wbc_controller`. That package is already in the GitHub Release deb `ros-jazzy-arms-ros2-control`. Choose `d` for arms in `./init_repo.sh`, or run `./scripts/install_core_debs.sh --only arms`. Cloning [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller) is how you read or edit the source. To hold a mobile base, keep the description’s `mobile_base_tcp` info and send `BASE_LOCK`. A `full_body` graph whose `infoFile` points at a `fixed_base` info file has no virtual chassis joint for that lock, and arm enable can stay in `WAITING_FOR_ENABLE_POLICY`.
 
-If the opened USD uses `SwerveController` (Linkhou S2 or Taku chassis graphs), that is the [swerve extension](../../4-reference/simulation/2-fasim_isaac.md#swerve-extension), not this hardware key. After Play, publish a `geometry_msgs/Twist` on the graph’s subscribe topic and check that steer joints move in position and wheel joints in velocity.
+If the opened USD uses `SwerveController` (Linkhou S2 or Taku chassis graphs), that is the [swerve extension](../../4-reference/simulation/2-fasim_isaac.md#4-swerve-extension), not this hardware key. After Play, publish a `geometry_msgs/Twist` on the graph’s subscribe topic and check that steer joints move in position and wheel joints in velocity.
 
 ## What to open
 
@@ -136,7 +136,7 @@ This clip is a G1-D demonstration of full-body control in Isaac Sim. On the Vise
 
 **Play starts, but no ROS 2 topics appear.** The domain id and `RMW_IMPLEMENTATION` match the workspace you sourced. For the topic bridge, the graph `topicName` matches the xacro. For the in-process graph, operation 5 is installed and Isaac was restarted, and the stage’s `ROS` variant is the fiveages payload rather than the topic-bridge payload. For a swerve graph, the `SwerveController` node type must be available (same operation 5 and restart).
 
-**A motion finishes much too fast.** On the in-process payload, `/clock` comes from the on-demand `ROS_Clock` graph (`OnPhysicsStep`). That is how W2 `fiveages.usda` is already wired. The topic-bridge `ros2.usda` still publishes the clock from `OnPlaybackTick`. Fix the clock before you edit joint gains. The mechanism is on the [FaSim-Isaac Clock](../../4-reference/simulation/2-fasim_isaac.md#clock) section.
+**A motion finishes much too fast.** On the in-process payload, `/clock` comes from the on-demand `ROS_Clock` graph (`OnPhysicsStep`). That is how W2 `fiveages.usda` is already wired. The topic-bridge `ros2.usda` still publishes the clock from `OnPlaybackTick`. Fix the clock before you edit joint gains. The mechanism is on the [FaSim-Isaac Clock](../../4-reference/simulation/2-fasim_isaac.md#5-clock) section.
 
 ## Next
 

@@ -1,20 +1,27 @@
 # Marvin
 
-Marvin SDK hardware interface plugin (M6 and related). Command interfaces are joint **`position` only**. Compliance is selected with the vendor `ctrl_mode` (`POSITION`, `JOINT_IMPEDANCE`, `CART_IMPEDANCE`, `PD`, or `POWER_OFF`) together with the matching gain parameters. End-effectors on the arm’s internal bus are configured here. Standalone USB-RS485 or USB-CAN grippers and dexterous hands use [Modbus](7-modbus.md) or [CAN](8-can.md).
+Marvin SDK hardware interface plugin (M6 and related).
+
+- **Command interfaces:** Joint **`position` only**.
+- **Compliance:** Selected with the vendor `ctrl_mode` (`POSITION`, `JOINT_IMPEDANCE`, `CART_IMPEDANCE`, `PD`, or `POWER_OFF`) together with the matching gain parameters.
+- **End-effectors:** End-effectors on the arm’s internal bus are configured here. Standalone USB-RS485 or USB-CAN grippers and dexterous hands use [Modbus](7-modbus.md) or [CAN](8-can.md).
 
 **Repository:** [fiveages-sim/marvin-ros2-control](https://github.com/fiveages-sim/marvin-ros2-control) · [README](https://github.com/fiveages-sim/marvin-ros2-control/blob/master/README.md)
 
-**Plugin:** `marvin_ros2_control/MarvinHardware`. URDF `<param>` entries are also declared as ROS 2 node parameters. The parameters listed under **Runtime** below can be changed while the driver is running with `ros2 param set`.
+**Plugin:** `marvin_ros2_control/MarvinHardware`
+
+- URDF `<param>` entries are also declared as ROS 2 node parameters.
+- The parameters listed under **Runtime** below can be changed while the driver is running with `ros2 param set`.
 
 Building `marvin_ros2_control` from source needs access to the private Tianji control SDK submodule (`TJ_FX_ROBOT_CONTRL_SDK`). The `ros-jazzy-arms-ros2-control-full` deb already includes the SDK libraries (`libMarvinSDK.so` and `libKine.so`).
 
 `left_ee_channel` / `right_ee_channel`: `1` = CAN/CAN FD, `2` = COM1 RS485.
 
-Tool-dynamics (payload identification) wizard: `ros2 run marvin_ros2_control tool_dyn_identify_wizard`. This wizard, and MIT-mode force control on Panthera HT / ARX: [How to use impedance control](../../2-how_to/4-controllers/13-force_control.md).
+Tool-dynamics (payload identification) wizard: `ros2 run marvin_ros2_control tool_dyn_identify_wizard`. For this wizard and MIT-mode force control on Panthera HT / ARX, see [How to use impedance control](../../2-how_to/4-controllers/13-force_control.md).
 
 How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 
-## Startup (bus / tool type)
+## 1. Startup (bus / tool type)
 
 | Parameter | Type / default | Meaning |
 |---|---|---|
@@ -37,7 +44,7 @@ How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 | `pd_d_gains` | double[7] / `[0.3×7]` | Per-joint damping in `PD` mode |
 | `pd_control_period_ms` | int / `5` | Command period for PD velocity feedforward (ms, 0–20; below 1 disables feedforward) |
 
-## Runtime
+## 2. Runtime
 
 | Parameter | Type / default | Meaning |
 |---|---|---|

@@ -109,17 +109,6 @@ Publish to the `/body_target*` topics to control the torso in Cartesian space on
 - **Robot capabilities**: Active constraints depend on the robot's `WbcCapability` flags (mobile base, body relative, head 6D, midpoint gaze; see the [msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)).
 :::
 
-:::{admonition} Robot-specific notes: Taku
-:class: note
-
-- **Public mock**: Public Taku mock runs the split-body launch `split_body.launch.py robot:=taku` (arm MPC + body/head `basic_joint_controller` + `adaptive_gripper_controller`).
-- **Whole-body setup**: For whole-body control, run `full_body.launch.py robot:=taku` with `ocs2_wbc_controller` installed from `ros-jazzy-arms-ros2-control` or source, together with `config/ocs2/fixed_base_tcp.info` from the public description package.
-- **Default head behavior**:
-  - When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2.
-  - Split-body still teleoperates the head via `head_joint_controller`.
-  - Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`.
-- **Body-relative rest pose**: Taku rests around `x ≈ −0.21` (unlike Bot2 at `[0, 0.25]`).
-:::
 
 ### Head 6D targets (whole-body OCS2)
 

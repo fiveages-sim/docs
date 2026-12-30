@@ -14,9 +14,16 @@ Joystick / keyboard and the event bus run side by side. Each path has its own st
 | Joystick / keyboard | `control_input` (`arms_ros2_control_msgs/msg/Inputs`) | `teleop_mode` (`TeleopMode`) | `joystick_teleop` / `keyboard_teleop` |
 | Event bus (VR, foot pedal, exoskeleton, HUD) | `teleop/controller_state` (`std_msgs/msg/Int32`) | `teleop/mode_state` (`TeleopModeState`) | `VRInputHandler` in `arms_target_manager` |
 
-Send a mode change on the command topic, and read the active mode on the status topic. `teleop/controller_state` carries the event code. A `0` means this frame had no button edge. UPDATE, STORAGE, pause, and mirror are fields of `TeleopModeState` on `teleop/mode_state`.
+Send a mode change on the command topic, and read the active mode on the status topic.
 
-The RViz teleop mode display (`arms_rviz_control_plugin/TeleopModeDisplay`) reads `teleop/mode_state` in an event-bus session. The Wuji glove command node reads mirror from `/teleop/mirror_mode` and event codes from `/teleop/controller_state`. The foot pedal writes its event codes to `teleop/controller_state`.
+- `teleop/controller_state` carries the event code. A `0` means this frame had no button edge.
+- UPDATE, STORAGE, pause, and mirror are fields of `TeleopModeState` on `teleop/mode_state`.
+
+Event-bus consumers and producers:
+
+- The RViz teleop mode display (`arms_rviz_control_plugin/TeleopModeDisplay`) reads `teleop/mode_state` in an event-bus session.
+- The Wuji glove command node reads mirror from `/teleop/mirror_mode` and event codes from `/teleop/controller_state`.
+- The foot pedal writes its event codes to `teleop/controller_state`.
 
 (teleop-namespace)=
 ## 2. Namespace and QoS
@@ -26,7 +33,11 @@ Two kinds of names are in use:
 - **Root names.** `xr_target_node` publishes the headset stream on absolute names: `/teleop/head_pose`, `/teleop/left_ee_pose`, `/teleop/right_ee_pose`, `/teleop/controller_state`, `/teleop/thumbstick_axes`, `/teleop/trigger_values`, and `/teleop/xrt_diag`. `joystick_teleop` also publishes event codes on the absolute name `/teleop/controller_state`.
 - **Relative names.** `teleop/mode_state`, `teleop_mode`, `control_input`, and the foot pedal's `teleop/controller_state` resolve under the node namespace. With no namespace the status topic is `/teleop/mode_state`. In namespace `/robot_a` it is `/robot_a/teleop/mode_state`.
 
-`VRInputHandler` subscribes to the relative names `teleop/left_ee_pose`, `teleop/right_ee_pose`, `teleop/head_pose`, `teleop/controller_state`, `teleop/thumbstick_axes`, and `teleop/trigger_values`. `split_body.launch.py` and `full_body.launch.py` start `arms_target_manager` without a namespace, so these subscriptions match the root headset stream. A namespaced `arms_target_manager` listens under its own namespace instead. Two robots in one scene stay apart when each runs in its own namespace.
+`VRInputHandler` subscribes to the relative names `teleop/left_ee_pose`, `teleop/right_ee_pose`, `teleop/head_pose`, `teleop/controller_state`, `teleop/thumbstick_axes`, and `teleop/trigger_values`.
+
+- `split_body.launch.py` and `full_body.launch.py` start `arms_target_manager` without a namespace, so these subscriptions match the root headset stream.
+- A namespaced `arms_target_manager` listens under its own namespace.
+- Two robots in one scene stay apart when each runs in its own namespace.
 
 QoS is `Reliable` + `TransientLocal`. The status publisher sends one message at startup, then another when a field changes. A node that starts later still receives the last snapshot.
 
@@ -40,7 +51,11 @@ Headset pose, stick axes, trigger pull, and the shared end-effector poses are th
 
 ## 3. Event-bus status (`TeleopModeState`)
 
-`TeleopModeState` on `teleop/mode_state` is the latched mode for the event bus. `VRInputHandler` publishes a new snapshot when a field changes. The event code for that change is on `teleop/controller_state`. Joystick and keyboard use `TeleopMode` on `teleop_mode`.
+`TeleopModeState` on `teleop/mode_state` is the latched mode for the event bus.
+
+- `VRInputHandler` publishes a new snapshot when a field changes.
+- The event code for that change is on `teleop/controller_state`.
+- Joystick and keyboard use `TeleopMode` on `teleop_mode`.
 
 | Field | Type | Meaning |
 |-------|------|---------|
@@ -62,7 +77,9 @@ Downstream hand nodes and UIs read the latched mode flags (mirror, pause, `updat
 
 ### 3.1 Arm pause and WBC arm enable
 
-`left_arm_paused` and `right_arm_paused` are the event-bus teleop pause for that arm. The headset, the foot pedal, and the exoskeleton all write this latch. WBC arm enable is `left_arm_state` and `right_arm_state` on `/ocs2_wbc_controller/current_state` (`WbcCurrentState`). Teleop pause and WBC enable are separate bits: an arm can be paused here while its WBC state is `ARM_ENABLED`.
+- `left_arm_paused` and `right_arm_paused` are the event-bus teleop pause for that arm. The headset, the foot pedal, and the exoskeleton all write this latch.
+- WBC arm enable is `left_arm_state` and `right_arm_state` on `/ocs2_wbc_controller/current_state` (`WbcCurrentState`).
+- An arm can be paused here while its WBC state is `ARM_ENABLED`.
 
 On full-body topologies, events 15 and 16 both switch what left **Y** / right **B** mean. After the switch, `yb_pause_semantics` holds the current meaning. `left_arm_state` and `right_arm_state` are the WBC enable bits. The button chord is on {ref}`Stop one arm vs stop sending VR commands <stop-one-arm-vs-stop-sending-vr-commands>`.
 
@@ -144,7 +161,7 @@ Trigger pull depth is on `/teleop/trigger_values` every frame. The press edge is
 
 `VRInputHandler` subscribes to the pose topics, `/teleop/controller_state`, `/teleop/thumbstick_axes`, and `/teleop/trigger_values`. Grippers in percent mode follow `trigger_values` when that topic is present. Headset button behavior: {ref}`VR Teleoperation <controller-buttons>`.
 
-The names in this table are the root topics that `xr_target_node` publishes. `VRInputHandler` subscribes to them by relative name, which matches the root when `arms_target_manager` has no namespace ({ref}`Namespace and QoS <teleop-namespace>`).
+The names in this table are the root topics that `xr_target_node` publishes. Relative names and namespaces: {ref}`Namespace and QoS <teleop-namespace>`.
 
 The fa-py-libraries `./run.sh vr-record` bag records the headset pose, button, stick, and trigger topics: `/teleop/head_pose`, both end-effector poses, `/teleop/controller_state`, `/teleop/thumbstick_axes`, and `/teleop/trigger_values`.
 

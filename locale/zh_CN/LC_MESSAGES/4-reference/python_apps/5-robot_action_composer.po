@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 09:17+0000\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: 2026-10-06 16:20+0000\n"
 "Last-Translator: Cursor Agent\n"
 "Language: zh_CN\n"
@@ -12,26 +12,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:1
-#: 0046cfc299e24987bb9df34b1bb3f69b
+#: c6fedb63390946f5996ab45daa69f309
 msgid "robot_action_composer"
 msgstr "robot_action_composer"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:3
-#: d1e3acb1f19446a8a4b2286ea70a8be1
+#: a61010c234f64ea8861bfb9f72dd5286
 msgid ""
-"Motion generation and **task_queue** YAML orchestration: a skill registry "
-"turns YAML blocks into **`StageTarget`** sequences and runs them through "
-"**`ROS2RobotInterface`**. LeRobot dataset recording is available as an "
+"Motion generation and **task_queue** YAML orchestration: a skill registry"
+" turns YAML blocks into **`StageTarget`** sequences and runs them through"
+" **`ROS2RobotInterface`**. LeRobot dataset recording is available as an "
 "optional `[recording]` extra."
 msgstr ""
 "运动生成与 **task_queue** YAML 编排：技能注册表把 YAML 块变成 **`StageTarget`** 序列，再通过 "
 "**`ROS2RobotInterface`** 执行。LeRobot 数据集录制作为可选的 `[recording]` extra 提供。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:5
-#: 4acf4d8b91984c75a4a068d5af0984b9
+#: c7f8dfba41d540acb86392ccdf374f92
 msgid ""
 "**Repository:** [fiveages-sim/robot_action_composer](https://github.com"
 "/fiveages-sim/robot_action_composer) `main` branch."
@@ -40,7 +40,7 @@ msgstr ""
 "sim/robot_action_composer) 的 `main` 分支。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:7
-#: b154926ffb184c56a7ba9196cbc3af56
+#: 68121c76319549ca98c16d6faca23032
 msgid ""
 "**README:** [README.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/README.md)"
@@ -49,7 +49,7 @@ msgstr ""
 "sim/robot_action_composer/blob/main/README.md)"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:9
-#: b14908c2445344c4944c9f7661efb917
+#: 6cdc4279cc0444b8aa2cf0b733550b50
 msgid ""
 "Tasks are defined in YAML by referencing **registered skill names** "
 "(`task_queue` → `skill`). Full parameter docs: "
@@ -61,17 +61,17 @@ msgstr ""
 "sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md)。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:11
-#: 85f5de60283d4e43bb14c47e2016f486
-msgid "Purpose"
-msgstr "用途"
+#: c44250f20c0b47938fef505c54609d9d
+msgid "1. Purpose"
+msgstr "1. 用途"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:13
-#: f1a8980ff8d745ee914d4aba724755bf
+#: fa0964df0af446b0ad7b8974bbd28e19
 msgid "In the [lerobot_ros2](4-lerobot_ros2.md) monorepo this package:"
 msgstr "在 [lerobot_ros2](4-lerobot_ros2.md) 单体仓库中，本包承担："
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:15
-#: 47e0f15bfba643a892399e75c43ec13d
+#: c361752eed4f4797bc07855090c68494
 msgid ""
 "**Motion layer (`motion_generation`)** — turns task geometry and robot "
 "constraints into `StageTarget` sequences and executes them via "
@@ -81,7 +81,7 @@ msgstr ""
 "`ROS2RobotInterface` 执行（笛卡尔 / 双臂同步 / MoveJ 等）。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:16
-#: a37d4741266348e49828ecc9136bb7c0
+#: d2255464b4274bc982ef11ca9e616353
 msgid ""
 "**Orchestration layer (`task_runtime`)** — runs a `task_queue` (YAML "
 "block list) through the skill registry and runtime context; merges "
@@ -91,39 +91,39 @@ msgstr ""
 "`skill_defaults` / `skill_params`。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:17
-#: 8b81e71f7e0c4f51a5f6d525fc23e524
+#: 60c2dba550d14031b7523ddd76c0aff4
 msgid ""
 "**Around the edges** — Isaac Sim entity poses, sim reset, optional "
 "LeRobot recording."
 msgstr "**周边**：Isaac Sim 实体位姿、仿真 reset、可选的 LeRobot 录制。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:19
-#: a5e568297cae4baead7eb00d47421173
+#: 9069d160c36f414b9cc87e0180e604e3
 msgid ""
-"Low-level control and navigation run in the OCS2 / MPC controllers and Nav2 "
-"servers, which the package reaches over ROS 2 through `ROS2RobotInterface` "
-"(`ctx.interface`)."
+"Low-level control and navigation run in the OCS2 / MPC controllers and "
+"Nav2 servers, which the package reaches over ROS 2 through "
+"`ROS2RobotInterface` (`ctx.interface`)."
 msgstr ""
 "底层控制和导航由 OCS2 / MPC 控制器和 Nav2 服务器执行，本包通过 "
 "`ROS2RobotInterface`（`ctx.interface`）经 ROS 2 与它们通信。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:21
-#: 7517879a6ff641d18b3e8b6e5196466b
-msgid "Requirements"
-msgstr "前置要求"
+#: 57fca4be36e94f349d9e002253cf4467
+msgid "2. Requirements"
+msgstr "2. 前置要求"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:23
-#: 29a3076c997048ab803f3d06decb80d9
+#: 179713d6fb8344a5a9f6a88cc490808e
 msgid "Same baseline as the lerobot_ros2 monorepo README:"
 msgstr "与 lerobot_ros2 单体仓库 README 的基线一致："
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:25
-#: b80a4c80a6724f9a867bdcc131fb8c32
+#: cc66e7aa66554346b8088e5070b64d3d
 msgid "**Python 3.12**"
 msgstr "**Python 3.12**"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:26
-#: bec5107077f94364b2d63a159e628d37
+#: bd52d3175d004e668fde067abf5f54bb
 msgid ""
 "**ROS 2 Jazzy**, with the matching `install/setup.bash` (or overlay) "
 "sourced so `rclpy` comes from that distro"
@@ -132,12 +132,12 @@ msgstr ""
 "来自该发行版"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:28
-#: b2aa582cb7634d3abc16456e721bc285
-msgid "Installation"
-msgstr "安装"
+#: 9cd73ff29cc34e50903e2230dab24d49
+msgid "3. Installation"
+msgstr "3. 安装"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:30
-#: 4ed999cb40554802b352533bbc64a060
+#: 1475ab6696734f2d8833c99c64014bba
 msgid ""
 "Typical path is from a **lerobot_ros2** checkout (composer is "
 "`submodules/robot_action_composer`):"
@@ -146,7 +146,7 @@ msgstr ""
 "`submodules/robot_action_composer`）："
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:32
-#: d46ae8ef025d41c4946263d2d0c88ef8
+#: 8098f8d78b494e3fb05589e2542b62ed
 msgid ""
 "./init.sh all-motion          # interface + robot_action_composer (NumPy "
 "1.x)\n"
@@ -161,21 +161,26 @@ msgstr ""
 "# recording / inference, separate env:  ./init.sh install-lerobot"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:38
-#: fe0b626294e14bdf98420b04c027d9a0
+#: 1e4a6695f9b34a8ea164ccb3a37d1147
 msgid ""
-"`./init.sh all-motion` creates the env and installs the two local packages. "
-"Optional extras named in composer `pyproject.toml`: `[recording]` (LeRobot / "
-"`lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` for grasp-generation UI). The "
-"`[grasp]` extra installs the upstream PyPI `viser` library for the `grasp-"
-"generation` UI."
+"`./init.sh all-motion` creates the env and installs the two local "
+"packages. Optional extras named in composer `pyproject.toml`:"
 msgstr ""
 "`./init.sh all-motion` 会创建环境并安装这两个本地包。composer `pyproject.toml` 中的可选 "
-"extra：`[recording]`（LeRobot / "
-"`lerobot_robot_ros2`）、`[grasp]`（`viser>=0.2`，抓取生成 UI）。`[grasp]` extra 安装的是上游 "
-"PyPI `viser` 库，供 `grasp-generation` UI 使用。"
+"extra："
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:40
-#: db2f8f38a1c5419c98a5af8538ccff77
+#: fb987ac6e22348ada5caa241a5a41c1e
+msgid "`[recording]` — LeRobot / `lerobot_robot_ros2`"
+msgstr "`[recording]` — LeRobot / `lerobot_robot_ros2`"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:41
+#: f66027e1f0204356ac6a903ad4160386
+msgid "`[grasp]` — upstream PyPI `viser>=0.2` for the `grasp-generation` UI"
+msgstr "`[grasp]` — 上游 PyPI `viser>=0.2`，供 `grasp-generation` UI 使用"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:43
+#: 0e71467d0e724d7e9a1f9a9e74cf7fbe
 msgid ""
 "Console scripts after install: `motion-generation`, `ros2-stack`, `grasp-"
 "generation`, `check-isaac-pose`, `check-robot-status`."
@@ -183,26 +188,36 @@ msgstr ""
 "安装后可用的控制台脚本：`motion-generation`、`ros2-stack`、`grasp-generation`、`check-"
 "isaac-pose`、`check-robot-status`。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:42
-#: f170b1d68c294daa86beddf46217e879
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:45
+#: be82d71e93ed455c94d7e0e68fca3774
 msgid "Manual fallback"
 msgstr "手动回退"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:45
-#: f2261d9c4c084b5990347c490207df45
-msgid ""
-"From the monorepo root, after the env is active. Prefer **uv** and "
-"**`--no-deps`** so install does not pull `rclpy` from PyPI. The composer "
-"README also shows `pip install -e submodules/ros2_robot_interface` then "
-"`pip install -e submodules/robot_action_composer` inside the project venv"
-" only (system `pip` hits PEP 668)."
-msgstr ""
-"在单体仓库根目录、环境已激活后。优先用 **uv** 和 **`--no-deps`**，以免从 PyPI 拉 `rclpy`。composer "
-"README 也写了只在项目虚拟环境内 `pip install -e submodules/ros2_robot_interface` 再 "
-"`pip install -e submodules/robot_action_composer`（系统 `pip` 会碰到 PEP 668）。"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:48
+#: 551f932445cd46fd98f8e2df3840dd70
+msgid "Run from the monorepo root after activating the env:"
+msgstr "激活环境后，在单体仓库根目录执行："
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: f007f99e3c8f4e84bc027de6373d60f8
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:50
+#: b95f8a98314c470d983fee3696ea4a90
+msgid ""
+"Prefer **uv** and **`--no-deps`** to keep the ROS 2 `rclpy` installation "
+"untouched by PyPI."
+msgstr "优先用 **uv** 和 **`--no-deps`**，避免 PyPI 改动 ROS 2 的 `rclpy` 安装。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:51
+#: 2f3479ca7d6e41189fb65d2aa9be8203
+msgid ""
+"Inside the project venv only (system `pip` hits PEP 668), the composer "
+"README also shows `pip install -e submodules/ros2_robot_interface` "
+"followed by `pip install -e submodules/robot_action_composer`."
+msgstr ""
+"仅限在项目虚拟环境内（系统 `pip` 会遇到 PEP 668），composer README 也给出了先运行 `pip install -e "
+"submodules/ros2_robot_interface`、再运行 `pip install -e "
+"submodules/robot_action_composer` 的方式。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 2169414a905543a488c61c8f2dca5214
 msgid ""
 "uv pip install -e submodules/ros2_robot_interface --no-deps\n"
 "uv pip install -e submodules/robot_action_composer --no-deps\n"
@@ -212,20 +227,20 @@ msgstr ""
 "uv pip install -e submodules/robot_action_composer --no-deps\n"
 "uv pip install \"viser>=0.2\"   # optional; grasp-generation UI"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:54
-#: 3a3dc8138f4b44d992ca82e57059a792
-msgid "Layers"
-msgstr "分层"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:60
+#: 40673e6ba879408fa35c28883de73b43
+msgid "4. Layers"
+msgstr "4. 分层"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:56
-#: 4e8fb3a6a0264f43bf0b1289d83555b5
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:62
+#: d00950fb57994c429730b5e91993ad81
 msgid ""
 "**`motion_generation`** — what each motion segment looks like and how it "
 "is sent."
 msgstr "**`motion_generation`**：每一段运动长什么样、怎么发到机器人。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:58
-#: 18b1f56305a8438983e66327beb2aa2f
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:64
+#: af3f5e1566794637ac4af9fc02c55db2
 msgid ""
 "`sequence/` — `StageTarget` / `ArmTarget` / `ArmStage`, builders such as "
 "`build_single_arm_pick_sequence`, and `execute_stage_sequence` (calls "
@@ -235,23 +250,23 @@ msgstr ""
 "`build_single_arm_pick_sequence` 等 builder，还有 `execute_stage_sequence`（调用"
 " `ROS2RobotInterface`、到位等待、夹爪节拍）。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:59
-#: ac496a1e56ef4a8d99de0a569d1bf850
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:65
+#: bc21585a95b74b40a672c88ecb297029
 msgid ""
 "`tasks/` — geometry wrappers on top of that (handover, bimanual carry, "
 "parallel pick, drawer, pick/place, MoveJ return used by dataset "
 "recording)."
 msgstr "`tasks/`：在 sequence 之上的几何封装（交接、双臂搬运、并行抓取、抽屉、抓放、数据集录制用的 MoveJ 返回）。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:61
-#: 81dd11d6c9484f5dbf5331c3f52fa4ed
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:67
+#: a233142f7b2640a88448a95eb10b97b7
 msgid ""
 "**`task_runtime`** — which skills run, in what order, with which merged "
 "params."
 msgstr "**`task_runtime`**：按队列调用哪些技能、顺序如何、合并后的参数是什么。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:63
-#: 2882fb61eb2f43f6b8e267a75aea523c
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:69
+#: 1b03856cc2e04031b3f54a8ae59d87c9
 msgid ""
 "`runner.run_task_queue` — connect → FSM → optional env reset → "
 "`QueueRuntimeContext` → each `task_queue` block (`ParallelSpec` allowed) "
@@ -261,8 +276,8 @@ msgstr ""
 "`QueueRuntimeContext` → 顺序执行 `task_queue` 各块（支持 `ParallelSpec`）→ "
 "`get_skill` → `execute_stage_sequence`。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:64
-#: 55fe595f2aab4356aaded498222f3ce1
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:70
+#: a937112bf9a440c5aa07a8215b206978
 msgid ""
 "`registry.py` — `register_skill(name, fn)` / `get_skill(name)`; unknown "
 "names raise `KeyError` listing registered skills."
@@ -270,8 +285,8 @@ msgstr ""
 "`registry.py`：`register_skill(name, fn)` / `get_skill(name)`；未知技能名会抛出 "
 "`KeyError`（错误信息含已注册名列表）。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:65
-#: fb28b357c4664671bdb5c315ab548117
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:71
+#: 8b3a5777497b45b0aa98cdf796f2987b
 msgid ""
 "Each skill: `(ctx, params) -> (list[StageTarget], ExecutionMeta)`. Blocks"
 " with no Cartesian stages return an empty list (pure nav, pure MoveJ, "
@@ -280,8 +295,8 @@ msgstr ""
 "每个技能签名：`(ctx, params) -> (list[StageTarget], "
 "ExecutionMeta)`。无笛卡尔阶段的块返回空列表（纯导航、纯 MoveJ、仅副作用）。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:67
-#: b73aaff179bc4a2aa1ec3963f244efd3
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:73
+#: 644c73391c6047fa9734ee0730755888
 msgid ""
 "YAML discovery scans `task_configs/**/*.yaml` and `robots/*/` (optional "
 "vendor grouping `robots/<Vendor>/<Robot>/`). See "
@@ -297,35 +312,35 @@ msgstr ""
 "[docs/ROBOT_CONFIG.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/ROBOT_CONFIG.md)。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:69
-#: ac9a012731d7426b97952ab7d4809d85
-msgid "Skills (registered names)"
-msgstr "技能（注册名）"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:75
+#: d1c358a4a690442a870d5105d7d01592
+msgid "5. Skills (registered names)"
+msgstr "5. 技能（注册名）"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:71
-#: 07987d6edebf4ae8a9caa97d2cb27203
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:77
+#: 56413c1358ed4ff0857015c8715f4173
 msgid ""
-"YAML blocks set `skill:` to a **registered name**. Categories (examples from "
-"the README index; parameters live in SKILLS_REFERENCE):"
+"YAML blocks set `skill:` to a **registered name**. Categories (examples "
+"from the README index; parameters live in SKILLS_REFERENCE):"
 msgstr "YAML 块把 `skill:` 设为**已注册的名称**。分类（示例来自 README 索引；参数见 SKILLS_REFERENCE）："
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: ecf9e64c30804d6ab184fdc9fa0a18c3
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 4515fbefe1c94beea7dd6afe3c0e50bc
 msgid "Category"
 msgstr "分类"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 0d2e0fd1b3fa4cf494552751d5d55397
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: bf35cf01435f432c9af5fd6a35cde619
 msgid "Example skills"
 msgstr "示例技能"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 77648899347d492ba65c6f7462122e5b
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 306f411e94a4442095b76ee7666f25e9
 msgid "Single arm"
 msgstr "单臂"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: cefad56d86984ba095814d14309f31bf
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: e1ba4298ce07414e810995ed2eebf0a3
 msgid ""
 "`single_arm.pick`, `single_arm.place`, `single_arm.move_to_pose`, "
 "`single_arm.move_relative`, `single_arm.move_to_object`, "
@@ -337,13 +352,13 @@ msgstr ""
 "`single_arm.goto_cache_pose`, `single_arm.drawer.pull_open`, "
 "`single_arm.drawer.close_push`"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 0ec2b2e514dc429e92f66fd0dc0bbdd0
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: abe405c49bbb41a69f58ba0e3c8bd69d
 msgid "Dual arm"
 msgstr "双臂"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 5bcc4c15880d4c0397461a03a059870c
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 03447ae7bb804aca804e8f022ef49d45
 msgid ""
 "`dual_arm.carry`, `dual_arm.parallel_pick`, `dual_arm.handover`, "
 "`dual_arm.place`, `dual_arm.bimanual_align`, `dual_arm.goto_cache_pose`"
@@ -351,23 +366,23 @@ msgstr ""
 "`dual_arm.carry`, `dual_arm.parallel_pick`, `dual_arm.handover`, "
 "`dual_arm.place`, `dual_arm.bimanual_align`, `dual_arm.goto_cache_pose`"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 3236bade1ad049fa9e5bd222cbf44b57
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 1d8c2d50061848c99e13f5dd5ede228d
 msgid "Dexterous hand"
 msgstr "灵巧手"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 135300155fbd4f66b09b4ed9187dc35c
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 1b728c491f534ad59e122a0a271938a6
 msgid "`dex_hand.auto_grasp` (optional; needs the grasp extra)"
 msgstr "`dex_hand.auto_grasp`（可选，需要 grasp 附加依赖）"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 0338c6e4480d420394b8f6b41f41ae05
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: f4bf30b745b846139507b81750f5b362
 msgid "Navigation"
 msgstr "导航"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 260e74379b3c4d569dd67149b577fcb4
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 3aafcbbf1d494e4b96cf51de62f1525e
 msgid ""
 "`nav.navigate_to_pose`, `nav.navigate_to_object`, "
 "`nav.navigate_relative`, `nav.send_nav_goal`, `nav.wait_nav_arrived`"
@@ -375,23 +390,23 @@ msgstr ""
 "`nav.navigate_to_pose`, `nav.navigate_to_object`, "
 "`nav.navigate_relative`, `nav.send_nav_goal`, `nav.wait_nav_arrived`"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 7000298854d048368d7706844a52934a
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 268f904a26064844b6458644f536044d
 msgid "Joint"
 msgstr "关节"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 3ed02862d4f640b7b8102a395feadaab
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: ccef61bb49da4bd2b012e3d79169b1ee
 msgid "`joint.movej_to_config`, `joint.goto_cached_joints`"
 msgstr "`joint.movej_to_config`, `joint.goto_cached_joints`"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: 6293115be3b3427fbdf265de04dcdec9
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: e645ab1f694240c4b22c53fc0504fd76
 msgid "Session / robot / env"
 msgstr "会话 / 机器人 / 环境"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:47
-#: aaffcdfcb9a345e6ab283bfb23066905
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:53
+#: 1d50921245f54bc58a6d9bbc58fc3f2b
 msgid ""
 "`session.scratch_put`, `robot.cache_ee_pose`, `robot.cache_joint_state`, "
 "`robot.send_mode_command`, `env.randomize_object_local_xyz`"
@@ -399,8 +414,8 @@ msgstr ""
 "`session.scratch_put`, `robot.cache_ee_pose`, `robot.cache_joint_state`, "
 "`robot.send_mode_command`, `env.randomize_object_local_xyz`"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:82
-#: 5baaf89d39c5403bb765333ceaaecec0
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
+#: d7f828ebbff043e6a7bb0e0cb8a9f4d0
 msgid ""
 "Full list, defaults, and YAML examples: "
 "[docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
@@ -409,13 +424,13 @@ msgstr ""
 "完整列表、默认值和 YAML 例子：[docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md)。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:84
-#: 3ca15a9c2bf746d1bb3863987beabfc3
-msgid "CLI pointers"
-msgstr "CLI 要点"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:90
+#: de00c6e04f96427d9c2418a74c88b38d
+msgid "6. CLI pointers"
+msgstr "6. CLI 要点"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:86
-#: 98720675017d4e758799d0998aba8274
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:92
+#: cae715ea7eeb40fdb292cdc40d481e1a
 msgid ""
 "Run from a workspace that contains `robots/` (the README uses "
 "`examples/IsaacSim` in the lerobot_ros2 tree). Flags below are from the "
@@ -424,8 +439,8 @@ msgstr ""
 "在含 `robots/` 的工作区目录下运行（README 使用 lerobot_ros2 树中的 "
 "`examples/IsaacSim`）。下列参数来自 composer README；完整集合以该文件为准。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 7dd074d45fce4aadbd28430492829f13
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 903a5e4787134050a6a7d371401773e3
 msgid ""
 "# Task queue\n"
 "motion-generation\n"
@@ -468,92 +483,105 @@ msgstr ""
 "\n"
 "# Current joints / EE pose (pasteable into YAML)\n"
 "check-robot-status --robot fiveages_w2 --workspace .\n"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:110
-#: a802cec5db0840f980474e2fd2d2cc0a
-msgid ""
-"`motion-generation` default `workspace_dir` is the current working "
-"directory. Language: `--lang` > `MOTION_GENERATION_LANG` > "
-"`.motion_last.json` > system `LANG`. Preferences such as "
-"`ensure_ros2_stack` are stored in workspace-root `.motion_last.json` "
-"(gitignored)."
-msgstr ""
-"`motion-generation` 默认 `workspace_dir` 为当前工作目录。语言优先级：`--lang` > "
-"`MOTION_GENERATION_LANG` > `.motion_last.json` > 系统 "
-"`LANG`。`ensure_ros2_stack` 等偏好缓存在工作区根目录的 `.motion_last.json`（已 "
-"gitignore）。"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:112
-#: 7e095926fc4d4bd49b2a60b49bcdbc84
-msgid "End-effector frames"
-msgstr "末端坐标系"
-
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:114
-#: a973ad30ea9348cdb3c94a1d14953474
-msgid ""
-"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
-"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
-" rewrites a stage pose into the link OCS2 is tracking. Which frames it "
-"uses depends on `robot.yaml`."
-msgstr ""
-"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
-"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
-" 把阶段位姿改写到 OCS2 正在跟踪的那根连杆。用哪些坐标系，由 `robot.yaml` 决定。"
 
 #: ../../source/4-reference/python_apps/5-robot_action_composer.md:116
-#: 32361dd521d540d4885f860475fac91a
+#: 6efa460bbcd14ba9878766674ee2fe8d
+msgid "`motion-generation` defaults and state:"
+msgstr "`motion-generation` 默认值与状态："
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:118
+#: 80d184b0d60749eb856444440c400a61
+msgid "Default `workspace_dir`: current working directory."
+msgstr "默认 `workspace_dir`：当前工作目录。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:119
+#: 93f4b98a334b4e019eb294c69bb12a6a
+msgid ""
+"Language precedence: `--lang` > `MOTION_GENERATION_LANG` > "
+"`.motion_last.json` > system `LANG`."
+msgstr ""
+"语言优先级：`--lang` > `MOTION_GENERATION_LANG` > `.motion_last.json` > 系统 "
+"`LANG`。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:120
+#: cdbc11cdfb894e629a3c9377f6a88435
+msgid ""
+"Saved preferences (such as `ensure_ros2_stack`): workspace-root "
+"`.motion_last.json` (gitignored)."
+msgstr "已保存偏好（如 `ensure_ros2_stack`）：工作区根目录的 `.motion_last.json`（已 gitignore）。"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:122
+#: 79170f0152ec48f9ab2791f66907f242
+msgid "7. End-effector frames"
+msgstr "7. 末端坐标系"
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:124
+#: ecf6f97f694d4823b45d03d9424c3341
+msgid ""
+"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
+"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
+" rewrites a stage pose into the link OCS2 is tracking. Frame selection "
+"depends on `robot.yaml`:"
+msgstr ""
+"[`stages_in_command_ee_frame`](https://github.com/fiveages-"
+"sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py)"
+" 把阶段位姿改写到 OCS2 正在跟踪的那根连杆。坐标系的选择由 `robot.yaml` 决定："
+
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:126
+#: 17173c6443624907bb1c8047d8983f5f
 #, python-brace-format
 msgid ""
-"Without `ee_tip`, it reads live TF from `ee_target_frame` to "
+"**Without `ee_tip`** — reads live TF from `ee_target_frame` to "
 "`ee_command_frame`. Public G1D ([`robot.yaml`](https://github.com"
 "/fiveages-"
 "sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml))"
 " goes from `{arm}_eef` to `{arm}_tcp`."
 msgstr ""
-"没有 `ee_tip` 时，它读取从 `ee_target_frame` 到 `ee_command_frame` 的实时 TF。公开的 "
+"**无 `ee_tip`** — 读取从 `ee_target_frame` 到 `ee_command_frame` 的实时 TF。公开的 "
 "G1D（[`robot.yaml`](https://github.com/fiveages-"
 "sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)）是从"
 " `{arm}_eef` 到 `{arm}_tcp`。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:118
-#: 595797910d054131a630c302c701cb4d
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:127
+#: d3ad23a5854f4f8a9b2272c647d83e64
 #, python-brace-format
 msgid ""
-"With `ee_tip`, it first walks the USD chain from the tip prim to its parent "
+"**With `ee_tip`** — walks the USD chain from the tip prim to its parent "
 "(`tip_prim` to `parent_prim`), then can apply a live TF from that parent "
-"frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef`, not "
-"`{arm}_tcp`."
+"frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef` "
+"(distinct from `{arm}_tcp`)."
 msgstr ""
-"有 `ee_tip` 时，它先沿 USD 从尖端图元走到父图元（`tip_prim` 到 `parent_prim`），然后还可以再加一段从该父坐标系到 "
-"`ee_command_frame` 的实时 TF。在 W2 上，OCS2 通常跟踪 `{arm}_eef`，不是 `{arm}_tcp`。"
+"**有 `ee_tip`** — 先沿 USD 链从尖端图元走到父图元（`tip_prim` 到 "
+"`parent_prim`），然后还可以再加一段从该父坐标系到 `ee_command_frame` 的实时 TF。在 W2 上，OCS2 "
+"通常跟踪 `{arm}_eef`（与 `{arm}_tcp` 不同）。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:120
-#: a69a7cf08d87463198a4565c1fb11efb
-msgid "Empty frame names leave the pose unchanged."
-msgstr "坐标系名为空时，位姿原样发送。"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:128
+#: 24028695e0d0403799e70cf64ef5e39f
+msgid "**Empty frame names** — leave the pose unchanged."
+msgstr "**坐标系名为空** — 位姿保持原样。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:121
-#: 7eabab56cdd440c7be46b14f4fa6efa3
-msgid "In-repo docs (`main`)"
-msgstr "仓内文档（`main`）"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:130
+#: 40896203335f49d39dfa2c1cb8c456da
+msgid "8. In-repo docs (`main`)"
+msgstr "8. 仓内文档（`main`）"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:123
-#: 7f72dfa1fb364c3ba83716410f9f3f67
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:132
+#: 3cac9e22670b4ce6854831d0a6a2bddb
 msgid "Package docs for parameters and CLI (follow these for the full list):"
 msgstr "参数和 CLI 的包内文档（完整列表以这些为准）："
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: e069d64d97bc4ce2af3540a2c00da8d4
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 2549b36464324c48bc436490573f6d52
 msgid "Doc"
 msgstr "文档"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 02339b5c69ec4616bb7f78f1318a96c1
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: d266a29bbde04a71b30e46ce12005083
 msgid "Content"
 msgstr "内容"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 9c8b2bbdcb5a4b5bb49ae4a5f3334041
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 32037c75ae174871bfea9416b5e094a2
 msgid ""
 "[docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md)"
@@ -561,13 +589,13 @@ msgstr ""
 "[docs/SKILLS_REFERENCE.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: c56066af40494bd6a066873e7c061956
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 783ede0a36e24c5d8f20cccb9d0f7c35
 msgid "Per-skill parameters, defaults, YAML examples"
 msgstr "各技能参数、默认值与 YAML 示例"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: bfc08f803b714467af582bcdefa79a69
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: af397f774f5d4d4ba6396e4bfa2f964a
 msgid ""
 "[docs/TASK_CONFIG_YAML.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/TASK_CONFIG_YAML.md)"
@@ -575,13 +603,13 @@ msgstr ""
 "[docs/TASK_CONFIG_YAML.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/TASK_CONFIG_YAML.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 7fde01952d334a10838edfc7c9ed4b80
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: a0a72bfbe334402db1adae94a7d37484
 msgid "Task YAML shape, `skill_defaults` / `skill_params`, load/merge"
 msgstr "任务 YAML 格式、`skill_defaults` / `skill_params`、加载与合并"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: d8acad319c164fff9039824caadc1fa0
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 0c7fa614aa684dac8f8cfb6c35dcd058
 msgid ""
 "[docs/ROBOT_CONFIG.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/ROBOT_CONFIG.md)"
@@ -589,13 +617,13 @@ msgstr ""
 "[docs/ROBOT_CONFIG.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/ROBOT_CONFIG.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: dc85ec5ff430455d9065a0e24e8fc121
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 85e0633a9489485d9623ccd45444057b
 msgid "`robot.yaml` / `lerobot_config.py` and `robots/` layout"
 msgstr "`robot.yaml` / `lerobot_config.py` 与 `robots/` 目录约定"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 6d4edb30f28940b3bf33ba35a996c1e8
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 32270b3c474444fdb382a218d10ce1e9
 msgid ""
 "[docs/ROS2_STACK.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/ROS2_STACK.md)"
@@ -603,13 +631,13 @@ msgstr ""
 "[docs/ROS2_STACK.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/ROS2_STACK.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 42254fdbc8eb4ce5b68c170dc9ba7ae9
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 2a9c7bc524dc4934bc455d82786f2d38
 msgid "Scene-level control/nav launch (`.meta/ros2_stack.yaml`, `ros2-stack`)"
 msgstr "场景级运控/导航启动（`.meta/ros2_stack.yaml`、`ros2-stack`）"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: a17d6eec73124c8785cda6d4e1258322
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 94d343df78ed4d2c811e192c858678cc
 msgid ""
 "[docs/GRASP_GENERATION.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/GRASP_GENERATION.md)"
@@ -617,35 +645,35 @@ msgstr ""
 "[docs/GRASP_GENERATION.md](https://github.com/fiveages-"
 "sim/robot_action_composer/blob/main/docs/GRASP_GENERATION.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:88
-#: 8e871f2ef48e4dc29d47d73a0e86439c
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:94
+#: 32675f0a3a334291aff643346372fd44
 msgid "Grasp-generation UI and smoke"
 msgstr "抓取生成 UI 与冒烟"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:133
-#: b37b7e9246f14345ac780decfa5a95e0
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:142
+#: 09dc849084dc4ec88a82618641b9184a
 msgid ""
 "Isaac Sim env / USD / workspace steps, when present, are in the monorepo "
 "`examples/IsaacSim/README.md`."
 msgstr "Isaac Sim 环境、USD、工作空间步骤（若存在）见单体仓库 `examples/IsaacSim/README.md`。"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:135
-#: 7bddc53a34e24d7891a55fab52e7829f
-msgid "Related"
-msgstr "相关内容"
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:144
+#: 44df55b5126844f98e4bdfa5cabf552a
+msgid "9. Related"
+msgstr "9. 相关内容"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:137
-#: 3f862b52765c4bdabf77237a61624baa
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:146
+#: 1e496fe08c9a47ff99054840f81f94a6
 msgid "[lerobot_ros2](4-lerobot_ros2.md)"
 msgstr "[lerobot_ros2](4-lerobot_ros2.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:138
-#: ff33d14d2ce6478f8b2655e7fe7b09e3
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:147
+#: f7fd1648b4f740f5bba3ed6680cf8e9f
 msgid "[ros2_robot_interface](1-ros2_robot_interface.md)"
 msgstr "[ros2_robot_interface](1-ros2_robot_interface.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:139
-#: bc5243dee27b4583816380731a3a8390
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:148
+#: ccc108b7e60f47cb973c470b0772dee4
 msgid ""
 "[Python Interface How-"
 "To](../../2-how_to/3-programming/5-python_interface.md)"
@@ -653,8 +681,8 @@ msgstr ""
 "[Python Interface How-"
 "To](../../2-how_to/3-programming/5-python_interface.md)"
 
-#: ../../source/4-reference/python_apps/5-robot_action_composer.md:140
-#: 1f552b97d36542469f7c159d08627f90
+#: ../../source/4-reference/python_apps/5-robot_action_composer.md:149
+#: 9d3f238f41b64d499aa7e33c79bf4fd2
 msgid ""
 "[Synthetic Data](../../2-how_to/7-synthetic_data/0-index.md) — pipeline "
 "story for Isaac datagen"
@@ -700,15 +728,65 @@ msgstr "[合成数据](../../2-how_to/7-synthetic_data/0-index.md) — Isaac 数
 #~ "# or once: ./init.sh all"
 
 #~ msgid ""
-#~ "It does **not** implement OCS2 / MPC"
-#~ " or the Nav2 servers themselves; those"
-#~ " stay behind existing ROS 2 interfaces."
-#~ " Pure motion/queue paths depend on "
-#~ "`ROS2RobotInterface` (`ctx.interface`), not the "
-#~ "LeRobot `ROS2Robot` class."
+#~ "It does **not** implement OCS2 / "
+#~ "MPC or the Nav2 servers themselves; "
+#~ "those stay behind existing ROS 2 "
+#~ "interfaces. Pure motion/queue paths depend "
+#~ "on `ROS2RobotInterface` (`ctx.interface`), not "
+#~ "the LeRobot `ROS2Robot` class."
 #~ msgstr ""
 #~ "本包**不**实现 OCS2 / MPC 或 Nav2 "
 #~ "服务器本体；它们仍走已有 ROS 2 接口。纯运动/队列路径只依赖 "
 #~ "`ROS2RobotInterface`（`ctx.interface`），不依赖 LeRobot 的 "
 #~ "`ROS2Robot` 类。"
+
+#~ msgid ""
+#~ "`./init.sh all-motion` creates the env"
+#~ " and installs the two local packages."
+#~ " Optional extras named in composer "
+#~ "`pyproject.toml`: `[recording]` (LeRobot / "
+#~ "`lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` for"
+#~ " grasp-generation UI). The `[grasp]` "
+#~ "extra installs the upstream PyPI `viser`"
+#~ " library for the `grasp-generation` "
+#~ "UI."
+#~ msgstr ""
+#~ "`./init.sh all-motion` 会创建环境并安装这两个本地包。composer "
+#~ "`pyproject.toml` 中的可选 extra：`[recording]`（LeRobot /"
+#~ " `lerobot_robot_ros2`）、`[grasp]`（`viser>=0.2`，抓取生成 "
+#~ "UI）。`[grasp]` extra 安装的是上游 PyPI `viser` "
+#~ "库，供 `grasp-generation` UI 使用。"
+
+#~ msgid ""
+#~ "From the monorepo root, after the "
+#~ "env is active. Prefer **uv** and "
+#~ "**`--no-deps`** so install does not "
+#~ "pull `rclpy` from PyPI. The composer "
+#~ "README also shows `pip install -e "
+#~ "submodules/ros2_robot_interface` then `pip install"
+#~ " -e submodules/robot_action_composer` inside the"
+#~ " project venv only (system `pip` hits"
+#~ " PEP 668)."
+#~ msgstr ""
+#~ "在单体仓库根目录、环境已激活后。优先用 **uv** 和 **`--no-"
+#~ "deps`**，以免从 PyPI 拉 `rclpy`。composer README "
+#~ "也写了只在项目虚拟环境内 `pip install -e "
+#~ "submodules/ros2_robot_interface` 再 `pip install "
+#~ "-e submodules/robot_action_composer`（系统 `pip` 会碰到"
+#~ " PEP 668）。"
+
+#~ msgid ""
+#~ "`motion-generation` default `workspace_dir` is"
+#~ " the current working directory. Language:"
+#~ " `--lang` > `MOTION_GENERATION_LANG` > "
+#~ "`.motion_last.json` > system `LANG`. "
+#~ "Preferences such as `ensure_ros2_stack` are"
+#~ " stored in workspace-root "
+#~ "`.motion_last.json` (gitignored)."
+#~ msgstr ""
+#~ "`motion-generation` 默认 `workspace_dir` "
+#~ "为当前工作目录。语言优先级：`--lang` > `MOTION_GENERATION_LANG` >"
+#~ " `.motion_last.json` > 系统 "
+#~ "`LANG`。`ensure_ros2_stack` 等偏好缓存在工作区根目录的 "
+#~ "`.motion_last.json`（已 gitignore）。"
 

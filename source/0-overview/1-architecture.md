@@ -16,7 +16,7 @@ flowchart TB
   subgraph L1 [L1 Descriptions]
     RD["robot_descriptions<br/>public umbrella"]
     RDC["robot-descriptions-common"]
-    FA["humanoid/FiveAges/*<br/>W1/W2/S2 public; W2R/S2R private"]
+    FA["humanoid/FiveAges/*<br/>W1/W2/W2R/S2/S2R public"]
     BRAND["brand desc:<br/>dobot / arx / galbot / ht / quadruped<br/>tianji / rokae / ubtech / …"]
   end
 
@@ -85,15 +85,15 @@ Robot descriptions define the URDF/xacro models, visual meshes, and ros2_control
 
 - **robot_descriptions** — Public umbrella that aggregates brand-specific packages
 - **robot-descriptions-common** — Shared grippers, hands, sensors, and launch utilities
-- **humanoid/FiveAges** — Gitlink packages under that umbrella. There is no separate `robot-descriptions-fiveages` repo. **Public:** W1, W2, S2, `fa-w2-components`. **Still private:** **W2R** and **S2R**. Paths: [FiveAges robot descriptions](../4-reference/descriptions/4-fiveages_umbrella.md)
+- **humanoid/FiveAges** — Gitlink packages under that umbrella. There is no separate `robot-descriptions-fiveages` repo. **Public:** W1, W2, W2R, S2, S2R, `fa-w2-components`. Paths: [FiveAges robot descriptions](../4-reference/descriptions/4-fiveages_umbrella.md)
 - **Brand packages** — Per-vendor descriptions (dobot, arx, galbot, etc.)
 
 ### L2: Hardware Interfaces
 
 ROS 2 **hardware interfaces** that communicate with physical or simulated hardware:
 
-- Public: `arx-ros2-control`, `dobot-cr-ros2-control`, `unitree-ros2-control`, etc.
-- Private: `rokae-ros2-control`, `eyou-ros2-control`, `wuji-ros2-control`, etc.
+- Public: `arx-ros2-control`, `dobot-cr-ros2-control`, `unitree-ros2-control`, `rokae-ros2-control`, etc.
+- Private: `eyou-ros2-control`, `wuji-ros2-control`, etc.
 
 Controller vs hardware interface vs split body/full body: [Terminology](../3-concepts/8-terminology.md), [ros2_control here](../3-concepts/1-ros2_control_here.md), [Hardware Interfaces](../4-reference/hardware/0-index.md), [Split body vs full body](../3-concepts/7-split_vs_wbc.md).
 

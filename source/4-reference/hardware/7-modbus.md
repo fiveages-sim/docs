@@ -6,9 +6,9 @@ RS485 / Modbus RTU hardware interface plugins for grippers, dexterous hands, and
 
 **Plugins:** `ModbusHardware`, `DexterousHandHardware`, `InspireHandHardware`, `FreedomRS485Hardware`, `XHand1RS485Hardware`, `TheoHandModbusHardware`, `Kwr75ForceTorqueSensor`.
 
-Default **Startup only** except the tool-scale rows with `on_set_parameters`. How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
+Parameters default to **Startup only**, except for tool-scale rows handled via `on_set_parameters`. See [Hardware Interfaces](0-index.md) for definitions of **Startup only** and **Runtime**.
 
-## `modbus_ros2_control/ModbusHardware`
+## 1. `modbus_ros2_control/ModbusHardware`
 
 Grippers: `changingtek` (variants `90c` / `90d`) or `jodell`.
 
@@ -27,9 +27,9 @@ All rows in this table are **Startup only**.
 | `response_timeout_ms` | int / `100` | Transaction response timeout (ms) |
 | `byte_timeout_ms` | int / `50` | Inter-byte timeout (ms) |
 
-## `modbus_ros2_control/DexterousHandHardware`
+## 2. `modbus_ros2_control/DexterousHandHardware`
 
-LinkerHand O6/L6/O7 over Modbus. `hand_type` containing `INSPIRE` / `RH56` is rejected.
+LinkerHand O6/L6/O7 over Modbus. A `hand_type` value containing `INSPIRE` or `RH56` is rejected.
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|
@@ -41,7 +41,7 @@ LinkerHand O6/L6/O7 over Modbus. `hand_type` containing `INSPIRE` / `RH56` is re
 | `left_tool_torque` / `right_tool_torque` | double / `1.0` | **Runtime** | Side-matched `[0,1]` |
 | `left_tool_velocity` / `right_tool_velocity` | double / `1.0` | **Runtime** | Side-matched `[0,1]` |
 
-## `modbus_ros2_control/InspireHandHardware`
+## 3. `modbus_ros2_control/InspireHandHardware`
 
 All rows in this table are **Startup only**.
 
@@ -57,7 +57,7 @@ All rows in this table are **Startup only**.
 | `default_speed` | int / `4000` | Default speed register |
 | `default_force` | int / `6000` | Default force register |
 
-## `modbus_ros2_control/FreedomRS485Hardware`
+## 4. `modbus_ros2_control/FreedomRS485Hardware`
 
 All rows in this table are **Startup only**.
 
@@ -75,7 +75,7 @@ All rows in this table are **Startup only**.
 | `background_period_ms` | int / `20` | Background I/O period (ms) |
 | `read_feedback` | bool / `true` | Read device feedback |
 
-## `modbus_ros2_control/XHand1RS485Hardware`
+## 5. `modbus_ros2_control/XHand1RS485Hardware`
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|
@@ -92,7 +92,7 @@ All rows in this table are **Startup only**.
 | `read_feedback` | bool / `true` | **Startup only** | Read device feedback |
 | `require_initial_feedback` | bool / `true` | **Startup only** | Suppress position commands until startup feedback is received |
 
-## `modbus_ros2_control/TheoHandModbusHardware`
+## 6. `modbus_ros2_control/TheoHandModbusHardware`
 
 All rows in this table are **Startup only**.
 
@@ -107,7 +107,7 @@ All rows in this table are **Startup only**.
 | `command_settle_ms` | int / `100` | Minimum gap after the previous Modbus request before sending a command (ms) |
 | `feedback_quiet_after_write_ms` | int / `500` | Pause feedback reads after a write (ms) |
 
-## `modbus_ros2_control/Kwr75ForceTorqueSensor`
+## 7. `modbus_ros2_control/Kwr75ForceTorqueSensor`
 
 `SensorInterface`. Default baud rate is `115200`.
 

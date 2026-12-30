@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 12:40+0000\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,17 +18,20 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/4-reference/hardware/5-ht.md:1 f131ee222c094635816336602f648f44
+#: ../../source/4-reference/hardware/5-ht.md:1
+#: 0fcbb0838c5347c992daf8a1a924edbb
 msgid "HighTorque (高擎)"
 msgstr "HighTorque（高擎）"
 
-#: ../../source/4-reference/hardware/5-ht.md:3 44e38df8001b4aee84547ea3021ccff0
+#: ../../source/4-reference/hardware/5-ht.md:3
+#: 659a0e09e211446aa06f9db93ac99736
 msgid "Serial hardware interface plugin for **HighTorque Panthera HT**."
 msgstr "**HighTorque Panthera HT** 的串口驱动层插件。"
 
-#: ../../source/4-reference/hardware/5-ht.md:5 e2e0c903d7be4bf4931fc97aa47d105f
+#: ../../source/4-reference/hardware/5-ht.md:5
+#: 9d85340ef22c4c01a5c1d14bdac1dedf
 msgid ""
 "**Repository:** [fiveages-sim/ht-ros2-control](https://github.com"
 "/fiveages-sim/ht-ros2-control) · [README](https://github.com/fiveages-sim"
@@ -38,258 +41,352 @@ msgstr ""
 "/fiveages-sim/ht-ros2-control) · [README](https://github.com/fiveages-sim"
 "/ht-ros2-control/blob/main/README.md)"
 
-#: ../../source/4-reference/hardware/5-ht.md:7 37355d4583f54ead86d17985e957d1ef
-msgid ""
-"**Plugin:** `ht_ros2_control/PantheraHardwareInterface`. `config_file` is"
-" required in `on_init`. The robot xacro selects `Panthera.yaml` for a "
-"single arm, or `PantheraDual.yaml` for dual arms through the "
-"`dual_config_file` xacro argument, and passes the resolved path to "
-"`config_file`. Motor YAML in `external/motor_cpp/robot_param/` "
-"(`Panthera.yaml` / `PantheraDual.yaml`). Default devices `/dev/ttyACM*`."
-msgstr ""
-"**插件：** `ht_ros2_control/PantheraHardwareInterface`。`on_init` 中必须提供 "
-"`config_file`。机器人 xacro 为单臂选择 `Panthera.yaml`，或通过 `dual_config_file` "
-"xacro 参数为双臂选择 `PantheraDual.yaml`，并把确定的路径传给 `config_file`。电机 YAML 位于 "
-"`external/motor_cpp/robot_param/`（`Panthera.yaml` / "
-"`PantheraDual.yaml`）。默认设备 `/dev/ttyACM*`。"
+#: ../../source/4-reference/hardware/5-ht.md:7
+#: e06bc3cc0ef84691b3cf7b29e1144cae
+msgid "**Plugin:** `ht_ros2_control/PantheraHardwareInterface`"
+msgstr "**插件：** `ht_ros2_control/PantheraHardwareInterface`"
 
-#: ../../source/4-reference/hardware/5-ht.md:9 288283c903d148cc8def8b896d6b2142
+#: ../../source/4-reference/hardware/5-ht.md:9
+#: c4eb7ea995634f54bab1f35f3ff4bafe
 msgid ""
-"Features from that README: isomorphic master–slave teleop path on the "
-"description launch; gravity compensation via `ht_gravity_compensation` "
-"when kp/kd are not command interfaces. Field how-to: [HighTorque Panthera"
-" HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)."
+"`config_file` is required in `on_init`. The robot xacro selects "
+"`Panthera.yaml` for a single arm, or `PantheraDual.yaml` for dual arms "
+"through the `dual_config_file` xacro argument, and passes the resolved "
+"path to `config_file`."
 msgstr ""
-"该 README 中的能力：描述 launch 上的同构主从遥操作路径；当 kp/kd 不是命令接口时，用 "
-"`ht_gravity_compensation` 做重力补偿。现场操作：[HighTorque Panthera "
-"HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)。"
+"`on_init` 中必须提供 `config_file`。机器人 xacro 为单臂选择 `Panthera.yaml`，或通过 "
+"`dual_config_file` xacro 参数为双臂选择 `PantheraDual.yaml`，并把确定的路径传给 "
+"`config_file`。"
+
+#: ../../source/4-reference/hardware/5-ht.md:10
+#: 91a95c1040d343a09586d268aea90a9d
+msgid ""
+"Motor YAML files live in `external/motor_cpp/robot_param/` "
+"(`Panthera.yaml` / `PantheraDual.yaml`)."
+msgstr ""
+"电机 YAML 文件位于 `external/motor_cpp/robot_param/`（`Panthera.yaml` / "
+"`PantheraDual.yaml`）。"
 
 #: ../../source/4-reference/hardware/5-ht.md:11
-#: 421e4e49bd6345b09ae09f9e449ccc7a
-msgid ""
-"`joint_kp` / `joint_kd` / `gripper_kp` / `gripper_kd` are exposed as node"
-" parameters. The I/O thread re-reads them about every 200 ms, so `ros2 "
-"param set` or rqt changes take effect at runtime without a reload."
-msgstr ""
-"`joint_kp` / `joint_kd` / `gripper_kp` / `gripper_kd` 作为节点参数暴露。I/O 线程约每 "
-"200 ms 重新读取一次，因此 `ros2 param set` 或 rqt 的修改在运行时生效，无需重新加载。"
+#: 06c0e2c486e44a0bbcfaf444382bc661
+msgid "Default devices: `/dev/ttyACM*`."
+msgstr "默认设备：`/dev/ttyACM*`。"
 
 #: ../../source/4-reference/hardware/5-ht.md:13
-#: 77526607f0454d77b3b3c4cdceead69b
+#: 82e69f975e2c43ada554e10bad6714e7
+msgid "Features documented in the repository README:"
+msgstr "仓库 README 中说明的功能："
+
+#: ../../source/4-reference/hardware/5-ht.md:15
+#: 4a557f3fcc004834b7ab0f79b279da8c
+msgid "Isomorphic master–slave teleop path on the description launch."
+msgstr "描述 launch 上的同构主从遥操作路径。"
+
+#: ../../source/4-reference/hardware/5-ht.md:16
+#: 243365dd24884b1880d77c51b543b3db
+msgid ""
+"Gravity compensation via `ht_gravity_compensation` when kp/kd are not "
+"command interfaces."
+msgstr "当 kp/kd 不是命令接口时，通过 `ht_gravity_compensation` 做重力补偿。"
+
+#: ../../source/4-reference/hardware/5-ht.md:18
+#: a370b0f79217411aabc069301e30efc9
+msgid ""
+"Field how-to: [HighTorque Panthera "
+"HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)."
+msgstr ""
+"现场操作：[HighTorque Panthera "
+"HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)。"
+
+#: ../../source/4-reference/hardware/5-ht.md:20
+#: 44608ce9558e4df987644caca351650e
+msgid ""
+"`joint_kp`, `joint_kd`, `gripper_kp`, and `gripper_kd` are exposed as "
+"node parameters. The I/O thread re-reads them about every 200 ms, so "
+"`ros2 param set` or rqt changes take effect immediately at runtime."
+msgstr ""
+"`joint_kp`、`joint_kd`、`gripper_kp` 和 `gripper_kd` 作为节点参数暴露。I/O 线程约每 200 "
+"ms 重新读取一次，因此 `ros2 param set` 或 rqt 的修改会在运行时立即生效。"
+
+#: ../../source/4-reference/hardware/5-ht.md:22
+#: 30a042e672e14f2f8e4cbc145659c884
 msgid ""
 "How to read **Startup only** / **Runtime**: [Hardware "
 "Interfaces](0-index.md)."
 msgstr "如何读 **仅启动** / **运行时**：[驱动层](0-index.md)。"
 
-#: ../../source/4-reference/hardware/5-ht.md:15
-#: fa2c9d895e2d4093a5a6dd100ac87f77
-msgid "Parameters"
-msgstr "参数"
+#: ../../source/4-reference/hardware/5-ht.md:24
+#: 00c2b2d7e9954986a3914a212ce77b8a
+msgid "1. Parameters"
+msgstr "1. 参数"
 
-#: ../../source/4-reference/hardware/5-ht.md ec187a599ec74c93b9ccc4215e5f0b1a
+#: ../../source/4-reference/hardware/5-ht.md
+#: 7b0f7b637b424ae58d6a4f32f3e49818
 msgid "Parameter"
 msgstr "参数"
 
-#: ../../source/4-reference/hardware/5-ht.md d390b397e75c4ebe912577efc7abbb11
+#: ../../source/4-reference/hardware/5-ht.md
+#: 7e16282a60ed4e16834776c456745e0a
 msgid "Type / default"
 msgstr "类型 / 默认值"
 
-#: ../../source/4-reference/hardware/5-ht.md c740e6dbf6a5464a81ac4d10c01b8a31
+#: ../../source/4-reference/hardware/5-ht.md
+#: 3913c9a9b9b049d78a1e0b2f0d69b909
 msgid "When"
 msgstr "时机"
 
-#: ../../source/4-reference/hardware/5-ht.md 18e559426b3c4780a2b33582b1f53b58
+#: ../../source/4-reference/hardware/5-ht.md
+#: a79b551d72e44024bf587a92e3c965b9
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../source/4-reference/hardware/5-ht.md bb01abec26d94a4d9b540fba87681f5c
+#: ../../source/4-reference/hardware/5-ht.md
+#: f4076891d978457e8a46839a1cf5f426
 msgid "`config_file`"
 msgstr "`config_file`"
 
-#: ../../source/4-reference/hardware/5-ht.md 96466751c5ae4d95b0fce961c2c9beaa
+#: ../../source/4-reference/hardware/5-ht.md
+#: 394b5bfd8481473db0be837d496074d6
 msgid "string (required)"
 msgstr "string (required)"
 
-#: ../../source/4-reference/hardware/5-ht.md 198941c04d3141a9b129f9e0fc8f3ca6
-#: 1a3b412db51644598e7575cf8dd35363 34c4e0b2a5ef4744ac6871f86c3f6a5c
-#: 4da08fbeb72e4c44ad37db795d3cf346 5cdee83c19124e66b4f79e91586caabf
-#: 5e5c598db34648c5bdcba5c1fa0f0e0f 79a85956e81c438cbd6898251d9a998b
-#: 7be84ec53c35487abb50f790cf7c76eb b02bf1cdf950442c90eefa2c3af86350
-#: c0bbf5b78d354bb0b26e3e10253acd4b f61be64aa9a04b1fb075efd0a5032934
+#: ../../source/4-reference/hardware/5-ht.md
+#: 1c2011aa99ea4665a2db00ff6b9efb61 2a8b40d93d8b4decab03d481b9ecff96
+#: 314b6672e79f48b29b7399d65bcf4fdc 4fb9c56d6c2c43f7a14bdd26de1cbc2e
+#: 5e6f7c1d9f9441f7bdf003f62eb544f2 66a0ca4bf0a1488fa88a1773b0f2ffa4
+#: 84e4ecc338e14b0ab6811a55e57c05a5 b7c404d85d2d41b9919baa944aae8993
+#: be1e48fd827b40d297176e375eea2f08 eb43b454f9474581b6fd3fdd05e89c1c
+#: f6489980832b47ffa440a20ec3b747bd
 msgid "**Startup only**"
 msgstr "**仅启动**"
 
-#: ../../source/4-reference/hardware/5-ht.md d4f9e8c6a4ef4b5dafe9c00657f4ab91
+#: ../../source/4-reference/hardware/5-ht.md
+#: 554ba554dc9e44549cf4802de1243ace
 msgid "Motor YAML path"
 msgstr "电机 YAML 路径"
 
-#: ../../source/4-reference/hardware/5-ht.md c5fa3ca36992451ba8c9c74f3247ce19
+#: ../../source/4-reference/hardware/5-ht.md
+#: 0972ce8111bd4b3f947473982fb49879
 msgid "`usb_select`"
 msgstr "`usb_select`"
 
-#: ../../source/4-reference/hardware/5-ht.md b7c941d19cd948ad912526b387ca6723
+#: ../../source/4-reference/hardware/5-ht.md
+#: be4b42662c014bb7b7022d3d63032b04
 msgid "string / `\"auto\"`"
 msgstr "string / `\"auto\"`"
 
-#: ../../source/4-reference/hardware/5-ht.md aed5e534a5724b9bbedd04d392c456f0
+#: ../../source/4-reference/hardware/5-ht.md
+#: 1eaa4ae723f045d58db950145d90d5ca
 msgid "Control-box USB path, or `auto` (exactly one box)"
 msgstr "控制盒 USB 路径，或 `auto`（只能有一个盒子）"
 
-#: ../../source/4-reference/hardware/5-ht.md 781ad14f2d8c4142ae7459c2ddec0d49
+#: ../../source/4-reference/hardware/5-ht.md
+#: db6b273cbf62476ba7220f620549ac58
 msgid "`control_mode`"
 msgstr "`control_mode`"
 
-#: ../../source/4-reference/hardware/5-ht.md ac11a47989ce488fbc8f42dcb280c8da
+#: ../../source/4-reference/hardware/5-ht.md
+#: e8332867555c4283bc02e72261177291
 msgid "string / `\"mit\"`"
 msgstr "string / `\"mit\"`"
 
-#: ../../source/4-reference/hardware/5-ht.md d0755ebcae494ba08c142c68f2cbaadf
+#: ../../source/4-reference/hardware/5-ht.md
+#: 9bdf2770512a4fb09c65ab5168536c2f
 msgid "`mit` (old name `full_control`) / `effort` / `position`"
 msgstr "`mit`（旧名 `full_control`）/ `effort` / `position`"
 
-#: ../../source/4-reference/hardware/5-ht.md 1382c3c4e8824008a535b0e49794939f
+#: ../../source/4-reference/hardware/5-ht.md
+#: 09b23f37c1614f9e96e8f1f9bd4abaab
 msgid "`gripper_rad_to_m`"
 msgstr "`gripper_rad_to_m`"
 
-#: ../../source/4-reference/hardware/5-ht.md 47b250d7cd10446fa6fdd9ed06c57ee2
+#: ../../source/4-reference/hardware/5-ht.md
+#: 71b8040178914b3fa6c1b0f8a59a8a49
 msgid "double / `0.025`"
 msgstr "double / `0.025`"
 
-#: ../../source/4-reference/hardware/5-ht.md 655aea1a4fbe4eac8dc0b213e21f8d06
+#: ../../source/4-reference/hardware/5-ht.md
+#: 6527d206f1f344dd9a46ff302f2c6fb4
 msgid "Gripper rad↔m"
 msgstr "夹爪 rad↔m"
 
-#: ../../source/4-reference/hardware/5-ht.md 2c41584370d548dcb920aae28bd45bc4
+#: ../../source/4-reference/hardware/5-ht.md
+#: 33e8fe5c61164cd18f934736cc898cc3
 msgid "`max_torques`"
 msgstr "`max_torques`"
 
-#: ../../source/4-reference/hardware/5-ht.md 052c2db9b2df483ea2d877f01a5d0ff8
-#: 8b481b68b6c4402684ead3a4c4bdf6c7
+#: ../../source/4-reference/hardware/5-ht.md
+#: 37d51adbbae342cca524da3647e4cb86 ec92e6a799d7436a8e5ec5bd62e66d8d
 msgid "CSV, 7 per arm"
 msgstr "CSV, 7 per arm"
 
-#: ../../source/4-reference/hardware/5-ht.md 0fdc6d09465946988240d3103c253587
+#: ../../source/4-reference/hardware/5-ht.md
+#: 45e7fdce74af432fb319a79aa16153d5
 msgid "Torque limits; default `[21, 36, 36, 21, 10, 10, 0.5]`"
 msgstr "力矩上限；默认 `[21, 36, 36, 21, 10, 10, 0.5]`"
 
-#: ../../source/4-reference/hardware/5-ht.md 40dcc718b97e43ebbc93b1089213f2e7
+#: ../../source/4-reference/hardware/5-ht.md
+#: bc2f4eca24b64a9d88b208035a05556e
 msgid "`max_velocities`"
 msgstr "`max_velocities`"
 
-#: ../../source/4-reference/hardware/5-ht.md 664f7c8cd5c24b0a84f1b315d0d3db4a
+#: ../../source/4-reference/hardware/5-ht.md
+#: ff182071d74246248a0b10cdc70d82b7
 msgid "Velocity limits; default `[4.2, 5.0, 5.0, 4.2, 3.7, 3.7, 0.3]`"
 msgstr "速度上限；默认 `[4.2, 5.0, 5.0, 4.2, 3.7, 3.7, 0.3]`"
 
-#: ../../source/4-reference/hardware/5-ht.md f6aaf54f60744dee8551d61b1c877e31
+#: ../../source/4-reference/hardware/5-ht.md
+#: 9314a5070599477498beed5c83d18741
 msgid "`joint_kp`"
 msgstr "`joint_kp`"
 
-#: ../../source/4-reference/hardware/5-ht.md 1498d61470fc4592b8f4fcdf5af14945
+#: ../../source/4-reference/hardware/5-ht.md
+#: 6f016b6784cd4742a8b3854519bce749
 msgid "CSV, 6 per arm / `[20, 30, 40, 20, 20, 20]`"
 msgstr "CSV, 6 per arm / `[20, 30, 40, 20, 20, 20]`"
 
-#: ../../source/4-reference/hardware/5-ht.md 182a762850c24969b2e0d5a9363acaa6
-#: 4dff37bbc8ed4ee8973593b324fbe00d 8d6154496a024522865b71aca1df304a
-#: e199833ff27c4ba59092c56931e3a1ee
+#: ../../source/4-reference/hardware/5-ht.md
+#: 167d339949024f2f9ae937dd540477cf c37502826f644eb1b4a8bb1e5897d8ea
+#: e3a3593c0c3948a1a0025c031d31ed3f e539fd198e814e43a3304bb12656689e
 msgid "**Runtime**"
 msgstr "**运行时**"
 
-#: ../../source/4-reference/hardware/5-ht.md d75650c3831842839611e0332ee3401d
+#: ../../source/4-reference/hardware/5-ht.md
+#: 2fefd3620a75412db9f3a9c37b025807
 msgid "Arm kp"
 msgstr "手臂 kp"
 
-#: ../../source/4-reference/hardware/5-ht.md 1af3c4b0f61f4a828c5087f2b842519e
+#: ../../source/4-reference/hardware/5-ht.md
+#: cd6d86e21aef439caf932c8aaea3b95c
 msgid "`joint_kd`"
 msgstr "`joint_kd`"
 
-#: ../../source/4-reference/hardware/5-ht.md 8de1f4c3150140119b2db662e21a3506
+#: ../../source/4-reference/hardware/5-ht.md
+#: 48367c65f04a4c46ab560ee708abb938
 msgid "CSV, 6 per arm / `[0.2, 0.3, 0.4, 0.2, 0.2, 0.2]`"
 msgstr "CSV, 6 per arm / `[0.2, 0.3, 0.4, 0.2, 0.2, 0.2]`"
 
-#: ../../source/4-reference/hardware/5-ht.md cf3f0206a572450f91da4ed2f1ddf400
+#: ../../source/4-reference/hardware/5-ht.md
+#: a59e1ef81c404aa9bfcd819459a577a8
 msgid "Arm kd"
 msgstr "手臂 kd"
 
-#: ../../source/4-reference/hardware/5-ht.md df615c96d0a74d108a2f56781c85cb3b
+#: ../../source/4-reference/hardware/5-ht.md
+#: ca8456e9903741ec8a71ae27f85d6acc
 msgid "`gripper_kp`"
 msgstr "`gripper_kp`"
 
-#: ../../source/4-reference/hardware/5-ht.md 06b39b9b947c4006b69a13db8b85ab24
+#: ../../source/4-reference/hardware/5-ht.md
+#: 46ff8887f5564f7ba4a7dea17099d299
 msgid "double / `5.0`"
 msgstr "double / `5.0`"
 
-#: ../../source/4-reference/hardware/5-ht.md 56ec9c6065f64fc39d98b333c8f980e9
+#: ../../source/4-reference/hardware/5-ht.md
+#: fd9337ebcdff446ebd3cf7e1e3825ea3
 msgid "Gripper kp"
 msgstr "夹爪 kp"
 
-#: ../../source/4-reference/hardware/5-ht.md fa5531ec2e44487c92415ef10a654b7e
+#: ../../source/4-reference/hardware/5-ht.md
+#: 52bdabe395df4c188accedf92dc694e3
 msgid "`gripper_kd`"
 msgstr "`gripper_kd`"
 
-#: ../../source/4-reference/hardware/5-ht.md 99aff2d518fc4fabbbf76a2c8808dbcc
+#: ../../source/4-reference/hardware/5-ht.md
+#: 1b34f7e1a9874323aa22133c01e64d6a
 msgid "double / `0.1`"
 msgstr "double / `0.1`"
 
-#: ../../source/4-reference/hardware/5-ht.md 06cf02259b464aa8b3d70d2bb4332380
+#: ../../source/4-reference/hardware/5-ht.md
+#: 616b65c71f19482e8a2003f252397b61
 msgid "Gripper kd"
 msgstr "夹爪 kd"
 
-#: ../../source/4-reference/hardware/5-ht.md 005fc2c4318149dabe8af2c6f9063cf0
+#: ../../source/4-reference/hardware/5-ht.md
+#: 419abeee0dc44ca5985f0efa6b4ef768
 msgid "`shutdown_return_home`"
 msgstr "`shutdown_return_home`"
 
-#: ../../source/4-reference/hardware/5-ht.md 8e5d414499c44c00a0ef633084c48465
+#: ../../source/4-reference/hardware/5-ht.md
+#: b64471ddbd7a4ccea9fe9732536a39f9
 msgid "bool / `true`"
 msgstr "bool / `true`"
 
-#: ../../source/4-reference/hardware/5-ht.md 1efb4a65ea70447fb0fa74608df29f11
+#: ../../source/4-reference/hardware/5-ht.md
+#: dd867b910a9b410ea71647e404df8d6b
 msgid "Interp home then `set_stop`"
 msgstr "插值回零后 `set_stop`"
 
-#: ../../source/4-reference/hardware/5-ht.md 53e9015cf3ff4c35a49fcc4f00b2e124
+#: ../../source/4-reference/hardware/5-ht.md
+#: 8204f9ecda394ea0a9aac9497b78fab6
 msgid "`shutdown_home`"
 msgstr "`shutdown_home`"
 
-#: ../../source/4-reference/hardware/5-ht.md d69cb2ae4b6344adaec36b8051ee2022
+#: ../../source/4-reference/hardware/5-ht.md
+#: 7d6f27c8f023415f89fc46add8cc3052
 msgid "CSV, 6 / zeros"
 msgstr "CSV, 6 / zeros"
 
-#: ../../source/4-reference/hardware/5-ht.md aa2f870587e04c0ba334bd3fd7942fe8
+#: ../../source/4-reference/hardware/5-ht.md
+#: 9fca5caff6834af8bc65b25ef2430a01
 msgid "Shutdown pose"
 msgstr "关机位姿"
 
-#: ../../source/4-reference/hardware/5-ht.md ceebdcba8e9e4e0dab9a35c1da1bee1c
+#: ../../source/4-reference/hardware/5-ht.md
+#: bebc5b2749ed4035a68ff2da456d98c4
 msgid "`shutdown_home_timeout`"
 msgstr "`shutdown_home_timeout`"
 
-#: ../../source/4-reference/hardware/5-ht.md 1840d303e7df4a01a4e4f9ecc01cc1eb
+#: ../../source/4-reference/hardware/5-ht.md
+#: 2f3ad711a31b4e02997bab12608da22c
 msgid "double / `3.5`"
 msgstr "double / `3.5`"
 
-#: ../../source/4-reference/hardware/5-ht.md 37abb4e3d44342d8afeab5344ea0f3e8
+#: ../../source/4-reference/hardware/5-ht.md
+#: b5718455f2644a78ae25693b95630989
 msgid "Timeout (s)"
 msgstr "超时（秒）"
 
-#: ../../source/4-reference/hardware/5-ht.md 9616e9e607634fb28bcb5b8140799dbf
+#: ../../source/4-reference/hardware/5-ht.md
+#: 1c8cfa4b52a7402b8ffb2cd16d5d7acc
 msgid "`shutdown_home_tolerance`"
 msgstr "`shutdown_home_tolerance`"
 
-#: ../../source/4-reference/hardware/5-ht.md d5937df12b394ba69a6911222085afc1
+#: ../../source/4-reference/hardware/5-ht.md
+#: 56615bd8addf481ea92298360f337ae1
 msgid "double / `0.05`"
 msgstr "double / `0.05`"
 
-#: ../../source/4-reference/hardware/5-ht.md 00110df5991349239245dff2b63c1b7f
+#: ../../source/4-reference/hardware/5-ht.md
+#: ac983e4f37504662b7d009f8468e222b
 msgid "Arrive tolerance"
 msgstr "到位容差"
 
-#: ../../source/4-reference/hardware/5-ht.md 5963788416d44e86b80f570ece4318e5
+#: ../../source/4-reference/hardware/5-ht.md
+#: 7bcd107a310041868a577845e43cfc30
 msgid "`shutdown_home_velocity`"
 msgstr "`shutdown_home_velocity`"
 
-#: ../../source/4-reference/hardware/5-ht.md 8140fed88e504afb852b5fba39b547b6
+#: ../../source/4-reference/hardware/5-ht.md
+#: 6b91a2e8dc614412a3812f358de7179b
 msgid "double / `0.3`"
 msgstr "double / `0.3`"
 
-#: ../../source/4-reference/hardware/5-ht.md d73082f3d96d440991bba56542e306ca
+#: ../../source/4-reference/hardware/5-ht.md
+#: 67ded22341e840adaf66a4245ecd60fa
 msgid "Interp speed"
 msgstr "插值速度"
+
+#~ msgid ""
+#~ "Features from that README: isomorphic "
+#~ "master–slave teleop path on the "
+#~ "description launch; gravity compensation via"
+#~ " `ht_gravity_compensation` when kp/kd are "
+#~ "not command interfaces. Field how-to:"
+#~ " [HighTorque Panthera "
+#~ "HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)."
+#~ msgstr ""
+#~ "该 README 中的能力：描述 launch 上的同构主从遥操作路径；当 "
+#~ "kp/kd 不是命令接口时，用 `ht_gravity_compensation` "
+#~ "做重力补偿。现场操作：[HighTorque Panthera "
+#~ "HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md)。"
+

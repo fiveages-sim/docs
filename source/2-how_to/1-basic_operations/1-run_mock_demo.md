@@ -46,7 +46,7 @@ ros2 launch ocs2_arm_controller demo.launch.py robot:=panthera_ht
 
 ### Taku
 
-Taku lives on `robot_descriptions` **`feature/agilex`** (`humanoid/Dyna/taku_description`). See [Taku / `feature/agilex`](../../1-getting_started/3-open_deploy_ws.md) before this launch. Control is **`split_body.launch.py` / `full_body.launch.py`**, not `demo.launch.py`.
+Taku is in `robot_descriptions` at `humanoid/Dyna/taku_description`. See [Taku](../../1-getting_started/3-open_deploy_ws.md) before this launch. Control is **`split_body.launch.py` / `full_body.launch.py`**, not `demo.launch.py`.
 
 ```bash
 colcon build --packages-up-to ocs2_arm_controller taku_description

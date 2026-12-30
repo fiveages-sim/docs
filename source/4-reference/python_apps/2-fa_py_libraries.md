@@ -4,7 +4,7 @@ Python utilities umbrella for FiveAges Sim.
 
 **Repository:** [fiveages-sim/fa-py-libraries](https://github.com/fiveages-sim/fa-py-libraries)
 
-## Purpose
+## 1. Purpose
 
 Aggregates Python utilities:
 - ros2_robot_interface
@@ -12,9 +12,10 @@ Aggregates Python utilities:
 - VR pose publisher
 - xr_hand_retarget (optical hand → dexterous-hand joints)
 
-Default env is **Python 3.12** (`./init.sh env 3.12`). This is also the **primary launcher** for Viser (`./run.sh viser`).
+- Default environment: **Python 3.12** (`./init.sh env 3.12`).
+- **Primary launcher** for Viser: `./run.sh viser`.
 
-## Installation
+## 2. Installation
 
 :::{code-block} bash
 git clone https://github.com/fiveages-sim/fa-py-libraries.git
@@ -22,21 +23,34 @@ cd fa-py-libraries
 ./init.sh all
 :::
 
-What `./init.sh all` does: initialize submodules, create a Python **3.12** env (from `.fa-env.toml` `backend`: `uv` or `conda`), then install `ros2_robot_interface`, `ros2-viser`, `vr_pose_publisher`, and `xr_hand_retarget`.
+`./init.sh all` runs the following steps:
 
-Switch backend with `./init.sh set-backend uv`. Personal overrides: `.fa-env.local.toml`.
+1. Initializes submodules.
+2. Creates a Python **3.12** environment (using `backend`: `uv` or `conda` from `.fa-env.toml`).
+3. Installs `ros2_robot_interface`, `ros2-viser`, `vr_pose_publisher`, and `xr_hand_retarget`.
 
-## Usage
+Environment configuration:
 
-### Interactive Menu
+- Switch backend: `./init.sh set-backend uv`.
+- Personal overrides: `.fa-env.local.toml`.
+
+## 3. Usage
+
+### 3.1 Interactive Menu
 
 :::{code-block} bash
 ./run.sh
 :::
 
-`./run.sh` activates the environment (and sources `[ros2].workspace` if set), then opens an interactive menu: Viser, VR teleop (Vuer / XRoboToolkit), VR bag record/playback, interface joint record/playback, and library versions.
+`./run.sh` activates the environment, sources `[ros2].workspace` if set, and opens an interactive menu for:
 
-### Direct Commands
+- Viser
+- VR teleop (Vuer / XRoboToolkit)
+- VR bag record/playback
+- Interface joint record/playback
+- Library versions
+
+### 3.2 Direct Commands
 
 Commands from the fa-py-libraries README:
 
@@ -54,10 +68,11 @@ Commands from the fa-py-libraries README:
 ```{admonition} Pico Enterprise vs consumer
 :class: note
 
-Headset SKU notes and the hand-tracking steps live on [VR Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking <vr-hand-tracking>`). Pico **Enterprise** supports USB shared networking (USB 网络共享) and uses a **different App** from Pico **consumer**.
+- Headset SKU notes and hand-tracking steps are documented in [VR Teleop](../../2-how_to/5-teleoperation/6-vr_teleop.md) ({ref}`Hand tracking <vr-hand-tracking>`).
+- Pico **Enterprise** supports USB shared networking (USB 网络共享) and uses a **different App** from Pico **consumer**.
 ```
 
-## Structure
+## 4. Structure
 
 :::{code-block} none
 fa-py-libraries/
@@ -72,7 +87,7 @@ fa-py-libraries/
 └── xr_hand_retarget/
 :::
 
-## Subpackages
+## 5. Subpackages
 
 | Package | Purpose |
 |---------|---------|
@@ -81,7 +96,7 @@ fa-py-libraries/
 | vr_pose_publisher | VR tracking bridge |
 | xr_hand_retarget | Optical hand landmarks → dexterous-hand `q_des` |
 
-## Related
+## 6. Related
 
 - [ros2_robot_interface](1-ros2_robot_interface.md)
 - [ros2-viser](3-ros2_viser.md)

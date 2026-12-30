@@ -8,29 +8,29 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-09 09:55+0000\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:1
-#: 1493865b3efd454787be7ad4f24bba9a
+#: 388bb7fa219144e68a7c5c6e03405925
 msgid "ros2_robot_interface"
 msgstr "ros2_robot_interface"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:3
-#: 2137a8ac2a844bf2941a023d4f7531ee
+#: f2248c5e46dc4a7db1244c0041ec077e
 msgid ""
 "Python client that talks to this stack over ROS 2 topics (and a few "
 "actions / services)."
 msgstr "通过 ROS 2 话题（以及少量 Action / 服务）与本技术栈通信的 Python 客户端。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:5
-#: 8f52a7a9043a49a0a248eb8138717535
+#: 048fbc16cb8543ab9265b5793fefe1a2
 msgid ""
 "**Repository:** [fiveages-sim/ros2_robot_interface](https://github.com"
 "/fiveages-sim/ros2_robot_interface)"
@@ -39,26 +39,33 @@ msgstr ""
 "sim/ros2_robot_interface)"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:7
-#: 96c5bf77efcf41298fa2103dae0f018e
+#: 76ff0a73f8804bc78ebfa30a70ce1097
 msgid ""
-"Public exports: `ROS2RobotInterface`, `ROS2RobotInterfaceConfig`, "
+"**Public exports:** `ROS2RobotInterface`, `ROS2RobotInterfaceConfig`, "
 "`ControlType`, FSM constants (`FSM_HOME`, `FSM_HOLD`, `FSM_OCS2`, "
-"`FSM_MOVEJ`, `FSM_COMPLIANCE`), and the `ROS2*Error` exceptions. "
-"Exhaustive method docs: [API_REFERENCE.md](https://github.com/fiveages-"
-"sim/ros2_robot_interface/blob/main/API_REFERENCE.md) on GitHub."
+"`FSM_MOVEJ`, `FSM_COMPLIANCE`), and the `ROS2*Error` exceptions."
 msgstr ""
-"公开导出：`ROS2RobotInterface`、`ROS2RobotInterfaceConfig`、`ControlType`、FSM "
+"**公开导出：** "
+"`ROS2RobotInterface`、`ROS2RobotInterfaceConfig`、`ControlType`、FSM "
 "常量（`FSM_HOME`、`FSM_HOLD`、`FSM_OCS2`、`FSM_MOVEJ`、`FSM_COMPLIANCE`）以及 "
-"`ROS2*Error` 异常。完整方法文档见 GitHub 上的 [API_REFERENCE.md](https://github.com"
-"/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md)。"
+"`ROS2*Error` 异常。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:9
-#: fe5ccbf4619b465d9b6ec952ca81280f
-msgid "Installation"
-msgstr "安装"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:8
+#: 9107b4cd93324b3f8186d796aa23c858
+msgid ""
+"**Exhaustive method docs:** [API_REFERENCE.md](https://github.com"
+"/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) on GitHub."
+msgstr ""
+"**完整方法文档：** GitHub 上的 [API_REFERENCE.md](https://github.com/fiveages-"
+"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:11
-#: 5636317c8c5e4838ba71d07415f17450
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:10
+#: 6dd3a2c8881c48f2b2da940e72334cd8
+msgid "1. Installation"
+msgstr "1. 安装"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:12
+#: c9be0e0c4a124cfb8dd9620742fc99c6
 msgid ""
 "Install through **fa-py-libraries** (Python 3.12 env). That repo’s "
 "`./init.sh all` installs `ros2_robot_interface` among the other "
@@ -67,8 +74,8 @@ msgstr ""
 "通过 **fa-py-libraries** 安装（Python 3.12 环境）。该仓库的 `./init.sh all` 会安装 "
 "`ros2_robot_interface` 以及其他子模块。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:13
-#: 30ed33077d2b42daa7c0243523f8e6ce
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:14
+#: cc408adc85c34c11be3d2f1675c37fbb
 msgid ""
 "git clone https://github.com/fiveages-sim/fa-py-libraries.git\n"
 "cd fa-py-libraries\n"
@@ -78,8 +85,8 @@ msgstr ""
 "cd fa-py-libraries\n"
 "./init.sh all"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:19
-#: 9f1e13ef56574247812e083050afd363
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:20
+#: db7bdb92a3d64e4d9f055e827dd550d0
 msgid ""
 "Datagen / motion-queue path: from a **lerobot_ros2** checkout, `./init.sh"
 " all-motion` (or `./init.sh all`) installs the same package as "
@@ -88,34 +95,36 @@ msgstr ""
 "数据生成 / 运动队列路径：在 **lerobot_ros2** 检出中，`./init.sh all-motion`（或 `./init.sh "
 "all`）会把同一包装成 `submodules/ros2_robot_interface`。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:21
-#: f313e2571e1c4db884c42f51edc80ac3
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:22
+#: c4c93fc4c929438db963a61835263d86
 msgid "Manual fallback"
 msgstr "手动备选"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:24
-#: 390c0115ef4f476dafe45dd0b9a79ea5
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:25
+#: 70320cf6a3d1481b888f16e5be173e94
 msgid ""
 "Standalone clone of `ros2_robot_interface` and `pip install -e .` (inside"
-" a project venv; `--no-deps` on uv so `rclpy` is not fetched from PyPI) "
-"is only for package development outside those umbrellas. The stack entry "
-"is the deploy workspace / `fa-py-libraries`, not `pip install ros2-robot-"
-"interface` on system Python."
+" a project venv; `--no-deps` on uv so `rclpy` comes from the ROS "
+"environment) is only for package development outside those umbrellas."
 msgstr ""
 "单独克隆 `ros2_robot_interface` 并 `pip install -e .`（在项目虚拟环境内；uv 加 `--no-"
-"deps` 以免从 PyPI 拉 `rclpy`）只用于这些伞仓之外的包开发。不要把系统 Python 上的 `pip install ros2"
-"-robot-interface` 当作本栈入口。"
+"deps` 以使 `rclpy` 来自 ROS 环境）只用于这些伞仓之外的包开发。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:27
-#: fbfe96a11a3940e1843acdb3b1b1fe78
-msgid "Quick start"
-msgstr "快速开始"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:26
+#: 65bb7a6edaba44abb15839995490cbdb
+msgid "Install through the deploy workspace or `fa-py-libraries`."
+msgstr "请通过部署工作空间或 `fa-py-libraries` 安装。"
 
 #: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:29
-#: 86c53720d7724143bfa78e28234df5c5
+#: c3b401581e0041d2835798c6c8645d68
+msgid "2. Quick start"
+msgstr "2. 快速开始"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
+#: 84df1fb21e534d4e816cef99ee574bfd
 msgid ""
-"The following example is the package README “Basic Example”, pinned at commit"
-" [`200ea42`](https://github.com/fiveages-"
+"The following example is the package README “Basic Example”, pinned at "
+"commit [`200ea42`](https://github.com/fiveages-"
 "sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md)."
 msgstr ""
 "下面的示例是软件包 README 的「Basic Example」，钉在提交 [`200ea42`](https://github.com"
@@ -123,7 +132,7 @@ msgstr ""
 "sim/ros2_robot_interface/blob/200ea42d5671307cf1f3e4861fb544f356006e3d/README.md)。"
 
 #: ../../source/_vendored/ros2_robot_interface/README.md:32
-#: 8c2c1b3ab4c740f8ad1d9c0aa7eab8cd
+#: d97b4d0f619f46aa9a723c225a2d74b0
 #, python-brace-format
 msgid ""
 "from ros2_robot_interface import ROS2RobotInterface, "
@@ -216,21 +225,31 @@ msgstr ""
 "# Disconnect\n"
 "interface.disconnect()\n"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:36
-#: a821089ab55f4e65853da357de98b5c0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:38
+#: 0fe9da7521a44d38842e3075f536f5b8
 msgid ""
-"`connect()` auto-detects dual-arm pose topics, gripper / hand controllers, "
-"and split vs whole-body joint topics when they are already in the ROS graph. "
-"`is_connected` is a **property**. Send Cartesian and joint commands through "
-"the arm and gripper handlers (`left_arm_handler`, `right_arm_handler`, "
-"`left_gripper_handler`, and so on)."
+"`connect()` auto-detects dual-arm pose topics, gripper / hand "
+"controllers, and split vs whole-body joint topics when they are already "
+"in the ROS graph."
+msgstr "当这些话题已在 ROS 图中时，`connect()` 会自动检测双臂位姿话题、夹爪 / 手控制器，以及分体 vs 全身关节话题。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:39
+#: 6290c680dc1d42089c022564a5ed3674
+msgid "`is_connected` is a **property**."
+msgstr "`is_connected` 是**属性**。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:40
+#: 124f3d001d4f437682d6e595555150f3
+msgid ""
+"Send Cartesian and joint commands through the arm and gripper handlers "
+"(`left_arm_handler`, `right_arm_handler`, `left_gripper_handler`, and so "
+"on)."
 msgstr ""
-"当这些话题已在 ROS 图中时，`connect()` 会自动检测双臂位姿话题、夹爪 / 手控制器，以及分体 vs "
-"全身关节话题。`is_connected` 是**属性**。笛卡尔与关节指令通过手臂和夹爪 handler "
+"笛卡尔与关节指令通过手臂和夹爪 handler "
 "下发（`left_arm_handler`、`right_arm_handler`、`left_gripper_handler` 等）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:38
-#: 01ff6d2941b34160bb21004ccc529772
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:41
+#: b489fc7318cb43ab8327bf49d7481271
 msgid ""
 "With `auto_switch_fsm_before_control=True` (the config default), pose "
 "publishes switch the controller to OCS2 and joint publishes switch it to "
@@ -239,384 +258,414 @@ msgstr ""
 "当 `auto_switch_fsm_before_control=True`（配置默认）时，发布位姿会经 `/fsm_command` "
 "把控制器切到 OCS2，发布关节会切到 MOVEJ。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:40
-#: 806d7654c9b54ec8a046eaed9ce95a9a
-msgid "Topic ↔ API map"
-msgstr "话题 ↔ API 对照"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:43
+#: a7ab10189a4d4498987e10d4e7e569a0
+msgid "3. Topic ↔ API map"
+msgstr "3. 话题 ↔ API 对照"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:42
-#: dc2c296a1fc14dd99256d2ce26b704b7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:45
+#: b62353b295c74dcc9c11fe793c043906
 msgid ""
-"The table below lists operator-facing topics on a running control stack and "
-"the Python methods that publish or read them. Method details: "
-"[API_REFERENCE.md](https://github.com/fiveages-"
-"sim/ros2_robot_interface/blob/main/API_REFERENCE.md). Split body vs full body"
-" prefixes: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md). "
-"Int32 FSM values: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)."
+"The tables below list operator-facing topics on a running control stack "
+"and the Python methods that publish or read them."
+msgstr "下表列出运行中的控制栈上面向操作员的话题，以及发布或读取这些话题的 Python 方法。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:47
+#: 1dd569ad40a4466f8225d51631a8616a
+msgid ""
+"**Method details:** [API_REFERENCE.md](https://github.com/fiveages-"
+"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)"
 msgstr ""
-"下表列出运行中的控制栈上面向操作员的话题，以及发布或读取这些话题的 Python 方法。方法细节见 "
-"[API_REFERENCE.md](https://github.com/fiveages-"
-"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)。分体 vs 全身前缀：[分体控制 vs "
-"全身控制](../../3-concepts/7-split_vs_wbc.md)。Int32 FSM "
-"取值：[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
+"**方法细节：** [API_REFERENCE.md](https://github.com/fiveages-"
+"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:44
-#: f8c8c62c78b74ff88f2e73643642966d
-msgid "State"
-msgstr "状态"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:48
+#: 317a0cf2e08e4932b657741c1ea9a6a0
+msgid ""
+"**Split body vs full body prefixes:** [Split body vs full "
+"body](../../3-concepts/7-split_vs_wbc.md)"
+msgstr "**分体 vs 全身前缀：** [分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b780481310644cb5ba7aadcf3e23394a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:49
+#: f632bdf429e4471a94274d4cc0e9937c
+msgid ""
+"**Int32 FSM values:** [FSM and "
+"Topics](../../3-concepts/4-fsm_and_topics.md)"
+msgstr "**Int32 FSM 取值：** [状态机与话题](../../3-concepts/4-fsm_and_topics.md)"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:51
+#: 4d949636c4f741a0813f3148f72a739e
+msgid "3.1 State"
+msgstr "3.1 状态"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0ccc52994ed548e3bdc53c40fbd188fb 18492e6e840c48bfb4c651c8fa900ac4
+#: 6170691e2b37425986d7437f9a3da1da b3b2c1b856f3428d83e428f444ebc7b9
+#: c247a913843743d9bd346f5533fc3ed4 f3d952144c354362837f7a3dcaec7ec4
 msgid "Topic"
 msgstr "话题"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 6431935bcebd49188f6c8cbff765ec88
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1ea420403595456784eb06c7740a0f91 243cba436eed43fdbd5f954a404ee425
+#: 3c73eb0e59dc4645a0ce15f355465f80 5950d4f7e935438fa2a63505dbd7ff75
+#: e285b9fd882642d2bc09f0429105bbc8
 msgid "Message"
 msgstr "消息"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b085b207affc4bf998f2e3d7c15b73c2
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 07bb7fcb87e447b9a7ce5cc1354ce8fe 35fda36854fc4899b39cf5377ac4d3af
+#: 491704bb48b645bab9c81f311e2e6f0b 67d22575a8d64827b709810ad5a5e97e
+#: 78b08be4eea8453ba745b1a3763dc605 b19bbeab9deb4242a5f2e63f493724e0
+#: df560f0c915c429da8f1a6ab216a70da e67c1f9acf3a44a8972ff3cd2df86212
 msgid "Python"
 msgstr "Python"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d823aab0ffa84beaba691140774ca920
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1ddec869df5840f7b49cfc96ee447e6d 2762eed4e2814ad28fb46a616fbfa48d
+#: 6f6575b052924869bdb193cea188598e 898d5b09da1a418682654c542ec693a5
+#: 98336e14b7b349b6b99193a42b49b211 aaa61006ab9f40b3af9fd682608f099e
+#: bb33b1dcdbdc4537bf7b2b1daecfaf7f
 msgid "Notes"
 msgstr "说明"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 2804ff5041324e2f8fde1ae1b623b621
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 641e0d8d85d5404c9495059cc160f2c4
 msgid "`/joint_states`"
 msgstr "`/joint_states`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 967f9f505e2b439e987423a11b1a1be0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: dc886dd37ead4689b62e72f1a04f2897
 msgid "`sensor_msgs/JointState`"
 msgstr "`sensor_msgs/JointState`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 79610b88dca4491582ede506348c137b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: ffae72e4a4934e4bace92fadd362a1dd
 msgid "`get_joint_state()` / `get_joint_state(categorized=True)`"
 msgstr "`get_joint_state()` / `get_joint_state(categorized=True)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 93ed530dd871429ca10b6ee28f1cdc0d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: b42b7dfe7a3b4a759295c4f2071a9265
 msgid "Arms, head, waist, grippers — whatever the robot publishes"
 msgstr "Arms, head, waist, grippers — whatever the robot publishes"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 5ea27a1095d346e9b1adac289623d680
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 785a3f90001340548ff407887e11954a
 msgid "`/left_current_pose`, `/right_current_pose`"
 msgstr "`/left_current_pose`, `/right_current_pose`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b0ee3e3a9076498aa0acf05213c5f2ad
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 07868f05488c4c9ba8a4a9e010e856f6 c302245d41104244938410b5a2745432
+#: ce7e5c99a05c4b5e8be5a36de21d0bfa d97d25c6044645db8ba115aad8f693ed
+#: e293988a20ee4dde98e021cff361a277 ef53a9c9fc0f4cdeb25eb31b69be7e1f
 msgid "`geometry_msgs/PoseStamped`"
 msgstr "`geometry_msgs/PoseStamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 1fab4b0ff4ec4758ae16b6e9ed238d5a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 56a4dffd916c43f3a0420898f5891503
 msgid "`left_arm_handler.get_pose()` / `right_arm_handler.get_pose()`"
 msgstr "`left_arm_handler.get_pose()` / `right_arm_handler.get_pose()`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 0bd63334df6847809a7569f9d17987a9
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 227c03cefa9041739845c23a077fba18
 msgid "Returns the inner `Pose` (or `None`)"
 msgstr "返回内部 `Pose`（或 `None`）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 14b789f3c66549fd8d6469eef0be0d4e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 07a36b4f4ac048e9b4481b4075e56b00
 msgid "`/left_current_target`, `/right_current_target`"
 msgstr "`/left_current_target`, `/right_current_target`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 64ab930d76b74ef3a3b44ca94c98bc2d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 762655c338ba4dee85bd18178e291ddf
 msgid "`left_arm_handler.get_target_pose()`"
 msgstr "`left_arm_handler.get_target_pose()`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 0d93b0c0263640bbaade0ec14b1c4738
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 6fe5979f9261462d9de139a5ac790834
 msgid "Controller echo of the active Cartesian target; used by `check_arrival()`"
 msgstr "控制器对当前笛卡尔目标的回写；供 `check_arrival()` 使用"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 111d7292156a4c3bb85fbd850851e586
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 5d87c06ac2de47359d9304c2b81d13b2
 msgid "`/body_current_pose`"
 msgstr "`/body_current_pose`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 0a0ab3c6ab9d40e086953d0cc26f4dcc
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: d002d012719b40f182517c9e6b7a9ce0
 msgid "`get_body_current_pose()`"
 msgstr "`get_body_current_pose()`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 3fea2c787f1d444f81d8c4c0c4aabda3
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: e5ecabde0c234317af98570bfc5e87e8
 msgid "WBC body pose; returns inner `Pose`"
 msgstr "WBC 身体位姿；返回内部 `Pose`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 15cd9319cece4871904b076cb57c2010
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 6661238331ce4af0b50fcb800ebcec68
 msgid "`/body_current_target`"
 msgstr "`/body_current_target`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 14d56fbe388d4379b9e1e49f90b3ac0d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 0a0f89f32b4e41f99e7452f14df1ab63
 msgid "`get_body_current_target_pose()`"
 msgstr "`get_body_current_target_pose()`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: f91aed11503b43db916462ada90ab957
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 8fc9ce11f0844d2bba820ac626fde5fb
 msgid "WBC body command echo"
 msgstr "WBC 身体指令回写"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 430729e8353e47a88506675acbf33685
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: 225ca4ab506e488c866c717926b832d1
 #, #
 msgid "`/ocs2_wbc_controller/current_state`"
 msgstr "`/ocs2_wbc_controller/current_state`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: 7a5757014ce24c57a38a01cdafcc5e1f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: a4d5a35d182a49fe8d325c3119a99c80
 msgid "`arms_ros2_control_msgs/WbcCurrentState`"
 msgstr "`arms_ros2_control_msgs/WbcCurrentState`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: f28743de5008460689b6985ff43a766b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: c5e89eb4356e41aa80a656ca6768b205
 msgid "`wait_until_mode_commands_applied(...)`"
 msgstr "`wait_until_mode_commands_applied(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:31
-#: bea981445a9f40e08aff23ce03a9a88c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:33
+#: fbb6b2da8ace41a59f7302ace512f516
 msgid "WBC constraint snapshot; confirms `/mode_command`"
 msgstr "WBC 约束快照；确认 `/mode_command`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8bf41ff307124334afa2333e8dfd3698
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 2857c00f5d8c494ba0cd47998c2a4a77
 msgid "Whole-body (WBC) availability"
 msgstr "全身控制（WBC）可用性"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:58
-#: 06c52eb3a40c4bb78eff2dd23cd5c7a7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:65
+#: efb03943674047f484849ead9025ec2d
 msgid ""
-"`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` are "
-"available when **`ocs2_wbc_controller`** runs with that robot’s full body "
-"launch and config. The controller ships in the `ros-jazzy-arms-ros2-control` "
-"deb and can also be built from source. Which features are active depends on "
-"the robot (`WbcCapability`)."
+"`/body_target*`, `/head_target*`, `/mode_command`, and `WbcCurrentState` "
+"are available when **`ocs2_wbc_controller`** runs with that robot’s full "
+"body launch and config. The controller ships in the `ros-jazzy-arms-"
+"ros2-control` deb and can also be built from source. Active features "
+"depend on the robot (`WbcCapability`)."
 msgstr ""
 "当 **`ocs2_wbc_controller`** 以该机器人的全身 launch "
-"和配置运行时，`/body_target*`、`/head_target*`、`/mode_command` 和 `WbcCurrentState` "
-"可用。该控制器随 `ros-jazzy-arms-ros2-control` deb "
+"和配置运行时，`/body_target*`、`/head_target*`、`/mode_command` 和 "
+"`WbcCurrentState` 可用。该控制器随 `ros-jazzy-arms-ros2-control` deb "
 "提供，也可以从源码构建。具体启用哪些功能取决于机器人（`WbcCapability`）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:60
-#: 772a30da619246b0ad9e3cb0d696f4fd
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:67
+#: 58e1142e474f4805ae2ae7b11a015496
 msgid ""
 "**Split body** (`split_body.launch.py`) and the default mock demos "
-"(`demo.launch.py`) run arm MPC with `basic_joint_controller` for the body and"
-" head, plus the grippers. The public Taku mock uses `split_body.launch.py "
-"robot:=taku`."
+"(`demo.launch.py`) run arm MPC with `basic_joint_controller` for the body"
+" and head, plus the grippers. The public Taku mock uses "
+"`split_body.launch.py robot:=taku`."
 msgstr ""
-"**分体**（`split_body.launch.py`）和默认 mock 演示（`demo.launch.py`）运行手臂 MPC，躯干和头部使用 "
-"`basic_joint_controller`，并带夹爪。公开的 Taku mock 使用 `split_body.launch.py "
-"robot:=taku`。"
+"**分体**（`split_body.launch.py`）和默认 mock 演示（`demo.launch.py`）运行手臂 "
+"MPC，躯干和头部使用 `basic_joint_controller`，并带夹爪。公开的 Taku mock 使用 "
+"`split_body.launch.py robot:=taku`。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:61
-#: 8794c82d5aa849ebaf90c9b226c45917
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:68
+#: 02dbd1c5a7f24e6fb2eec83e2788f9ec
 msgid ""
 "**Full body** (`full_body.launch.py robot:=taku`) needs both "
-"`ocs2_wbc_controller` and the robot’s `config/ocs2/fixed_base_tcp.info`. With"
-" both installed, the Taku full body default `headMode` is `HEAD_GAZE`."
+"`ocs2_wbc_controller` and the robot’s `config/ocs2/fixed_base_tcp.info`. "
+"With both installed, the Taku full body default `headMode` is "
+"`HEAD_GAZE`."
 msgstr ""
-"**全身**（`full_body.launch.py robot:=taku`）需要同时具备 `ocs2_wbc_controller` 和该机器人的 "
-"`config/ocs2/fixed_base_tcp.info`。两者都安装后，Taku 全身默认 `headMode` 为 `HEAD_GAZE`。"
+"**全身**（`full_body.launch.py robot:=taku`）需要同时具备 `ocs2_wbc_controller` "
+"和该机器人的 `config/ocs2/fixed_base_tcp.info`。两者都安装后，Taku 全身默认 `headMode` 为 "
+"`HEAD_GAZE`。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:63
-#: 16eb12a778f644bcb2807ba3835ba049
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:70
+#: 8c7c27de3c664f348cbd48ddbf5bc49c
 msgid "Details: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)."
 msgstr "详见：[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:61
-#: 61db6b77cda24f8a94534078c5d60c01
-msgid "FSM and WBC mode"
-msgstr "FSM 与 WBC 模式"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:73
+#: b23aaf350e8547efa9d68e2f15d09478
+msgid "3.2 FSM and WBC mode"
+msgstr "3.2 FSM 与 WBC 模式"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 35b84fe1680a4b5f84c14d1e9fa8ba16
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0d16891136cd4869ab655179712d0471
 msgid "`/fsm_command`"
 msgstr "`/fsm_command`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e417fb550113479ebfd0a2b66278960f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7cb11ba5d3094f489fb12f57a3e82bd9 f5000b38424e4beeafc3d89e03f256fb
 msgid "`std_msgs/Int32`"
 msgstr "`std_msgs/Int32`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 860d427bfae541bd9d523d0819f08a2c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 4c31dc439f1e4ccba88ce3731659a4e8
 msgid "`send_fsm_command(command)`"
 msgstr "`send_fsm_command(command)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 31c166b4cc304da0b5b82424f9f2ec24
-msgid "`1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE (`FSM_*` constants)."
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: d210739bf92a4d77bfda4ac7a0ebbc78
+msgid ""
+"`1` HOME, `2` HOLD, `3` OCS2, `4` MOVEJ, `5` COMPLIANCE (`FSM_*` "
+"constants)."
 msgstr "`1` HOME、`2` HOLD、`3` OCS2、`4` MOVEJ、`5` COMPLIANCE（`FSM_*` 常量）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e5a3765ea4824e60a9ee3fa6f94c86da
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: f199d519525347089b6b6988cdd86404
 msgid "`/fsm_state`"
 msgstr "`/fsm_state`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8757891a11394764bafd228c6e5d5e3a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7ed41fbe8296462288e2f7c017306006
 msgid "`get_fsm_state()`"
 msgstr "`get_fsm_state()`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b690101438874332942df79afecdf298
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8a36c6c4dab8455a9fb45bad0cf69eb3
 msgid "Latched; same integer meanings"
 msgstr "锁存；整数含义相同"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 4e4ba09802b54b8dae5a0353a759799a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: c2a6ce1c144a4ddcae7228d29512636e
 msgid "`/mode_command`"
 msgstr "`/mode_command`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: c8dc0a92254a43fcab68a60299d3067a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 4df4e9b94c8e4b9288f6261406d875c5
 msgid "`std_msgs/String`"
 msgstr "`std_msgs/String`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e4314b5ecd684dd689924581cf55f20f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: f0bfba1599534e43918d6e0f01a5486b
 msgid "`send_mode_command(command)`"
 msgstr "`send_mode_command(command)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 85b451ac2df84d2e93637169e03bce2e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: ef45d5257acb4bb8866a385ba216de25
 #, #
 msgid ""
-"WBC strings such as `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`. Confirm "
-"with `wait_until_mode_commands_applied`. Accepted strings cover body "
-"(`BODY_*`), arms (`ARMS_COUPLED` / `ARMS_INDEPENDENT`), head (`HEAD_DISABLE`,"
-" `HEAD_TRACKING`, `HEAD_GAZE`, `HEAD_FORWARD`), and base (`BASE_LOCK` / "
-"`BASE_UNLOCK`)."
+"WBC strings such as `BODY_TRACKING`, `ARMS_COUPLED`, `BASE_LOCK`. Confirm"
+" with `wait_until_mode_commands_applied`. Accepted strings cover body "
+"(`BODY_*`), arms (`ARMS_COUPLED` / `ARMS_INDEPENDENT`), head "
+"(`HEAD_DISABLE`, `HEAD_TRACKING`, `HEAD_GAZE`, `HEAD_FORWARD`), and base "
+"(`BASE_LOCK` / `BASE_UNLOCK`)."
 msgstr ""
 "WBC 字符串，例如 `BODY_TRACKING`、`ARMS_COUPLED`、`BASE_LOCK`。用 "
-"`wait_until_mode_commands_applied` 确认。可用字符串包括躯干（`BODY_*`）、双臂（`ARMS_COUPLED` /"
-" "
+"`wait_until_mode_commands_applied` "
+"确认。可用字符串包括躯干（`BODY_*`）、双臂（`ARMS_COUPLED` / "
 "`ARMS_INDEPENDENT`）、头部（`HEAD_DISABLE`、`HEAD_TRACKING`、`HEAD_GAZE`、`HEAD_FORWARD`）和底盘（`BASE_LOCK`"
 " / `BASE_UNLOCK`）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:69
-#: 2769712305bf470da81161300437a340
-msgid "Cartesian targets (OCS2)"
-msgstr "笛卡尔目标（OCS2）"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:81
+#: cfc805f7d1504d6f86ec73287b25a3ae
+msgid "3.3 Cartesian targets (OCS2)"
+msgstr "3.3 笛卡尔目标（OCS2）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:76
-#: 426d86c400f64fc899a1df3e890b124b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:83
+#: 3b502670d7ae42a9ae2da8d85ffa5f0d
 msgid ""
-"**Unstamped** (`/left_target`): replaces the current EE goal with **one** "
-"pose in `base_frame` (typical for VR / high-rate teleop). Large unstamped "
-"jumps can jerk."
+"**Unstamped** (`/left_target`): replaces the current EE goal with **one**"
+" pose in `base_frame` (typical for VR / high-rate teleop). Large "
+"unstamped jumps can jerk."
 msgstr ""
 "**不带时间戳**（`/left_target`）：用 `base_frame` 下的**一个**位姿替换当前末端目标（常用于 VR / "
 "高频遥操作）。不带时间戳的大幅跳变可能引起抖动。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:77
-#: 2c123da8eb3b4eb7a9a1933d15fccf99
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:84
+#: 43030faa66264aba9cf2942312fd294f
 msgid ""
-"**Stamped** (`/left_target/stamped`): transforms the pose into the controller"
-" frame with TF and interpolates a **MoveL** sequence (typical for vision "
-"pick)."
+"**Stamped** (`/left_target/stamped`): transforms the pose into the "
+"controller frame with TF and interpolates a **MoveL** sequence (typical "
+"for vision pick)."
 msgstr ""
 "**带时间戳**（`/left_target/stamped`）：用 TF 把位姿变换到控制器坐标系，并插值出一段 **MoveL** "
 "序列（常用于视觉抓取）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:78
-#: 5f1b2b50d3514e30a3de2baea5a942b4
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:85
+#: 17b89ad135754aa89a07172f81919833
 msgid ""
-"**Relative** (`send_relative`): applies a **one-shot increment** in the given"
-" frame, with MoveL interpolation."
+"**Relative** (`send_relative`): applies a **one-shot increment** in the "
+"given frame, with MoveL interpolation."
 msgstr "**相对**（`send_relative`）：在给定坐标系中施加**一次性增量**，并做 MoveL 插值。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:79
-#: 6f8d0126ddb44a7e88646f48672bf550
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:86
+#: 719ab0e04cb945848c9e6afc11d5097a
 msgid ""
 "**Velocity** (`send_velocity`): streams a **latched velocity**. The "
-"controller integrates each Twist. Motion stops after **0.2 s without a new "
-"message**; publish at ≥5 Hz to move continuously."
+"controller integrates each Twist. Motion stops after **0.2 s without a "
+"new message**; publish at ≥5 Hz to move continuously."
 msgstr ""
 "**速度**（`send_velocity`）：持续发送**锁存速度**，由控制器对每个 Twist 积分。**0.2 s "
 "内没有新消息**时运动停止；要连续运动，请以 ≥5 Hz 发布。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:73
-#: 4e198cf5f6894188929707d2dab91762
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:88
+#: f9ff90f35ffd43dc80175cd1273f4fcb
 msgid ""
 "On `ocs2_arm_controller`, the same `/left_target/stamped` topic in "
 "**MOVEJ** can run IK MoveL when "
 "[lina_planning](../controllers/5-lina_planning.md) is present (keep FSM "
-"at MOVEJ; turn off pose auto-switch to OCS2). WBC MOVEJ has no IK MoveL "
-"path."
+"at MOVEJ; turn off pose auto-switch to OCS2). IK MoveL in MOVEJ is "
+"specific to `ocs2_arm_controller`."
 msgstr ""
-"在 `ocs2_arm_controller` 上，同一条 `/left_target/stamped` 在 **MOVEJ** 下可在有 "
+"在 `ocs2_arm_controller` 上，同一条 `/left_target/stamped` 话题在 **MOVEJ** 下可在有 "
 "[lina_planning](../controllers/5-lina_planning.md) 时跑 IK MoveL（保持 "
-"FSM=MOVEJ；关闭位姿类自动切 OCS2）。WBC 的 MOVEJ 没有 IK MoveL 路径。"
+"FSM=MOVEJ；关闭位姿类自动切 OCS2）。MOVEJ 下的 IK MoveL 仅适用于 `ocs2_arm_controller`。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 257477d7fcca4e1c91e3c9d345c2adb2
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 9c4d93f329224888a892b34101f6e01e
 msgid "`/left_target`, `/right_target`"
 msgstr "`/left_target`, `/right_target`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b57a7744669147c3b9d807660da2f042
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1f1dfa5297c5473187b3082481fb1f86 c6883e8031c64fa7adb3745b76a3ae96
 msgid "`geometry_msgs/Pose`"
 msgstr "`geometry_msgs/Pose`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 9aaf4debb7094cc4bac2b0ac17da388f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 63153bcd1d8048aba9023db7b1a17d5a
 msgid "`left_arm_handler.send_target(pose)`"
 msgstr "`left_arm_handler.send_target(pose)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 57ed887cb23841d2b308b6e6fdf3e39e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: e143a51c69f241c1a85585f5145d2d11
 msgid "Pose already in controller `base_frame`; no TF; no MoveL interpolation"
 msgstr "位姿已在控制器 `base_frame`；无 TF；无 MoveL 插值"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 0d22e82c9aec42d4be60cb4d549f9f8b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 11e58ba6f7d74889a570343a548cff8e
 msgid "`/left_target/stamped`, `/right_target/stamped`"
 msgstr "`/left_target/stamped`, `/right_target/stamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f3dbf69698664a11bb84bdc6a209e65c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1c3198d2ae1a464c97036d25ba4d9646
 msgid "`left_arm_handler.send_target_stamped(frame_id, pose)`"
 msgstr "`left_arm_handler.send_target_stamped(frame_id, pose)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b4e06a0f2e224e83a7f09639f9216722
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 31e99414ff7b404d96a59ddb0aead5e6
 msgid ""
 "TF to `base_frame`; also `send_target_stamped(pose)` when `frame_id` is "
 "already cached"
 msgstr "TF 到 `base_frame`；若已缓存 `frame_id` 也可 `send_target_stamped(pose)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8ea7aff0f78345138a69da65eaa98262
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 67a2d00c6c4c436ab62ddc43120122b6
 msgid "`/left_target/relative`, `/right_target/relative`"
 msgstr "`/left_target/relative`, `/right_target/relative`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 6874b4a2cf8e4d7c84b3b54b160a4448
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 282f519352f34b1aafb25c833fd7be3e 36d2eca68367420cb082b60d9e80b41a
 msgid "`geometry_msgs/TwistStamped`"
 msgstr "`geometry_msgs/TwistStamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 3ef11e258db9418e8f9172099379ad0f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: edd4e7358c224a6b8b02abccb763c420
 msgid ""
 "`left_arm_handler.send_relative(dx, dy, dz, droll=0, dpitch=0, dyaw=0, "
 "frame_id=\"\")`"
@@ -624,138 +673,138 @@ msgstr ""
 "`left_arm_handler.send_relative(dx, dy, dz, droll=0, dpitch=0, dyaw=0, "
 "frame_id=\"\")`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 32724375cd5b4d35abe56cb6d98adf2b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8b9b1f21583b40f78f13cbec07dbe538
 msgid ""
 "One-shot increment (m, rad) + MoveL. Empty `frame_id` → controller "
 "`base_frame`"
 msgstr "一次性增量（m、rad）再走 MoveL。空 `frame_id` → 控制器 `base_frame`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 76037d3076f7443ab669b706ecf5969c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: ca9c8456cd6c4bbc8c8d4a672a0b222f
 msgid "`/left_target/twist`, `/right_target/twist`"
 msgstr "`/left_target/twist`, `/right_target/twist`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b5150bf123c14779bd896253c1a2d7b9
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 955815284be442c1a39d868ba1032db5
 msgid "`geometry_msgs/Twist`"
 msgstr "`geometry_msgs/Twist`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 6381904ccde048b5b104910419e04816
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 5d020069c6e64885825c00282c48c470
 msgid "`left_arm_handler.send_velocity(linear, angular)`"
 msgstr "`left_arm_handler.send_velocity(linear, angular)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f2022b19b5eb41e4bc5df7f3824095a9
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 243e95fc6ade45f49abb1333b2aaff93
 msgid ""
-"Velocity `(vx,vy,vz)` m/s and `(wx,wy,wz)` rad/s in `base_frame`. Send a zero"
-" Twist to stop."
+"Velocity `(vx,vy,vz)` m/s and `(wx,wy,wz)` rad/s in `base_frame`. Send a "
+"zero Twist to stop."
 msgstr "`base_frame` 下的速度 `(vx,vy,vz)` m/s 与 `(wx,wy,wz)` rad/s。发送全零 Twist 即停止。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 438f835733514632a3583ff12155432e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 75e5d4f94fff4750be388117b7d5d124
 msgid "`/dual_target/stamped`"
 msgstr "`/dual_target/stamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d1b5a636a0674c818f071328ad2f9972
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 2f233d63b8524e11a25b9a18ba5486d2 a6e7279ff4974be594054c36428ab7ce
 msgid "`nav_msgs/Path`"
 msgstr "`nav_msgs/Path`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 3a8c6d95ace043d1832e65d003c13614
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 89eae51c02f440e686a605addb64a94f
 msgid "`send_dual_arm_target_stamped(left_pose, right_pose, frame_id=...)`"
 msgstr "`send_dual_arm_target_stamped(left_pose, right_pose, frame_id=...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 5c89829af96543758aa65915335ee1eb
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: af758e66c90b499fb4c83ed0678bf97f
 msgid "Path length **2** (`[left, right]`); WBC may append a third `body` pose"
 msgstr "Path 长度为 **2**（`[left, right]`）；WBC 可能再附第三个 `body` 位姿"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f99535809ac946a3adaf3fb8dd8a2c45
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: d005344c44fe4dc7b44d08d021f5398b
 msgid "`/target_path`"
 msgstr "`/target_path`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 05b7b6caad9d47d9970f04dc67cb53e3
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 213aaec2fa604a76b5d150f7cbbc586f
 msgid "`send_target_path(left_poses, right_poses, ...)`"
 msgstr "`send_target_path(left_poses, right_poses, ...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 4127c9a18fce41f19545648383f3a882
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 9f86bd1a22c749448e55a416bfd05e4f
 msgid ""
 "Dual-arm Cartesian waypoints. **Deprecated** in the Python API; new code "
 "uses `execute_path` (`ExecutePath` service)"
 msgstr "双臂笛卡尔路点。Python API 中**已弃用**；新代码使用 `execute_path`（`ExecutePath` 服务）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 81237a1f9f1142e3b6a1bc858be3497b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 9e10d50af7974fdfb3971972d04a6d0b
 msgid "`/body_target`"
 msgstr "`/body_target`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 13ba00baf2cb4509a7e437357e565997
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 35e03c5e65514ec588e46f60280cf4bd
 msgid "`send_body_target(pose)`"
 msgstr "`send_body_target(pose)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 0fbcd57bbb564ab2a9ae5555f1c54692
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 59d848c80a3a4a1b9b14e079bb76564f
 msgid ""
 "WBC; immediate absolute in `base_frame`. Also switches `/mode_command` to"
 " `BODY_TRACKING`"
 msgstr "WBC；在 `base_frame` 下立即采用绝对位姿。同时把 `/mode_command` 切到 `BODY_TRACKING`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d7c33c082ebe46c1bdac9c4238bdf6c5
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 02e94500290d45d499dab23468c1f70e
 msgid "`/body_target/stamped`"
 msgstr "`/body_target/stamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 7f6e22b5655d4fbdaa3581bd9a516aff
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0d41834bf8fb47d08cda64be5b8c4da2
 msgid "`send_body_target_stamped(frame_id, pose)`"
 msgstr "`send_body_target_stamped(frame_id, pose)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 4d9b9ca3ac5a4ceeb02b0d8a73e76a64
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 9e886b6b3fc94c439a696cb78b08e2c7
 msgid "WBC body MoveL"
 msgstr "WBC 身体 MoveL"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 11e9722e23b341c7a59dcf5d28e0be9d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 77b1fad5fefd47989cbcc3c3f5a34823
 msgid "`/body_target/relative`"
 msgstr "`/body_target/relative`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 924f5424f9b04acc9a6cca0342e6642b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 5414f7b332ae48049e5eb07c87f78d75
 msgid "`send_body_relative(dx, dy, dz, ...)`"
 msgstr "`send_body_relative(dx, dy, dz, ...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 1ff2d0b6bb97425d8b87203c8d8207e3
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: e8d31f81465f4db2a330471d64686745
 msgid "WBC one-shot body increment + MoveL"
 msgstr "WBC 身体一次性增量再走 MoveL"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 050a5a9704f94a0694695ce2d6f802a3
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 35d37d504f774923a033d4cde29c7e03
 #, #
 msgid "`/head_target`, `/head_target/stamped`"
 msgstr "`/head_target`、`/head_target/stamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 78c9d4dacc0544818cb4ac76a6b22677
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8fc1dc48ec1d4ee1ad5d4a4528a4bb2c
 #, #
 msgid "`geometry_msgs/Pose` / `PoseStamped`"
 msgstr "`geometry_msgs/Pose` / `PoseStamped`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 59785a2284c94c37a5440194e2f2e02e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 5dc51dab42414b1881c2a2413f5d8b5e
 msgid "—"
 msgstr "—"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 10920ff96a8744f281ecfb10c8c71f70
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 378d11d72499421a8e5cf3179e1b282f
 msgid ""
 "WBC Head 6D on `arms_target_manager`. The Python API controls the head "
 "through joint commands (`send_head_joint_positions`)"
@@ -763,215 +812,234 @@ msgstr ""
 "WBC 头部 6D 在 `arms_target_manager` 上。Python API "
 "通过关节指令（`send_head_joint_positions`）控制头部"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:88
-#: e218743bf60f49f9927cf3c0c20911fc
-msgid "MoveJ joint targets"
-msgstr "MoveJ 关节目标"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:103
+#: 45a150122b8b4c2aa5a66d57081fcfdd
+msgid "3.4 MoveJ joint targets"
+msgstr "3.4 MoveJ 关节目标"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:90
-#: 7e2f81cc94694917b0e41fc1a972c07b
-msgid ""
-"`std_msgs/Float64MultiArray`. `connect()` prefers WBC topics when both "
-"exist. Implicit FSM → MOVEJ."
-msgstr "`std_msgs/Float64MultiArray`。两者都在时 `connect()` 优先 WBC 话题。隐式 FSM → MOVEJ。"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:105
+#: 274114c91f1b40a6a1a7dbd1f687f6cc
+msgid "**Message type:** `std_msgs/Float64MultiArray`"
+msgstr "**消息类型：** `std_msgs/Float64MultiArray`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 3f942f4ddcf341e6a4fda88bd345eabe
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:106
+#: 701fc3e1d4854f438a7a26ec6733104e
+msgid "**Topic selection:** `connect()` prefers WBC topics when both exist."
+msgstr "**话题选择：** 两者都在时 `connect()` 优先 WBC 话题。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:107
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:141
+#: a9a627224367482f9f7e605b8dc174c2 dedd9cf1df1044218b5db8d26c538287
+msgid "**FSM behavior:** Implicit FSM → MOVEJ."
+msgstr "**FSM 行为：** 隐式 FSM → MOVEJ。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 73a4a7844810460fb6905cf6e8aef34c
 msgid "When"
 msgstr "何时"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: fabbb2c1763e46179a6858781611c14f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8d0e2a2825c643b984f470965d5db340
 msgid "`/ocs2_wbc_controller/target_joint_position/left` (or `/right`)"
 msgstr "`/ocs2_wbc_controller/target_joint_position/left` (or `/right`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e34bc86cddc94b6bbe390e83d7517937
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 459a1a1d973741e081f47fabc47c0ff4
 msgid "`left_arm_handler.send_joint_positions(...)`"
 msgstr "`left_arm_handler.send_joint_positions(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 2a29f87336804fcfa2fbff4b938e3e59
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: e59d23dd7d5f406fa7fc94ffd042a145
 msgid "full body / `full_body.launch.py`"
 msgstr "全身 / `full_body.launch.py`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 749699e43cd64d6fa0fbe02cfe3f01f4
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 409b41a09b1a4d2d8e3afdc113b49f5e
 msgid "`/ocs2_arm_controller/target_joint_position/left` (or `/right`)"
 msgstr "`/ocs2_arm_controller/target_joint_position/left` (or `/right`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 1e2af5d2930145e3a9420b3cf46fa5b8
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 4e222033a83d4d0ba154350b7e5c3c2b
 msgid "same handler"
 msgstr "同一 handler"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 41ccf213d3c149caa2b741fbda96fd65
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: d8fda4721341492aab0f3d82cc891e5b
 msgid "split body / `split_body.launch.py`"
 msgstr "分体 / `split_body.launch.py`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: c7271f8193c94bbf8799ca47101b2f58
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 69173cdd1a134055ba027d6c88ade20b
 msgid "`/ocs2_arm_controller/target_joint_position`"
 msgstr "`/ocs2_arm_controller/target_joint_position`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d60c80afcefc49dcb815f0cd1dd1f012
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0bf24d04561a433f83fa45deb33625b4
 msgid "same, single-arm"
 msgstr "同上，单臂"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 2f768c4e0e0b4c119f3e70ba2e6264cf
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 80f879facaa9495ea3f773f0d6db7996
 msgid "Single-arm OCS2 (no `/left` suffix)"
 msgstr "单臂 OCS2（无 `/left` 后缀）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f7a1199109ec44dca45fde2ce269a8a0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 66cd528651a44dcb8c540cb7772ad53e
 msgid "`/ocs2_wbc_controller/target_joint_position`"
 msgstr "`/ocs2_wbc_controller/target_joint_position`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 73fd0bb00ad04bebaac509320c95052b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b3531e9555414df2b5cc287b9a13232e
 msgid "`send_dual_arm_joint_positions(...)`"
 msgstr "`send_dual_arm_joint_positions(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 2120640a33cc4428a325efa355be2fb2
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b338cc5e46a74da68be32570a7023d37
 msgid "Unified dual-arm + body on WBC"
 msgstr "WBC 上统一的双臂 + 身体"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f19cbb060c444f40b14f815b635440e0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: d2b5837961e04d2d96816f7a196f0cbe
 msgid "`/ocs2_wbc_controller/target_joint_position/body`"
 msgstr "`/ocs2_wbc_controller/target_joint_position/body`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f739efb4639e4476ae6fe39da7f323a5
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 663cc5e644a449e0bec0181a745c05b0 99cd93194b2041d590fa00b423d2954c
 msgid "`send_body_joint_positions(...)`"
 msgstr "`send_body_joint_positions(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 50b238d760f4448ca8398b0bfffc7683
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8504644b3b064ea09e4b999ee2fecd47
 msgid "full body waist / body"
 msgstr "全身腰部 / 躯干"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 2dac3865933e4368aa721cc9db982577
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 72997f71556e4a08b1c63a963b41577f
 msgid "`/body_joint_controller/target_joint_position`"
 msgstr "`/body_joint_controller/target_joint_position`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8b87748f94e44b14a2fbd82cb0ebdd8d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1cf485adce9f43038f359f0c00ac5883
 msgid "split body waist (`basic_joint_controller`)"
 msgstr "分体腰部（`basic_joint_controller`）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 236a647b73fc446caeec6dcc31f47ba1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: c93988214eeb4677a64333083ff6b609
 msgid "`/ocs2_wbc_controller/target_joint_position/head`"
 msgstr "`/ocs2_wbc_controller/target_joint_position/head`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 02d70d2d9fae4a099e3416f4864ad7e7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 53ec679b4d8544fcb6999481bf274c2a f33100cf5d6b48a0927959f07146cdcf
 msgid "`send_head_joint_positions(...)`"
 msgstr "`send_head_joint_positions(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 43351c43554444ad9c328dbfe1e98582
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: fe27f3ec38394b138b182df9be625868
 msgid "full body head"
 msgstr "全身头部"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 83b61490ed3a48b6afbf64babebf9098
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 3e2004f8d07b444794e3052a99fe7008
 msgid "`/head_joint_controller/target_joint_position`"
 msgstr "`/head_joint_controller/target_joint_position`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 585ef29e49164bb89b6c092b83cd8401
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7dcb2fb4541647af90b93cd7fccc3cd1
 msgid "split body / always-on head `basic_joint_controller`"
 msgstr "分体 / 常开头部 `basic_joint_controller`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b1729c226cf14607b62f730a5918fbb7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: ca29fd09b5d94566b89e7ce08eb21952
 #, python-brace-format
 msgid "`/{arm_controller}/target_joint_trajectory`"
 msgstr "`/{arm_controller}/target_joint_trajectory`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 71565cbaea87499980d68fcf663c6d7e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b5d53b724173479bab97328d697325c0
 msgid "`send_joint_trajectory(joint_names, waypoints, …)`"
 msgstr "`send_joint_trajectory(joint_names, waypoints, …)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: a68674ace4524de79d6f15d86a3323d8
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: aa75547b8dd34ca99e5a19a70cccd808
 msgid ""
 "e.g. `/ocs2_wbc_controller/target_joint_trajectory`; controller name from"
 " the arm joint topic"
 msgstr "例如 `/ocs2_wbc_controller/target_joint_trajectory`；控制器名从手臂关节话题解析"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: a99dd43ad09945198f172fdae22030c1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: e1d8ef9142324863ae066f0b679fb653
 msgid "`/body_joint_controller/target_joint_trajectory`"
 msgstr "`/body_joint_controller/target_joint_trajectory`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e2e5b2a35a8641a0b9108ddd50d87123
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 70b06132dc214c018716ce74c86e6663
 msgid "`send_body_joint_trajectory(...)`"
 msgstr "`send_body_joint_trajectory(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 9ec337e3ca974a35a85a0ded0a06235d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 65d1b8267a274f119ac9e876a7315fb5
 msgid ""
 "split body waist trajectory. WBC: same `send_joint_trajectory` with body "
 "joint names"
 msgstr "分体腰部轨迹。WBC：同样用 `send_joint_trajectory`，关节名选躯干"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 21aa56e3efaf45108cf8cb80fb81f9b1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: cedc90f367564ef2b5cc1456c3cfe837
 msgid "`/head_joint_controller/target_joint_trajectory`"
 msgstr "`/head_joint_controller/target_joint_trajectory`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: a57769fab4684c70b9b24e0365e7c8af
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 91bcd205e49244fdb7ea6c7ff384e7f3
 msgid "`send_head_joint_trajectory(...)`"
 msgstr "`send_head_joint_trajectory(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e286dbb4b946467681eccb91816b2f63
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: ffaa86013cdb45178645ff25a0d6ac18
 msgid "split body head trajectory"
 msgstr "分体头部轨迹"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:106
-#: 9006a160a68845dca57f462a9046e5f6
-msgid "Gripper and hand"
-msgstr "夹爪与手"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:123
+#: f41340b213de48908af7becb64719197
+msgid "3.5 Gripper and hand"
+msgstr "3.5 夹爪与手"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:108
-#: cab3b6cde8b84901a242fe9b8bf765d2
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:125
+#: 87260d3056c342179f9e2063c454b66b
 msgid ""
 "`connect()` picks `hand_controller` vs `gripper_controller` (and "
-"left/right names). Discrete open/close is the RViz-style topic; Float64 "
-"position is the Python stroke command; `target_percent` is 0–1."
-msgstr ""
-"`connect()` 会选择 `hand_controller` 或 `gripper_controller`（以及左/右名称）。离散开合是 "
-"RViz 风格话题；Float64 位置是 Python 行程命令；`target_percent` 为 0–1。"
+"left/right names)."
+msgstr "`connect()` 会选择 `hand_controller` 或 `gripper_controller`（以及左/右名称）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:110
-#: afbab67cff294fb1821cf8a7e63afc6d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:126
+#: 5bdbd675cb914de7848115c33d2ae622
 msgid ""
-"On **adaptive_gripper_controller**, `send_joint_positions` is direct "
-"position mode (**no** force feedback). `send_target_command` / "
-"`send_position_percent` use the switch / percent channels (force feedback"
-" while closing). On **basic_joint_controller** hands, the same "
-"percent/switch topics blend Home open/close configs "
-"(`target_command_enabled`)."
+"Discrete open/close is the RViz-style topic; Float64 position is the "
+"Python stroke command; `target_percent` is 0–1."
+msgstr "离散开合是 RViz 风格话题；Float64 位置是 Python 行程命令；`target_percent` 为 0–1。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:127
+#: bf613f27017b4fde97b5fbab84eec9f3
+msgid ""
+"On **adaptive_gripper_controller**, `send_joint_positions` runs direct "
+"position mode (without force feedback). `send_target_command` and "
+"`send_position_percent` use the switch / percent channels (with force "
+"feedback while closing)."
 msgstr ""
 "在 **adaptive_gripper_controller** 上，`send_joint_positions` "
-"是直接位置模式（**无力反馈**）。`send_target_command` / `send_position_percent` 走开关 / "
-"比例通道（关闭时有力反馈）。在 **basic_joint_controller** 手上，同样的比例/开关话题混合 Home "
+"运行直接位置模式（无力反馈）。`send_target_command` 和 `send_position_percent` 走开关 / "
+"比例通道（闭合时有力反馈）。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:128
+#: e27ea6e0c3b4423aa1dbd5c4e4f06f20
+msgid ""
+"On **basic_joint_controller** hands, the same percent/switch topics blend"
+" Home open/close configs (`target_command_enabled`)."
+msgstr ""
+"在 **basic_joint_controller** 手上，同样的比例/开关话题混合 Home "
 "开合构型（`target_command_enabled`）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 531784eb3d2947aaa9c4758376a1272b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 15dbaae077e84e9bbfa9d79f0afdbdfa
 msgid ""
 "`/left_gripper_controller/target_command` (also `/right_…`, "
 "`/gripper_controller/…`)"
@@ -979,23 +1047,23 @@ msgstr ""
 "`/left_gripper_controller/target_command` (also `/right_…`, "
 "`/gripper_controller/…`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 7b504043657e4c73b3fd8310213142ff
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 604a6e0c4ab147869f5b53fca926839a
 msgid "`std_msgs/Int32` (`0` close / `1` open)"
 msgstr "`std_msgs/Int32` (`0` close / `1` open)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b66ac048c67648769513e8725c016a38
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b5a41603e8854222868567e5a5f52f62
 msgid "`left_gripper_handler.send_target_command(0|1)`"
 msgstr "`left_gripper_handler.send_target_command(0|1)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 2e94b3a807d340a3a04a2402e22f8ffc
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0c6fe13b039d4ecb8148955496aa5c88
 msgid "Adaptive gripper switch"
 msgstr "自适应夹爪开关"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 7e9627156cea45c28ddad6cd91526259
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: da9f7786447943e499047dacdefc0d0c
 msgid ""
 "`/left_gripper_joint/position_command` (also `/right_…`, config "
 "`gripper_command_topic`)"
@@ -1003,25 +1071,26 @@ msgstr ""
 "`/left_gripper_joint/position_command` (also `/right_…`, config "
 "`gripper_command_topic`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 7abb634be244401eb44565d016689140
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 3fa00363951b478b807e5f3752eacb1d 9eb979a6436b4136bc158c7ee33e067a
+#: c71727d2c3d340f1a4a80c01293a03a8 f1c768f939f54c2d931c0aa60d53f112
 msgid "`std_msgs/Float64`"
 msgstr "`std_msgs/Float64`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d024b26869c54341a13e7e408432390d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 6d16cf819b4245ddb1f74bfc35fe3c83
 msgid "`left_gripper_handler.send_joint_positions(position)`"
 msgstr "`left_gripper_handler.send_joint_positions(position)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: bc9ecec0ee3e4b799abeede2624a9c86
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1b6a3e9b4a904e6ebd6014e367c431fd
 msgid ""
 "Stroke in hardware units. Clamp with `gripper_min_position` / "
 "`gripper_max_position`. No adaptive force feedback"
 msgstr "硬件单位行程。用 `gripper_min_position` / `gripper_max_position` 限幅。无自适应力反馈"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 9ddfeef4b84440ff8cfaa3d040dbebb4
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 2f2d9974071a46d697236cba7f969c70
 msgid ""
 "`/left_gripper_controller/target_percent` (also `/right_…`, "
 "`/gripper_controller/…`)"
@@ -1029,23 +1098,23 @@ msgstr ""
 "`/left_gripper_controller/target_percent` (also `/right_…`, "
 "`/gripper_controller/…`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b58560029b924337b0834d9f07a926e7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 43118a29ae934b2e9cfeb2cc6d5530b5 75f6b5d1733845af8f8eff68ea5517f7
 msgid "`std_msgs/Float64` (`0.0`–`1.0`)"
 msgstr "`std_msgs/Float64` (`0.0`–`1.0`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 0302bc0506e3409aa8f6ddb2675da541
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 3c3d56a6759a4b6982e3a30b3c0b57ef
 msgid "`left_gripper_handler.send_position_percent(percent)`"
 msgstr "`left_gripper_handler.send_position_percent(percent)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 7c5ee32a30ec4192a2800af049aa23a2
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 38a9458a15f448b8b89b8416f354187d
 msgid "Percent channel; raises if the publisher was not detected"
 msgstr "比例通道；未检测到 publisher 时抛错"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: aab9e7e16bac4d38ac6c6e80406c191d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8ed2301cc2954dd4a936f7814b2e39d9
 msgid ""
 "`/left_hand_controller/target_command` (also `/right_…`, "
 "`/hand_controller/…`)"
@@ -1053,278 +1122,305 @@ msgstr ""
 "`/left_hand_controller/target_command` (also `/right_…`, "
 "`/hand_controller/…`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e46e1b9b43e64cf9bb542b7e4b0c896b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: efa61addfba745fe9f4134f773f64ae7
 msgid "`std_msgs/Int32` (`0`/`1`)"
 msgstr "`std_msgs/Int32` (`0`/`1`)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 9f325ace60424c13bf021d219ec6a654
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7ea30986b7c346ea9b06ecad5a3dae09
 msgid "same `send_target_command` after the hand controller is detected"
 msgstr "检测到手控制器后同样用 `send_target_command`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 4e50c8e8beee4b78969d285d65ff3e18
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 37bf6b897869458f8aa2930af2069f0b
 msgid "Dexterous hand open/close when `target_command_enabled` is on"
 msgstr "`target_command_enabled` 开启时的灵巧手开合"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 5e96268f4f844511bdc5cb7d88696679
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0a598216c1924ce69d509f97c0eaa198
 msgid "`/left_hand_controller/target_percent`"
 msgstr "`/left_hand_controller/target_percent`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b168d0e0e73a4561adffdd5b6d98732a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: cf1af4d12e7347ff9d33f24289ad1235
 msgid "same `send_position_percent` after the hand controller is detected"
 msgstr "检测到手控制器后同样用 `send_position_percent`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d2f9f019e08849a09ee83cf3ea28faf5
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 68f31ffe67444f418f92d4bf238ea7fb
 msgid "Home-config blend on `basic_joint_controller`"
 msgstr "`basic_joint_controller` 上的 Home 构型混合"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: dee06df7b6f64c3db83dbcf4e7858330
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 806872c7693942c191461606aa56c95e
 msgid "`/left_hand_controller/target_joint_position`"
 msgstr "`/left_hand_controller/target_joint_position`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: fb738f37025b4c9585c355276a2e58cf
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: a30da16ca62746bf93b642c66261f5d9
 msgid "`std_msgs/Float64MultiArray`"
 msgstr "`std_msgs/Float64MultiArray`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8a6006eaacfe46639f5f51d6cc1b21b1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7541e1fe28ac4cc5aecbfe6a4fa73f06
 msgid "`send_left_hand_joint_positions(...)`"
 msgstr "`send_left_hand_joint_positions(...)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 087eefaa4b4041d58a23eeb4ddceee2c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: c3d24a4afc98407ba5d60047571bcdbe
 msgid "Per-joint hand MoveJ"
 msgstr "按关节的手部 MoveJ"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:121
-#: 492bc2c86d9546328430a69c50977bf2
-msgid "Waist (`basic_joint_controller` / WBC body)"
-msgstr "腰部（`basic_joint_controller` / WBC 身体）"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:139
+#: 24e9df229dd842b69a80521fd0c769e3
+msgid "3.6 Waist (`basic_joint_controller` / WBC body)"
+msgstr "3.6 腰部（`basic_joint_controller` / WBC 身体）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:123
-#: b73c76fdb1d047fc9c7bf1e93295d39b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:142
+#: 0ffa96b373934c458dc56a653ba12ae6
 msgid ""
-"Implicit FSM → MOVEJ. Split prefix `/body_joint_controller/…`; WBC prefix"
-" `/ocs2_wbc_controller/…`. Topic methods are fire-and-forget; "
-"API_REFERENCE prefers `execute_waist_lifting_pose_*_action` when you need"
-" a result."
+"**Prefixes:** Split uses `/body_joint_controller/…`; WBC uses "
+"`/ocs2_wbc_controller/…`."
+msgstr "**前缀：** 分体使用 `/body_joint_controller/…`；WBC 使用 `/ocs2_wbc_controller/…`。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:143
+#: ffefdf84caca443c899edaac95f04156
+msgid ""
+"**Execution:** Topic methods are fire-and-forget; `API_REFERENCE` prefers"
+" `execute_waist_lifting_pose_*_action` when you need a result."
 msgstr ""
-"隐式 FSM → MOVEJ。分体前缀 `/body_joint_controller/…`；WBC 前缀 "
-"`/ocs2_wbc_controller/…`。话题方法发出即走；需要执行结果时 API_REFERENCE 更推荐 "
+"**执行方式：** 话题方法发出即走；需要执行结果时 `API_REFERENCE` 更推荐 "
 "`execute_waist_lifting_pose_*_action`。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 0ac16a76363448b985be5830d0afed5d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: eb25a9e97c4d4abaa0db8433d62c2d9f
 msgid "`…/waist_lifting`"
 msgstr "`…/waist_lifting`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: eeddfcf647c1489f8e14f3cd38717eb7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 49c636e563b34be592985a4ed14d4884
 msgid "`send_waist_lifting_relative_position(dz)`"
 msgstr "`send_waist_lifting_relative_position(dz)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e024e95b202a48c1a183db8ddcfaabfb
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: a90431113c2e464380bbd6e5d6032aac
 msgid "Single-axis height delta (m)"
 msgstr "单轴高度增量（米）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 0f0f78d3dd154c06a4b319262a91b4da
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: fb164d4cc89f450a91892de5f04dfc64
 msgid "`…/waist_lifting_pose_relative`"
 msgstr "`…/waist_lifting_pose_relative`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 470d86a090f6492cb39aaa86ae204fc7
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 47367840eff44efc86fecc4720acc53f
 msgid "`std_msgs/Float64MultiArray` `[dx, dz, dphi]`"
 msgstr "`std_msgs/Float64MultiArray` `[dx, dz, dphi]`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: cee94ee016bc4a91bbcece66c8be1b78
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 81919767bce84a50b8635d0eb7659aa0
 msgid "`send_waist_lifting_pose_relative(dx, dz, dphi)`"
 msgstr "`send_waist_lifting_pose_relative(dx, dz, dphi)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8056fb1c27be461b8408ce84c3489154
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b9cd5b5c4a7d4a079a77e0e0f63d4a01
 msgid "Local relative motion"
 msgstr "局部相对运动"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e50990370cd94a4abde92241ff882f07
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 6b7b82c2343a4611904e7c2ad46e466b
 msgid "`…/waist_lifting_pose_absolute`"
 msgstr "`…/waist_lifting_pose_absolute`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 2b99586c857142639c436cb747b1685c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 026fc8c2385345d1b87121cfb6c172e9
 msgid "`std_msgs/Float64MultiArray` `[x, z, phi]`"
 msgstr "`std_msgs/Float64MultiArray` `[x, z, phi]`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f69ae7129f9b4877ba101ae2d73e20f1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: a355592001cc46e996a9cc46ae1e54d7
 msgid "`send_waist_lifting_pose_absolute(x, z, phi)`"
 msgstr "`send_waist_lifting_pose_absolute(x, z, phi)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d80fdb1f0246451eadd42f5e69190ed2
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: a7a03377c3514dd88c39aee8de1a51c5
 msgid "Absolute `[x, z, phi]` (TF frames on the controller)"
 msgstr "绝对 `[x, z, phi]`（控制器上的 TF 坐标系）"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 4bc7ba5f5f0443038e9564e7e07572a0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b4186d22b8f24b3a9d730f55d3c2161c
 msgid "`…/waist_lifting_command`"
 msgstr "`…/waist_lifting_command`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 0857bd446fbb4d2da47b72050fced527
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b70e61f8711b4b59abe14c35d21774bc
 msgid "`send_waist_lifting_velocity_scale(scale)`"
 msgstr "`send_waist_lifting_velocity_scale(scale)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 214aa47f158e41c7a19e5c0767d2dc38
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: c66f83ddc625406482ed1bde72c16a8c
 msgid "Velocity factor `[-1, 1]`"
 msgstr "速度系数 `[-1, 1]`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: fa98f31b798e430aacb72937dce395b6
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 3b4eca9bc8e24689ad7252a7bcbefde1
 msgid "`…/waist_turning_command`"
 msgstr "`…/waist_turning_command`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: db9bf0abf22f4f3086d2bef8178962e0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 1669ac94e189426484c45063a6ed74fb
 msgid "`send_waist_turning_velocity_scale(scale)`"
 msgstr "`send_waist_turning_velocity_scale(scale)`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 23a6f0121e15403eb68f40d8f0afa724
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: ec9f1cf3b3654f5cb9f56c050377265c
 msgid "Turning velocity factor `[-1, 1]`"
 msgstr "转向速度系数 `[-1, 1]`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:133
-#: eb51c1728c114652b8524a4c505053c1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:153
+#: 60bbec8133494d4aaf6dec26d1cbc53b
 #, #
-msgid "Action ↔ API map"
-msgstr "Action ↔ API 对照"
+msgid "4. Action ↔ API map"
+msgstr "4. Action ↔ API 对照"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:143
-#: 2bd3b0b312b94353b659f2c3a03e7945
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:155
+#: 65c9819cb28f4330beaa1df367e5af77
+msgid "Action calls wait for a result or a timeout."
+msgstr "Action 调用会等待结果或超时。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:156
+#: 327b5cea65ea43ee84ccf2aa0a90316c
 msgid ""
-"Action calls wait for a result or a timeout. Default **arm** names on "
-"`ROS2RobotInterfaceConfig` point at `ocs2_arm_controller`; override the "
-"config if the controller is namespaced. Waist action name is auto-detected "
-"(`/ocs2_wbc_controller/waist_lifting_pose` or "
-"`/body_joint_controller/waist_lifting_pose`). Type definitions: "
-"[`arms_ros2_control_msgs` README](https://github.com/fiveages-"
-"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)."
-" Topic vs Action vs Service: [FSM and "
-"Topics](../../3-concepts/4-fsm_and_topics.md)."
+"Default **arm** names on `ROS2RobotInterfaceConfig` point at "
+"`ocs2_arm_controller`; override the config if the controller is "
+"namespaced."
 msgstr ""
-"Action 调用会等待结果或超时。`ROS2RobotInterfaceConfig` 上默认的**手臂**名指向 "
-"`ocs2_arm_controller`；控制器带命名空间时请覆盖配置。腰部 Action "
-"名会自动检测（`/ocs2_wbc_controller/waist_lifting_pose` 或 "
-"`/body_joint_controller/waist_lifting_pose`）。类型定义：[`arms_ros2_control_msgs` "
-"README](https://github.com/fiveages-"
-"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)。话题"
-" vs Action vs Service：[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)。"
+"`ROS2RobotInterfaceConfig` 上默认的**手臂**名指向 "
+"`ocs2_arm_controller`；控制器带命名空间时请覆盖配置。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 90f57fca6895444eb8b20d894a3526fd
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:157
+#: 01f352923f974dd6ae06d26115a45c45
+msgid ""
+"The waist action name is auto-detected "
+"(`/ocs2_wbc_controller/waist_lifting_pose` or "
+"`/body_joint_controller/waist_lifting_pose`)."
+msgstr ""
+"腰部 Action 名会自动检测（`/ocs2_wbc_controller/waist_lifting_pose` 或 "
+"`/body_joint_controller/waist_lifting_pose`）。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:158
+#: 5247dd1431884cdf8d738673816ca07e
+msgid ""
+"**Type definitions:** [`arms_ros2_control_msgs` "
+"README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
+msgstr ""
+"**类型定义：** [`arms_ros2_control_msgs` README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:159
+#: c5c343ddb42e482ba0edf07ffc09e4cf
+msgid ""
+"**Topic vs Action vs Service:** [FSM and "
+"Topics](../../3-concepts/4-fsm_and_topics.md)"
+msgstr ""
+"**话题 vs Action vs Service：** "
+"[状态机与话题](../../3-concepts/4-fsm_and_topics.md)"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0c260952a3784467946945ebd48711a6
 msgid "Action"
 msgstr "Action"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 52c6c968aa3c4eff9a35bd663ce6c6fa
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 6b69bf8fc4f644b88feb35e899210eec
 msgid "Typical path"
 msgstr "典型路径"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 7aa7ebc93fca42ae990686504bb00499
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: a8eb45bd927144548cecdf639e65fa59
 msgid "`ExecuteLinear`"
 msgstr "`ExecuteLinear`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f00c7f8dce1842d1bc49f1798eb77d40
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: be51303e9e054c3584d4e3dcb7675be5
 #, #
 msgid "`/ocs2_arm_controller/execute_linear`"
 msgstr "`/ocs2_arm_controller/execute_linear`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 140ac39d7c814ae5978f960b89ff0182
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: bdad1c08500f4f4cb345f8d62c1fd545
 msgid "`execute_movel_action`"
 msgstr "`execute_movel_action`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: a4dad823e2bd4bbdbe0f785bb40ed555
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 4799ece923c54c568dc19614c2a2c0c1
 msgid ""
 "Parameterized MoveL (`LinearMessage`). `auto_switch_fsm=True` (default) "
 "switches FSM to **MOVEJ**"
 msgstr "参数化 MoveL（`LinearMessage`）。`auto_switch_fsm=True`（默认）把 FSM 切到 **MOVEJ**"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 5ca8439db2a04cc492e6933bef640dc1
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: de0961998c56422e9da392de8271e6bf
 msgid "`MovecUseIK`"
 msgstr "`MovecUseIK`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b994ba07d64d4ffa87d3834a4c87ae0d
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 51cbd0af5ebf4959a31b6cfbf8713096
 #, #
 msgid "`/ocs2_arm_controller/execute_circle_use_ik`"
 msgstr "`/ocs2_arm_controller/execute_circle_use_ik`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 5e53f72c08614209ad8f184317c8e89b
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 95c546bd57524c52a85c38004d80161e
 #, #
 msgid "`execute_movec_action_three_point` / `execute_movec_action_parametric`"
 msgstr "`execute_movec_action_three_point` / `execute_movec_action_parametric`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: da9603dc50db4cdba99cb896e5ef1b68
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 45a1cba8209d439d91772e53c792f94c
 msgid "MoveC (`CircleMessage`; three-point or parametric). Default FSM → MOVEJ"
 msgstr "MoveC（`CircleMessage`；三点法或参数法）。默认 FSM → MOVEJ"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: ef517ff44eb8418e83b52401f7867013
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: ded9b4c54ee440bf82aef73f2fe5d9ec
 #, #
 msgid "`JointTrajectory`"
 msgstr "`JointTrajectory`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: c323ce65165444a9a39034499df4e0d3
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 326e213c80774638b4f25631c3c150f4
 msgid "`/ocs2_arm_controller/joint_trajectory_with_para`"
 msgstr "`/ocs2_arm_controller/joint_trajectory_with_para`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 3835ccbd350548c6aae04366d990c67f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8ea92844ba164fdeaa88026c2595b845
 #, #
 msgid "`execute_joint_trajectory_action` / `execute_dual_arm_movej_action`"
 msgstr "`execute_joint_trajectory_action` / `execute_dual_arm_movej_action`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: e7e0326dc15f449fa0ef1ac86ac2f38e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 8d8de89cd38644c9bebe6bbedcc853b4
 msgid ""
 "Parameterized MoveJ (`JointWaypoint[]`). Topic `send_joint_trajectory` "
 "has **no** result"
 msgstr "参数化 MoveJ（`JointWaypoint[]`）。话题 `send_joint_trajectory` **没有**结果"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 886ad07071244e4fa125512ccaafee3a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 6fcba328701446f3992c02821a857410
 #, #
 msgid "`WaistLiftingPose`"
 msgstr "`WaistLiftingPose`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 3bf9d59efa4d497d8fce13adc8eefa97
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7d66f4a52cf34415ae7ad193b891d9b1
 #, #
 msgid "`…/waist_lifting_pose`"
 msgstr "`…/waist_lifting_pose`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d675b939f27b4fe2a7129a1558a59447
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 9b9e2385e0c94e7398a7ba0798200db4
 msgid ""
 "`execute_waist_lifting_pose_absolute_action` / "
 "`execute_waist_lifting_pose_relative_action`"
@@ -1332,8 +1428,8 @@ msgstr ""
 "`execute_waist_lifting_pose_absolute_action` / "
 "`execute_waist_lifting_pose_relative_action`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 44b11652ad164045b62e9cb5ad7db76e
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 0d01573c1a214350a9d5c9ea1e6af197
 msgid ""
 "Goal `MODE_ABSOLUTE=0` / `MODE_RELATIVE=1`. Topic "
 "`send_waist_lifting_pose_*` is fire-and-forget"
@@ -1341,64 +1437,72 @@ msgstr ""
 "目标 `MODE_ABSOLUTE=0` / `MODE_RELATIVE=1`。话题 `send_waist_lifting_pose_*` "
 "发出即走"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:144
-#: bb1540051043476fb53c4115e5fbfb29
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:168
+#: 11a9d2a5af364a25b0ce39c2a0852413
+msgid "`wait_for_*_action_server` helpers exist for each action."
+msgstr "每个 Action 都有 `wait_for_*_action_server` 辅助函数。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:169
+#: 4dd7a1e6b92844eba16c5e2c6b96cc1b
+msgid ""
+"Unstamped / stamped **topics** switch to **OCS2**; these Cartesian / "
+"joint actions default to **MOVEJ**."
+msgstr "不带时间戳 / 带时间戳的**话题**切到 **OCS2**；这些笛卡尔 / 关节 Action 默认切到 **MOVEJ**。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:170
+#: 64263629d3934140bc7fe909717b20a9
 #, #
 msgid ""
-"`wait_for_*_action_server` helpers exist for each. Unstamped / stamped "
-"**topics** switch to **OCS2**; these Cartesian / joint actions default to"
-" **MOVEJ**. Signatures and `max_*` fallbacks: "
+"**Signatures and `max_*` fallbacks:** "
 "[API_REFERENCE.md](https://github.com/fiveages-"
-"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)."
+"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)"
 msgstr ""
-"每项都有 `wait_for_*_action_server` 辅助函数。无 stamp / 有 stamp 的**话题**切到 "
-"**OCS2**；这些笛卡尔 / 关节 Action 默认切到 **MOVEJ**。签名与 `max_*` 回退见 "
-"[API_REFERENCE.md](https://github.com/fiveages-"
-"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)。"
+"**签名与 `max_*` 回退：** [API_REFERENCE.md](https://github.com/fiveages-"
+"sim/ros2_robot_interface/blob/main/API_REFERENCE.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:146
-#: 4222c21b75cf4d32be0b35c94601851f
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:172
+#: af30a730f6a64b53b87bb528772213b2
 #, #
-msgid "Service ↔ API map"
-msgstr "Service ↔ API 对照"
+msgid "5. Service ↔ API map"
+msgstr "5. Service ↔ API 对照"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:148
-#: 1d8319770e9d44559cd7209332dd17ff
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:174
+#: dfbc700d24c64a8e9ead86fb351d86e2
 msgid ""
-"Python wraps **`ExecutePath`** among the msgs README srv types. Service "
-"is a single request/response (no `progress`)."
+"Python wraps **`ExecutePath`** among the msgs README srv types. A service"
+" is a single request/response (without `progress` feedback)."
 msgstr ""
-"在 msgs README 的 srv 类型里，Python 封装了 **`ExecutePath`**。Service 是一次请求/响应（没有 "
-"`progress`）。"
+"在 msgs README 的 srv 类型里，Python 封装了 **`ExecutePath`**。Service 是一次请求/响应（不带 "
+"`progress` 反馈）。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: f02b43dacbf84e329e16ef2d398fdd23
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: b3cca64b02d44d419c103c57dd4be603
 msgid "Service"
 msgstr "Service"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: b96fbf3815924acf9dbbca4cfccda51c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 7ebbda4321ac4d27bcc602be7ba6fbfb
 msgid "Name"
 msgstr "名称"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: d009987cacd348ae883b63c16ed999da
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 32c5a7e0fd3d4b8897af46386c9eec45
 msgid "`ExecutePath`"
 msgstr "`ExecutePath`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 33465e31ca304f6a9fdda0109cb5db01
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 270dcb8c23fb409c9a959cf0d4acaf6a
 #, #
 msgid "`execute_path`"
 msgstr "`execute_path`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 8b93d2c1271d45c1babd31040ea2c6ca
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: 4668f3218d5e4dacb67e668252319005
 msgid "`execute_path` / `execute_left_path` / `execute_right_path`"
 msgstr "`execute_path` / `execute_left_path` / `execute_right_path`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:55
-#: 5aec596b3da3446fb5c15e8c986a7f6a
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:62
+#: e45812e458424dfcb2161b91ec345381
 msgid ""
 "Left/right `nav_msgs/Path` + `trajectory_duration`; implicit FSM → OCS2. "
 "Replaces deprecated `/target_path`"
@@ -1406,78 +1510,86 @@ msgstr ""
 "左右臂 `nav_msgs/Path` + `trajectory_duration`；隐式 FSM → OCS2。取代已弃用的 "
 "`/target_path`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:162
-#: fdc721783bac4882aa2979bd9f96c9f8
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:180
+#: 7ce1e6c4274f4dd1aaeed0f7cdb1af37
 msgid ""
 "The msgs README also defines srv `ExecuteLinear`, `ExecuteCircle`, "
-"`MovecUseIK`, `JointTrajectory`, `CartesianPath`, and `KinematicsService`. "
-"Call those services with your own ROS 2 service clients when the running "
-"controller advertises them."
+"`MovecUseIK`, `JointTrajectory`, `CartesianPath`, and "
+"`KinematicsService`. Call those services with your own ROS 2 service "
+"clients when the running controller advertises them."
 msgstr ""
 "msgs README 还定义了 srv "
 "`ExecuteLinear`、`ExecuteCircle`、`MovecUseIK`、`JointTrajectory`、`CartesianPath`"
 " 和 `KinematicsService`。当正在运行的控制器提供这些服务时，可以用自己的 ROS 2 服务客户端调用。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:156
-#: e4c20d6179a64d349da10c62335d1b8c
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:181
+#: f6a15b6ebd9d4a54af7f933e41aafbdf
 msgid ""
-"`call_compliance_zero_wrench()` is a separate FT zeroing service in "
-"API_REFERENCE, not one of the cartesian msgs types above."
-msgstr ""
-"`call_compliance_zero_wrench()` 是 API_REFERENCE 里单独的力传感器调零服务，不是上面那些笛卡尔 "
-"msgs 类型。"
+"`call_compliance_zero_wrench()` is a separate FT zeroing service "
+"documented in `API_REFERENCE`."
+msgstr "`call_compliance_zero_wrench()` 是 `API_REFERENCE` 中记载的单独力传感器调零服务。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:158
-#: 60bdad5c15bd4d2ca26cc0478621dcc0
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:183
+#: 91e26e65886543a49b982390803f6311
 msgid "Lift 2S vendor `/body_control`"
 msgstr "Lift 2S 厂商 `/body_control`"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:161
-#: 4f55383afc9248dba2fc4337223586cb
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:186
+#: f4b3108b76d74660ac9306df721bb5f1
 msgid ""
 "ARX Lift 2S has a separate vendor chassis/lift command path "
-"(`/body_control`). That stack is **not** `ros2_robot_interface` and is "
-"not the OCS2 body topics in the table "
-"(`/body_joint_controller/target_joint_position` or "
-"`/ocs2_wbc_controller/target_joint_position/body`). Hardware bring-up: "
-"[ARX Lift "
-"2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md)."
+"(`/body_control`)."
+msgstr "ARX Lift 2S 另有厂商底盘/升降命令路径（`/body_control`）。"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:187
+#: b1c07bad255c4edf9a3cedfb3e5f720e
+msgid ""
+"That path operates independently of `ros2_robot_interface` and the OCS2 "
+"body topics (`/body_joint_controller/target_joint_position` and "
+"`/ocs2_wbc_controller/target_joint_position/body`)."
 msgstr ""
-"ARX Lift 2S 另有厂商底盘/升降命令路径（`/body_control`）。那套栈**不是** "
-"`ros2_robot_interface`，也不是表中的 OCS2 "
-"身体话题（`/body_joint_controller/target_joint_position` 或 "
-"`/ocs2_wbc_controller/target_joint_position/body`）。硬件接入：[ARX Lift "
-"2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md)。"
+"该路径独立于 `ros2_robot_interface` 以及 OCS2 "
+"身体话题（`/body_joint_controller/target_joint_position` 和 "
+"`/ocs2_wbc_controller/target_joint_position/body`）运行。"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:164
-#: 9a5801afe3c44b69abf7ff28dd03ae47
-msgid "Related"
-msgstr "相关"
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:188
+#: 60d54359e28d4bdbb1035b2c0b6a6302
+msgid ""
+"**Hardware bring-up:** [ARX Lift "
+"2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md)"
+msgstr ""
+"**硬件接入：** [ARX Lift "
+"2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:166
-#: 330e187758ba466fb1fef2208a7750e4
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:191
+#: a21b2d364e324cff95c5d2fc18912f94
+msgid "6. Related"
+msgstr "6. 相关"
+
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:193
+#: feea4fc6b38d4a74b82a7b9956c3ce46
 msgid ""
 "[Python Interface How-"
 "To](../../2-how_to/3-programming/5-python_interface.md)"
 msgstr "[Python 接口操作指南](../../2-how_to/3-programming/5-python_interface.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:167
-#: a99cc264a3604c8d8ee913261ecca692
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:194
+#: d10cadcfb77a4001a653821ef2bc56f3
 msgid "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 msgstr "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:176
-#: db20329cb0d64b0780295516ae325047
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:195
+#: 4cf7a85af01b43ad918320af2c0423a2
 msgid "[Split body vs full body](../../3-concepts/7-split_vs_wbc.md)"
 msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:169
-#: ee09bb4b6bb74f12950ce4e4268981de
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:196
+#: 8833aec1df0a4430b97ebcba6c7421fe
 msgid "[fa-py-libraries](2-fa_py_libraries.md)"
 msgstr "[fa-py-libraries](2-fa_py_libraries.md)"
 
-#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:170
-#: 8a2217d856bb4ee3a7b7c4df3bb79edf
+#: ../../source/4-reference/python_apps/1-ros2_robot_interface.md:197
+#: 6da8801ea1e4430dbd531d16f405b29b
 msgid ""
 "[arms_ros2_control_msgs README](https://github.com/fiveages-"
 "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
@@ -1751,65 +1863,130 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid ""
-#~ "Unstamped `/left_target` replaces the current "
-#~ "EE goal with **one** pose (typical for"
-#~ " VR / high-rate teleop). Stamped "
-#~ "`/left_target/stamped` runs TF into the "
-#~ "controller frame and interpolates a "
-#~ "**MoveL** sequence (typical for vision "
-#~ "pick). Far unstamped jumps can jerk. "
-#~ "`send_relative` is a **one-shot increment**,"
-#~ " not an absolute pose in that "
-#~ "frame. `send_velocity` is a **latched "
-#~ "velocity stream**: the controller integrates "
-#~ "each Twist; **0.2 s without a new "
-#~ "message stops**; keep publishing at ≥5 "
-#~ "Hz to move continuously."
+#~ "Unstamped `/left_target` replaces the current"
+#~ " EE goal with **one** pose (typical"
+#~ " for VR / high-rate teleop). "
+#~ "Stamped `/left_target/stamped` runs TF into"
+#~ " the controller frame and interpolates "
+#~ "a **MoveL** sequence (typical for vision"
+#~ " pick). Far unstamped jumps can jerk."
+#~ " `send_relative` is a **one-shot "
+#~ "increment**, not an absolute pose in "
+#~ "that frame. `send_velocity` is a "
+#~ "**latched velocity stream**: the controller"
+#~ " integrates each Twist; **0.2 s "
+#~ "without a new message stops**; keep "
+#~ "publishing at ≥5 Hz to move "
+#~ "continuously."
 #~ msgstr ""
-#~ "不带 stamp 的 `/left_target` 用**一个**位姿替换当前末端目标（典型于"
-#~ " VR / 高频率遥操作）。带 stamp 的 "
-#~ "`/left_target/stamped` 会经 TF 变换到控制器坐标系并插值成 "
-#~ "**MoveL** 序列（典型于视觉抓取）。未 stamp "
-#~ "的远距离跳变可能产生冲击。`send_relative` 是**一次性增量**，不是该坐标系下的绝对位姿。`send_velocity`"
-#~ " 是**锁存速度流**：控制器对每条 Twist 积分；**0.2 秒内没有新消息会停止**；持续运动需以"
-#~ " ≥5 Hz 循环发布。"
+#~ "不带 stamp 的 `/left_target` "
+#~ "用**一个**位姿替换当前末端目标（典型于 VR / 高频率遥操作）。带 stamp "
+#~ "的 `/left_target/stamped` 会经 TF 变换到控制器坐标系并插值成"
+#~ " **MoveL** 序列（典型于视觉抓取）。未 stamp "
+#~ "的远距离跳变可能产生冲击。`send_relative` "
+#~ "是**一次性增量**，不是该坐标系下的绝对位姿。`send_velocity` 是**锁存速度流**：控制器对每条 "
+#~ "Twist 积分；**0.2 秒内没有新消息会停止**；持续运动需以 ≥5 Hz "
+#~ "循环发布。"
 
 #~ msgid "全身 head"
 #~ msgstr "全身 head"
 
 #~ msgid ""
-#~ "`/body_target*`, `/head_target*`, `/mode_command`, and"
-#~ " `WbcCurrentState` need **`ocs2_wbc_controller`** and"
-#~ " that robot’s 全身 launch/config. Default "
-#~ "mock demos (`demo.launch.py`) and 分体 "
-#~ "(`split_body.launch.py`) do **not** imply these"
-#~ " features are present. The controller "
-#~ "runs from the `ros-jazzy-arms-"
-#~ "ros2-control` deb. Capability bits depend on"
-#~ " the robot (`WbcCapability`). Public Taku "
-#~ "mock uses `split_body.launch.py robot:=taku` (arm"
-#~ " MPC, body and head basic controllers,"
-#~ " and grippers). That is not WBC. "
-#~ "`full_body.launch.py robot:=taku` needs "
-#~ "`ocs2_wbc_controller` from that deb or from"
-#~ " a source checkout. Shipping "
-#~ "`config/ocs2/fixed_base_tcp.info` is not enough. "
-#~ "When that config and the controller "
-#~ "are installed, Taku full-body default "
-#~ "`headMode` is `HEAD_GAZE`. Details: [FSM and"
-#~ " Topics](../../3-concepts/4-fsm_and_topics.md)."
+#~ "`/body_target*`, `/head_target*`, `/mode_command`, "
+#~ "and `WbcCurrentState` need **`ocs2_wbc_controller`**"
+#~ " and that robot’s 全身 launch/config. "
+#~ "Default mock demos (`demo.launch.py`) and "
+#~ "分体 (`split_body.launch.py`) do **not** imply"
+#~ " these features are present. The "
+#~ "controller runs from the `ros-jazzy-"
+#~ "arms-ros2-control` deb. Capability bits "
+#~ "depend on the robot (`WbcCapability`). "
+#~ "Public Taku mock uses `split_body.launch.py"
+#~ " robot:=taku` (arm MPC, body and head"
+#~ " basic controllers, and grippers). That "
+#~ "is not WBC. `full_body.launch.py robot:=taku`"
+#~ " needs `ocs2_wbc_controller` from that deb"
+#~ " or from a source checkout. Shipping"
+#~ " `config/ocs2/fixed_base_tcp.info` is not enough."
+#~ " When that config and the controller"
+#~ " are installed, Taku full-body "
+#~ "default `headMode` is `HEAD_GAZE`. Details:"
+#~ " [FSM and "
+#~ "Topics](../../3-concepts/4-fsm_and_topics.md)."
 #~ msgstr ""
 #~ "`/body_target*`、`/head_target*`、`/mode_command` 和 "
-#~ "`WbcCurrentState` 需要 **`ocs2_wbc_controller`**，以及这台机器人的全身 "
-#~ "launch 和配置。默认 "
+#~ "`WbcCurrentState` 需要 **`ocs2_wbc_controller`**，以及这台机器人的全身"
+#~ " launch 和配置。默认 "
 #~ "mock（`demo.launch.py`）和分体（`split_body.launch.py`）不会带上这些功能。控制器从 "
 #~ "`ros-jazzy-arms-ros2-control` 这个 deb "
 #~ "运行。能力位取决于这台机器人（`WbcCapability`）。公开的 Taku mock 用 "
 #~ "`split_body.launch.py robot:=taku`（手臂 "
 #~ "MPC、身体和头部的基础控制器，以及夹爪）。那不是 WBC。`full_body.launch.py "
 #~ "robot:=taku` 需要这个 deb 里的 "
-#~ "`ocs2_wbc_controller`，或一份源码检出。只带 `config/ocs2/fixed_base_tcp.info`"
-#~ " 不够。配置和控制器都装上之后，Taku 全身模式默认 `headMode` 是 "
-#~ "`HEAD_GAZE`。细节见 [FSM "
+#~ "`ocs2_wbc_controller`，或一份源码检出。只带 "
+#~ "`config/ocs2/fixed_base_tcp.info` 不够。配置和控制器都装上之后，Taku "
+#~ "全身模式默认 `headMode` 是 `HEAD_GAZE`。细节见 [FSM "
 #~ "与话题](../../3-concepts/4-fsm_and_topics.md)。"
+
+#~ msgid ""
+#~ "The table below lists operator-facing"
+#~ " topics on a running control stack"
+#~ " and the Python methods that publish"
+#~ " or read them. Method details: "
+#~ "[API_REFERENCE.md](https://github.com/fiveages-"
+#~ "sim/ros2_robot_interface/blob/main/API_REFERENCE.md). Split "
+#~ "body vs full body prefixes: [Split "
+#~ "body vs full "
+#~ "body](../../3-concepts/7-split_vs_wbc.md). Int32 FSM "
+#~ "values: [FSM and "
+#~ "Topics](../../3-concepts/4-fsm_and_topics.md)."
+#~ msgstr ""
+#~ "下表列出运行中的控制栈上面向操作员的话题，以及发布或读取这些话题的 Python 方法。方法细节见 "
+#~ "[API_REFERENCE.md](https://github.com/fiveages-"
+#~ "sim/ros2_robot_interface/blob/main/API_REFERENCE.md)。分体 vs "
+#~ "全身前缀：[分体控制 vs "
+#~ "全身控制](../../3-concepts/7-split_vs_wbc.md)。Int32 FSM "
+#~ "取值：[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
+
+#~ msgid ""
+#~ "Action calls wait for a result or"
+#~ " a timeout. Default **arm** names on"
+#~ " `ROS2RobotInterfaceConfig` point at "
+#~ "`ocs2_arm_controller`; override the config if"
+#~ " the controller is namespaced. Waist "
+#~ "action name is auto-detected "
+#~ "(`/ocs2_wbc_controller/waist_lifting_pose` or "
+#~ "`/body_joint_controller/waist_lifting_pose`). Type "
+#~ "definitions: [`arms_ros2_control_msgs` "
+#~ "README](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)."
+#~ " Topic vs Action vs Service: [FSM "
+#~ "and Topics](../../3-concepts/4-fsm_and_topics.md)."
+#~ msgstr ""
+#~ "Action 调用会等待结果或超时。`ROS2RobotInterfaceConfig` 上默认的**手臂**名指向"
+#~ " `ocs2_arm_controller`；控制器带命名空间时请覆盖配置。腰部 Action "
+#~ "名会自动检测（`/ocs2_wbc_controller/waist_lifting_pose` 或 "
+#~ "`/body_joint_controller/waist_lifting_pose`）。类型定义：[`arms_ros2_control_msgs`"
+#~ " README](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)。话题"
+#~ " vs Action vs Service：[FSM "
+#~ "与话题](../../3-concepts/4-fsm_and_topics.md)。"
+
+#~ msgid ""
+#~ "ARX Lift 2S has a separate vendor"
+#~ " chassis/lift command path (`/body_control`). "
+#~ "That stack is **not** `ros2_robot_interface`"
+#~ " and is not the OCS2 body "
+#~ "topics in the table "
+#~ "(`/body_joint_controller/target_joint_position` or "
+#~ "`/ocs2_wbc_controller/target_joint_position/body`). Hardware "
+#~ "bring-up: [ARX Lift "
+#~ "2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md)."
+#~ msgstr ""
+#~ "ARX Lift 2S 另有厂商底盘/升降命令路径（`/body_control`）。那套栈**不是**"
+#~ " `ros2_robot_interface`，也不是表中的 OCS2 "
+#~ "身体话题（`/body_joint_controller/target_joint_position` 或 "
+#~ "`/ocs2_wbc_controller/target_joint_position/body`）。硬件接入：[ARX "
+#~ "Lift "
+#~ "2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md)。"
 

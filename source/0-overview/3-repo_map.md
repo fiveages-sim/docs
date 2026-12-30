@@ -33,11 +33,12 @@ This page lists all repositories in the FiveAges Sim ecosystem, organized by arc
 | [robot-descriptions-dobot](https://github.com/fiveages-sim/robot-descriptions-dobot) | [P] | Dobot CR series |
 | [robot-descriptions-arx](https://github.com/fiveages-sim/robot-descriptions-arx) | [P] | ARX X5, Acone (dual-arm), Lift 2S |
 | [robot-descriptions-galbot](https://github.com/fiveages-sim/robot-descriptions-galbot) | [P] | Galbot mobile manipulators |
-| [panthera_ht_description](https://github.com/fiveages-sim/panthera_ht_description) | [P] | HighTorque Panthera HT (`manipulator/HighTorque/panthera_ht_description`) |
+| [robot-descriptions-ht](https://github.com/fiveages-sim/robot-descriptions-ht) | [P] | HighTorque Panthera HT (`manipulator/HighTorque/panthera_ht_description`) |
 | [robot-descriptions-quadruped](https://github.com/fiveages-sim/robot-descriptions-quadruped) | [P] | Quadruped robots |
 | [robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji) | [P] | Tianji M6, M6S Lite, M20S, Marvin Pro (`manipulator/Tianji`) |
 | [robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae) | [P] | Rokae AR5-SRS, AR5-CCS (`manipulator/Rokae`) |
-| [robot-descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-gento) | [P] | Gento Skye, Luna (`humanoid/Gento` on `feature/agilex`) |
+| [robot-descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-gento) | [P] | Gento Skye, Luna (`humanoid/Gento`) |
+| [agibot-g2-description](https://github.com/fiveages-sim/agibot-g2-description) | [P] | Agibot G2 |
 
 ### Brand-Specific (Private)
 
@@ -45,21 +46,19 @@ This page lists all repositories in the FiveAges Sim ecosystem, organized by arc
 |------------|------------|--------|
 | [robot-descriptions-fairino](https://github.com/fiveages-sim/robot-descriptions-fairino) | [I] | Fairino ART7 |
 | [robot-descriptions-ubtech](https://github.com/fiveages-sim/robot-descriptions-ubtech) | [I] | Ubtech humanoids |
-| [agibot-g2-description](https://github.com/fiveages-sim/agibot-g2-description) | [I] | Agibot G2 |
 
 ### FiveAges (gitlinks under `robot_descriptions`)
 
 There is **no** separate `robot-descriptions-fiveages` umbrella (404). Remotes below are from [robot_descriptions `.gitmodules`](https://github.com/fiveages-sim/robot_descriptions/blob/main/.gitmodules). Details: [FiveAges robot descriptions](../4-reference/descriptions/4-fiveages_umbrella.md).
 
-| Repository | Visibility | Umbrella path (`main`) |
+| Repository | Visibility | Umbrella path |
 |------------|------------|------------------------|
 | [fa-w1-description](https://github.com/fiveages-sim/fa-w1-description) | [P] | `humanoid/FiveAges/fiveages_w1_description` |
 | [fa-w2-description](https://github.com/fiveages-sim/fa-w2-description) | [P] | `humanoid/FiveAges/fiveages_w2_description` |
-| [fa-w2r-description](https://github.com/fiveages-sim/fa-w2r-description) | [I] — **not open** | `humanoid/FiveAges/fiveages_w2r_description` |
+| [fa-w2r-description](https://github.com/fiveages-sim/fa-w2r-description) | [P] | `humanoid/FiveAges/fiveages_w2r_description` |
 | [fa-s2-description](https://github.com/fiveages-sim/fa-s2-description) | [P] | `humanoid/FiveAges/fiveages_s2_description` |
 | [fa-w2-components](https://github.com/fiveages-sim/fa-w2-components) | [P] | `humanoid/FiveAges/fiveages_w2_common_description` |
-
-[fa-s2r-description](https://github.com/fiveages-sim/fa-s2r-description) (`fiveages_s2r_description`) is still private and appears on `robot_descriptions` **`feature/agilex`** under Gen2. The link needs access.
+| [fa-s2r-description](https://github.com/fiveages-sim/fa-s2r-description) | [P] | `fiveages_s2r_description` |
 
 ## L2: Hardware Interfaces
 
@@ -108,7 +107,7 @@ The standard package is the one `./scripts/install_core_debs.sh --only arms` ins
 | [galbot-usds](https://github.com/fiveages-sim/galbot-usds) | [P] | Galbot USD assets |
 | [fiveages-env-usds](https://github.com/fiveages-sim/fiveages-env-usds) | [P] | Environment USD assets |
 | [fiveages-gen1-robot-usds](https://github.com/fiveages-sim/fiveages-gen1-robot-usds) | [P] | Gen1 USD (W1) |
-| [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | [P] | Gen2 USD (W2 / S2; not W2R / S2R) |
+| [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | [P] | Gen2 USD (W2, W2R, S2, S2R) |
 | [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) | [I] | FaSim project assets |
 
 ## L5: Teleop and Applications

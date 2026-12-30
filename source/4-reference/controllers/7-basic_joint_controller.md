@@ -1,6 +1,6 @@
 # Basic Joint Controller
 
-Joint-position controller (`basic_joint_controller/BasicJointController`) with a three-state FSM (HOME / HOLD / MOVEJ). Optional dexterous hand switch/percent control and optional waist lifting/turning.
+Joint-position controller (`basic_joint_controller/BasicJointController`) with a three-state FSM (HOME / HOLD / MOVEJ). Supports optional dexterous hand switch/percent control and optional waist lifting/turning.
 
 ```{admonition} Source of truth
 :class: important
@@ -15,7 +15,7 @@ Documented from the package READMEs only. Topics and command types are those lis
 
 Shared FSM types live in `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`, `FSMCommandPublisher`).
 
-## FSM
+## 1. FSM
 
 `/fsm_command` uses **`std_msgs/Int32`**.
 
@@ -40,22 +40,30 @@ ros2 topic pub --once /fsm_command std_msgs/msg/Int32 "data: 4"   # → MOVEJ
 - **StateHold** — hold current joint positions
 - **StateMoveJ** — interpolate to target joints; supports trajectories and prefix-based partial control
 
-## Topics
+## 2. Topics
 
-Command topics are namespaced to the controller name (README example: `/left_hand_controller/...`). The table below is the package README **Topic Summary**, pinned at commit [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README.md). How to refresh the pin (and recompute `:start-line:` / `:end-line:`): [Documentation Build](../../5-developer/2-docs_build.md#vendored-upstream-readme).
+Command topics are namespaced to the controller name (README example: `/left_hand_controller/...`).
+
+- **Topic Summary**: The table below is the package README **Topic Summary**, pinned at commit [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/controller/basic_joint_controller/README.md).
+- **Updating the pin**: For instructions on refreshing the pin and recomputing `:start-line:` / `:end-line:`, see [Documentation Build](../../5-developer/2-docs_build.md#vendored-upstream-readme).
 
 ```{include} ../../_vendored/arms_ros2_control/basic_joint_controller/README.md
 :start-line: 274
 :end-line: 291
 ```
 
-- **dexterous hand topics** (`target_command` / `target_percent`): enabled by `target_command_enabled`.
+- **Dexterous hand topics** (`target_command` / `target_percent`): enabled by `target_command_enabled`.
 - **Waist topics**: enabled by `waist_lifting_enabled`. Waist pose also has a `WaistLiftingPose` **action** (`…/waist_lifting_pose`); Python prefers `execute_waist_lifting_pose_*_action` when a result is needed.
-- **Waist pose frames**: Absolute-pose defaults match **FiveAges W2** (`base_footprint` / `body_base`). README example for **ARX Lift / Lift 2S**: `waist_lifting_type: single_joint` with `base_link` / `lift_link`. Height-only commands (`waist_lifting`, `waist_lifting_command`, `target_joint_position`) set joint positions, so they use joint values rather than those frames.
-- **Controller namespace**: On **split-body control**, the body instance is typically `/body_joint_controller/…`. On **full-body control**, [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same waist names under `/ocs2_wbc_controller/…`.
+- **Waist pose frames**:
+  - Absolute-pose defaults match **FiveAges W2** (`base_footprint` / `body_base`).
+  - README example for **ARX Lift / Lift 2S**: `waist_lifting_type: single_joint` with `base_link` / `lift_link`.
+  - Height-only commands (`waist_lifting`, `waist_lifting_command`, `target_joint_position`) set joint positions directly using joint values.
+- **Controller namespace**:
+  - On **split-body control**, the body instance is typically `/body_joint_controller/…`.
+  - On **full-body control**, [API_REFERENCE](https://github.com/fiveages-sim/ros2_robot_interface/blob/main/API_REFERENCE.md) maps the same waist names under `/ocs2_wbc_controller/…`.
 - **Cartesian EE topics**: EE `*/twist` and `*/relative` are handled by `arms_target_manager` — [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 
-## Demo launch (README)
+## 3. Demo launch (README)
 
 :::{code-block} bash
 ros2 launch basic_joint_controller demo.launch.py robot:=fiveages_w1
@@ -72,11 +80,13 @@ ros2 launch basic_joint_controller demo.launch.py robot:=fiveages_w1 enable_head
 | `enable_body` | `true` | Body controllers |
 | `use_rviz` | `true` | Launch RViz |
 
-Use `type` for a symmetric end-effector or topology selection. Launch `type` is the same EEF / topology key as [Naming Conventions](../../3-concepts/3-naming_conventions.md); `robot:=` selects the description package. The `left_type` / `right_type` arguments come from `create_robot_profile_launch_arguments()` on OCS2 launches — [OCS2 Arm Controller](2-ocs2_arm_controller.md).
+- Use `type` for a symmetric end-effector or topology selection; it uses the same EEF / topology key as [Naming Conventions](../../3-concepts/3-naming_conventions.md).
+- `robot:=` selects the description package.
+- The `left_type` / `right_type` arguments come from `create_robot_profile_launch_arguments()` on OCS2 launches — [OCS2 Arm Controller](2-ocs2_arm_controller.md).
 
 Build (README): `colcon build --packages-up-to basic_joint_controller --symlink-install`.
 
-## Related
+## 4. Related
 
 - [Controller ROS 2 parameters](8-ros2_parameters.md) — README keys and Startup vs Runtime
 - [Use Basic Joint Controller](../../2-how_to/4-controllers/11-basic_joint.md)

@@ -8,7 +8,7 @@ This section documents the robot description packages — URDF/xacro models, mes
 FiveAges humanoid descriptions in this set (W1, W2, W2R, S2, S2R) are wheeled-arm robots: a mobile base plus arms.
 ```
 
-## Overview
+## 1. Overview
 
 Robot descriptions are organized in a hierarchy:
 
@@ -20,7 +20,7 @@ robot_descriptions/                 # umbrella repository
 └── manipulator/                    # Dobot, ARX, Tianji, Rokae, HighTorque, …
 :::
 
-## In This Section
+## 2. In This Section
 
 ```{toctree}
 :maxdepth: 1
@@ -32,12 +32,12 @@ robot_descriptions/                 # umbrella repository
 6-vendor_arms
 ```
 
-## Quick Reference
+## 3. Quick Reference
 
 | Package | Robots | Visibility |
 |---------|--------|------------|
 | [robot_descriptions](1-robot_descriptions.md) | Umbrella | Public |
 | [robot-descriptions-common](2-common.md) | Grippers, hands, sensors, `robot_common_launch` (path `common`) | Public |
 | [Brand packages](3-brand_public.md) | Dobot, ARX, Galbot, HighTorque, Quadruped | Public |
-| [FiveAges descriptions](4-fiveages_umbrella.md) | `humanoid/FiveAges/*` URDF gitlinks + Gen1/Gen2 USD | Public: W1, W2, S2, components, Gen1/Gen2 USD. Private: W2R, S2R |
-| [Vendor arms](6-vendor_arms.md) | Tianji, Rokae, Gento, Rokae INEX; Fairino, Agibot G2 | Public: Tianji, Rokae, Gento, Rokae INEX. Private: Fairino, Agibot G2 |
+| [FiveAges descriptions](4-fiveages_umbrella.md) | `humanoid/FiveAges/*` URDF gitlinks + Gen1/Gen2 USD | Public: W1, W2, W2R, S2, S2R, components, Gen1/Gen2 USD |
+| [Vendor arms](6-vendor_arms.md) | Tianji, Rokae, Gento, Rokae INEX; Fairino, Agibot G2 | Public: Tianji, Rokae, Gento, Rokae INEX, Agibot G2. Private: Fairino |

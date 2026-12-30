@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 15:27+0800\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,357 +18,449 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:1
-#: e33f390afd4c4e68a8f1d1fcf4a810d5
+#: c81a3321e7f3496cb377ed6605792900
 msgid "OCS2 WBC Controller"
 msgstr "OCS2 WBC Controller"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:3
-#: 7ca9b0d712ac43b0bdb77ef7def0ec6b
-msgid "Whole-body MPC — **whole-body control** (`ocs2_wbc_controller`) — for wheeled dual-arm robots, using `ocs2_wheel_humanoid`."
-msgstr "全身 MPC，即**全身控制**（`ocs2_wbc_controller`），面向轮式双臂机器人，使用 `ocs2_wheel_humanoid`。"
+#: c92e9f854da94fc49a3014c1d1836a7b
+msgid ""
+"Whole-body MPC — **whole-body control** (`ocs2_wbc_controller`) — for "
+"wheeled dual-arm robots, using `ocs2_wheel_humanoid`."
+msgstr ""
+"全身 MPC，即**全身控制**（`ocs2_wbc_controller`），面向轮式双臂机器人，使用 "
+"`ocs2_wheel_humanoid`。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:5
-#: 553df6f0c3364405b6295e7a76decb3f
-msgid "`ocs2_wbc_controller` is installed with the standard `ros-jazzy-arms-ros2-control` GitHub Release package ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)). Its source repository is private; access is only needed to modify the source. The standard package excludes the `ros-jazzy-arms-ros2-control-full` variant and is not on Ubuntu or ROS apt."
-msgstr "`ocs2_wbc_controller` 随标准的 `ros-jazzy-arms-ros2-control` GitHub Release 软件包安装（[arms 的 deb 说明](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)）。其源码仓库是私有的，只有修改源码时才需要访问权限。标准软件包不包含 `ros-jazzy-arms-ros2-control-full` 变体，也不在 Ubuntu 或 ROS apt 源中。"
+#: 02b36f23402d48768fb6d28c46b0ba12
+msgid ""
+"**Distribution**: `ocs2_wbc_controller` is installed with the standard "
+"`ros-jazzy-arms-ros2-control` GitHub Release package ([arms deb "
+"notes](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/main/README.deb.md))."
+msgstr ""
+"**分发方式**：`ocs2_wbc_controller` 随标准的 `ros-jazzy-arms-ros2-control` GitHub "
+"Release 软件包安装（[arms 的 deb 说明](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/main/README.deb.md)）。"
+
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:6
+#: ca5411b8fc4b4506adf151fd9148a800
+msgid ""
+"**Source access**: Its source repository is private; access is only "
+"needed to modify the source."
+msgstr "**源码访问**：其源码仓库是私有的，只有修改源码时才需要访问权限。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:7
-#: 425b9ab2794343dc882dc72ddd888480
-msgid "To install it from a deploy workspace, choose `d` for arms in `./init_repo.sh` (`open-deploy-ws` or `fa-deploy-ws`), or run `./scripts/install_core_debs.sh --only arms`."
-msgstr "在部署工作区安装时，在 `open-deploy-ws` 或 `fa-deploy-ws` 中运行 `./init_repo.sh`，给 arms 选 `d`；或者运行 `./scripts/install_core_debs.sh --only arms`。"
+#: 8e161d29d5a543959aabd565d94eb780
+msgid ""
+"**Package scope**: The standard package excludes the `ros-jazzy-arms-ros2"
+"-control-full` variant and is distributed exclusively via GitHub Releases"
+" (absent from Ubuntu or ROS apt)."
+msgstr ""
+"**软件包范围**：标准软件包不包含 `ros-jazzy-arms-ros2-control-full` 变体，且仅通过 GitHub "
+"Releases 分发（不在 Ubuntu 或 ROS apt 源中）。"
 
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:9
-#: 5cca42c7904b4d40aec9309a9144eca1
-msgid "Role"
-msgstr "作用"
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:8
+#: ccf48eaaf1ad4605b031cccb62b507e2
+msgid ""
+"**Deploy workspace installation**: Choose `d` for arms in "
+"`./init_repo.sh` (`open-deploy-ws` or `fa-deploy-ws`), or run "
+"`./scripts/install_core_debs.sh --only arms`."
+msgstr ""
+"**部署工作区安装**：在 `./init_repo.sh`（`open-deploy-ws` 或 `fa-deploy-ws`）中为 arms "
+"选择 `d`，或运行 `./scripts/install_core_debs.sh --only arms`。"
 
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:11
-#: d8a8346ea6364439b98bbc6f0b2adab5
-msgid "Unified **whole-body control** stack: a single `ocs2_wbc_controller` instead of arm MPC plus separate body/head joint controllers."
-msgstr "统一的**全身控制**栈：只用一个 `ocs2_wbc_controller`，不再是手臂 MPC 加独立的身体、头部关节控制器。"
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:10
+#: c6ed096656fe44a8a8944bc511e7e63a
+msgid "1. Role"
+msgstr "1. 作用"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:12
-#: ab5afad6bf1545a6832f41275cd38c71
-msgid "Motion library: `ocs2_wheel_humanoid` (see [ocs2-humanoid](4-ocs2_humanoid.md))."
-msgstr "运动库：`ocs2_wheel_humanoid`（见 [ocs2-humanoid](4-ocs2_humanoid.md)）。"
+#: fc3de74a31f144a0b6117591aef027f3
+msgid ""
+"**Unified whole-body control stack**: uses a single `ocs2_wbc_controller`"
+" to manage the arms, body, and head together."
+msgstr "**统一的全身控制栈**：使用单个 `ocs2_wbc_controller` 统一管理手臂、身体和头部。"
+
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:13
+#: b65e6dbb0fe94809bbce6732ea42aab1
+msgid ""
+"**Motion library**: `ocs2_wheel_humanoid` (see "
+"[ocs2-humanoid](4-ocs2_humanoid.md))."
+msgstr "**运动库**：`ocs2_wheel_humanoid`（见 [ocs2-humanoid](4-ocs2_humanoid.md)）。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:14
-#: 6d63c9cb6ada4404a4bdf5d84012fdd8
-msgid "Contrast with **split-body control**: [OCS2 Arm Controller](2-ocs2_arm_controller.md) + [Basic Joint Controller](7-basic_joint_controller.md) via `split_body.launch.py`."
-msgstr "与**分体控制**对照：[OCS2 Arm Controller](2-ocs2_arm_controller.md) + [Basic Joint Controller](7-basic_joint_controller.md)，通过 `split_body.launch.py` 启动。"
+#: a1d8fea4bb8b43978a18a942cbd929c3
+msgid ""
+"**Split-body alternative**: [OCS2 Arm "
+"Controller](2-ocs2_arm_controller.md) + [Basic Joint "
+"Controller](7-basic_joint_controller.md) via `split_body.launch.py`."
+msgstr ""
+"**分体控制替代方案**：通过 `split_body.launch.py` 启动 [OCS2 Arm "
+"Controller](2-ocs2_arm_controller.md) + [Basic Joint "
+"Controller](7-basic_joint_controller.md)。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:16
-#: aef64fa2476d4b0c93d8ffff78f05e96
-msgid "What it provides"
-msgstr "提供的功能"
+#: e94920ac9e6d4d4cad0dd03ca0e5d86c
+msgid "2. What it provides"
+msgstr "2. 提供的功能"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:18
-#: a26b2c6ff52444faacee7d7c4288e6dd
-msgid "**Whole-body MPC**: one `ros2_control` plugin that coordinates dual-arm end-effector tracking, torso constraints, and base motion."
+#: 411343f3b8a7493f9720cc79a46326cc
+msgid ""
+"**Whole-body MPC**: one `ros2_control` plugin that coordinates dual-arm "
+"end-effector tracking, torso constraints, and base motion."
 msgstr "**全身 MPC**：一个 `ros2_control` 插件，协调双臂末端跟踪、躯干约束和底盘运动。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:19
-#: 408720d2803e4a7f89a8296cd3ff6625
-msgid "**FSM**: HOLD, HOME, OCS2, and MOVEJ, switched with `/fsm_command` (`std_msgs/Int32`)."
+#: 8b7964cbdffa484a9dc4816afc7eb338
+msgid ""
+"**FSM**: HOLD, HOME, OCS2, and MOVEJ, switched with `/fsm_command` "
+"(`std_msgs/Int32`)."
 msgstr "**FSM**：HOLD、HOME、OCS2 和 MOVEJ，通过 `/fsm_command`（`std_msgs/Int32`）切换。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:20
-#: 572cee2bddca42049f1de53db7668b25
-msgid "**Runtime mode switching**: body, base, head, and arm modes through `/mode_command`, with feedback on `/ocs2_wbc_controller/current_state` and capability bits on `/ocs2_wbc_controller/wbc_capabilities`."
-msgstr "**运行时模式切换**：通过 `/mode_command` 切换身体、底盘、头部和手臂模式；反馈在 `/ocs2_wbc_controller/current_state`，能力位在 `/ocs2_wbc_controller/wbc_capabilities`。"
+#: 92da10087c314c69a6d658c761affe2f
+msgid ""
+"**Runtime mode switching**: body, base, head, and arm modes through "
+"`/mode_command`, with feedback on `/ocs2_wbc_controller/current_state` "
+"and capability bits on `/ocs2_wbc_controller/wbc_capabilities`."
+msgstr ""
+"**运行时模式切换**：通过 `/mode_command` 切换身体、底盘、头部和手臂模式；反馈在 "
+"`/ocs2_wbc_controller/current_state`，能力位在 "
+"`/ocs2_wbc_controller/wbc_capabilities`。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:21
-#: e2b3893ff84545e2bff2aa371c7af704
-msgid "**Mobile base**: on differential or omnidirectional bases, publishes the planned base velocity on `/cmd_vel`."
+#: 792b7b92168244d18ddd3370bcbc160c
+msgid ""
+"**Mobile base**: on differential or omnidirectional bases, publishes the "
+"planned base velocity on `/cmd_vel`."
 msgstr "**移动底盘**：在差速或全向底盘上，把规划出的底盘速度发布到 `/cmd_vel`。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:22
-#: 95a7905752634253ac561bffb8017c09
-msgid "**Waist in MOVEJ**: when `waist_lifting_enabled` is `true`, accepts waist targets such as `/ocs2_wbc_controller/waist_lifting_pose_relative` and `/ocs2_wbc_controller/waist_lifting_pose_absolute`, and the `waist_lifting_pose` action."
-msgstr "**MOVEJ 下的腰部**：`waist_lifting_enabled` 为 `true` 时，接受 `/ocs2_wbc_controller/waist_lifting_pose_relative`、`/ocs2_wbc_controller/waist_lifting_pose_absolute` 等腰部目标，以及 `waist_lifting_pose` Action。"
+#: 9386121cab2d42ba90b2df1c789da06b
+msgid ""
+"**Waist in MOVEJ**: when `waist_lifting_enabled` is `true`, accepts waist"
+" targets such as `/ocs2_wbc_controller/waist_lifting_pose_relative` and "
+"`/ocs2_wbc_controller/waist_lifting_pose_absolute`, and the "
+"`waist_lifting_pose` action."
+msgstr ""
+"**MOVEJ 下的腰部**：`waist_lifting_enabled` 为 `true` 时，接受 "
+"`/ocs2_wbc_controller/waist_lifting_pose_relative`、`/ocs2_wbc_controller/waist_lifting_pose_absolute`"
+" 等腰部目标，以及 `waist_lifting_pose` Action。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:23
-#: b8d192c24e5f4473ab3d15c240761085
-msgid "**Joint trajectories**: `/ocs2_wbc_controller/target_joint_trajectory` and the `/ocs2_wbc_controller/joint_trajectory_with_para` service for MoveJ."
-msgstr "**关节轨迹**：用于 MoveJ 的 `/ocs2_wbc_controller/target_joint_trajectory` 话题和 `/ocs2_wbc_controller/joint_trajectory_with_para` 服务。"
+#: 1eb8ba5cd1d8446da37650efedd899fd
+msgid ""
+"**Joint trajectories**: `/ocs2_wbc_controller/target_joint_trajectory` "
+"and the `/ocs2_wbc_controller/joint_trajectory_with_para` service for "
+"MoveJ."
+msgstr ""
+"**关节轨迹**：用于 MoveJ 的 `/ocs2_wbc_controller/target_joint_trajectory` 话题和 "
+"`/ocs2_wbc_controller/joint_trajectory_with_para` 服务。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:25
-#: 056a79d887e64ab180d18c9ce031c77e
-msgid "Launch (from `ocs2_arm_controller`)"
-msgstr "启动（来自 `ocs2_arm_controller`）"
+#: e58039a822424a31ab491ffbec448c5f
+msgid "3. Launch (from `ocs2_arm_controller`)"
+msgstr "3. 启动（来自 `ocs2_arm_controller`）"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:27
-#: 37fd0f02ec714e5ba3e46719a4fe3a00
+#: 480fd18a73c34be58bf490e948fc457c
 msgid "Load this controller with:"
 msgstr "用下面的命令加载该控制器："
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 40afdc247f894c79ac8702abea193cc6
+#: 4c30b3d27cbe46c6bca88522e0d1a861
 msgid "ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>"
 msgstr "ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:33
-#: 6c7181ed9c0d4d9a99f7a3096d66677a
-msgid "**Controller spawning**: `full_body.launch.py` (`launch_mode` `full_body`) spawns `ocs2_wbc_controller` when the robot’s `controller_manager` type is `ocs2_wbc_controller/Ocs2WbcController`."
-msgstr "**控制器启动**：当机器人 `controller_manager` 的类型为 `ocs2_wbc_controller/Ocs2WbcController` 时，`full_body.launch.py`（`launch_mode` 为 `full_body`）会启动 `ocs2_wbc_controller`。"
+#: 84c92694e11342abb1356225d77e2d82
+msgid ""
+"**Controller spawning**: `full_body.launch.py` (`launch_mode` "
+"`full_body`) spawns `ocs2_wbc_controller` when the robot’s "
+"`controller_manager` type is `ocs2_wbc_controller/Ocs2WbcController`."
+msgstr ""
+"**控制器启动**：当机器人 `controller_manager` 的类型为 "
+"`ocs2_wbc_controller/Ocs2WbcController` "
+"时，`full_body.launch.py`（`launch_mode` 为 `full_body`）会启动 "
+"`ocs2_wbc_controller`。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:34
-#: bf03264c882c44fa83ddb0dfe52174a7
-msgid "**Profile & end-effector arguments**: Declares `type` and `create_robot_profile_launch_arguments()` (`left_type` / `right_type`, `use_profile_eef`). For end-effector details, see [OCS2 Arm Controller](2-ocs2_arm_controller.md) and [robot_common_launch](../descriptions/2-common.md)."
-msgstr "**机型与末端参数**：该文件声明了 `type` 和 `create_robot_profile_launch_arguments()`（`left_type` / `right_type`、`use_profile_eef`）。末端的详细说明见 [OCS2 Arm Controller](2-ocs2_arm_controller.md) 和 [robot_common_launch](../descriptions/2-common.md)。"
+#: 519477c3eea34097af2b89897e58a12e
+msgid ""
+"**Profile & end-effector arguments**: Declares `type` and "
+"`create_robot_profile_launch_arguments()` (`left_type` / `right_type`, "
+"`use_profile_eef`). For end-effector details, see [OCS2 Arm "
+"Controller](2-ocs2_arm_controller.md) and "
+"[robot_common_launch](../descriptions/2-common.md)."
+msgstr ""
+"**机型与末端参数**：该文件声明了 `type` 和 "
+"`create_robot_profile_launch_arguments()`（`left_type` / "
+"`right_type`、`use_profile_eef`）。末端的详细说明见 [OCS2 Arm "
+"Controller](2-ocs2_arm_controller.md) 和 "
+"[robot_common_launch](../descriptions/2-common.md)。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:35
-#: 14a072fcb71746e5acde16f53736b82b
+#: 691b19303b27413da164ba1c550ba72c
 msgid "**Planning URDF**: Uses the same xacro path (`planning_urdf_path`)."
 msgstr "**规划 URDF**：同样使用 xacro 路径（`planning_urdf_path`）。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:37
-#: 7e88a2b8874b45e2abab0578bdf16c6a
-msgid "How to use"
-msgstr "如何使用"
+#: 25c4e5f51fa7422c9ff737e6569b7940
+msgid "4. How to use"
+msgstr "4. 如何使用"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:39
-#: f0fbfe787688408492ab21819e6fc718
-msgid "**Launch**: `ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>` (see [Launch](#launch-from-ocs2_arm_controller) above)."
-msgstr "**启动**：`ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>`（见上文[启动](#launch-from-ocs2_arm_controller)）。"
+#: 077a58be33594821a27faee1c4b202b6
+msgid ""
+"**Launch**: `ros2 launch ocs2_arm_controller full_body.launch.py "
+"robot:=<robot>` (see [Launch](#3-launch-from-ocs2_arm_controller) above)."
+msgstr ""
+"**启动**：`ros2 launch ocs2_arm_controller full_body.launch.py "
+"robot:=<robot>`（见上文[启动](#3-launch-from-ocs2_arm_controller)）。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:40
-#: 4d167ae61da14700b53ee7c4bc8ce347
-msgid "**Switch the FSM**: publish `1` HOME, `2` HOLD, `3` OCS2, or `4` MOVEJ to `/fsm_command`."
+#: 626e3e964d504a3ea1257b86ab403efd
+msgid ""
+"**Switch the FSM**: publish `1` HOME, `2` HOLD, `3` OCS2, or `4` MOVEJ to"
+" `/fsm_command`."
 msgstr "**切换 FSM**：向 `/fsm_command` 发布 `1` HOME、`2` HOLD、`3` OCS2 或 `4` MOVEJ。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:41
-#: 059ac858f09541af86980ad6d20963a3
-msgid "**Body and head targets**: `/body_target*` and `/head_target*` — see [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)."
-msgstr "**身体和头部目标**：`/body_target*` 和 `/head_target*`，见[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
+#: e23e96079abc492b8609110de56dd5c7
+msgid ""
+"**Body and head targets**: `/body_target*` and `/head_target*` — see [FSM"
+" and Topics](../../3-concepts/4-fsm_and_topics.md)."
+msgstr ""
+"**身体和头部目标**：`/body_target*` 和 "
+"`/head_target*`，见[状态机与话题](../../3-concepts/4-fsm_and_topics.md)。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:42
-#: 757c31502cf24b38aef68788e0e2370a
+#: e4d03d493550490f88337e4020edfd4d
 #, python-brace-format
-msgid "**Mode commands**: follow {ref}`how to switch modes <wbc-mode-command>` and check {ref}`current-state fields <wbc-current-state>`."
-msgstr "**模式命令**：按{ref}`切换模式的步骤 <wbc-mode-command>`操作，并查看{ref}`current_state 字段 <wbc-current-state>`。"
+msgid ""
+"**Mode commands**: follow {ref}`how to switch modes <wbc-mode-command>` "
+"and check {ref}`current-state fields <wbc-current-state>`."
+msgstr ""
+"**模式命令**：按{ref}`切换模式的步骤 <wbc-mode-command>`操作，并查看{ref}`current_state 字段 "
+"<wbc-current-state>`。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:43
-#: 17cf6b4211de40998923a3e424947694
-msgid "**Python**: `ros2_robot_interface` methods such as `send_fsm_command`, `send_mode_command`, and `send_body_target*` — [ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)."
-msgstr "**Python**：`ros2_robot_interface` 的 `send_fsm_command`、`send_mode_command`、`send_body_target*` 等方法，见 [ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)。"
+#: 45c6540a64b441298b1e8861e5895f6e
+msgid ""
+"**Python**: `ros2_robot_interface` methods such as `send_fsm_command`, "
+"`send_mode_command`, and `send_body_target*` — "
+"[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)."
+msgstr ""
+"**Python**：`ros2_robot_interface` 的 "
+"`send_fsm_command`、`send_mode_command`、`send_body_target*` 等方法，见 "
+"[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:45
-#: 841b54d9018a4475ba98b4324efa59b3
-msgid "Tunable parameters"
-msgstr "可调参数"
+#: 338ed1a3437049a3a8cbb1d8f43cbbe9
+msgid "5. Tunable parameters"
+msgstr "5. 可调参数"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:47
-#: dc8bf39e646946d5aef37d97f4c484c6
-msgid "See [OCS2 WBC Controller parameters](8-ros2_parameters.md#ocs2-wbc-controller)."
-msgstr "见 [OCS2 WBC Controller 参数](8-ros2_parameters.md#ocs2-wbc-controller)。"
+#: 8a577f2dd85d4eaaa3187e855cd90090
+msgid ""
+"See [OCS2 WBC Controller parameters](8-ros2_parameters.md#7-ocs2-wbc-"
+"controller)."
+msgstr "见 [OCS2 WBC Controller 参数](8-ros2_parameters.md#7-ocs2-wbc-controller)。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:49
-#: 4658ce9ba1f849bcabad2bac9c2a48c5
-msgid "Public command surface"
-msgstr "公开指令面"
+#: 4904c85fd3d34d61b737613eaf675ca2
+msgid "6. Public command surface"
+msgstr "6. 公开指令面"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:51
-#: d12ef89b7f4a43909515162d4c395672
-msgid "In whole-body control, use the following public interfaces to send targets, switch modes, and monitor state:"
+#: b24960f286244819800f4eceb8d6e046
+msgid ""
+"In whole-body control, use the following public interfaces to send "
+"targets, switch modes, and monitor state:"
 msgstr "全身控制下，可以通过下面这些公开接口发送目标、切换模式和查看状态："
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: b8c68fc3be2e4aea8e64acd2754ceaee
+#: 627c47a6718b41389352a8bdc626d622
 msgid "Command / Topic"
 msgstr "命令 / 话题"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 0b25fe4885514883a289898b50e6e2f2
+#: 54c796f911134d30a7d63335e499a6d5
 msgid "Type"
 msgstr "类型"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 6c29f954641a4f198ff004d535ea2531
+#: 1dd08f4ba48a4b5785a511134012b660
 msgid "Purpose"
 msgstr "用途"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 2863207f678f4569a694303af9c8f40f
+#: 6990dbe5692441f085115cdb38f5d0b0
 msgid "Details"
 msgstr "详细说明"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: a6fdb8a257af4ac38a5634aba0157d00
+#: 79c7f92e4b71463fbb4ef6bd86ffd79c
 msgid "`/body_target*`, `/head_target*`"
 msgstr "`/body_target*`、`/head_target*`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: bdbc339d7ddc44ea8c36bf0fcad9b647
+#: 45d3ba5d22cf40ba9a6833aa6f81c76c a5e2ce88804b4199b41e1def4a17cdb9
 msgid "—"
 msgstr "—"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 82332c51df304ec49cc5ee14e2a80c0c
+#: 4804c88991af4123810a77fd317ee0eb
 msgid "Cartesian body and head target commands"
 msgstr "身体和头部的笛卡尔目标指令"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 3ba75f21c907486da6ebb564a3851070
-msgid "[arms_target_manager](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)"
-msgstr "[arms_target_manager](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)"
+#: 586fd026a0374fe58583b28fab41d362
+msgid ""
+"[arms_target_manager](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)"
+msgstr ""
+"[arms_target_manager](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/README.md)"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 2c607a9d23c340d2a13c245675123396
+#: 97dee8eef8ad49ccac84e75893a2255c
 msgid "`/mode_command`"
 msgstr "`/mode_command`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 79dc99469de54dd5a26d96e8aa60ca9f
+#: c993ac2ef4654e8799018c02ac05cccc
 msgid "`std_msgs/String`"
 msgstr "`std_msgs/String`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: be7e46c745244ae9a7553030535ca64e
+#: e554e38a16ec4934a0923b340606abd8
 msgid "Request whole-body mode changes"
 msgstr "请求切换全身模式"
 
-#, python-brace-format
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 880dad5c1db84eabaaa916a5f6e9de54
+#: 1f71e90fe0e949fe993db48327f2f140
 #, python-brace-format
 msgid "{ref}`how to switch modes <wbc-mode-command>`"
 msgstr "{ref}`如何切换模式 <wbc-mode-command>`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: d4e061468fea4c50ba0f0ddf89bf402e
+#: 7b9a564a7bd049f783cfd1c04753eff9
 msgid "`/ocs2_wbc_controller/current_state`"
 msgstr "`/ocs2_wbc_controller/current_state`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 8fbef630251047a99aca08c4df1af275
+#: ed7e2ee070fd4f62878a7c4ffb1876b3
 msgid "`WbcCurrentState`"
 msgstr "`WbcCurrentState`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 89e79c9dbd514db9af5fcc385a3f812f
+#: 1a9b70e846194b0394d96483fc9eed89
 msgid "Report current active modes and state feedback"
 msgstr "反馈当前生效的模式和状态"
 
-#, python-brace-format
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 50b3a61bc9b44be3a8259b41693ad1c4
+#: e4a77f349431424cb0d269fc6832ec61
 #, python-brace-format
 msgid "{ref}`current-state fields and values <wbc-current-state>`"
 msgstr "{ref}`当前状态的字段和取值 <wbc-current-state>`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: aef64fa2476d4b0c93d8ffff78f05e96
+#: a08a01d52c4342eda627cb6bf7f83cc9
 msgid "Shared actions / services"
 msgstr "共用的 Action / Service"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 88254df0ce2b4ea1ba2403903b7e2ade
+#: 7c92b8ee4ddc4c558ff7990b4a557abf
 msgid "Shared action and service definitions across controllers"
 msgstr "各控制器共用的 Action 和 Service 定义"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:29
-#: 69a6eb154d39497aa9bce0c782a0ed60
-msgid "[`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
-msgstr "[`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
+#: 2780fe40aa8541568be3c474e9cf9377
+msgid ""
+"[`arms_ros2_control_msgs` README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
+msgstr ""
+"[`arms_ros2_control_msgs` README](https://github.com/fiveages-"
+"sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:60
-#: 8e398f1c5ec3481fa55e69d376e6bce2
+#: c767a9f44f4848ebb029d45962f57b04
 msgid ""
 "Complete topic tables are listed in [FSM and "
 "Topics](../../3-concepts/4-fsm_and_topics.md)."
 msgstr "完整的话题表见 [FSM 与话题](../../3-concepts/4-fsm_and_topics.md)。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:62
-#: 54b6a26bb03446679db3c69125ef025c
+#: c6243b202b95460c9664c824140aff47
 msgid "Whole-body (WBC) availability"
 msgstr "全身控制（WBC）可用性"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:65
-#: c850a70807224b6aa720972218ba51bb
-msgid "**Required setup**: These interfaces are available after starting the robot's whole-body launch (`full_body.launch.py`) with `ocs2_wbc_controller` installed."
-msgstr "**所需环境**：安装 `ocs2_wbc_controller` 并用这台机器人的全身启动文件（`full_body.launch.py`）启动后，即可使用这些接口。"
+#: 7d36ebcdcc894fc7a475874abca60513
+msgid ""
+"**Required setup**: These interfaces are available after starting the "
+"robot's whole-body launch (`full_body.launch.py`) with "
+"`ocs2_wbc_controller` installed."
+msgstr ""
+"**所需环境**：安装 `ocs2_wbc_controller` "
+"并用这台机器人的全身启动文件（`full_body.launch.py`）启动后，即可使用这些接口。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:66
-#: 58ccb537a91644d4a5482bd2baca47f0
-msgid "**Robot-dependent capabilities**: Capability bits (`WbcCapability`) depend on the specific robot configuration."
+#: e0f68baa5b8e4123ad5aee1689c4490e
+msgid ""
+"**Robot-dependent capabilities**: Capability bits (`WbcCapability`) "
+"depend on the specific robot configuration."
 msgstr "**能力取决于机器人**：能力位（`WbcCapability`）取决于具体机器人的配置。"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:69
-#: 41a6363feaec47b6881f7fc693e95c19
-msgid "Robot-specific notes: Taku"
-msgstr "机器人专属说明：Taku"
+#: a659261e55eb43cdbd6a98761a16a5f1
+msgid "7. Related"
+msgstr "7. 相关"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:71
-#: 59cbec1259b94162927a7925d48ec630
-msgid "**Split-body mock**: Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers)."
-msgstr "**分体 mock**：公开的 Taku mock 使用 `split_body.launch.py robot:=taku`（手臂 MPC、身体和头部的基础控制器，以及夹爪）。"
+#: 8819559b1d284c538e9e7e9076054ed5
+msgid ""
+"[Controller ROS 2 parameters](8-ros2_parameters.md#7-ocs2-wbc-controller)"
+" — WBC parameter table"
+msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md#7-ocs2-wbc-controller) — WBC 参数表"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:72
-#: c07bf83ff4b94332bad06f27ea655aaf
-msgid "**Whole-body launch**: Run `full_body.launch.py robot:=taku` (requires `ocs2_wbc_controller` and `config/ocs2/fixed_base_tcp.info`)."
-msgstr "**全身控制启动**：运行 `full_body.launch.py robot:=taku`（需要 `ocs2_wbc_controller` 和 `config/ocs2/fixed_base_tcp.info`）。"
+#: 62e4998e8ec542d1ae2ed8d8807cf196
+msgid ""
+"[OCS2 Arm Controller](2-ocs2_arm_controller.md) — split-body control / "
+"`split_body.launch.py`"
+msgstr ""
+"[OCS2 Arm Controller](2-ocs2_arm_controller.md) — 分体控制 / "
+"`split_body.launch.py`"
 
 #: ../../source/4-reference/controllers/3-ocs2_wbc.md:73
-#: 511a6367457648909180e819248d905d
-msgid "**Head modes**:"
-msgstr "**头部模式**："
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:74
-#: 0e1d702b24ae4cec9d1bdee2cfe34fa2
-msgid "Default `headMode`: `HEAD_GAZE` (gaze on `head_camera_mid_optical_frame`), with `enable_head_control: false` in `target_manager.yaml`."
-msgstr "默认 `headMode`：`HEAD_GAZE`（注视 `head_camera_mid_optical_frame`），`target_manager.yaml` 中 `enable_head_control: false`。"
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:75
-#: 2eba68c391374b179cebf9181d2e8a56
-msgid "Head 6D tracking (`HEAD_TRACKING`): available when `head_tracking_ee_enabled` is `true`."
-msgstr "头部 6D 跟踪（`HEAD_TRACKING`）：当 `head_tracking_ee_enabled` 为 `true` 时可用。"
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:76
-#: e13a5abe6a0b402b8ecace4c1b5c51c3
-msgid "**Rest position**: Taku’s body-relative rest is around x≈−0.21; Bot2 uses `[0, 0.25]`."
-msgstr "**静止位置**：Taku 相对身体的静止位置大约在 x≈−0.21；Bot2 为 `[0, 0.25]`。"
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:78
-#: 27d880330e7a4438817d7ace3d08b09e
-msgid "Related"
-msgstr "相关"
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:80
-#: 920ee483dbee44a7b9362e3da3d4211c
-msgid "[Controller ROS 2 parameters](8-ros2_parameters.md#ocs2-wbc-controller) — WBC parameter table"
-msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md#ocs2-wbc-controller) — WBC 参数表"
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:81
-#: 11331714e8e247ef86ac9c68f91e4821
-msgid "[OCS2 Arm Controller](2-ocs2_arm_controller.md) — split-body control / `split_body.launch.py`"
-msgstr "[OCS2 Arm Controller](2-ocs2_arm_controller.md) — 分体控制 / `split_body.launch.py`"
-
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:82
-#: 6c84f26ab241455ba717296cbf2286f3
+#: 7609f092d3c84e06aa9b5b5acd0cdadb
 msgid "[Basic Joint Controller](7-basic_joint_controller.md)"
 msgstr "[Basic Joint Controller](7-basic_joint_controller.md)"
 
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:83
-#: 74891e8453a244099996c70d10e4f85e
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:74
+#: 137235e4cbfb4f28a9fe866abcb8bc96
 msgid "[ocs2-humanoid](4-ocs2_humanoid.md) — `ocs2_wheel_humanoid`"
 msgstr "[ocs2-humanoid](4-ocs2_humanoid.md)"
 
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:84
-#: fdcde1685b6d4e09bc5cc3230af86656
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:75
+#: b0e61af8f4d4432e903f54625802fdac
 msgid "[FSM and Topics](../../3-concepts/4-fsm_and_topics.md)"
 msgstr "[FSM 与话题](../../3-concepts/4-fsm_and_topics.md)"
 
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:85
-#: f0775f488ee24b22aea2bab8190b9e5d
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:76
+#: 432f075791374361ac50f1203822b701
 msgid "[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)"
 msgstr "[ros2_robot_interface](../python_apps/1-ros2_robot_interface.md)"
 
-#: ../../source/4-reference/controllers/3-ocs2_wbc.md:86
-#: 00827c1214634b7eba5b1d01de9a53e7
+#: ../../source/4-reference/controllers/3-ocs2_wbc.md:77
+#: aa666bb4015a45bf84c61340fc2590c0
 msgid "[Split body vs full body](../../3-concepts/7-split_vs_wbc.md)"
 msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 
@@ -431,14 +523,28 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 
 #~ msgid ""
 #~ "# Enter stand mode\n"
-#~ "ros2 topic pub /fsm_command std_msgs/msg/String \"{data: 'stand'}\" --once\n"
+#~ "ros2 topic pub /fsm_command "
+#~ "std_msgs/msg/String \"{data: 'stand'}\" --once\n"
+#~ ""
 #~ "\n"
 #~ "# Enter walk mode\n"
-#~ "ros2 topic pub /fsm_command std_msgs/msg/String \"{data: 'walk'}\" --once\n"
+#~ "ros2 topic pub /fsm_command "
+#~ "std_msgs/msg/String \"{data: 'walk'}\" --once\n"
+#~ ""
 #~ "\n"
 #~ "# Arm teleop\n"
-#~ "ros2 topic pub /fsm_command std_msgs/msg/String \"{data: 'arm_teleop'}\" --once\n"
-#~ msgstr "# Enter stand mode\\nros2 topic pub /fsm_command std_msgs/msg/String \\\"{data: 'stand'}\\\" --once\\n\\n# Enter walk mode\\nros2 topic pub /fsm_command std_msgs/msg/String \\\"{data: 'walk'}\\\" --once\\n\\n# Arm teleop\\nros2 topic pub /fsm_command std_msgs/msg/String \\\"{data: 'arm_teleop'}\\\" --once\\n"
+#~ "ros2 topic pub /fsm_command "
+#~ "std_msgs/msg/String \"{data: 'arm_teleop'}\" --once"
+#~ "\n"
+#~ msgstr ""
+#~ "# Enter stand mode\\nros2 topic pub "
+#~ "/fsm_command std_msgs/msg/String \\\"{data: "
+#~ "'stand'}\\\" --once\\n\\n# Enter walk "
+#~ "mode\\nros2 topic pub /fsm_command "
+#~ "std_msgs/msg/String \\\"{data: 'walk'}\\\" "
+#~ "--once\\n\\n# Arm teleop\\nros2 topic pub "
+#~ "/fsm_command std_msgs/msg/String \\\"{data: "
+#~ "'arm_teleop'}\\\" --once\\n"
 
 #~ msgid "Commands"
 #~ msgstr "命令"
@@ -510,7 +616,10 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ "  \n"
 #~ "  contact_constraints:\n"
 #~ "    friction_coefficient: 0.7\n"
-#~ msgstr "wbc:\\n  balance_weight: 100.0\\n  tracking_weight: 10.0\\n  \\n  contact_constraints:\\n    friction_coefficient: 0.7\\n"
+#~ msgstr ""
+#~ "wbc:\\n  balance_weight: 100.0\\n  tracking_weight:"
+#~ " 10.0\\n  \\n  contact_constraints:\\n    "
+#~ "friction_coefficient: 0.7\\n"
 
 #~ msgid "FSM Configuration"
 #~ msgstr "FSM 配置"
@@ -525,7 +634,11 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ "    - from: walk\n"
 #~ "      to: stand\n"
 #~ "      trigger: stand\n"
-#~ msgstr "fsm:\\n  initial_state: stand\\n  transitions:\\n    - from: stand\\n      to: walk\\n      trigger: walk\\n    - from: walk\\n      to: stand\\n      trigger: stand\\n"
+#~ msgstr ""
+#~ "fsm:\\n  initial_state: stand\\n  transitions:\\n"
+#~ "    - from: stand\\n      to: walk\\n"
+#~ "      trigger: walk\\n    - from: walk\\n"
+#~ "      to: stand\\n      trigger: stand\\n"
 
 #~ msgid "WBC integrates with:"
 #~ msgstr "WBC integrates with:"
@@ -542,7 +655,10 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ msgid "Whole-body control for FiveAges wheeled-arm humanoid robots."
 #~ msgstr "用于 FiveAges 轮臂人形的全身控制。"
 
-#~ msgid "This package requires private repository access. Contact your team lead for access."
+#~ msgid ""
+#~ "This package requires private repository "
+#~ "access. Contact your team lead for "
+#~ "access."
 #~ msgstr "该软件包需要私有仓库访问权限。请联系团队负责人申请访问。"
 
 #~ msgid "**Repository:** ocs2-wbc-controller (private)"
@@ -551,7 +667,10 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ msgid "Purpose"
 #~ msgstr "用途"
 
-#~ msgid "`ocs2-wbc-controller` provides whole-body control capabilities for wheeled-arm humanoid robots, enabling:"
+#~ msgid ""
+#~ "`ocs2-wbc-controller` provides whole-body "
+#~ "control capabilities for wheeled-arm "
+#~ "humanoid robots, enabling:"
 #~ msgstr "`ocs2-wbc-controller` 为轮臂人形提供全身控制能力，可实现："
 
 #~ msgid "Full-body motion planning"
@@ -569,19 +688,31 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ msgid "TODO"
 #~ msgstr "待完成"
 
-#~ msgid "For specific launch commands, available modes, parameters, and configuration options, refer to the repository's README and documentation. The content below is a general overview; consult the in-repo docs for accurate details."
+#~ msgid ""
+#~ "For specific launch commands, available "
+#~ "modes, parameters, and configuration options,"
+#~ " refer to the repository's README and"
+#~ " documentation. The content below is "
+#~ "a general overview; consult the in-"
+#~ "repo docs for accurate details."
 #~ msgstr "具体的启动命令、可用模式、参数和配置选项，请参阅仓库中的 README 与文档。下文仅为概述；请以仓库内文档为准。"
 
 #~ msgid "General Launch Pattern"
 #~ msgstr "通用启动方式"
 
-#~ msgid "Replace `<launch_file>` and `<robot_id>` with values from the repository documentation."
+#~ msgid ""
+#~ "Replace `<launch_file>` and `<robot_id>` with"
+#~ " values from the repository documentation."
 #~ msgstr "请将 `<launch_file>` 和 `<robot_id>` 替换为仓库文档中给出的取值。"
 
 #~ msgid "Topics"
 #~ msgstr "主题"
 
-#~ msgid "Topic names, types, and behaviors are defined in the repository. Check the package's message definitions and launch files for the current interface."
+#~ msgid ""
+#~ "Topic names, types, and behaviors are"
+#~ " defined in the repository. Check the"
+#~ " package's message definitions and launch"
+#~ " files for the current interface."
 #~ msgstr "话题名称、类型与行为在仓库中定义。请查看该软件包的消息定义和启动文件，以了解当前接口。"
 
 #~ msgid "The controller typically uses:"
@@ -599,7 +730,13 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ msgid "Configuration"
 #~ msgstr "配置"
 
-#~ msgid "Configuration parameters, default values, and YAML schemas are maintained in the repository. Do not rely on example values shown elsewhere; always use the actual config files from the repo."
+#~ msgid ""
+#~ "Configuration parameters, default values, and"
+#~ " YAML schemas are maintained in the"
+#~ " repository. Do not rely on example"
+#~ " values shown elsewhere; always use "
+#~ "the actual config files from the "
+#~ "repo."
 #~ msgstr "配置参数、默认值以及 YAML 模式均维护在仓库中。不要依赖其他地方给出的示例值；请始终使用仓库中的实际配置文件。"
 
 #~ msgid "Safety"
@@ -644,51 +781,219 @@ msgstr "[分体控制 vs 全身控制](../../3-concepts/7-split_vs_wbc.md)"
 #~ msgid "Access Required"
 #~ msgstr "需要访问权限"
 
-#~ msgid "`controller/ocs2_wbc_controller` in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control) is the private submodule [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller). The link needs repository access. Topics, FSM values, and launch names are in that package README after access. The in-tree loader on the public side is `full_body.launch.py`."
-#~ msgstr "[arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control) 里的 `controller/ocs2_wbc_controller` 是私有子模块 [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller)。链接需要仓库权限。话题、FSM 取值和启动名在开通后见该包 README。公开侧的加载入口是 `full_body.launch.py`。"
+#~ msgid ""
+#~ "`controller/ocs2_wbc_controller` in "
+#~ "[arms_ros2_control](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control) is the private "
+#~ "submodule [ocs2-wbc-controller](https://github.com"
+#~ "/fiveages-sim/ocs2-wbc-controller). The link "
+#~ "needs repository access. Topics, FSM "
+#~ "values, and launch names are in "
+#~ "that package README after access. The"
+#~ " in-tree loader on the public "
+#~ "side is `full_body.launch.py`."
+#~ msgstr ""
+#~ "[arms_ros2_control](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control) 里的 `controller/ocs2_wbc_controller`"
+#~ " 是私有子模块 [ocs2-wbc-controller](https://github.com"
+#~ "/fiveages-sim/ocs2-wbc-controller)。链接需要仓库权限。话题、FSM "
+#~ "取值和启动名在开通后见该包 README。公开侧的加载入口是 `full_body.launch.py`。"
 
-#~ msgid "`split_body.launch.py` is the split (分体) path; whole-body control uses `full_body.launch.py`."
+#~ msgid ""
+#~ "`split_body.launch.py` is the split (分体) "
+#~ "path; whole-body control uses "
+#~ "`full_body.launch.py`."
 #~ msgstr "`split_body.launch.py` 是分体路径；全身控制用 `full_body.launch.py`。"
 
-#~ msgid "Extra FSM states stay in the private package README after access. From public sources, 全身 uses:"
+#~ msgid ""
+#~ "Extra FSM states stay in the "
+#~ "private package README after access. "
+#~ "From public sources, 全身 uses:"
 #~ msgstr "额外 FSM 状态开通后见私有软件包 README。公开来源里，全身使用："
 
-#~ msgid "`/mode_command` (`std_msgs/String`) and `/ocs2_wbc_controller/current_state` (`WbcCurrentState`)"
-#~ msgstr "`/mode_command`（`std_msgs/String`）以及 `/ocs2_wbc_controller/current_state`（`WbcCurrentState`）"
+#~ msgid ""
+#~ "`/mode_command` (`std_msgs/String`) and "
+#~ "`/ocs2_wbc_controller/current_state` (`WbcCurrentState`)"
+#~ msgstr ""
+#~ "`/mode_command`（`std_msgs/String`）以及 "
+#~ "`/ocs2_wbc_controller/current_state`（`WbcCurrentState`）"
 
-#~ msgid "These topics need `ocs2_wbc_controller` and that robot’s 全身 launch and config. `demo.launch.py` and 分体 (`split_body.launch.py`) do not start them. Capability bits (`WbcCapability`) depend on the robot. Public Taku mock uses `split_body.launch.py robot:=taku` (arm MPC, body and head basic controllers, and grippers). `full_body.launch.py robot:=taku` needs `ocs2_wbc_controller` from the `ros-jazzy-arms-ros2-control` deb, or from a source checkout. Shipping `config/ocs2/fixed_base_tcp.info` is not enough. With that config and the controller installed, Taku full-body default `headMode` is `HEAD_GAZE` (gaze on `head_camera_mid_optical_frame`), and `target_manager.yaml` has `enable_head_control: false`. Head 6D tracking (`HEAD_TRACKING`) is there when `head_tracking_ee_enabled` is true. Taku’s body-relative rest is around x≈−0.21, not Bot2 `[0, 0.25]`. Full tables: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)."
-#~ msgstr "这些话题需要 `ocs2_wbc_controller`，以及这台机器人的全身 launch 和配置。`demo.launch.py` 和分体（`split_body.launch.py`）不会启动它们。能力位（`WbcCapability`）取决于这台机器人。公开的 Taku mock 用 `split_body.launch.py robot:=taku`（手臂 MPC、身体和头部的基础控制器，以及夹爪）。`full_body.launch.py robot:=taku` 需要 `ros-jazzy-arms-ros2-control` 这个 deb 里的 `ocs2_wbc_controller`，或一份源码检出。只带 `config/ocs2/fixed_base_tcp.info` 不够。配置和控制器都装上之后，Taku 全身模式默认 `headMode` 是 `HEAD_GAZE`（注视 `head_camera_mid_optical_frame`），`target_manager.yaml` 里 `enable_head_control: false`。`head_tracking_ee_enabled` 为真时才有头部 6D 跟踪（`HEAD_TRACKING`）。Taku 相对身体的静止位置大约在 x≈−0.21，不是 Bot2 的 `[0, 0.25]`。完整表见 [FSM 与话题](../../3-concepts/4-fsm_and_topics.md)。"
+#~ msgid ""
+#~ "These topics need `ocs2_wbc_controller` and"
+#~ " that robot’s 全身 launch and config."
+#~ " `demo.launch.py` and 分体 (`split_body.launch.py`)"
+#~ " do not start them. Capability bits"
+#~ " (`WbcCapability`) depend on the robot. "
+#~ "Public Taku mock uses `split_body.launch.py"
+#~ " robot:=taku` (arm MPC, body and head"
+#~ " basic controllers, and grippers). "
+#~ "`full_body.launch.py robot:=taku` needs "
+#~ "`ocs2_wbc_controller` from the `ros-jazzy-"
+#~ "arms-ros2-control` deb, or from a "
+#~ "source checkout. Shipping "
+#~ "`config/ocs2/fixed_base_tcp.info` is not enough. "
+#~ "With that config and the controller "
+#~ "installed, Taku full-body default "
+#~ "`headMode` is `HEAD_GAZE` (gaze on "
+#~ "`head_camera_mid_optical_frame`), and "
+#~ "`target_manager.yaml` has `enable_head_control: "
+#~ "false`. Head 6D tracking (`HEAD_TRACKING`) "
+#~ "is there when `head_tracking_ee_enabled` is"
+#~ " true. Taku’s body-relative rest is"
+#~ " around x≈−0.21, not Bot2 `[0, "
+#~ "0.25]`. Full tables: [FSM and "
+#~ "Topics](../../3-concepts/4-fsm_and_topics.md)."
+#~ msgstr ""
+#~ "这些话题需要 `ocs2_wbc_controller`，以及这台机器人的全身 launch "
+#~ "和配置。`demo.launch.py` "
+#~ "和分体（`split_body.launch.py`）不会启动它们。能力位（`WbcCapability`）取决于这台机器人。公开的 "
+#~ "Taku mock 用 `split_body.launch.py "
+#~ "robot:=taku`（手臂 MPC、身体和头部的基础控制器，以及夹爪）。`full_body.launch.py "
+#~ "robot:=taku` 需要 `ros-jazzy-arms-"
+#~ "ros2-control` 这个 deb 里的 "
+#~ "`ocs2_wbc_controller`，或一份源码检出。只带 "
+#~ "`config/ocs2/fixed_base_tcp.info` 不够。配置和控制器都装上之后，Taku "
+#~ "全身模式默认 `headMode` 是 `HEAD_GAZE`（注视 "
+#~ "`head_camera_mid_optical_frame`），`target_manager.yaml` 里 "
+#~ "`enable_head_control: false`。`head_tracking_ee_enabled` "
+#~ "为真时才有头部 6D 跟踪（`HEAD_TRACKING`）。Taku 相对身体的静止位置大约在 "
+#~ "x≈−0.21，不是 Bot2 的 `[0, 0.25]`。完整表见 [FSM"
+#~ " 与话题](../../3-concepts/4-fsm_and_topics.md)。"
 
-#~ msgid "`/mode_command` (`std_msgs/String`) requests mode changes; `/ocs2_wbc_controller/current_state` (`WbcCurrentState`) reports the current modes. See {ref}`current-state fields and values <wbc-current-state>` for every field, its numeric values, and how to interpret the feedback."
-#~ msgstr "`/mode_command`（`std_msgs/String`）用于请求切换模式，`/ocs2_wbc_controller/current_state`（`WbcCurrentState`）反馈当前模式。各字段的含义、数值及判断方法见{ref}`当前状态说明 <wbc-current-state>`。"
+#~ msgid ""
+#~ "`/mode_command` (`std_msgs/String`) requests mode"
+#~ " changes; `/ocs2_wbc_controller/current_state` "
+#~ "(`WbcCurrentState`) reports the current modes."
+#~ " See {ref}`current-state fields and "
+#~ "values <wbc-current-state>` for every"
+#~ " field, its numeric values, and how"
+#~ " to interpret the feedback."
+#~ msgstr ""
+#~ "`/mode_command`（`std_msgs/String`）用于请求切换模式，`/ocs2_wbc_controller/current_state`（`WbcCurrentState`）反馈当前模式。各字段的含义、数值及判断方法见{ref}`当前状态说明"
+#~ " <wbc-current-state>`。"
 
-#~ msgid "`/mode_command` (`std_msgs/String`) requests mode changes; `/ocs2_wbc_controller/current_state` (`WbcCurrentState`) reports the current modes. See {ref}`how to switch modes <wbc-mode-command>` for the command strings and steps, and {ref}`current-state fields and values <wbc-current-state>` for every field, its numeric values, and how to interpret the feedback."
-#~ msgstr "`/mode_command`（`std_msgs/String`）用于请求切换模式，`/ocs2_wbc_controller/current_state`（`WbcCurrentState`）反馈当前模式。命令字符串和操作步骤见 {ref}`切换模式 <wbc-mode-command>`，各字段的含义、数值及判断方法见 {ref}`当前状态说明 <wbc-current-state>`。"
+#~ msgid ""
+#~ "`/mode_command` (`std_msgs/String`) requests mode"
+#~ " changes; `/ocs2_wbc_controller/current_state` "
+#~ "(`WbcCurrentState`) reports the current modes."
+#~ " See {ref}`how to switch modes "
+#~ "<wbc-mode-command>` for the command "
+#~ "strings and steps, and {ref}`current-"
+#~ "state fields and values <wbc-current-"
+#~ "state>` for every field, its numeric "
+#~ "values, and how to interpret the "
+#~ "feedback."
+#~ msgstr ""
+#~ "`/mode_command`（`std_msgs/String`）用于请求切换模式，`/ocs2_wbc_controller/current_state`（`WbcCurrentState`）反馈当前模式。命令字符串和操作步骤见"
+#~ " {ref}`切换模式 <wbc-mode-command>`，各字段的含义、数值及判断方法见"
+#~ " {ref}`当前状态说明 <wbc-current-state>`。"
 
-#~ msgid "There is no public README listing a `ros2 launch ocs2_wbc_controller …` entry point. The in-tree path that loads this controller is:"
+#~ msgid ""
+#~ "There is no public README listing "
+#~ "a `ros2 launch ocs2_wbc_controller …` "
+#~ "entry point. The in-tree path that"
+#~ " loads this controller is:"
 #~ msgstr "公开 README 没有列出 `ros2 launch ocs2_wbc_controller …` 入口。仓库内加载该控制器的路径是："
 
-#~ msgid "**Not started in demo or split-body modes**: `demo.launch.py` and split-body control (`split_body.launch.py`) do not start these topics."
-#~ msgstr "**演示和分体控制下不会启动**：`demo.launch.py` 和分体控制（`split_body.launch.py`）不会启动这些话题。"
+#~ msgid ""
+#~ "**Not started in demo or split-"
+#~ "body modes**: `demo.launch.py` and split-"
+#~ "body control (`split_body.launch.py`) do not"
+#~ " start these topics."
+#~ msgstr ""
+#~ "**演示和分体控制下不会启动**：`demo.launch.py` "
+#~ "和分体控制（`split_body.launch.py`）不会启动这些话题。"
 
-#~ msgid "**Package notes**: The install script installs the standard package `ros-jazzy-arms-ros2-control`, published via GitHub Release ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)); this standard package excludes `ros-jazzy-arms-ros2-control-full`. The standard package is not on Ubuntu or ROS apt. The public loader is `full_body.launch.py`."
-#~ msgstr "**软件包说明**：安装脚本安装通过 GitHub Release 发布的标准包 `ros-jazzy-arms-ros2-control`（[arms 的 deb 说明](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)），标准包不含 `ros-jazzy-arms-ros2-control-full`。标准包不在 Ubuntu 或 ROS 的 apt 源里。公开侧的加载入口是 `full_body.launch.py`。"
+#~ msgid ""
+#~ "**Package notes**: The install script "
+#~ "installs the standard package `ros-"
+#~ "jazzy-arms-ros2-control`, published via "
+#~ "GitHub Release ([arms deb "
+#~ "notes](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control/blob/main/README.deb.md)); this "
+#~ "standard package excludes `ros-jazzy-"
+#~ "arms-ros2-control-full`. The standard "
+#~ "package is not on Ubuntu or ROS"
+#~ " apt. The public loader is "
+#~ "`full_body.launch.py`."
+#~ msgstr ""
+#~ "**软件包说明**：安装脚本安装通过 GitHub Release 发布的标准包 "
+#~ "`ros-jazzy-arms-ros2-control`（[arms 的 deb"
+#~ " 说明](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control/blob/main/README.deb.md)），标准包不含 `ros-"
+#~ "jazzy-arms-ros2-control-full`。标准包不在 Ubuntu "
+#~ "或 ROS 的 apt 源里。公开侧的加载入口是 "
+#~ "`full_body.launch.py`。"
 
 #~ msgid "Taku robot notes (whole-body vs. split-body)"
 #~ msgstr "Taku 机型说明（全身控制与分体控制）"
 
-#~ msgid "**Head modes**: With that config and the controller installed, Taku full-body default `headMode` is `HEAD_GAZE` (gaze on `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`. Head 6D tracking (`HEAD_TRACKING`) is available when `head_tracking_ee_enabled` is true."
-#~ msgstr "**头部模式**：配置和控制器都装好后，Taku 全身模式默认的 `headMode` 是 `HEAD_GAZE`（注视 `head_camera_mid_optical_frame`），`target_manager.yaml` 里设置了 `enable_head_control: false`。`head_tracking_ee_enabled` 为 true 时，可以使用头部 6D 跟踪（`HEAD_TRACKING`）。"
+#~ msgid ""
+#~ "**Head modes**: With that config and "
+#~ "the controller installed, Taku full-body"
+#~ " default `headMode` is `HEAD_GAZE` (gaze"
+#~ " on `head_camera_mid_optical_frame`), and "
+#~ "`target_manager.yaml` sets `enable_head_control: "
+#~ "false`. Head 6D tracking (`HEAD_TRACKING`) "
+#~ "is available when `head_tracking_ee_enabled` "
+#~ "is true."
+#~ msgstr ""
+#~ "**头部模式**：配置和控制器都装好后，Taku 全身模式默认的 `headMode` 是 "
+#~ "`HEAD_GAZE`（注视 "
+#~ "`head_camera_mid_optical_frame`），`target_manager.yaml` 里设置了 "
+#~ "`enable_head_control: false`。`head_tracking_ee_enabled` 为"
+#~ " true 时，可以使用头部 6D 跟踪（`HEAD_TRACKING`）。"
 
 #~ msgid "Run from deb, or clone the source to edit"
 #~ msgstr "用 deb 运行，要改代码再克隆源码"
 
-#~ msgid "**Run directly (deb)**: Install `ocs2_wbc_controller` from the GitHub Release package `ros-jazzy-arms-ros2-control`, which ships together with `ocs2_humanoid` and `lina_planning` ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)). In `open-deploy-ws` or `fa-deploy-ws`, choose `d` for arms in `./init_repo.sh`, or run `./scripts/install_core_debs.sh --only arms`."
-#~ msgstr "**直接运行（deb）**：从 GitHub Release 包 `ros-jazzy-arms-ros2-control` 安装 `ocs2_wbc_controller`，这个包里还有 `ocs2_humanoid` 和 `lina_planning`（[arms 的 deb 说明](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)）。在 `open-deploy-ws` 或 `fa-deploy-ws` 里，运行 `./init_repo.sh` 时给 arms 选 `d`，或者运行 `./scripts/install_core_debs.sh --only arms`。"
+#~ msgid ""
+#~ "**Run directly (deb)**: Install "
+#~ "`ocs2_wbc_controller` from the GitHub Release"
+#~ " package `ros-jazzy-arms-ros2-control`, "
+#~ "which ships together with `ocs2_humanoid` "
+#~ "and `lina_planning` ([arms deb "
+#~ "notes](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control/blob/main/README.deb.md)). In "
+#~ "`open-deploy-ws` or `fa-deploy-ws`,"
+#~ " choose `d` for arms in "
+#~ "`./init_repo.sh`, or run "
+#~ "`./scripts/install_core_debs.sh --only arms`."
+#~ msgstr ""
+#~ "**直接运行（deb）**：从 GitHub Release 包 `ros-"
+#~ "jazzy-arms-ros2-control` 安装 "
+#~ "`ocs2_wbc_controller`，这个包里还有 `ocs2_humanoid` 和 "
+#~ "`lina_planning`（[arms 的 deb 说明](https://github.com"
+#~ "/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)）。在 "
+#~ "`open-deploy-ws` 或 `fa-deploy-ws` "
+#~ "里，运行 `./init_repo.sh` 时给 arms 选 `d`，或者运行"
+#~ " `./scripts/install_core_debs.sh --only arms`。"
 
-#~ msgid "**Read or edit source**: Clone the private repository [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller) under `controller/ocs2_wbc_controller` in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control). Additional topics and FSM values are documented in that repository's README."
-#~ msgstr "**阅读或修改源码**：克隆私有仓库 [ocs2-wbc-controller](https://github.com/fiveages-sim/ocs2-wbc-controller)，它位于 [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control) 的 `controller/ocs2_wbc_controller` 下。其他话题和 FSM 取值写在该仓库的 README 里。"
+#~ msgid ""
+#~ "**Read or edit source**: Clone the "
+#~ "private repository [ocs2-wbc-"
+#~ "controller](https://github.com/fiveages-sim/ocs2-wbc-"
+#~ "controller) under `controller/ocs2_wbc_controller` "
+#~ "in [arms_ros2_control](https://github.com/fiveages-"
+#~ "sim/arms_ros2_control). Additional topics and "
+#~ "FSM values are documented in that "
+#~ "repository's README."
+#~ msgstr ""
+#~ "**阅读或修改源码**：克隆私有仓库 [ocs2-wbc-"
+#~ "controller](https://github.com/fiveages-sim/ocs2-wbc-"
+#~ "controller)，它位于 [arms_ros2_control](https://github.com"
+#~ "/fiveages-sim/arms_ros2_control) 的 "
+#~ "`controller/ocs2_wbc_controller` 下。其他话题和 FSM "
+#~ "取值写在该仓库的 README 里。"
 
-#~ msgid "**Package notes**: The standard package `ros-jazzy-arms-ros2-control` excludes the `ros-jazzy-arms-ros2-control-full` variant and is not on Ubuntu or ROS apt."
-#~ msgstr "**软件包说明**：标准软件包 `ros-jazzy-arms-ros2-control` 不包含 `ros-jazzy-arms-ros2-control-full` 变体，也不在 Ubuntu 或 ROS apt 源中。"
+#~ msgid ""
+#~ "**Package notes**: The standard package "
+#~ "`ros-jazzy-arms-ros2-control` excludes the"
+#~ " `ros-jazzy-arms-ros2-control-full` "
+#~ "variant and is not on Ubuntu or"
+#~ " ROS apt."
+#~ msgstr ""
+#~ "**软件包说明**：标准软件包 `ros-jazzy-arms-ros2-control`"
+#~ " 不包含 `ros-jazzy-arms-ros2-control-"
+#~ "full` 变体，也不在 Ubuntu 或 ROS apt 源中。"
 

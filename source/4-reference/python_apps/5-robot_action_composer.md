@@ -8,7 +8,7 @@ Motion generation and **task_queue** YAML orchestration: a skill registry turns 
 
 Tasks are defined in YAML by referencing **registered skill names** (`task_queue` → `skill`). Full parameter docs: [docs/SKILLS_REFERENCE.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md).
 
-## Purpose
+## 1. Purpose
 
 In the [lerobot_ros2](4-lerobot_ros2.md) monorepo this package:
 
@@ -18,14 +18,14 @@ In the [lerobot_ros2](4-lerobot_ros2.md) monorepo this package:
 
 Low-level control and navigation run in the OCS2 / MPC controllers and Nav2 servers, which the package reaches over ROS 2 through `ROS2RobotInterface` (`ctx.interface`).
 
-## Requirements
+## 2. Requirements
 
 Same baseline as the lerobot_ros2 monorepo README:
 
 - **Python 3.12**
 - **ROS 2 Jazzy**, with the matching `install/setup.bash` (or overlay) sourced so `rclpy` comes from that distro
 
-## Installation
+## 3. Installation
 
 Typical path is from a **lerobot_ros2** checkout (composer is `submodules/robot_action_composer`):
 
@@ -35,14 +35,20 @@ Typical path is from a **lerobot_ros2** checkout (composer is `submodules/robot_
 # recording / inference, separate env:  ./init.sh install-lerobot
 :::
 
-`./init.sh all-motion` creates the env and installs the two local packages. Optional extras named in composer `pyproject.toml`: `[recording]` (LeRobot / `lerobot_robot_ros2`), `[grasp]` (`viser>=0.2` for grasp-generation UI). The `[grasp]` extra installs the upstream PyPI `viser` library for the `grasp-generation` UI.
+`./init.sh all-motion` creates the env and installs the two local packages. Optional extras named in composer `pyproject.toml`:
+
+- `[recording]` — LeRobot / `lerobot_robot_ros2`
+- `[grasp]` — upstream PyPI `viser>=0.2` for the `grasp-generation` UI
 
 Console scripts after install: `motion-generation`, `ros2-stack`, `grasp-generation`, `check-isaac-pose`, `check-robot-status`.
 
 :::{admonition} Manual fallback
 :class: note
 
-From the monorepo root, after the env is active. Prefer **uv** and **`--no-deps`** so install does not pull `rclpy` from PyPI. The composer README also shows `pip install -e submodules/ros2_robot_interface` then `pip install -e submodules/robot_action_composer` inside the project venv only (system `pip` hits PEP 668).
+Run from the monorepo root after activating the env:
+
+- Prefer **uv** and **`--no-deps`** to keep the ROS 2 `rclpy` installation untouched by PyPI.
+- Inside the project venv only (system `pip` hits PEP 668), the composer README also shows `pip install -e submodules/ros2_robot_interface` followed by `pip install -e submodules/robot_action_composer`.
 
 :::{code-block} bash
 uv pip install -e submodules/ros2_robot_interface --no-deps
@@ -51,7 +57,7 @@ uv pip install "viser>=0.2"   # optional; grasp-generation UI
 :::
 :::
 
-## Layers
+## 4. Layers
 
 **`motion_generation`** — what each motion segment looks like and how it is sent.
 
@@ -66,7 +72,7 @@ uv pip install "viser>=0.2"   # optional; grasp-generation UI
 
 YAML discovery scans `task_configs/**/*.yaml` and `robots/*/` (optional vendor grouping `robots/<Vendor>/<Robot>/`). See [docs/TASK_CONFIG_YAML.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/TASK_CONFIG_YAML.md) and [docs/ROBOT_CONFIG.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROBOT_CONFIG.md).
 
-## Skills (registered names)
+## 5. Skills (registered names)
 
 YAML blocks set `skill:` to a **registered name**. Categories (examples from the README index; parameters live in SKILLS_REFERENCE):
 
@@ -81,7 +87,7 @@ YAML blocks set `skill:` to a **registered name**. Categories (examples from the
 
 Full list, defaults, and YAML examples: [docs/SKILLS_REFERENCE.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/SKILLS_REFERENCE.md).
 
-## CLI pointers
+## 6. CLI pointers
 
 Run from a workspace that contains `robots/` (the README uses `examples/IsaacSim` in the lerobot_ros2 tree). Flags below are from the composer README; see that file for the full set.
 
@@ -107,19 +113,21 @@ check-isaac-pose /World/FiveAges_W2/base_link
 check-robot-status --robot fiveages_w2 --workspace .
 :::
 
-`motion-generation` default `workspace_dir` is the current working directory. Language: `--lang` > `MOTION_GENERATION_LANG` > `.motion_last.json` > system `LANG`. Preferences such as `ensure_ros2_stack` are stored in workspace-root `.motion_last.json` (gitignored).
+`motion-generation` defaults and state:
 
-## End-effector frames
+- Default `workspace_dir`: current working directory.
+- Language precedence: `--lang` > `MOTION_GENERATION_LANG` > `.motion_last.json` > system `LANG`.
+- Saved preferences (such as `ensure_ros2_stack`): workspace-root `.motion_last.json` (gitignored).
 
-[`stages_in_command_ee_frame`](https://github.com/fiveages-sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py) rewrites a stage pose into the link OCS2 is tracking. Which frames it uses depends on `robot.yaml`.
+## 7. End-effector frames
 
-Without `ee_tip`, it reads live TF from `ee_target_frame` to `ee_command_frame`. Public G1D ([`robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)) goes from `{arm}_eef` to `{arm}_tcp`.
+[`stages_in_command_ee_frame`](https://github.com/fiveages-sim/robot_action_composer/blob/main/robot_action_composer/task_runtime/placement/frames.py) rewrites a stage pose into the link OCS2 is tracking. Frame selection depends on `robot.yaml`:
 
-With `ee_tip`, it first walks the USD chain from the tip prim to its parent (`tip_prim` to `parent_prim`), then can apply a live TF from that parent frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef`, not `{arm}_tcp`.
+- **Without `ee_tip`** — reads live TF from `ee_target_frame` to `ee_command_frame`. Public G1D ([`robot.yaml`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/robots/Unitree/G1D/robot.yaml)) goes from `{arm}_eef` to `{arm}_tcp`.
+- **With `ee_tip`** — walks the USD chain from the tip prim to its parent (`tip_prim` to `parent_prim`), then can apply a live TF from that parent frame to `ee_command_frame`. On W2, OCS2 usually tracks `{arm}_eef` (distinct from `{arm}_tcp`).
+- **Empty frame names** — leave the pose unchanged.
 
-Empty frame names leave the pose unchanged.
-
-## In-repo docs (`main`)
+## 8. In-repo docs (`main`)
 
 Package docs for parameters and CLI (follow these for the full list):
 
@@ -133,7 +141,7 @@ Package docs for parameters and CLI (follow these for the full list):
 
 Isaac Sim env / USD / workspace steps, when present, are in the monorepo `examples/IsaacSim/README.md`.
 
-## Related
+## 9. Related
 
 - [lerobot_ros2](4-lerobot_ros2.md)
 - [ros2_robot_interface](1-ros2_robot_interface.md)

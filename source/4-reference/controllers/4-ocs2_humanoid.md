@@ -6,7 +6,7 @@ Wheeled-arm humanoid motion library.
 
 It is the motion library used by the [OCS2 WBC Controller](3-ocs2_wbc.md). To use it, start whole-body control as described on that page.
 
-## Related
+## 1. Related
 
 - [OCS2 WBC Controller](3-ocs2_wbc.md)
 - [ocs2_ros2](1-ocs2_ros2.md)

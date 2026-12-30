@@ -18,7 +18,7 @@ From the current file (examples, not the full list):
 src/robot-descriptions|common|public
 src/robot-descriptions|manipulator/Dobot|public
 src/robot-descriptions|manipulator/ARX|public
-src/robot-descriptions|manipulator/Tianji|private
+src/robot-descriptions|manipulator/Tianji|public
 src/arms_ros2_control|controller/ocs2_wbc_controller|private
 src/arms_ros2_control|libraries/ocs2_humanoid|private
 src/arms_ros2_control|libraries/lina_planning|private
@@ -41,8 +41,8 @@ Do **not** `git submodule update --init --recursive` as the primary path.
 
 | Nested path (examples) | Visibility |
 |------------------------|------------|
-| `robot-descriptions` `common`, `manipulator/Dobot`, `manipulator/ARX`, `quadruped`, `humanoid/Galbot` | `public` |
-| `manipulator/Tianji`, `manipulator/Rokae`, FiveAges `fiveages_w*` descriptions, `humanoid/Ubtech` | `private` (conf still lists Tianji / Rokae / FiveAges here for **init selection** even though those GitHub remotes are now public; `./init_repo.sh` does **not** pull them by default. **W2R / S2R remotes are not open**) |
+| `robot-descriptions` `common`, `manipulator/Dobot`, `manipulator/ARX`, `manipulator/Tianji`, `manipulator/Rokae`, `quadruped`, `humanoid/Galbot`, FiveAges W1/W2/W2R/S2/S2R descriptions, `humanoid/Agibot/agibot_g2_description` | `public` |
+| `manipulator/Fairino`, `humanoid/Ubtech` | `private` |
 | `arms_ros2_control` `ocs2_wbc_controller`, `ocs2_humanoid`, `lina_planning` | `private` |
 
 If you need private nested modules, use a workspace/README that documents private access (`fa-deploy-ws`). Extra flags for that workspace are in its README after access.

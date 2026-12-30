@@ -639,46 +639,6 @@ msgstr "**全身启动入口**：安装 `ocs2_wbc_controller` 并用全身启动
 msgid "**Robot capabilities**: Active constraints depend on the robot's `WbcCapability` flags (mobile base, body relative, head 6D, midpoint gaze; see the [msgs README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md))."
 msgstr "**机器人能力**：哪些约束生效取决于这台机器人的 `WbcCapability` 标志（移动底盘、身体相对、头部 6D、中点注视等；见[消息 README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)）。"
 
-#: ../../source/3-concepts/4-fsm_and_topics.md:112
-#: b408d2f366c24a17b831ed2564608ebf
-msgid "Robot-specific notes: Taku"
-msgstr "机型说明：Taku"
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:115
-#: ee18fda7015c4ac89b178128af877c27
-msgid "**Public mock**: Public Taku mock runs the split-body launch `split_body.launch.py robot:=taku` (arm MPC + body/head `basic_joint_controller` + `adaptive_gripper_controller`)."
-msgstr "**公开 mock**：公开的 Taku mock 运行分体启动文件 `split_body.launch.py robot:=taku`（手臂 MPC + 身体/头部 `basic_joint_controller` + `adaptive_gripper_controller`）。"
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:116
-#: 58bdf03ff5334047ae051b09e0f46ccb
-msgid "**Whole-body setup**: For whole-body control, run `full_body.launch.py robot:=taku` with `ocs2_wbc_controller` installed from `ros-jazzy-arms-ros2-control` or source, together with `config/ocs2/fixed_base_tcp.info` from the public description package."
-msgstr "**全身控制配置**：要使用全身控制，请安装 `ros-jazzy-arms-ros2-control` 或源码中的 `ocs2_wbc_controller`，并配合公开描述包中的 `config/ocs2/fixed_base_tcp.info`，运行 `full_body.launch.py robot:=taku`。"
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:117
-#: 01d42b1bc2394f04b250309d51522f73
-msgid "**Default head behavior**:"
-msgstr "**默认头部行为**："
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:118
-#: d0a3599a990b4718a0585ffab09f9fc6
-msgid "When WBC is installed, Taku whole-body defaults `headMode` to `HEAD_GAZE` (gaze frame `head_camera_mid_optical_frame`), and `target_manager.yaml` sets `enable_head_control: false`, so the head follows OCS2."
-msgstr "装好 WBC 后，Taku 全身模式默认的 `headMode` 是 `HEAD_GAZE`（注视坐标系为 `head_camera_mid_optical_frame`），`target_manager.yaml` 里设置了 `enable_head_control: false`，因此头部跟随 OCS2。"
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:119
-#: b88eada7d2ff4e81b1b563b450c28b98
-msgid "Split-body still teleoperates the head via `head_joint_controller`."
-msgstr "分体控制下通过 `head_joint_controller` 遥操作头部。"
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:120
-#: 90348171acfa4521b881248c7ad120f9
-msgid "Head 6D tracking (`HEAD_TRACKING`) is available only when the controller reports `head_tracking_ee_enabled`."
-msgstr "头部 6D 跟踪（`HEAD_TRACKING`）在控制器报告 `head_tracking_ee_enabled` 时可用。"
-
-#: ../../source/3-concepts/4-fsm_and_topics.md:121
-#: d067eecae69d4956ac8ec756df88959d
-msgid "**Body-relative rest pose**: Taku rests around `x ≈ −0.21` (unlike Bot2 at `[0, 0.25]`)."
-msgstr "**身体相对静止位置**：Taku 大约停在 `x ≈ −0.21`（Bot2 则是 `[0, 0.25]`）。"
-
 #: ../../source/3-concepts/4-fsm_and_topics.md:124
 #: bb58a6df8baf4f7bb075c06613bccb98
 msgid "Head 6D targets (whole-body OCS2)"

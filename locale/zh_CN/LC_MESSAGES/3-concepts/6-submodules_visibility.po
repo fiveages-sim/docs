@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 03:15+0000\n"
+"POT-Creation-Date: 2026-12-29 20:32+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,62 +18,50 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:1
-#: ea04537f557648cf81949dc42f8325e7
+#: 51680732b43c4b69a072064ddf0b1579
 msgid "Submodules Visibility"
 msgstr "子模块可见性"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:3
-#: 63fa7540526d4584a1ef87465249dd81
+#: 32463849cac44f1a9dbf71cce445aef2
 msgid "How `open-deploy-ws` decides which **nested** submodules to init."
 msgstr "`open-deploy-ws` 如何决定初始化哪些**嵌套**子模块。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:5
-#: 911911422f6741cebb11153a75195747
+#: 690dff9dea3942c098a4499db0dbf7bc
 msgid "Source of truth"
 msgstr "权威来源"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:8
-#: 1159d1fc1b4d43b4989b980bc50d9695
-msgid ""
-"[`submodules_visibility.conf`](https://github.com/fiveages-sim/open-"
-"deploy-ws/blob/main/submodules_visibility.conf) and "
-"[`./init_repo.sh`](https://github.com/fiveages-sim/open-deploy-"
-"ws/blob/main/init_repo.sh). Format is pipe-separated, not INI."
-msgstr ""
-"[`submodules_visibility.conf`](https://github.com/fiveages-sim/open-"
-"deploy-ws/blob/main/submodules_visibility.conf) 与 "
-"[`./init_repo.sh`](https://github.com/fiveages-sim/open-deploy-"
-"ws/blob/main/init_repo.sh)。格式是竖线分隔，不是 INI。"
+#: 2d930cbef56442b2b3e5cdcb62d81536
+msgid "[`submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf) and [`./init_repo.sh`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/init_repo.sh). Format is pipe-separated, not INI."
+msgstr "[`submodules_visibility.conf`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/submodules_visibility.conf) 与 [`./init_repo.sh`](https://github.com/fiveages-sim/open-deploy-ws/blob/main/init_repo.sh)。格式是竖线分隔，不是 INI。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:11
-#: a154f77f2d044ae19046102496e548bf
+#: 7f169764fb2145859486172bfabf680b
 msgid "Format"
 msgstr "格式"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:13
-#: a61b312b0a9d40b2b9d31117adf376df
-msgid ""
-"Each data line: `parent_dir|relative_path|public` or `private`. Blank "
-"lines and `#` comments are ignored."
-msgstr ""
-"`open-deploy-ws`（以及 `fa-deploy-ws`）用该文件管理**嵌套**子模块可见性。每条数据行格式为 "
-"`parent_dir|relative_path|public` 或 `private`。空行和 `#` 注释会被忽略。这不是 INI 文件。"
+#: 53237544ad404589869c4ff7bbc1b06a
+msgid "Each data line: `parent_dir|relative_path|public` or `private`. Blank lines and `#` comments are ignored."
+msgstr "`open-deploy-ws`（以及 `fa-deploy-ws`）用该文件管理**嵌套**子模块可见性。每条数据行格式为 `parent_dir|relative_path|public` 或 `private`。空行和 `#` 注释会被忽略。这不是 INI 文件。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:15
-#: 97fa52a423714758a5dd5a4d1358881e
+#: bdbfc54d254543aba7daefc2e25388a8
 msgid "From the current file (examples, not the full list):"
 msgstr "来自当前文件（示例，不是完整列表）："
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: f0d951dd135245f691742a0d8a6cb518
+#: e08d3f9b11954e6b82f637aa572dd4ea
 msgid ""
 "src/robot-descriptions|common|public\n"
 "src/robot-descriptions|manipulator/Dobot|public\n"
 "src/robot-descriptions|manipulator/ARX|public\n"
-"src/robot-descriptions|manipulator/Tianji|private\n"
+"src/robot-descriptions|manipulator/Tianji|public\n"
 "src/arms_ros2_control|controller/ocs2_wbc_controller|private\n"
 "src/arms_ros2_control|libraries/ocs2_humanoid|private\n"
 "src/arms_ros2_control|libraries/lina_planning|private"
@@ -81,165 +69,123 @@ msgstr ""
 "src/robot-descriptions|common|public\n"
 "src/robot-descriptions|manipulator/Dobot|public\n"
 "src/robot-descriptions|manipulator/ARX|public\n"
-"src/robot-descriptions|manipulator/Tianji|private\n"
+"src/robot-descriptions|manipulator/Tianji|public\n"
 "src/arms_ros2_control|controller/ocs2_wbc_controller|private\n"
 "src/arms_ros2_control|libraries/ocs2_humanoid|private\n"
 "src/arms_ros2_control|libraries/lina_planning|private"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:27
-#: 18c504dd7efe4935bd4748fd71d53841
-msgid ""
-"Hardware-interface nested lines in that file are **commented out** (they "
-"are not active visibility rows)."
+#: 28754aa541e7436f8c32dba3b3024f62
+msgid "Hardware-interface nested lines in that file are **commented out** (they are not active visibility rows)."
 msgstr "该文件中驱动层的嵌套行被**注释掉**（不是生效的可见性行）。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:29
-#: c82431c48d194dd4969ff3c2fa74e046
+#: af9d0f30a7cf4de680fbee03b88370c1
 msgid "What `./init_repo.sh` does"
 msgstr "`./init_repo.sh` 做什么"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:31
-#: e2889be87b1044058a6f37fe01a94354
-msgid ""
-"From the [open-deploy-ws README](https://github.com/fiveages-sim/open-"
-"deploy-ws/blob/main/README.EN.md):"
-msgstr ""
-"来自 [open-deploy-ws README](https://github.com/fiveages-sim/open-deploy-"
-"ws/blob/main/README.EN.md)："
+#: 6ec54b25682842f987cf3fffb1e781af
+msgid "From the [open-deploy-ws README](https://github.com/fiveages-sim/open-deploy-ws/blob/main/README.EN.md):"
+msgstr "来自 [open-deploy-ws README](https://github.com/fiveages-sim/open-deploy-ws/blob/main/README.EN.md)："
 
 #: ../../source/3-concepts/6-submodules_visibility.md:33
-#: efb4e705911c4be1a26c69b149561434
-msgid ""
-"**Nested visibility:** `public` (external) or `private` (needs internal "
-"GitHub access). This only affects nested modules **inside** each repo."
+#: 5261d88ed09e4e438be8905bb42e0dca
+msgid "**Nested visibility:** `public` (external) or `private` (needs internal GitHub access). This only affects nested modules **inside** each repo."
 msgstr "**嵌套可见性：** `public`（外部）或 `private`（需要内部 GitHub 权限）。这只影响各仓库**内部**的嵌套模块。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:34
-#: fb37e9457a154afc91fdde88a796ec88
-msgid ""
-"**Core module mode:** per module `d` (GitHub Release `.deb`) or `s` "
-"(source). Top-level `ocs2_ros2`, `arms_ros2_control`, and `robot-"
-"descriptions/common` are initialized when you pick **source**."
-msgstr ""
-"**核心模块模式：** 按模块选 `d`（GitHub Release `.deb`）或 `s`（源码）。选择**源码**时才会初始化顶层 "
-"`ocs2_ros2`、`arms_ros2_control` 和 `robot-descriptions/common`。"
+#: 3ea449a776fb43c3b89a53194349e5c1
+msgid "**Core module mode:** per module `d` (GitHub Release `.deb`) or `s` (source). Top-level `ocs2_ros2`, `arms_ros2_control`, and `robot-descriptions/common` are initialized when you pick **source**."
+msgstr "**核心模块模式：** 按模块选 `d`（GitHub Release `.deb`）或 `s`（源码）。选择**源码**时才会初始化顶层 `ocs2_ros2`、`arms_ros2_control` 和 `robot-descriptions/common`。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:36
-#: 7fed22b4b4e44ecebcd079cbdc03d101
-msgid ""
-"Then the script inits nested modules according to visibility (skipped if "
-"the parent or common is deb), checks out configured branches, runs "
-"`rosdep` on source paths, and installs chosen debs."
-msgstr ""
-"随后脚本按可见性初始化嵌套模块（父模块或 common 为 deb 时跳过），检出配置的分支，在源码路径上运行 `rosdep`，并安装所选 "
-"deb。"
+#: 27c2ad25ae7c4dd4adbbba52d20c9025
+msgid "Then the script inits nested modules according to visibility (skipped if the parent or common is deb), checks out configured branches, runs `rosdep` on source paths, and installs chosen debs."
+msgstr "随后脚本按可见性初始化嵌套模块（父模块或 common 为 deb 时跳过），检出配置的分支，在源码路径上运行 `rosdep`，并安装所选 deb。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:38
-#: 68216e2b3cfe4274a831504fbb083964
+#: 02e2b6778cd345bab40cefbda6d509f0
 msgid "Do **not** `git submodule update --init --recursive` as the primary path."
 msgstr "**不要盲目递归初始化** — `git submodule update --init --recursive` 会在私有模块上失败"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:40
-#: 9a354a0934d048e485a6120d6bac9507
+#: 2f8c01b5dc504b5d8da36b638844bb7a
 msgid "Public vs private (this file)"
 msgstr "公开与私有子模块"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: d672f667f5be40478643cc3276bab935
+#: 28ce78b73af1441abaed816b36982332
 msgid "Nested path (examples)"
 msgstr "嵌套路径（示例）"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: 89e87c74c8a545b7888e2cdb3684c0d9
+#: 3baa52b2209040c493be41437b5f151b
 msgid "Visibility"
 msgstr "可见性"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: 8341b310ecea4f7b839e76f0be80b600
-msgid ""
-"`robot-descriptions` `common`, `manipulator/Dobot`, `manipulator/ARX`, "
-"`quadruped`, `humanoid/Galbot`"
-msgstr ""
-"`robot-descriptions` 的 "
-"`common`、`manipulator/Dobot`、`manipulator/ARX`、`quadruped`、`humanoid/Galbot`"
+#: 19cff6e14f764cb9b5927ef48ff02eb9
+msgid "`robot-descriptions` `common`, `manipulator/Dobot`, `manipulator/ARX`, `manipulator/Tianji`, `manipulator/Rokae`, `quadruped`, `humanoid/Galbot`, FiveAges W1/W2/W2R/S2/S2R descriptions, `humanoid/Agibot/agibot_g2_description`"
+msgstr "`robot-descriptions` 的 `common`、`manipulator/Dobot`、`manipulator/ARX`、`manipulator/Tianji`、`manipulator/Rokae`、`quadruped`、`humanoid/Galbot`、第五纪 W1/W2/W2R/S2/S2R 描述、`humanoid/Agibot/agibot_g2_description`"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: 97a8732a1c1f4724aaf4785ee809f450
+#: cd3cf473555c4113ac21838da349a1e4
 msgid "`public`"
 msgstr "`public`"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: 38ff1935a3ab4faaaf47ea3b8b731486
-msgid ""
-"`manipulator/Tianji`, `manipulator/Rokae`, FiveAges `fiveages_w*` "
-"descriptions, `humanoid/Ubtech`"
-msgstr ""
-"`manipulator/Tianji`、`manipulator/Rokae`、FiveAges `fiveages_w*` "
-"描述、`humanoid/Ubtech`"
+#: 23979dd20ecc4e33b267836b667d81a6
+msgid "`manipulator/Fairino`, `humanoid/Ubtech`"
+msgstr "`manipulator/Fairino`、`humanoid/Ubtech`"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:17
-#: ca353b1df8fb47e3ba4bd451cb45a8b8
-msgid ""
-"`private` (conf still lists Tianji / Rokae / FiveAges here for **init "
-"selection** even though those GitHub remotes are now public; "
-"`./init_repo.sh` does **not** pull them by default. **W2R / S2R remotes "
-"are not open**)"
-msgstr ""
-"`private`（配置文件仍把天机 / 珞石 / FiveAges 列在这里供**初始化选择**，尽管那些 GitHub 远端现已公开；"
-"`./init_repo.sh` **默认不会**拉取它们。**W2R / S2R 远端尚未开放**）
-
-#: ../../source/3-concepts/6-submodules_visibility.md:17
-#: de6b4bd5a3224f89945821390ad624c6
-msgid ""
-"`arms_ros2_control` `ocs2_wbc_controller`, `ocs2_humanoid`, "
-"`lina_planning`"
-msgstr "ocs2-wbc-controller, ocs2-humanoid, lina_planning"
-
-#: ../../source/3-concepts/6-submodules_visibility.md:17
-#: 340c032d2a1649ab98a61d7de74d7aa6
+#: 8a569ae4c8af4e6b81b6e06d24f5a8dd d8bbda548af245e9899d38f8bbe2904b
 msgid "`private`"
 msgstr "`private`"
 
+#: ../../source/3-concepts/6-submodules_visibility.md:17
+#: 7c2cf92ef1384e988ea7c0451dcb70d7
+msgid "`arms_ros2_control` `ocs2_wbc_controller`, `ocs2_humanoid`, `lina_planning`"
+msgstr "ocs2-wbc-controller, ocs2-humanoid, lina_planning"
+
 #: ../../source/3-concepts/6-submodules_visibility.md:48
-#: 78df9b4c67e34119964cf3d59a344d88
-msgid ""
-"If you need private nested modules, use a workspace/README that documents"
-" private access (`fa-deploy-ws`). Extra flags for that workspace are in "
-"its README after access."
+#: 9a4e6c53276b4ed0a387c30c0308fc79
+msgid "If you need private nested modules, use a workspace/README that documents private access (`fa-deploy-ws`). Extra flags for that workspace are in its README after access."
 msgstr "若需要私有嵌套模块，使用文档写明私有权限的工作区/README（`fa-deploy-ws`）。该工作区的额外参数在开通后的 README 里。"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:50
-#: a6e2230ffd554244947f2a3375cffa19
+#: 189c920455f4462a8da30716ccc5e2aa
 msgid "Adding a nested submodule (contributors)"
 msgstr "添加嵌套子模块（贡献者）"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:52
-#: 3b7729b3ec544596aaf127fcac2e56ec
+#: 3084fa4d3fb44baba628d762cbd54b4a
 msgid "Add it to the **parent** `.gitmodules` (Git INI)."
 msgstr "将其加入父仓库的 `.gitmodules`（Git 的 INI 格式）："
 
 #: ../../source/3-concepts/6-submodules_visibility.md:53
-#: 59657aee154d48a4934f00c523743113
+#: 771f9710a7b44d91b9eb49939f9f7de1
 msgid "Add one pipe line to `submodules_visibility.conf`."
 msgstr "在 `submodules_visibility.conf` 中加入一条竖线分隔的配置："
 
 #: ../../source/3-concepts/6-submodules_visibility.md:54
-#: 6a7e22e88693410192aa3a9bfa70bbca
+#: 249f425dc6dc4008a9ebd49e83c8934f
 msgid "Test with `./init_repo.sh` on a clean clone."
 msgstr "在干净的克隆中测试初始化"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:56
-#: 06341f88acbc4a1da5d01ac7a8d5f5ab
+#: 042a25c3a3b943c5914e7194f7874283
 msgid "Related"
 msgstr "相关"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:58
-#: f37d899811664405b3f35ea4c32df6e0
+#: e0c4bc2aec6a42d59459c8a390c4f647
 msgid "[Workspace Layout](2-workspace_layout.md)"
 msgstr "[工作区布局](2-workspace_layout.md)"
 
 #: ../../source/3-concepts/6-submodules_visibility.md:59
-#: e7324446e0ef4edf886ebd96307d4d29
+#: 20c2468670d045d0b144c6ecde523506
 msgid "[Source vs Deb](5-source_vs_deb.md)"
 msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 
@@ -348,10 +294,7 @@ msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 #~ msgid "**Private repositories** — FiveAges internal, require access"
 #~ msgstr "**私有仓库** — FiveAges 内部使用，需要访问权限"
 
-#~ msgid ""
-#~ "Without careful management, users would "
-#~ "encounter access errors when initializing "
-#~ "submodules."
+#~ msgid "Without careful management, users would encounter access errors when initializing submodules."
 #~ msgstr "如果管理不当，用户在初始化子模块时会遇到访问错误。"
 
 #~ msgid "Visibility Configuration"
@@ -372,10 +315,7 @@ msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 #~ msgid "Nested submodules marked `private` are skipped in `open-deploy-ws`"
 #~ msgstr "标记为 `private` 的嵌套子模块会在 `open-deploy-ws` 中被跳过"
 
-#~ msgid ""
-#~ "Users with private-repo access use "
-#~ "`fa-deploy-ws` (or init those "
-#~ "nested modules manually)"
+#~ msgid "Users with private-repo access use `fa-deploy-ws` (or init those nested modules manually)"
 #~ msgstr "有私有仓库权限的用户使用 `fa-deploy-ws`（或手动初始化这些嵌套模块）"
 
 #~ msgid "Public (open-deploy-ws)"
@@ -450,15 +390,13 @@ msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 
 #~ msgid ""
 #~ "# Public submodule (should work for everyone)\n"
-#~ "git submodule update --init "
-#~ "src/robot_descriptions/robot-descriptions-arx\n"
+#~ "git submodule update --init src/robot_descriptions/robot-descriptions-arx\n"
 #~ "\n"
 #~ "# Private submodule (requires access)\n"
 #~ "git submodule update --init src/robot-descriptions-fiveages\n"
 #~ msgstr ""
 #~ "# Public submodule (should work for everyone)\n"
-#~ "git submodule update --init "
-#~ "src/robot_descriptions/robot-descriptions-arx\n"
+#~ "git submodule update --init src/robot_descriptions/robot-descriptions-arx\n"
 #~ "\n"
 #~ "# Private submodule (requires access)\n"
 #~ "git submodule update --init src/robot-descriptions-fiveages\n"
@@ -574,15 +512,10 @@ msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 #~ msgid "**Use init scripts** — They respect visibility configuration"
 #~ msgstr "**使用初始化脚本** — 它们会遵守可见性配置"
 
-#~ msgid ""
-#~ "**Keep workspaces separate** — Use "
-#~ "open-deploy-ws for public, fa-"
-#~ "deploy-ws for private"
+#~ msgid "**Keep workspaces separate** — Use open-deploy-ws for public, fa-deploy-ws for private"
 #~ msgstr "**保持工作空间分离** — 公开内容用 open-deploy-ws，私有内容用 fa-deploy-ws"
 
-#~ msgid ""
-#~ "**Document access requirements** — Note "
-#~ "which features need private access"
+#~ msgid "**Document access requirements** — Note which features need private access"
 #~ msgstr "**记录访问要求** — 注明哪些功能需要私有访问权限"
 
 #~ msgid "Nested Submodules"
@@ -610,10 +543,7 @@ msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 #~ "    ├── ocs2-wbc-controller/   # Private\n"
 #~ "    └── ..."
 
-#~ msgid ""
-#~ "The init script handles nested "
-#~ "visibility automatically. If manually "
-#~ "initializing:"
+#~ msgid "The init script handles nested visibility automatically. If manually initializing:"
 #~ msgstr "初始化脚本会自动处理嵌套可见性。若手动初始化："
 
 #~ msgid ""
@@ -648,4 +578,10 @@ msgstr "[源码 vs Deb](5-source_vs_deb.md)"
 
 #~ msgid "src/parent-repo|path/to/new-package|public"
 #~ msgstr "src/parent-repo|path/to/new-package|public"
+
+#~ msgid "`manipulator/Tianji`, `manipulator/Rokae`, FiveAges `fiveages_w*` descriptions, `humanoid/Ubtech`"
+#~ msgstr "`manipulator/Tianji`、`manipulator/Rokae`、FiveAges `fiveages_w*` 描述、`humanoid/Ubtech`"
+
+#~ msgid "`private` (conf still lists Tianji / Rokae / FiveAges here for **init selection** even though those GitHub remotes are now public; `./init_repo.sh` does **not** pull them by default. **W2R / S2R remotes are not open**)"
+#~ msgstr "`private`（配置文件仍把天机 / 珞石 / FiveAges 列在这里供**初始化选择**，尽管那些 GitHub 远端现已公开；`./init_repo.sh` **默认不会**拉取它们。**W2R / S2R 远端尚未开放**"
 
