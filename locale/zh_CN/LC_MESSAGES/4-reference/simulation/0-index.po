@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 19:29+0800\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -17,72 +17,86 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/simulation/0-index.md:1
-#: efcf6b9bb6f1487da18429070e334517
+#: 3be2c2ca84b14782a2e3a9b0cec01042
 msgid "Simulation Reference"
 msgstr "仿真参考"
 
 #: ../../source/4-reference/simulation/0-index.md:3
-#: 50577259f6c64fd48ae6eaf0ffe12456
+#: 660082588e744049b682cd8bcad3f762
 msgid ""
 "This section is the reference for the simulation backends and their USD "
-"assets. It explains what each piece is, how the pieces fit, and which "
-"parameters or layouts are in the current trees. Step-by-step start, "
+"assets. It documents each component, how the components fit together, and"
+" the parameters and layouts in the current trees. Step-by-step start, "
 "launch, and first checks live in the How-To pages."
-msgstr "这一节是仿真后端和 USD 资产的参考：每块是什么、怎么拼在一起，以及当前树里的参数和布局。逐步启动、launch 和第一次检查写在 How-To 页面。"
+msgstr ""
+"本节是仿真后端及其 USD 资产的参考：记录每个组件的作用、组件之间的衔接关系，以及当前目录树中的参数与布局。逐步启动、launch "
+"和第一次检查写在 How-To 页面。"
 
 #: ../../source/4-reference/simulation/0-index.md:5
-#: 66897d96b956452f9d0f300622c61b90
+#: a42aa16314a64f1584520e93234f8ebc
 msgid ""
-"**FaSim** is NVIDIA Isaac Sim plus the same ROS 2 motion control stack "
-"used on the real robot, so motion can match hardware while the sim "
-"supplies ground truth. FaSim-Isaac provides the USD workspace and "
-"installs the OmniGraph extensions that start motion control inside Sim "
-"and drive a swerve chassis."
-msgstr ""
-"**FaSim** 是 NVIDIA Isaac Sim，再加上真机同一套 ROS 2 运控，所以运动可以跟硬件对齐，同时仿真还能给出真值"
-"。FaSim-Isaac 提供 USD 工作区，并安装在 Sim 里启动运控、驱动舵轮底盘的 OmniGraph 扩展。"
+"**FaSim** combines NVIDIA Isaac Sim with the same ROS 2 motion control "
+"stack used on the real robot, so motion matches hardware while the "
+"simulator supplies ground truth."
+msgstr "**FaSim** 将 NVIDIA Isaac Sim 与真机使用的同一套 ROS 2 运控结合起来，使运动与硬件对齐，同时由仿真器给出真值。"
 
-#: ../../source/4-reference/simulation/0-index.md:7
-#: 3114c584722148739f7cd1992c16a86d
-msgid "Isaac Sim reading order"
-msgstr "Isaac Sim 阅读顺序"
+#: ../../source/4-reference/simulation/0-index.md:6
+#: 954f2043defd4c31809e70bb50c7cd14
+msgid ""
+"**FaSim-Isaac** provides the USD workspace and installs the OmniGraph "
+"extensions that start motion control inside Sim and drive a swerve "
+"chassis."
+msgstr "**FaSim-Isaac** 提供 USD 工作区，并安装在 Sim 内启动运控、驱动舵轮底盘的 OmniGraph 扩展。"
 
-#: ../../source/4-reference/simulation/0-index.md:9
-#: be77852547654d82a4104139253cc338
+#: ../../source/4-reference/simulation/0-index.md:8
+#: 7011eea4801f48f58f90d6f7eccff9cc
+msgid "1. Isaac Sim reading order"
+msgstr "1. Isaac Sim 阅读顺序"
+
+#: ../../source/4-reference/simulation/0-index.md:10
+#: 54cb6303d7ca46b693a9249f9a187b46
 msgid ""
 "Use the pages in this order. Each page covers one layer and links to the "
 "detailed sections."
 msgstr "按这个顺序读。每一页讲一层，并链接到详细小节。"
 
-#: ../../source/4-reference/simulation/0-index.md:11
-#: 8c91bb12d269422a95e638f5e8f7efef
+#: ../../source/4-reference/simulation/0-index.md:12
+#: fafb47e690504eefa17ec3c04b1d70f9
 msgid ""
 "**Prepare the machine and start Sim** — [Isaac "
 "Sim](../../2-how_to/2-simulation/4-isaac_sim.md): `./init.sh`, "
 "`./run.sh`, and the first ROS 2 connection."
-msgstr "**准备机器并启动 Sim** — [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md)：`./init.sh`、`./run.sh`，以及第一次接入 ROS 2。"
+msgstr ""
+"**准备机器并启动 Sim** — [Isaac "
+"Sim](../../2-how_to/2-simulation/4-isaac_sim.md)：`./init.sh`、`./run.sh`，以及第一次接入"
+" ROS 2。"
 
-#: ../../source/4-reference/simulation/0-index.md:12
-#: ef248e24fda9425eb47d1f2d712b07e4
+#: ../../source/4-reference/simulation/0-index.md:13
+#: 7503012836c248879091846a6b7fb868
 msgid ""
 "**Robot USD assets** — [robot_usds](3-robot_usds.md): the `robots/` tree,"
 " its git submodules, and public versus private checkout."
-msgstr "**机器人 USD 资产** — [robot_usds](3-robot_usds.md)：`robots/` 目录、其中的 git 子模块，以及公开与私有检出。"
+msgstr ""
+"**机器人 USD 资产** — [robot_usds](3-robot_usds.md)：`robots/` 目录、其中的 git "
+"子模块，以及公开与私有检出。"
 
-#: ../../source/4-reference/simulation/0-index.md:13
-#: 1fac824389e24c6197fdf51bf3b741f5
+#: ../../source/4-reference/simulation/0-index.md:14
+#: dd21a8b7387b4663b2adbb6c144b06d4
 msgid ""
 "**FaSim extensions** — [FaSim-Isaac](2-fasim_isaac.md): how the `isaac` /"
 " `isaac_sim` hardware keys differ from the Kit extensions, then the [ROS "
-"2 Control extension](2-fasim_isaac.md#ros-2-control-extension) and the [swerve"
-" extension](2-fasim_isaac.md#swerve-extension)."
-msgstr "**FaSim 扩展** — [FaSim-Isaac](2-fasim_isaac.md)：`isaac` / `isaac_sim` 硬件键和 Kit 扩展有何不同，然后是 [ROS 2 Control 扩展](2-fasim_isaac.md#ros-2-control-extension) 和 [舵轮扩展](2-fasim_isaac.md#swerve-extension)。"
+"2 Control extension](2-fasim_isaac.md#3-ros-2-control-extension) and the "
+"[swerve extension](2-fasim_isaac.md#4-swerve-extension)."
+msgstr ""
+"**FaSim 扩展** — [FaSim-Isaac](2-fasim_isaac.md)：`isaac` / `isaac_sim` 硬件键和"
+" Kit 扩展有何不同，然后是 [ROS 2 Control 扩展](2-fasim_isaac.md#3-ros-2-control-"
+"extension) 和 [舵轮扩展](2-fasim_isaac.md#4-swerve-extension)。"
 
-#: ../../source/4-reference/simulation/0-index.md:14
-#: edff53e6053644eeab35f497b483508f
+#: ../../source/4-reference/simulation/0-index.md:15
+#: 2997223d96be4d618292061cb1446e89
 msgid ""
 "**Scenes and project layout** — [Environment assets](5-env_assets.md): "
 "public scenes, ArtVIP / LabUtopia components, and private project USD."
@@ -90,29 +104,31 @@ msgstr ""
 "**场景与项目布局** — [环境资产](5-env_assets.md)：公开场景、ArtVIP / LabUtopia 组件，以及私有项目 "
 "USD。"
 
-#: ../../source/4-reference/simulation/0-index.md:15
-#: 5451b47be111446d95ff8d14c0b77ca3
+#: ../../source/4-reference/simulation/0-index.md:16
+#: a1e073aae649462ea51c2cada8f874bc
 #, python-brace-format
 msgid ""
 "**Run, check, and debug** — [When it "
-"fails](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails) on the How-"
-"To page. For Clock and TF, see {ref}`Clock <fasim-clock>` and {ref}`TF "
-"<fasim-tf>` in the FaSim-Isaac reference."
+"fails](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails) on the "
+"How-To page. For Clock and TF, see {ref}`Clock <fasim-clock>` and "
+"{ref}`TF <fasim-tf>` in the FaSim-Isaac reference."
 msgstr ""
-"**运行、检查和排障** — How-To 页的 [出了问题](../../2-how_to/2-simulation/4-isaac_sim.md"
-"#when-it-fails)。Clock 和 TF 见 FaSim-Isaac 参考页的 {ref}`Clock <fasim-clock>` 和 "
-"{ref}`TF <fasim-tf>`。"
+"**运行、检查和排障** — How-To 页的 "
+"[出了问题](../../2-how_to/2-simulation/4-isaac_sim.md#when-it-fails)。Clock 和 "
+"TF 见 FaSim-Isaac 参考页的 {ref}`Clock <fasim-clock>` 和 {ref}`TF <fasim-tf>`。"
 
-#: ../../source/4-reference/simulation/0-index.md:17
-#: 800fb9353c1844a7b9d702099c6a8e5a
+#: ../../source/4-reference/simulation/0-index.md:18
+#: c3d5c3fc0d554e64865a58b01cf1b685
 msgid ""
 "Isaac Sim is the recommended backend. Gazebo remains available as an "
 "alternative: [Gazebo](1-gazebo.md), with steps in [Gazebo "
 "Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md)."
-msgstr "推荐使用 Isaac Sim。Gazebo 仍可作为备选：[Gazebo](1-gazebo.md)，步骤见 [Gazebo 仿真](../../2-how_to/2-simulation/3-gazebo_sim.md)。"
+msgstr ""
+"推荐使用 Isaac Sim。Gazebo 仍可作为备选：[Gazebo](1-gazebo.md)，步骤见 [Gazebo "
+"仿真](../../2-how_to/2-simulation/3-gazebo_sim.md)。"
 
-#: ../../source/4-reference/simulation/0-index.md:19
-#: ab47bc5aaf8b4aada2a96077e520345a
+#: ../../source/4-reference/simulation/0-index.md:20
+#: 4a8e93c3df1241e9964fb0f1db131538
 msgid ""
 "Isaac Sim **datagen** (USD → orchestration → LeRobot export): [Synthetic "
 "Data](../../2-how_to/7-synthetic_data/0-index.md)."
@@ -120,150 +136,160 @@ msgstr ""
 "Isaac Sim **数据采集**（USD → 编排 → LeRobot "
 "导出）：[合成数据](../../2-how_to/7-synthetic_data/0-index.md)。"
 
-#: ../../source/4-reference/simulation/0-index.md:21
-#: 92915c6d79404eddbc9823a4fff28866
-msgid "In This Section"
-msgstr "本节内容"
+#: ../../source/4-reference/simulation/0-index.md:22
+#: ad81e9d21a124d39a5e0b961b426881f
+msgid "2. In This Section"
+msgstr "2. 本节内容"
 
-#: ../../source/4-reference/simulation/0-index.md:32
-#: d883319334c44bb69f7e35ecf7dda331
-msgid "Quick Comparison"
-msgstr "快速对比"
+#: ../../source/4-reference/simulation/0-index.md:33
+#: 130c5c2ccac54d48a57523356a9ce19b
+msgid "3. Quick Comparison"
+msgstr "3. 快速对比"
 
-#: ../../source/4-reference/simulation/0-index.md:34
-#: d8621a629a3f4b6b91f990a54dc43aef
+#: ../../source/4-reference/simulation/0-index.md:35
+#: 24539903619049fea1665af970bc2722
 msgid ""
 "Isaac Sim is the recommended path. The table below compares Isaac Sim "
 "with the Mock and Gazebo backends."
 msgstr "推荐路径是 Isaac Sim。下表对比 Isaac Sim 与 Mock、Gazebo 后端。"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: d5bb9f35442646e4adfa036a3c04a684
+#: ../../source/4-reference/simulation/0-index.md:24
+#: fc34703cc3db4764a27bc5c6f255afcf
 msgid "Aspect"
 msgstr "方面"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: eb45bb8f72af4946b328792532b738ba
+#: ../../source/4-reference/simulation/0-index.md:24
+#: c754800c8c7a487cb7b1ed3b911cb65a
 msgid "Mock"
 msgstr "Mock"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: f0123459df6d4f608e6825ac4801e998
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 82adc09f19254982aae25a21ab3f6e10
 msgid "Gazebo"
 msgstr "Gazebo"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: e32739ded5d44d2fb9533583d569c36e
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 7ee86e2afaca45198cc7416fd51aa762
 msgid "Isaac"
 msgstr "Isaac"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 227fbd5eb3444dd5ae7389772181a465
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 7d492633a7aa446fa7bb55d455598118
 msgid "Physics"
 msgstr "物理"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 3d181ba92f95488e9031870c60a62258 665046d12866408aa96755c63a7907cf
-#: cee0f6f324f24104bb11d50fba124302
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 4243d319d8fd4ac4ab7365f1a5a43b61 5455f1fcea674efd82c0a4d3c30512b7
+#: b6db067ffdfb40818b8d314a380817ea
 msgid "No"
 msgstr "否"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 189d489207dd4bfdb135b1d0faf0f31a
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 976189d352a74a65900ea34ef4fc578a
 msgid "Yes"
 msgstr "是"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 06a729fb4d7a4256bea2a2ef62d81a43
+#: ../../source/4-reference/simulation/0-index.md:24
+#: b6bb1a279cf34ee2852158faa695648d
 msgid "Yes (PhysX or Newton, chosen in `./run.sh`)"
 msgstr "有（PhysX 或 Newton，在 `./run.sh` 里选）"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: e2b07df351f243dfa2cd9df3faa5f56f
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 9fd7fdcace39425cac33161a754bc1d3
 msgid "Rendering"
 msgstr "渲染"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 81a72aedc61d4df1b664caba51e145c4
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 3443bde15b5f40d8a8e28a5244a915b8
 msgid "RViz only"
 msgstr "仅 RViz"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: d342da44252c4a47a8d97f619bdb4869
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 2a3d207cd62e4a888d29e8c0d70ee62b
 msgid "Basic"
 msgstr "基本用法"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 7351e96afab64a08861a16e3c4f9e5b5
+#: ../../source/4-reference/simulation/0-index.md:24
+#: f76711b5454a486fa82c4edb596b50b1
 msgid "Photorealistic"
 msgstr "照片级真实感"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 0a0ffc8b10ca45ff9c6a9bd9b4c4b032
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 5306755f985946708cb7283e47f547d4
 msgid "Setup"
 msgstr "设置"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 005b59d799e84a2dbdb272eeabc5a2ba
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 10e8432ff7fa4faf929c61fd1aac64ba
 msgid "None"
 msgstr "无"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 367e0b5cd3ae4cf5a3155f8bdafa898c
+#: ../../source/4-reference/simulation/0-index.md:24
+#: d759c3fd05b241aba0be83a10af8de3a
 msgid "`apt install`"
 msgstr "`apt install`"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 587e4198d05441c5b50f82603240d418
+#: ../../source/4-reference/simulation/0-index.md:24
+#: ccb33a7761714b27969a5b564e3f5621
 msgid "FaSim-Isaac `./init.sh` + `./run.sh`"
 msgstr "FaSim-Isaac `./init.sh` + `./run.sh`"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: d1f0c089eb0c4c60880d71c0d8de6868
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 5ee957b6df374c428fb65bf67265c98e
 msgid "Speed"
 msgstr "速度"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 861f787dc68e4679adfd5730fd5f9f7f
+#: ../../source/4-reference/simulation/0-index.md:24
+#: e76f4f7d5d22408e8eea96ed4b8390a6
 msgid "Real-time"
 msgstr "实时"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: d0ff3c5348254b2c940a26e05f5e12f7
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 68efe27817294c968cfba2f74ba194f0
 msgid "~Real-time"
 msgstr "接近实时"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: 387083239f00499bb9b3010b8689e444
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 9c8dfb317738412ca005e4d073a26a1e
 msgid "Configurable"
 msgstr "可配置"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: ae8a1a795bf84f6aa2b339c6b26010ed
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 064e0dadd0624e1db19e6a1a1d9618db
 msgid "USD support"
 msgstr "USD 支持"
 
-#: ../../source/4-reference/simulation/0-index.md:23
-#: c4136a1dac7341cd9f1e0c1f5c5d6225
+#: ../../source/4-reference/simulation/0-index.md:24
+#: 3d7c28e4ebfc43cf94098071fcfc44c8
 msgid "Native"
 msgstr "原生"
 
-#: ../../source/4-reference/simulation/0-index.md:42
-#: c498e34ae9fc413499e1bf0c6e4dca25
+#: ../../source/4-reference/simulation/0-index.md:45
+#: baff050d343d40a296edb66639318c79
 msgid "Isaac Sim Requirements"
 msgstr "Isaac Sim 要求"
 
-#: ../../source/4-reference/simulation/0-index.md:45
-#: a7f38e80cb944a2586747288a9477cbb
+#: ../../source/4-reference/simulation/0-index.md:48
+#: 49bb12e4144744aca975aeef05f9ed2c
+msgid "Isaac Sim integration uses **FaSim-Isaac** (`./init.sh`, `./run.sh`)."
+msgstr "Isaac Sim 集成使用 **FaSim-Isaac**（`./init.sh`、`./run.sh`）。"
+
+#: ../../source/4-reference/simulation/0-index.md:49
+#: 5d2db430a19d47c099c79691e0f3e660
+msgid "Default path is `ISAACSIM_DIR` (`~/isaacsim`)."
+msgstr "默认路径是 `ISAACSIM_DIR`（`~/isaacsim`）。"
+
+#: ../../source/4-reference/simulation/0-index.md:50
+#: 383610b9d5a24bffbac008d7281be7f2
 msgid ""
-"Isaac Sim integration uses **FaSim-Isaac** (`./init.sh`, `./run.sh`). "
-"Default path is `ISAACSIM_DIR` (`~/isaacsim`); the optional ROS 2 overlay"
-" version comes from FaSim config / the init menu. See [FaSim-"
-"Isaac](2-fasim_isaac.md)."
-msgstr ""
-"Isaac Sim 集成使用 **FaSim-Isaac**（`./init.sh`、`./run.sh`）。默认路径是 "
-"`ISAACSIM_DIR`（`~/isaacsim`）；版本来自 FaSim 配置 / init 菜单。见 [FaSim-"
-"Isaac](2-fasim_isaac.md)。"
+"The optional ROS 2 overlay version comes from FaSim config / the init "
+"menu."
+msgstr "可选的 ROS 2 overlay 版本来自 FaSim 配置 / init 菜单。"
+
+#: ../../source/4-reference/simulation/0-index.md:51
+#: 64091bd325c14c20bafe61f4ee21c71c
+msgid "See [FaSim-Isaac](2-fasim_isaac.md)."
+msgstr "见 [FaSim-Isaac](2-fasim_isaac.md)。"
 
 #~ msgid "Omniverse"
 #~ msgstr "Omniverse"
@@ -328,11 +354,23 @@ msgstr ""
 #~ msgid "Yes (PhysX)"
 #~ msgstr "是（PhysX）"
 
-
 #~ msgid ""
 #~ "Use the pages in this order. Each"
 #~ " one points at a specific section "
 #~ "when you need more detail; they do"
 #~ " not repeat the full mechanism."
 #~ msgstr "按这个顺序读。需要细节时，各页会链到具体小节，而不是把整套机制再讲一遍。"
+
+#~ msgid ""
+#~ "Isaac Sim integration uses **FaSim-"
+#~ "Isaac** (`./init.sh`, `./run.sh`). Default "
+#~ "path is `ISAACSIM_DIR` (`~/isaacsim`); the "
+#~ "optional ROS 2 overlay version comes "
+#~ "from FaSim config / the init menu."
+#~ " See [FaSim-Isaac](2-fasim_isaac.md)."
+#~ msgstr ""
+#~ "Isaac Sim 集成使用 **FaSim-"
+#~ "Isaac**（`./init.sh`、`./run.sh`）。默认路径是 "
+#~ "`ISAACSIM_DIR`（`~/isaacsim`）；版本来自 FaSim 配置 / "
+#~ "init 菜单。见 [FaSim-Isaac](2-fasim_isaac.md)。"
 

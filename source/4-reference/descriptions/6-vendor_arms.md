@@ -1,9 +1,9 @@
 # Vendor Arms
 
-Vendor description packages registered in [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md): standalone manipulators and vendor wheeled humanoids.
+This page lists vendor description packages registered in [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions/blob/main/README.md), covering standalone manipulators and vendor wheeled humanoids.
 
 - **Public remotes:** [robot-descriptions-tianji](https://github.com/fiveages-sim/robot-descriptions-tianji), [robot-descriptions-rokae](https://github.com/fiveages-sim/robot-descriptions-rokae), [robot-descriptions-gento](https://github.com/fiveages-sim/robot-descriptions-gento), and [agibot-g2-description](https://github.com/fiveages-sim/agibot-g2-description).
-- **Private remotes:** Fairino (`robot-descriptions-fairino`). After access, follow that package README.
+- **Private remotes:** Fairino (`robot-descriptions-fairino`). After gaining access, follow that package's README.
 - **`hardware:=`:** `mock_components`, `gz`, `isaac`, `isaac_sim`, `motrix_sim`, or `real`. See [robot_common_launch](2-common.md).
 
 ```{admonition} Source of truth
@@ -24,17 +24,17 @@ Vendor description packages registered in [robot_descriptions](https://github.co
 | Agibot G2 | `humanoid/Agibot/agibot_g2_description` | [agibot-g2-description](https://github.com/fiveages-sim/agibot-g2-description) | Public |
 | Rokae INEX | `humanoid/Rokae/rokae_inex_description` | [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions) | In-tree |
 
-Packages named on those public READMEs / umbrella tables:
+Packages listed in those public READMEs and umbrella tables:
 
 - Tianji: `m6_ccs_description`, `m6_srs_description`, `m20s_ccs_description`, `m6s_lite_ccs_description`, `marvin_pro_description`
-- Rokae arms: `ar5_srs_description`, `ar5_ccs_description`; INEX is the wheel humanoid at `humanoid/Rokae`
-- Gento: `gento_skye_description`, `gento_luna_description`; Linkhou S2 v2 + Tianji M6-CCS / M6S Lite
+- Rokae arms: `ar5_srs_description`, `ar5_ccs_description`; INEX is the wheeled humanoid at `humanoid/Rokae`
+- Gento: `gento_skye_description`, `gento_luna_description` (Linkhou S2 v2 + Tianji M6-CCS / M6S Lite)
 - Fairino: ART7 dual-arm (private remote)
 - Agibot G2: humanoid description
 
-Launch and xacro details are in the public package READMEs above. For a private remote, follow that package README after access.
+Launch and xacro details are in the public package READMEs above. For a private remote, follow that package's README after gaining access.
 
-## Related
+## 1. Related
 
 - [robot_descriptions](1-robot_descriptions.md)
 - [robot_common_launch](2-common.md)

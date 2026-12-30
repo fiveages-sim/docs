@@ -2,13 +2,11 @@
 
 CAN FD hardware interface plugin for JX motors in cyclic synchronous position (CSP) mode.
 
-**Repository:** [fiveages-sim/juxie-ros2-control](https://github.com/fiveages-sim/juxie-ros2-control) · [README](https://github.com/fiveages-sim/juxie-ros2-control/blob/main/README.md)
+- **Repository:** [fiveages-sim/juxie-ros2-control](https://github.com/fiveages-sim/juxie-ros2-control) · [README](https://github.com/fiveages-sim/juxie-ros2-control/blob/main/README.md)
+- **Plugin:** `juxie_ros2_control/JxHardware`
+- **Parameter scope:** All parameters apply at startup only. See [Hardware Interfaces](0-index.md) for how to read **Startup only** and **Runtime**.
 
-**Plugin:** `juxie_ros2_control/JxHardware`. All parameters apply at startup only.
-
-How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
-
-## Parameters
+## 1. Parameters
 
 All rows in this table are **Startup only**.
 

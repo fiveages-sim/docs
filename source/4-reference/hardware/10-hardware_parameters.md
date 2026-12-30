@@ -2,7 +2,9 @@
 
 This page summarizes configurable parameters across the FiveAges deployment stack and `ros2_control` hardware interfaces, organized by hardware category, with each parameter's meaning, location, and when it takes effect.
 
-- **Startup**: requires a restart after editing. Deployment-layer real-hardware parameters live under `hardware:` in `config/robot.local.yaml` and are injected only on real hardware. Parameters marked `xacro` are preconfigured in the robot description package and normally do not need changes during routine deployment; edit the corresponding `*.ros2_control.xacro` when customizing.
+- **Startup**: requires a restart after editing.
+  - Deployment-layer real-hardware parameters live under `hardware:` in `config/robot.local.yaml` and are injected only on real hardware.
+  - Parameters marked `xacro` are preconfigured in the robot description package and normally do not need changes during routine deployment; edit the corresponding `*.ros2_control.xacro` when customizing.
 - **Runtime**: declared as ROS parameters by the driver and tunable online via `ros2 param set /<hardware_node> <param> <value>`.
 
 ---

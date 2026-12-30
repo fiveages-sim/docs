@@ -6,14 +6,14 @@ ROS 2 3D visualization library built on Viser. Launch it from **fa-py-libraries*
 
 **README:** [README.md](https://github.com/fiveages-sim/ros2-viser/blob/main/README.md)
 
-## Purpose
+## 1. Purpose
 
-- Subscribe robot URDF from `/robot_description`
-- Show joint state in a Viser 3D view
-- Optional FSM and gripper panels
-- All ROS 2 I/O goes through **`ros2_robot_interface`** (the visualizer creates an internal `ROS2RobotInterface`)
+- Subscribe to the robot URDF from `/robot_description`
+- Show joint states in a Viser 3D view
+- Display optional FSM and gripper panels
+- Route all ROS 2 I/O through **`ros2_robot_interface`** (the visualizer creates an internal `ROS2RobotInterface`)
 
-## Primary launch (fa-py-libraries)
+## 2. Primary launch (fa-py-libraries)
 
 This is the supported operator path:
 
@@ -24,22 +24,24 @@ cd fa-py-libraries
 ./run.sh viser
 ```
 
-`./run.sh` with no arguments opens a menu; item 1 is `ros2-viser launch`. See [fa-py-libraries](2-fa_py_libraries.md).
+Running `./run.sh` with no arguments opens a menu where item 1 is `ros2-viser launch`. See [fa-py-libraries](2-fa_py_libraries.md).
 
-lerobot_ros2 and robot_action_composer declare an optional PyPI dependency `viser>=0.2`, which installs the upstream `viser` library for the grasp-generation UI. Run ros2-viser itself with `./run.sh viser` from fa-py-libraries.
+- `lerobot_ros2` and `robot_action_composer` declare an optional PyPI dependency `viser>=0.2`, which installs the upstream `viser` library for the grasp-generation UI.
+- Run `ros2-viser` itself with `./run.sh viser` from `fa-py-libraries`.
 
-## Library install (package development)
+## 3. Library install (package development)
 
-When you are working on the `ros2-viser` tree itself (from the README):
+When working directly on the `ros2-viser` source tree (per the README):
 
 ```bash
 cd ros2-viser
 pip install -e .
 ```
 
-Requires `ros2-robot-interface` in the same environment. For normal use, run ros2-viser from the deploy workspace or fa-py-libraries.
+- Requires `ros2-robot-interface` in the same environment.
+- For normal use, run `ros2-viser` from the deploy workspace or `fa-py-libraries`.
 
-## Embedding (README API)
+## 4. Embedding (README API)
 
 Embed the visualizer with `ROS2ViserVisualizer` and `ROS2ViserConfig`:
 
@@ -64,9 +66,12 @@ except KeyboardInterrupt:
 
 Config fields documented in the README: `robot_description_topic`, `joint_states_topic`, `root_node_name`, `update_rate`, `auto_connect`, `enable_fsm_panel`, `enable_gripper_panel`.
 
-Needs `/robot_description` and `/joint_states` publishing. Joint names must match the URDF.
+Requirements:
 
-## Related
+- `/robot_description` and `/joint_states` must be actively published.
+- Joint names must match the URDF.
+
+## 5. Related
 
 - [fa-py-libraries](2-fa_py_libraries.md) — primary `./run.sh viser` launcher
 - [ros2_robot_interface](1-ros2_robot_interface.md)

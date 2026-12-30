@@ -65,7 +65,7 @@ Unload and reload the controller to change these.
 
 One place for behavior that several controllers share in `libraries/arms_controller_common/`. MoveJ YAML keys are on the [Basic Joint Controller](../../4-reference/controllers/8-ros2_parameters.md) parameter table (the primary MoveJ page). **OCS2 Arm Controller** README FSM is HOME / HOLD / OCS2; it constructs `StateMoveJ` for canonical command `4` (and IK MoveL when `lina_planning` is present) but does not treat MoveJ as a README first-class mode.
 
-Shared FSM names on the reference page (Home, Hold, and which section holds the MoveJ table): [Shared FSM parameters](../../4-reference/controllers/8-ros2_parameters.md#shared-fsm-parameters).
+Shared FSM names on the reference page (Home, Hold, and which section holds the MoveJ table): [Shared FSM parameters](../../4-reference/controllers/8-ros2_parameters.md#2-shared-fsm-parameters).
 
 motion control layering (controller vs hardware interface, split body vs full body) stays on the existing pages — [Terminology](../../3-concepts/8-terminology.md), [ros2_control here](../../3-concepts/1-ros2_control_here.md), [Split body vs full body](../../3-concepts/7-split_vs_wbc.md), [Hardware Interfaces](../../4-reference/hardware/0-index.md). The internal Feishu motion-control architecture diagram is whiteboard-only and is not redrawn here.
 

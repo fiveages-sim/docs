@@ -2,9 +2,12 @@
 
 This section documents ros2_control **hardware interfaces** — plugins that talk to the bus, vendor SDK, or simulation.
 
-Public plugins live under [arms_ros2_control `hardwares/`](https://github.com/fiveages-sim/arms_ros2_control/blob/main/.gitmodules) (plus in-tree `topic_based_ros2_control`). Use the plugin class from that robot’s `xacro/ros2_control/*.xacro`. Each public driver page has the intro (plugin class, repo) and its `<param>` tables.
+Public plugins live under [arms_ros2_control `hardwares/`](https://github.com/fiveages-sim/arms_ros2_control/blob/main/.gitmodules), plus in-tree `topic_based_ros2_control`.
 
-## Terminology
+- Use the plugin class from that robot’s `xacro/ros2_control/*.xacro`.
+- Each public driver page has the intro (plugin class, repo) and its `<param>` tables.
+
+## 1. Terminology
 
 Full mapping: [Terminology](../../3-concepts/8-terminology.md).
 
@@ -20,7 +23,7 @@ Full mapping: [Terminology](../../3-concepts/8-terminology.md).
 
 Plugin class names, `type` / `left_type` / `right_type`, and `hardware:=` stay as code.
 
-## Overview
+## 2. Overview
 
 Hardware interfaces bridge ROS 2 controllers to the bus or vendor SDK:
 
@@ -41,9 +44,11 @@ Launch `hardware:=` chooses which plugin the robot xacro instantiates: [ros2_con
 ```
 
 (how-to-read-the-tables)=
-## How to read the tables
+## 3. How to read the tables
 
-These are URDF / xacro `<param>` entries under `<ros2_control><hardware>`, loaded in the plugin `on_init`. Plugins that also declare them as ROS 2 node parameters (ARX, HighTorque, Marvin, and some dexterous hands) expose them to `ros2 param list`.
+These are URDF / xacro `<param>` entries under `<ros2_control><hardware>`, loaded in the plugin `on_init`.
+
+Plugins that also declare them as ROS 2 node parameters expose them to `ros2 param list`: ARX, HighTorque, Marvin, and some dexterous hands.
 
 Each table shows whether a parameter applies at **Startup only** or at **Runtime**, using a **When** column, a section heading, or a note above the table.
 
@@ -56,7 +61,7 @@ To build specific hardware plugins from source, see [`hardwares/README.md`](http
 
 How to inspect: [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md).
 
-## Simulation keys
+## 4. Simulation keys
 
 `mock_components`, `gz`, and `isaac` are `hardware:=` launch values. The robot xacro maps each one to a simulation plugin:
 
@@ -69,7 +74,7 @@ How to inspect: [Configure ROS 2 controller parameters](../../2-how_to/4-control
 
 How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md). Joint layout and topic names come from that robot’s `xacro/ros2_control/*.xacro`. Isaac topic `<param>` table: [topic_based_ros2_control](1-topic_based.md).
 
-## In This Section
+## 5. In This Section
 
 ```{toctree}
 :maxdepth: 1
@@ -86,7 +91,7 @@ How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac
 10-hardware_parameters
 ```
 
-## Public Hardware Interfaces
+## 6. Public Hardware Interfaces
 
 | Package | Bus | Plugins / robots |
 |---------|-----|------------------|
@@ -101,7 +106,7 @@ How-to: [Gazebo Simulation](../../2-how_to/2-simulation/3-gazebo_sim.md), [Isaac
 | [juxie-ros2-control](9-juxie.md) | CAN FD | JX CSP |
 | [rokae-ros2-control](https://github.com/fiveages-sim/rokae-ros2-control) | TCP | Rokae collaborative arms. Parameters: [Configurable Hardware Parameters §2.2](10-hardware_parameters.md) |
 
-## Private Hardware Interfaces
+## 7. Private Hardware Interfaces
 
 The source of these packages is in private repositories. `inex_ros2_control`, `eyou_canfd_ros2_control`, and `wuji_ros2_control` ship in the `ros-jazzy-arms-ros2-control-full` deb; their features and configuration are described below.
 
@@ -114,7 +119,7 @@ The source of these packages is in private repositories. `inex_ros2_control`, `e
 | [`dexcap_ros2_control`](../../2-how_to/5-teleoperation/8-dexcap_teleop.md) | Custom | DexCap V4 |
 | `fairino_ros2_control` | ART SDK | Fairino arms |
 
-### iNex (`inex_ros2_control`)
+### 7.1 iNex (`inex_ros2_control`)
 
 Plugin `inex_ros2_control/InexSystemHardware` controls one seven-axis Rokae AR5 arm per hardware instance through the iNexus client SDK.
 
@@ -122,22 +127,35 @@ Plugin `inex_ros2_control/InexSystemHardware` controls one seven-axis Rokae AR5 
 - Command interface: `position` (rad), streamed as ServoJ at 1 kHz.
 - Modes: joint position and joint impedance. Both stream position targets.
 
-The package also provides end-tool plugins for LinkerHand O6, L6, and O7 over the iNexus end-tool CAN passthrough or RS485 Modbus RTU, and an AG2F-90D gripper plugin over the end-tool Modbus RTU. Select the end-tool link with `left_ee_drive_type` / `right_ee_drive_type` (`inex_can` or `inex_rs485`).
+The package also provides end-tool plugins:
 
-Set the startup mode with `arm_ctrl_mode` (`position` or `joint_impedance`) and the joint stiffness with `inex_left_joint_stiffness` / `inex_right_joint_stiffness` under `hardware:` in `config/robot.local.yaml`. Switch between `POSITION` and `JOINT_IMPEDANCE` at runtime with the `ctrl_mode` parameter on `/<hardware_name>_mode_control`, or with the `set_joint_impedance` service. Full list: [Configurable Hardware Parameters §2.3](10-hardware_parameters.md).
+- LinkerHand O6, L6, and O7, over the iNexus end-tool CAN passthrough or RS485 Modbus RTU
+- AG2F-90D gripper, over the end-tool Modbus RTU
 
-### Eyou CAN FD (`eyou_canfd_ros2_control`)
+Select the end-tool link with `left_ee_drive_type` / `right_ee_drive_type` (`inex_can` or `inex_rs485`).
+
+- Set the startup mode with `arm_ctrl_mode` (`position` or `joint_impedance`) and the joint stiffness with `inex_left_joint_stiffness` / `inex_right_joint_stiffness` under `hardware:` in `config/robot.local.yaml`.
+- Switch between `POSITION` and `JOINT_IMPEDANCE` at runtime with the `ctrl_mode` parameter on `/<hardware_name>_mode_control`, or with the `set_joint_impedance` service.
+
+Full list: [Configurable Hardware Parameters §2.3](10-hardware_parameters.md).
+
+### 7.2 Eyou CAN FD (`eyou_canfd_ros2_control`)
 
 Plugin `eyou_canfd_ros2_control/EyouHardware` drives up to 6 Eyou PHU joints over Linux SocketCAN (CAN FD) in cyclic synchronous position (CSP) mode.
 
 - Command interface: `position` (rad).
 - State interfaces: `position` (rad), `velocity` (rad/s), and `effort` (a ratio of the drive rated torque, not Nm).
 
-The CAN thread resamples position commands and uses Ruckig to generate a trajectory within the velocity, acceleration, and jerk limits. When commands stop or become invalid, the driver runs a controlled stop and holds position. `/eyou/status` reports the driver state, and the `/eyou/clear_fault_and_enable` service (`std_srvs/Trigger`) requests recovery from `fault` or `holding`.
+Runtime behavior and ROS 2 interfaces:
+
+- The CAN thread resamples position commands and uses Ruckig to generate a trajectory within the velocity, acceleration, and jerk limits.
+- When commands stop or become invalid, the driver runs a controlled stop and holds position.
+- `/eyou/status` reports the driver state.
+- The `/eyou/clear_fault_and_enable` service (`std_srvs/Trigger`) requests recovery from `fault` or `holding`.
 
 Configuration is in the robot `ros2_control` `<hardware>` block. `motor_ids` is required, and the joint order must match `motor_ids` and the per-axis lists. Full list: [Configurable Hardware Parameters §3.2](10-hardware_parameters.md).
 
-### Wuji Hand 2 (`wuji_ros2_control`)
+### 7.3 Wuji Hand 2 (`wuji_ros2_control`)
 
 Plugin `wuji_ros2_control/WujiHand2Hardware` drives the Wuji Hand 2 over Ethernet through the Wuji C SDK.
 
@@ -161,7 +179,7 @@ ros2 launch wuji_ros2_control hands2.launch.py hardware:=real
 
 See also [Wuji Hand hardware interface](../teleop/7-wuji_hand_hi.md).
 
-## Common operations
+## 8. Common operations
 
 ```bash
 ros2 control list_hardware_interfaces
@@ -173,7 +191,7 @@ A hardware `<param>` appears on `ros2 param list` when the plugin also declares 
 
 For controller-level configuration and OCS2 task files (`{robot}_description/config/ocs2/*.info`), see [Controller ROS 2 parameters](../controllers/8-ros2_parameters.md).
 
-## Related
+## 9. Related
 
 - [Configurable Hardware Parameters](10-hardware_parameters.md)
 - [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)

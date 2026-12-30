@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 08:17+0000\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -21,57 +21,84 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/teleop/0-index.md:1
-#: ea954ba7979c4680853c4c257f27d313
+#: 3f56e543583b41ea9c86e1aca1bfa484
 msgid "Teleoperation Reference"
 msgstr "遥操作参考"
 
 #: ../../source/4-reference/teleop/0-index.md:3
-#: 301610214ca9417099ee10bb572b8d2b
+#: 1b9acad2c8814a3f9fab67fe152aa71d
 msgid "This section documents the teleoperation systems."
 msgstr "本节介绍遥操作系统。"
 
 #: ../../source/4-reference/teleop/0-index.md:5
-#: 97e98761a4134fc9a47c4610efe1060d
-msgid "Overview"
-msgstr "概述"
+#: 0c8d225746834387af2c59afb06a5870
+msgid "1. Overview"
+msgstr "1. 概述"
 
 #: ../../source/4-reference/teleop/0-index.md:7
-#: 6e58a3d5ae59416790671869044363c6
+#: a3a8270fff1348b1b8b59c4a2cd467a2
+msgid "The stack supports several teleoperation inputs, each with its own role:"
+msgstr "本系统支持多种遥操作输入，各有各的职责："
+
+#: ../../source/4-reference/teleop/0-index.md:9
+#: 2a905bf81f754a87a33799bfe52423f3
+msgid "Supplying **end-effector pose**"
+msgstr "提供**末端位姿**"
+
+#: ../../source/4-reference/teleop/0-index.md:10
+#: 2ee9bcf781d54361861fd5672275e790
+msgid "Following in **joint space**"
+msgstr "在**关节空间**跟随"
+
+#: ../../source/4-reference/teleop/0-index.md:11
+#: d721ebc11cfd4a37b34ef47ebb651aad
+msgid "Driving **fingers or grippers**"
+msgstr "驱动**手指或夹爪**"
+
+#: ../../source/4-reference/teleop/0-index.md:12
+#: 37503c0806e34a9a94aee56579fa7860
+msgid "Sending **enable / pause / FSM** assists"
+msgstr "发送**使能 / 暂停 / FSM** 辅助"
+
+#: ../../source/4-reference/teleop/0-index.md:14
+#: d6f5bf458ebd4ae68b03423d46ab83bb
 msgid ""
-"The stack supports several teleoperation inputs. Each one has its own "
-"role: some supply **end-effector pose**, some follow in **joint space**, "
-"some drive **fingers or grippers**, and some send **enable / pause / "
-"FSM** assists. For a first run, use "
-"[VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) or a [game "
+"For a first run, use [VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) "
+"or a [game "
 "controller](../../2-how_to/5-teleoperation/9-joystick_teleop.md)."
 msgstr ""
-"本系统支持多种遥操作输入，各有各的用途：有的提供**末端位姿**，有的在**关节空间**跟随，有的驱动**手指或夹爪**，有的发送**使能 / 暂停 / "
-"FSM** 辅助。第一次上手，用 [VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) 或 "
+"第一次上手，请使用 [VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) 或 "
 "[游戏手柄](../../2-how_to/5-teleoperation/9-joystick_teleop.md)。"
 
-#: ../../source/4-reference/teleop/0-index.md 490b7d0f7f3c41838868ec371563a770
+#: ../../source/4-reference/teleop/0-index.md
+#: 67efb13279354908b84b11f5744e2ca9
 msgid "Method"
 msgstr "方法"
 
-#: ../../source/4-reference/teleop/0-index.md a21c1f20e3d24229971de1d00cd18b89
+#: ../../source/4-reference/teleop/0-index.md
+#: f321911704954bf2878f770492ecddaa
 msgid "Input"
 msgstr "输入"
 
-#: ../../source/4-reference/teleop/0-index.md 6a8e1e919c41499090754ccc1767f7f8
+#: ../../source/4-reference/teleop/0-index.md
+#: 797fa6a998374960ab6fa99a9c793550
 msgid "Role"
 msgstr "职责"
 
-#: ../../source/4-reference/teleop/0-index.md c150e6e9c9ca4b83a6c9583f99c1ae65
+#: ../../source/4-reference/teleop/0-index.md
+#: 56a2a04f89234578a9fb5dec35b28932
 msgid "VR"
 msgstr "VR"
 
-#: ../../source/4-reference/teleop/0-index.md 013f4197e91644d1982097781610c9c2
+#: ../../source/4-reference/teleop/0-index.md
+#: cb6163173e0540a792827ac54fd78d3c
 msgid ""
 "Headset (Pico Enterprise / consumer, Meta Quest), controllers or optical "
 "hand tracking"
 msgstr "头显（Pico 企业版 / 消费版、Meta Quest），手柄或光学手部追踪"
 
-#: ../../source/4-reference/teleop/0-index.md b6fff1cc9c0b4b4c88f03143f910abf3
+#: ../../source/4-reference/teleop/0-index.md
+#: a83b53dfd35d4fb19cc5aec331833f0a
 #, python-brace-format
 msgid ""
 "Controller path (`./run.sh vr`, `./run.sh vr-xrt`): end-effector pose, "
@@ -83,125 +110,160 @@ msgstr ""
 "vr-xrt wrist`、`./run.sh vr-hand`）：光学腕六自由度和空手手势 — {ref}`手部追踪 <vr-hand-"
 "tracking>`。"
 
-#: ../../source/4-reference/teleop/0-index.md f26e97282d1f486f8b163224292c084f
+#: ../../source/4-reference/teleop/0-index.md
+#: 68fe44e142474770ac84162a1d0a7002
 msgid "Game controller"
 msgstr "游戏手柄"
 
-#: ../../source/4-reference/teleop/0-index.md aa5b0cf3215444b0abf17c9ef2e4a3bf
+#: ../../source/4-reference/teleop/0-index.md
+#: 6502402c00164122a3008d3a129d8d9f
 msgid "Joystick / gamepad (`arms_teleop`)"
 msgstr "摇杆 / 游戏手柄（`arms_teleop`）"
 
-#: ../../source/4-reference/teleop/0-index.md 672b63f5837d44429628e872b160c1bf
+#: ../../source/4-reference/teleop/0-index.md
+#: d1ddcd4fbcad442c83c8aa33a95b2fcb
 msgid ""
 "Arm velocity via `control_input` → twist; chassis `/cmd_vel` in chassis "
 "mode"
 msgstr "通过 `control_input` → twist 控制手臂速度；底盘模式下发 `/cmd_vel`"
 
-#: ../../source/4-reference/teleop/0-index.md ecf385e00d1d4161a0fadda95d84716b
+#: ../../source/4-reference/teleop/0-index.md
+#: e9252ae03d0b41fc8d54edf2876b7bda
 msgid "Isomorphic"
 msgstr "同构"
 
-#: ../../source/4-reference/teleop/0-index.md f455e2abb1b74887bb3adcf1f55d201a
+#: ../../source/4-reference/teleop/0-index.md
+#: 194e268240eb4855acc86acf48dd8b4a
 msgid "Master–slave (HighTorque Panthera HT)"
 msgstr "主从（高擎 Panthera HT）"
 
-#: ../../source/4-reference/teleop/0-index.md a81357d50e334a77a5d849de93f80558
+#: ../../source/4-reference/teleop/0-index.md
+#: 06afc9fba40f48498d2a3308e7ed6ccb
 msgid "Joint-space following"
 msgstr "关节空间跟随"
 
-#: ../../source/4-reference/teleop/0-index.md 44d19ece84d14421b02ac0ab11ab34b6
+#: ../../source/4-reference/teleop/0-index.md
+#: b4caa5ba606d4771a7729af6c9060302
 msgid "DexCap (private)"
 msgstr "DexCap（私有）"
 
-#: ../../source/4-reference/teleop/0-index.md bf70aec52d1645f0be5214bd8571a4bb
+#: ../../source/4-reference/teleop/0-index.md
+#: 2398854a493b4293ad688baedf0d2015
 msgid "Exoskeleton + gloves"
 msgstr "外骨骼 + 手套"
 
-#: ../../source/4-reference/teleop/0-index.md 2322b2f6939344d3b36a0988b0a5b4b7
+#: ../../source/4-reference/teleop/0-index.md
+#: 4b5d6353976d45d5a64757d7e02eb27d
 #, python-brace-format
 msgid ""
 "Waist/arm joints from the exoskeleton; finger joints from the gloves. Arm"
 " FK poses: {ref}`teleop-pose-stream`"
 msgstr "外骨骼提供腰部和手臂关节，手套提供手指关节。手臂正运动学位姿见 {ref}`遥操位姿流 <teleop-pose-stream>`"
 
-#: ../../source/4-reference/teleop/0-index.md b6f1d7bb52fb4d65b170293bdb760e6f
+#: ../../source/4-reference/teleop/0-index.md
+#: 9651787f8d90430bad3ed7953c796be8
 msgid "Wuji gloves (private)"
 msgstr "舞肌手套（私有）"
 
-#: ../../source/4-reference/teleop/0-index.md b8fb04b3edc749acb7055fca569144d8
+#: ../../source/4-reference/teleop/0-index.md
+#: feb51953109549beb4dfd1fcee55ff24
 msgid "Gloves, optional Vive Tracker"
 msgstr "手套，可选配 Vive Tracker"
 
-#: ../../source/4-reference/teleop/0-index.md 09694b52c9e14d7ab065ceb5640e5f2b
+#: ../../source/4-reference/teleop/0-index.md
+#: 5d9ac26af3004071967d319d9bbe7e93
 msgid "Finger / hand joints; optional arm pose from Vive Tracker"
 msgstr "手指 / 手部关节；可选由 Vive Tracker 提供手臂位姿"
 
-#: ../../source/4-reference/teleop/0-index.md 84ca900735d44531aed52acd386e9d9d
+#: ../../source/4-reference/teleop/0-index.md
+#: f58daa3be20645629d649744728cb255
 msgid "Vive Tracker (private)"
 msgstr "Vive Tracker（私有）"
 
-#: ../../source/4-reference/teleop/0-index.md 2786b2e1dd46407ab21e4e541c0e5e9c
+#: ../../source/4-reference/teleop/0-index.md
+#: 71c858d06ace425494410dc2978a624c
 msgid "SteamVR Vive Tracker (`vive_tracker_teleop`)"
 msgstr "SteamVR Vive Tracker（`vive_tracker_teleop`）"
 
-#: ../../source/4-reference/teleop/0-index.md d9194212ef434e9da0bf842ef7171f3f
+#: ../../source/4-reference/teleop/0-index.md
+#: 011f5caf89364e9d85a5ef05c7de406b
 msgid "Arm end-effector pose"
 msgstr "手臂末端位姿"
 
-#: ../../source/4-reference/teleop/0-index.md 2b2eef7a586b4975b9d3da47a5e739a2
+#: ../../source/4-reference/teleop/0-index.md
+#: c67ed18b94cb479bb85012167fe79835
 msgid "Foot pedal"
 msgstr "脚踏板"
 
-#: ../../source/4-reference/teleop/0-index.md e872ac15499b482dacef287c67d06bdd
+#: ../../source/4-reference/teleop/0-index.md
+#: b3794576965a41ad92a67a421d3d5e05
 msgid "USB pedal (`arms_teleop`, SayoDevice CM6K)"
 msgstr "USB 脚踏板（`arms_teleop`，SayoDevice CM6K）"
 
-#: ../../source/4-reference/teleop/0-index.md 36ad4679a90e41a1a850781ecbef14d6
+#: ../../source/4-reference/teleop/0-index.md
+#: 01fd44c97eed4f289f150f77d9f3c3cb
 msgid ""
 "Assist only: events on relative `teleop/controller_state`. Current mode "
 "is `teleop/mode_state`."
 msgstr "仅作辅助：在相对话题 `teleop/controller_state` 上发事件。当前模式在 `teleop/mode_state`。"
 
-#: ../../source/4-reference/teleop/0-index.md:19
-#: 395e7bc2f1da44d693fb29b3b2d7d9e9
+#: ../../source/4-reference/teleop/0-index.md:26
+#: d20408df20a644bab1a905be32060e1a
 msgid "VR Headset Recommendation"
 msgstr "VR 头显建议"
 
-#: ../../source/4-reference/teleop/0-index.md:22
-#: 4937289673504d7cad763818626a14ce
+#: ../../source/4-reference/teleop/0-index.md:29
+#: 64b60cea9d43478cb21489fba08eb08a
+msgid "For VR teleoperation:"
+msgstr "对于 VR 遥操作："
+
+#: ../../source/4-reference/teleop/0-index.md:31
+#: 2dd391b352c14499a1bcba7e1d453cd8
 msgid ""
-"For VR teleoperation, **Pico** and **Meta Quest** are the primary tested "
-"headsets. Both can use **WebXR** (`./run.sh vr`) and **XRoboToolkit** "
-"(`./run.sh vr-xrt`). **Pico Enterprise** is the preferred Pico SKU: it "
-"supports **USB tethering** (`USB 网络共享` in the headset UI) and uses its own "
+"**Pico** and **Meta Quest** are the primary tested headsets. Both can use"
+" **WebXR** (`./run.sh vr`) and **XRoboToolkit** (`./run.sh vr-xrt`)."
+msgstr ""
+"**Pico** 和 **Meta Quest** 是主要验证过的头显。二者均可使用 **WebXR**（`./run.sh vr`）和 "
+"**XRoboToolkit**（`./run.sh vr-xrt`）。"
+
+#: ../../source/4-reference/teleop/0-index.md:32
+#: 99be97f6a5d041369225f2cc46f2dc97
+msgid ""
+"**Pico Enterprise** is the preferred Pico SKU. It supports **USB "
+"tethering** (`USB 网络共享` in the headset UI) and uses its own dedicated "
 "headset app, separate from the Pico consumer app."
 msgstr ""
-"VR 遥操作主要验证过 **Pico** 和 **Meta Quest**。二者均可使用 **WebXR**（`./run.sh vr`）和 "
-"**XRoboToolkit**（`./run.sh vr-xrt`）。**Pico 企业版** 是首选 Pico SKU：支持 **USB "
-"网络共享**（头显界面中的 `USB 网络共享`），并使用自己的头显 App，与 Pico 消费版的 App 分开。"
+"**Pico 企业版** 是首选的 Pico SKU。它支持 **USB 网络共享**（头显界面中的 `USB 网络共享`），并使用专用的头显 "
+"App，与 Pico 消费版 App 分开。"
 
-#: ../../source/4-reference/teleop/0-index.md:25
-#: 42e51b5e6cdf425a8956d81a1a6dac45
-msgid "In This Section"
-msgstr "本节内容"
+#: ../../source/4-reference/teleop/0-index.md:35
+#: ad92e6864aa34e479f14246477af020f
+msgid "2. In This Section"
+msgstr "2. 本节内容"
 
-#: ../../source/4-reference/teleop/0-index.md:40
-#: c95dd0e344af4f1c88d676667b3fd231
-msgid "Topic contracts"
-msgstr "话题约定"
+#: ../../source/4-reference/teleop/0-index.md:50
+#: 8d62092c1c3c4a42ac84340ab58b8ccf
+msgid "3. Topic contracts"
+msgstr "3. 话题约定"
 
-#: ../../source/4-reference/teleop/0-index.md:42
-#: 575c550ab167421985906ec53b29dc29
+#: ../../source/4-reference/teleop/0-index.md:52
+#: 43f93f28b83443129eb6d594bc5a46c7
 #, python-brace-format
 msgid ""
 "Topic, type, QoS, namespace, and fields: {ref}`Teleop topics and data "
-"<teleop-topics-and-data>`. The shared end-effector poses are {ref"
-"}`teleop-pose-stream`. Wuji glove finger topics are on "
-"[wuji_glove_teleop](5-wuji_glove.md)."
-msgstr ""
-"话题、类型、QoS、命名空间和字段见 {ref}`遥操相关话题与数据说明 <teleop-topics-and-data>`。共用的末端位姿见 "
-"{ref}`遥操位姿流 <teleop-pose-stream>`。舞肌手套的手指话题在 "
-"[wuji_glove_teleop](5-wuji_glove.md)。"
+"<teleop-topics-and-data>`"
+msgstr "话题、类型、QoS、命名空间和字段：{ref}`遥操相关话题与数据说明 <teleop-topics-and-data>`"
+
+#: ../../source/4-reference/teleop/0-index.md:53
+#: e698c28832af468395e1d396e7641abd
+#, python-brace-format
+msgid "Shared end-effector poses: {ref}`teleop-pose-stream`"
+msgstr "共用的末端位姿：{ref}`遥操位姿流 <teleop-pose-stream>`"
+
+#: ../../source/4-reference/teleop/0-index.md:54
+#: 65d7b35d060a47e4904842c08cfd16f5
+msgid "Wuji glove finger topics: [wuji_glove_teleop](5-wuji_glove.md)"
+msgstr "舞肌手套手指话题：[wuji_glove_teleop](5-wuji_glove.md)"
 
 #~ msgid "VR headset"
 #~ msgstr "VR headset"
@@ -394,6 +456,38 @@ msgstr ""
 #~ msgstr "手臂末端位姿。软件包和本文档中的名称是 **Vive Tracker**，而不是 “Valve Tracker”。"
 
 #~ msgid ""
-#~ "Arm end-effector pose. The package and these docs call it **Vive Tracker**."
+#~ "Arm end-effector pose. The package "
+#~ "and these docs call it **Vive "
+#~ "Tracker**."
 #~ msgstr "手臂末端位姿。包和本文档里称它为 **Vive Tracker**。"
+
+#~ msgid ""
+#~ "The stack supports several teleoperation "
+#~ "inputs. Each one has its own role:"
+#~ " some supply **end-effector pose**, "
+#~ "some follow in **joint space**, some "
+#~ "drive **fingers or grippers**, and some"
+#~ " send **enable / pause / FSM** "
+#~ "assists. For a first run, use "
+#~ "[VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) or a"
+#~ " [game "
+#~ "controller](../../2-how_to/5-teleoperation/9-joystick_teleop.md)."
+#~ msgstr ""
+#~ "本系统支持多种遥操作输入，各有各的用途：有的提供**末端位姿**，有的在**关节空间**跟随，有的驱动**手指或夹爪**，有的发送**使能"
+#~ " / 暂停 / FSM** 辅助。第一次上手，用 "
+#~ "[VR](../../2-how_to/5-teleoperation/6-vr_teleop.md) 或 "
+#~ "[游戏手柄](../../2-how_to/5-teleoperation/9-joystick_teleop.md)。"
+
+#~ msgid ""
+#~ "Topic, type, QoS, namespace, and fields:"
+#~ " {ref}`Teleop topics and data <teleop-"
+#~ "topics-and-data>`. The shared end-"
+#~ "effector poses are {ref}`teleop-pose-"
+#~ "stream`. Wuji glove finger topics are"
+#~ " on [wuji_glove_teleop](5-wuji_glove.md)."
+#~ msgstr ""
+#~ "话题、类型、QoS、命名空间和字段见 {ref}`遥操相关话题与数据说明 <teleop-"
+#~ "topics-and-data>`。共用的末端位姿见 {ref}`遥操位姿流 "
+#~ "<teleop-pose-stream>`。舞肌手套的手指话题在 "
+#~ "[wuji_glove_teleop](5-wuji_glove.md)。"
 

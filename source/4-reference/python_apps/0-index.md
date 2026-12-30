@@ -2,15 +2,16 @@
 
 This section documents the Python libraries and applications.
 
-## Overview
+## 1. Overview
 
 Python libraries provide high-level interfaces:
+
 - Robot control API
 - Visualization (Viser is launched from **fa-py-libraries**, `./run.sh viser`)
 - LeRobot ROS 2 plugins
 - Task-queue YAML orchestration
 
-## In This Section
+## 2. In This Section
 
 ```{toctree}
 :maxdepth: 1
@@ -24,7 +25,7 @@ Python libraries provide high-level interfaces:
 7-wuji_retargeting
 ```
 
-## Quick Reference
+## 3. Quick Reference
 
 | Package | Purpose | Visibility |
 |---------|---------|------------|

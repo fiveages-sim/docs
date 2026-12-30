@@ -1,18 +1,17 @@
 # Unitree
 
-unitree_sdk2 hardware interface plugin.
+Hardware interface plugin for `unitree_sdk2`.
 
-**Repository:** [fiveages-sim/unitree-ros2-control](https://github.com/fiveages-sim/unitree-ros2-control) · [README](https://github.com/fiveages-sim/unitree-ros2-control/blob/main/README.md)
+* **Repository:** [fiveages-sim/unitree-ros2-control](https://github.com/fiveages-sim/unitree-ros2-control) · [README](https://github.com/fiveages-sim/unitree-ros2-control/blob/main/README.md)
+* **Plugin:** `unitree_ros2_control/HardwareUnitree` (all parameters apply at startup only)
 
-**Plugin:** `unitree_ros2_control/HardwareUnitree`. All parameters apply at startup only.
+Launch examples use `hardware:=unitree_sim` or `hardware:=unitree_real`, such as with `robot:=unitree_g1`.
 
-Launch examples use `hardware:=unitree_sim` or `hardware:=unitree_real`, for example with `robot:=unitree_g1`.
+For definitions of **Startup only** and **Runtime**, see [Hardware Interfaces](0-index.md).
 
-How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
+## 1. Parameters
 
-## Parameters
-
-All rows in this table are **Startup only**.
+All parameters in this table are **Startup only**.
 
 | Parameter | Type / default | Meaning |
 |---|---|---|

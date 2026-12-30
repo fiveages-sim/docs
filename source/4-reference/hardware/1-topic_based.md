@@ -7,13 +7,15 @@ The plugin defaults to `/robot_joint_commands` and `/robot_joint_states`. Robot 
 - The shared macro [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro) sets `/isaac/joint_command` and `/isaac/joint_states`. Acone uses this macro.
 - W2’s topic-bridge USD uses `/joint_command` and `/joint_states`.
 
-Set the xacro `<param>` to the same topic as the OmniGraph `topicName`. In-process Isaac (`hardware:=isaac_sim`) uses `isaacsim_ros2_control/IsaacSimSystem`; see [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
+Set the xacro `<param>` to the same topic as the OmniGraph `topicName`.
 
-**Plugin:** `topic_based_ros2_control/TopicBasedSystem`. All parameters apply at startup only.
+In-process Isaac (`hardware:=isaac_sim`) uses `isaacsim_ros2_control/IsaacSimSystem`; see [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
 
-**README:** [topic_based_ros2_control](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/topic_based_ros2_control/README.md). Source: [`topic_based_system.cpp`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/topic_based_ros2_control/src/topic_based_system.cpp) at [`d50933d`](https://github.com/fiveages-sim/arms_ros2_control/tree/d50933d6862ad35ec7633ef522a134924827b115).
-
-How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md). Isaac Sim: [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
+- **Plugin:** `topic_based_ros2_control/TopicBasedSystem`. All parameters apply at startup only.
+- **README:** [topic_based_ros2_control](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/topic_based_ros2_control/README.md)
+- **Source:** [`topic_based_system.cpp`](https://github.com/fiveages-sim/arms_ros2_control/blob/d50933d6862ad35ec7633ef522a134924827b115/hardwares/topic_based_ros2_control/src/topic_based_system.cpp) at [`d50933d`](https://github.com/fiveages-sim/arms_ros2_control/tree/d50933d6862ad35ec7633ef522a134924827b115)
+- **How to read Startup only / Runtime:** [Hardware Interfaces](0-index.md)
+- **Isaac Sim:** [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md)
 
 :::{code-block} xml
 <ros2_control name="my_system" type="system">
@@ -26,7 +28,7 @@ How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md). I
 </ros2_control>
 :::
 
-## Parameters
+## 1. Parameters
 
 All rows in this table are **Startup only**.
 

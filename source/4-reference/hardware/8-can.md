@@ -6,9 +6,9 @@ SocketCAN / CAN FD hardware interface plugins for dexterous hands (LinkerHand O6
 
 **Plugins:** `O6CanHardware`, `L6CanHardware`, `O7CanHardware`, `FreedomCanHardware`, `InspireCanfdHardware`.
 
-How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
+For definitions of **Startup only** and **Runtime**, see [Hardware Interfaces](0-index.md).
 
-## LinkerHand `O6CanHardware` / `L6CanHardware` / `O7CanHardware`
+## 1. LinkerHand `O6CanHardware` / `L6CanHardware` / `O7CanHardware`
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|
@@ -25,7 +25,7 @@ How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 | `left_tool_torque` / `right_tool_torque` | double / `1.0` | **Runtime** | Side-matched, 0–255 on the wire |
 | `left_tool_velocity` / `right_tool_velocity` | double / `1.0` | **Runtime** | Side-matched |
 
-## `can_ros2_control/FreedomCanHardware`
+## 2. `can_ros2_control/FreedomCanHardware`
 
 All rows in this table are **Startup only**.
 
@@ -37,7 +37,7 @@ All rows in this table are **Startup only**.
 | `feedback_timeout_ms` | int / `1` | Feedback timeout (ms) |
 | `command_deadband_deg` | `0` | Command deadband (deg) |
 
-## `can_ros2_control/InspireCanfdHardware`
+## 3. `can_ros2_control/InspireCanfdHardware`
 
 All rows in this table are **Startup only**.
 

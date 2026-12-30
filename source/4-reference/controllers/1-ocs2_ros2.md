@@ -4,16 +4,16 @@ OCS2 (Optimal Control for Switched Systems) ROS 2 port.
 
 **Repository:** [legubiao/ocs2_ros2](https://github.com/legubiao/ocs2_ros2) (branch: `ros2`)
 
-## Purpose
+## 1. Purpose
 
 OCS2 is a Model Predictive Control (MPC) library providing:
 - Real-time trajectory optimization
 - Constraint handling
 - Multiple robot support (arms, mobile bases, quadrupeds)
 
-## Installation
+## 2. Installation
 
-Install OCS2 (or switch between source and deb) through the deploy workspace. OCS2 is distributed through GitHub Releases; the ROS apt index does not carry it.
+Install OCS2 (or switch between source and deb) through the deploy workspace. OCS2 is distributed exclusively through GitHub Releases.
 
 :::{code-block} bash
 cd ~/open-deploy-ws   # or fa-deploy-ws
@@ -29,14 +29,16 @@ In `open-deploy-ws`, OCS2 defaults to `d` (GitHub Release `.deb` via `scripts/in
 :::{admonition} Manual fallback
 :class: note
 
-Without a deploy workspace: download `ros-jazzy-ocs2_*_<arch>.deb` from [ocs2_ros2 Releases](https://github.com/legubiao/ocs2_ros2/releases) and `sudo dpkg -i`. For source, clone branch `ros2` into `src/` and `colcon build --packages-up-to ocs2`.
+Without a deploy workspace:
+- **Deb**: Download `ros-jazzy-ocs2_*_<arch>.deb` from [ocs2_ros2 Releases](https://github.com/legubiao/ocs2_ros2/releases) and run `sudo dpkg -i`.
+- **Source**: Clone branch `ros2` into `src/` and run `colcon build --packages-up-to ocs2`.
 :::
 
-## Usage
+## 3. Usage
 
 OCS2 is typically used through higher-level controllers like `ocs2_arm_controller`. Direct usage:
 
-### Include in Package
+### 3.1 Include in Package
 
 ```text
 find_package(ocs2_core REQUIRED)
@@ -49,7 +51,7 @@ target_link_libraries(my_controller
 )
 ```
 
-## Examples
+## 4. Examples
 
 The repository includes example packages:
 
@@ -61,15 +63,15 @@ The repository includes example packages:
 | `ocs2_mobile_manipulator` | Arm + base |
 | `ocs2_legged_robot` | Quadruped |
 
-### Run Double Integrator Example
+### 4.1 Run Double Integrator Example
 
 ```bash
 ros2 launch ocs2_double_integrator double_integrator.launch.py
 ```
 
-## Key Concepts
+## 5. Key Concepts
 
-### MPC Problem
+### 5.1 MPC Problem
 
 OCS2 solves optimal control problems:
 
@@ -78,21 +80,21 @@ OCS2 solves optimal control problems:
 - **Cost**: Tracking error + control effort
 - **Constraints**: Joint limits, collision avoidance
 
-### DDP Solver
+### 5.2 DDP Solver
 
 Uses Differential Dynamic Programming:
 - Forward pass: Simulate trajectory
 - Backward pass: Compute optimal gains
 - Iterate until convergence
 
-### Real-time Operation
+### 5.3 Real-time Operation
 
 The MPC runs in a separate thread:
 - Configurable update rate
 - Latest solution always available
 - Handles timing variations
 
-## Configuration
+## 6. Configuration
 
 In `arms_ros2_control`, robots configure OCS2 through Boost INFO files such as `{robot_name}_description/config/ocs2/task.info` (see [OCS2 Arm Controller](2-ocs2_arm_controller.md)). The excerpt below is from the `ocs2_wheel_humanoid` `config/task.info`:
 
@@ -120,7 +122,7 @@ rollout
 }
 ```
 
-## Related Packages
+## 7. Related Packages
 
 | Package | Purpose |
 |---------|---------|
@@ -129,7 +131,7 @@ rollout
 | `ocs2_robotic_tools` | Robot utilities |
 | `ocs2_pinocchio_interface` | Pinocchio integration |
 
-## References
+## 8. References
 
 - [OCS2 Documentation](https://leggedrobotics.github.io/ocs2/)
 - [Original OCS2 Repository](https://github.com/leggedrobotics/ocs2)

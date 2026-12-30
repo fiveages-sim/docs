@@ -6,16 +6,20 @@ Master–slave **isomorphic teleop** for the **HighTorque Panthera HT** dual arm
 
 **README:** [README.md](https://github.com/fiveages-sim/drag_teleop_controller/blob/main/README.md)
 
-## Purpose
+## 1. Purpose
 
-One `ros2_control` controller plugin, started twice:
+This package provides one `ros2_control` controller plugin, started twice:
 
-- `role:=master` — operator arm with Pinocchio gravity compensation (`τ_G = rnea(q, 0, 0)`); optional force feedback
-- `role:=slave` — follower; tracks mapped master joints (`position` / `mit` / `effort`)
+- `role:=master` — operator arm with Pinocchio gravity compensation (`τ_G = rnea(q, 0, 0)`) and optional force feedback.
+- `role:=slave` — follower arm that tracks mapped master joints (`position` / `mit` / `effort`).
 
-Joint mapping (and effort mapping under power conservation) is applied **before** publishing `teleop_states`. Arm joints (12) are commanded by this controller; grippers use `adaptive_gripper_controller`.
+Signal mapping and joint control operate as follows:
 
-## Launch
+- Joint mapping and power-conserving effort mapping are applied **before** publishing `teleop_states`.
+- Arm joints (12) are commanded by this controller.
+- Grippers use `adaptive_gripper_controller`.
+
+## 2. Launch
 
 Start the master and slave instances with `drag_teleop_controller.launch.py`:
 
@@ -34,23 +38,23 @@ ros2 launch drag_teleop_controller drag_teleop_controller.launch.py \
   role:=slave hardware:=real mode:=mit
 ```
 
-Default `robot` is `panthera_ht`. Namespaces are `/drag_teleop_{role}`.
+The default `robot` is `panthera_ht`. Namespaces use `/drag_teleop_{role}`.
 
-## Services
+## 3. Services
 
 | Service | Type | Description |
 |---------|------|-------------|
 | `/drag_teleop_{role}/teleop_mode` | `drag_teleop_controller/srv/TeleopMode` | Runtime `position` / `mit` / `effort` |
 | `/drag_teleop_{role}/teleop_feedback` | `drag_teleop_controller/srv/TeleopFeedback` | Master-only: `false` / `position` / `effort` |
 
-## Topics
+## 4. Topics
 
 | Topic | Direction | Description |
 |-------|-----------|-------------|
 | `/drag_teleop_master/teleop_states` | Publish (master) / Subscribe (slave) | Forward-mapped master state |
 | `/drag_teleop_slave/teleop_states` | Publish (slave) / Subscribe (master) | Inverse-mapped slave state |
 
-## Launch arguments
+## 5. Launch arguments
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
@@ -63,8 +67,9 @@ Default `robot` is `panthera_ht`. Namespaces are `/drag_teleop_{role}`.
 | `moveJ_pub` | `false` | Master publishes OCS2 moveJ + gripper commands |
 | `controller_params` | package yaml | e.g. `panthera_ht_2_panthera_ht.yaml` |
 
-Mode × hardware command-interface matrix, control laws, and YAML keys: read the README. DexCap mapping is a separate package: [`teleop-joint-mapper`](4-teleop_joint_mapper.md).
+- Read the README for the mode × hardware command-interface matrix, control laws, and YAML keys.
+- DexCap mapping is provided in a separate package: [`teleop-joint-mapper`](4-teleop_joint_mapper.md).
 
-## Related
+## 6. Related
 
 - [Isomorphic Teleop How-To](../../2-how_to/5-teleoperation/7-isomorphic_teleop.md)

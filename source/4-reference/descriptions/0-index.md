@@ -8,7 +8,7 @@ This section documents the robot description packages — URDF/xacro models, mes
 FiveAges humanoid descriptions in this set (W1, W2, W2R, S2, S2R) are wheeled-arm robots: a mobile base plus arms.
 ```
 
-## Overview
+## 1. Overview
 
 Robot descriptions are organized in a hierarchy:
 
@@ -20,7 +20,7 @@ robot_descriptions/                 # umbrella repository
 └── manipulator/                    # Dobot, ARX, Tianji, Rokae, HighTorque, …
 :::
 
-## In This Section
+## 2. In This Section
 
 ```{toctree}
 :maxdepth: 1
@@ -32,7 +32,7 @@ robot_descriptions/                 # umbrella repository
 6-vendor_arms
 ```
 
-## Quick Reference
+## 3. Quick Reference
 
 | Package | Robots | Visibility |
 |---------|--------|------------|

@@ -1,6 +1,6 @@
 # robot-descriptions-common
 
-Shared grippers, dexterous hands, sensor models, and **`robot_common_launch`**. Under the [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions) umbrella this repo is the **`common`** submodule.
+Shared grippers, dexterous hands, sensor models, and **`robot_common_launch`**. Under the [robot_descriptions](https://github.com/fiveages-sim/robot_descriptions) umbrella, this repo is the **`common`** submodule.
 
 **Repository:** [fiveages-sim/robot-descriptions-common](https://github.com/fiveages-sim/robot-descriptions-common)
 
@@ -15,7 +15,7 @@ Shared grippers, dexterous hands, sensor models, and **`robot_common_launch`**. 
 
 Attach an end-effector with the `type`, `left_type`, and `right_type` launch arguments (see below).
 
-## Layout
+## 1. Layout
 
 Folders on `main` (browse the repo):
 
@@ -34,7 +34,7 @@ common/                          # umbrella checkout path
 
 The `dexhands/` directory also contains `xhand1_description` and `ruiyan_description`.
 
-## Grippers (`gripper/`)
+## 2. Grippers (`gripper/`)
 
 From the [repo README](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.md):
 
@@ -49,9 +49,9 @@ From the [repo README](https://github.com/fiveages-sim/robot-descriptions-common
 | Eincinx | `gripper/eincinx_description` | EPGI180 |
 | Marvin | `gripper/marvin_gripper_description` | marvin_gripper, marvin_gripper45 |
 
-README: each gripper package includes URDF/xacro, meshes, ros2_control configs, and mount configs.
+Each gripper package includes URDF/xacro, meshes, ros2_control configs, and mount configs.
 
-## Dexterous hands (`dexhands/`)
+## 3. Dexterous hands (`dexhands/`)
 
 | Brand | Package | Models |
 |-------|---------|--------|
@@ -63,16 +63,16 @@ README: each gripper package includes URDF/xacro, meshes, ros2_control configs, 
 | TheoHand | `dexhands/theohand_description` | STD16A |
 | Wuji | `dexhands/wuji_description` | Hand2, Beta2 |
 
-## Sensors (`sensor_models/`)
+## 4. Sensors (`sensor_models/`)
 
-README lists URDF + meshes for:
+URDF and meshes are included for:
 
 - Intel RealSense D405
 - Intel RealSense D435
 - Orbbec Dabai
 - Livox Mid-360
 
-## Use a component from xacro
+## 5. Use a component from xacro
 
 README example (Robotiq). Copy an **existing** include from a real `{robot}_description`:
 
@@ -86,9 +86,9 @@ README example (Robotiq). Copy an **existing** include from a real `{robot}_desc
 </xacro:robotiq_gripper>
 :::
 
-## `robot_common_launch`
+## 6. `robot_common_launch`
 
-Cross-robot launch entry, xacro mappings, and **machine profile** YAML (`robot_profile:=`). Downstream visualization / `controller_manager` / controller packages generate `robot_description` and planning URDF through this API.
+Cross-robot launch entry, xacro mappings, and **machine profile** YAML (`robot_profile:=`). Downstream visualization, `controller_manager`, and controller packages generate `robot_description` and planning URDF through this API.
 
 ```{admonition} Mechanism
 :class: note
@@ -98,7 +98,7 @@ Cross-robot launch entry, xacro mappings, and **machine profile** YAML (`robot_p
 Implementation: [`launch_arg_utils.py`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/robot_common_launch/common/launch_arg_utils.py). Any launch that forwards `robot_profile` (e.g. `create_robot_profile_launch_arguments()`) uses the same path.
 ```
 
-### Merge priority
+### 6.1 Merge priority
 
 **Launch CLI > `robot_profile` YAML > xacro defaults**
 
@@ -125,7 +125,7 @@ defaults:
     type: <eef_key>            # symmetric; or write left / right
 :::
 
-### End-effectors (`type` / `left_type` / `right_type`)
+### 6.2 End-effectors (`type` / `left_type` / `right_type`)
 
 | Argument | Meaning |
 |----------|---------|
@@ -134,8 +134,8 @@ defaults:
 | `use_profile_eef` | Apply `defaults.end_effectors` from the profile (default `true`) |
 | `robot_profile` | Path to a machine-profile YAML |
 
-- Default: `use_profile_eef:=true` → profile `defaults.end_effectors` is applied.
-- Set **`use_profile_eef:=false`** to ignore that block and force CLI `type` / `left_type` / `right_type`. `platform`, `ft`, and `tcp_offset` from the profile still apply.
+- Default: `use_profile_eef:=true` applies profile `defaults.end_effectors`.
+- Set **`use_profile_eef:=false`** to ignore `defaults.end_effectors` and force CLI `type` / `left_type` / `right_type`, while keeping `platform`, `ft`, and `tcp_offset` from the profile.
 
 README example (CLI EEF, profile still used for the rest):
 
@@ -146,9 +146,9 @@ ros2 launch <pkg> <file>.launch.py \
   left_type:=rg75 right_type:=linkerhand_o7
 :::
 
-### Force-torque and TCP offset
+### 6.3 Force-torque and TCP offset
 
-Not controlled by `use_profile_eef`.
+These settings apply independently of `use_profile_eef`.
 
 | Argument | Meaning |
 |----------|---------|
@@ -156,9 +156,10 @@ Not controlled by `use_profile_eef`.
 | `tcp_offset_xyz` / `tcp_offset_rpy` | Symmetric TCP offset |
 | `left_tcp_offset_*` / `right_tcp_offset_*` | Per-side TCP offset |
 
-Profile `defaults.ft.type`: `none` \| `kwr75_485` \| `kwr75_usb` (or left / right). `end_effectors` / `ft` / `tcp_offset` all accept a symmetric key that expands to both sides; a missing side falls back to the symmetric value.
-
-TCP strings (`${PI/2}`, `pi/2`, `radians(90)`, numbers) are evaluated **before** xacro. An expression that fails to evaluate raises an error. Virtual tip also needs `left_ee_frame` / `right_ee_frame` in `control.patch` (or controller params), e.g. `left_tcp_offset`.
+- Profile `defaults.ft.type` accepts `none`, `kwr75_485`, or `kwr75_usb` (or per-side `left` / `right`).
+- `end_effectors`, `ft`, and `tcp_offset` all accept a symmetric key that expands to both sides; a missing side falls back to the symmetric value.
+- TCP strings (`${PI/2}`, `pi/2`, `radians(90)`, numbers) are evaluated **before** xacro, and an expression that fails to evaluate raises an error.
+- Virtual tip requires `left_ee_frame` / `right_ee_frame` in `control.patch` (or controller params), such as `left_tcp_offset`.
 
 :::{code-block} bash
 ros2 launch robot_common_launch humanoid.launch.py robot:=<robot_name> \
@@ -167,9 +168,12 @@ ros2 launch robot_common_launch humanoid.launch.py robot:=<robot_name> \
   tcp_offset_rpy:="0 0 ${PI/2}"
 :::
 
-### Platform slots (`chassis` / `arms` / `variant` / `chassis_joints_movable`)
+### 6.4 Platform slots (`chassis` / `arms` / `variant` / `chassis_joints_movable`)
 
-From the [`robot_common_launch` README](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/README.md) (platform slots). Resolution: **CLI > profile `platform.*` > that robot’s `xacro/robot.xacro` default**. Empty string means the arg is not passed to xacro.
+From the [`robot_common_launch` README](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/README.md) (platform slots):
+
+- **Resolution priority:** **CLI > profile `platform.*` > that robot’s `xacro/robot.xacro` default**.
+- **Empty string:** omits the argument when calling xacro.
 
 | Argument | Role |
 |----------|------|
@@ -178,7 +182,10 @@ From the [`robot_common_launch` README](https://github.com/fiveages-sim/robot-de
 | `variant` | Platform variant (appearance, column, …). May merge `config/ros2_control/{variant}.yaml` if the file exists |
 | `chassis_joints_movable` | Whether chassis joints are movable (`true` / `false`) |
 
-`create_platform_launch_arguments()` declares `chassis` / `arms` / `chassis_joints_movable` on humanoid / `component` and OCS2 `full_body` / `split_body` / `demo`. Bare manipulator launches omit that set. `variant` is declared with `create_robot_profile_launch_arguments()`.
+Declaration helpers:
+
+- `create_platform_launch_arguments()` declares `chassis`, `arms`, and `chassis_joints_movable` on humanoid, `component`, and OCS2 `full_body`, `split_body`, and `demo` launches. Bare manipulator launches omit that set.
+- `create_robot_profile_launch_arguments()` declares `variant`.
 
 README examples:
 
@@ -187,7 +194,7 @@ ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w1 arms:=ar5_
 ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r arms:=ar5_srs
 :::
 
-### ros2_control config merge
+### 6.5 ros2_control config merge
 
 [`load_robot_config`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/robot_common_launch/common/robot_utils.py):
 
@@ -200,14 +207,14 @@ common.yaml
   → control.patch (profile)
 :::
 
-The `{hardware}.yaml` overlay is applied **after** end-effector composition, so gripper keys that `{hardware}.yaml` adds are kept.
+The `{hardware}.yaml` overlay is applied **after** end-effector composition, preserving gripper keys added by `{hardware}.yaml`.
 
 How `<type>.yaml` is chosen:
 
 - **Symmetric** EEF (`type` only, or `left_type` equals `right_type`): `<type>.yaml` is used when that file exists; otherwise `ros2_controllers.yaml`.
-- **Asymmetric** (`left_type` ≠ `right_type`): the base file is `ros2_controllers.yaml`, then **EEF compose** from [`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/config/eef_control_registry.yaml) plus per-side templates (`control_compose.py`).
+- **Asymmetric** (`left_type` ≠ `right_type`): the base file is `ros2_controllers.yaml`, followed by **EEF compose** from [`eef_control_registry.yaml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/config/eef_control_registry.yaml) and per-side templates (`control_compose.py`).
 
-`hardware:=` selects the ros2_control hardware plugin through [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro). The values are `mock_components`, `gz`, `isaac`, `isaac_sim`, `motrix_sim`, and `real`:
+`hardware:=` selects the ros2_control hardware plugin through [`simulation_hardware.xacro`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro). Accepted values are `mock_components`, `gz`, `isaac`, `isaac_sim`, `motrix_sim`, and `real`:
 
 | `hardware:=` | Plugin |
 |--------------|--------|
@@ -221,9 +228,9 @@ How `<type>.yaml` is chosen:
 - **`isaac_sim`:** FaSim sets it from `ROS2ControlLaunch`. It can reuse `isaac.yaml` (`emit_control` passes `hardware_yaml=isaac`).
 - **Simulation time:** `use_sim_time` defaults to `true` for `gz`, `isaac`, `isaac_sim`, and `motrix_sim`.
 - **Overlays:** `{hardware}.yaml` is merged when the file exists.
-- **Profile `hardware:` block:** serial, `arm_ctrl_mode`, and similar keys in a machine profile are a separate layer and apply when `hardware:=real`.
+- **Profile `hardware:` block:** serial, `arm_ctrl_mode`, and similar keys in a machine profile form a separate layer and apply when `hardware:=real`.
 
-### Launch entries
+### 6.6 Launch entries
 
 Launch files under `robot_common_launch/launch/`:
 
@@ -236,7 +243,7 @@ Launch files under `robot_common_launch/launch/`:
 
 `navigation_isaac_gt.launch.py` is the default Nav2 launch cited by [robot_action_composer ROS2_STACK.md](https://github.com/fiveages-sim/robot_action_composer/blob/main/docs/ROS2_STACK.md).
 
-`robot_common_launch` README invoke table (same package; install first):
+`robot_common_launch` README invoke table (same package; build and source first):
 
 :::{code-block} bash
 colcon build --packages-up-to robot_common_launch --symlink-install
@@ -259,13 +266,18 @@ ros2 launch robot_common_launch manipulator_ocs2.launch.py
 ros2 launch robot_common_launch navigation_slam.launch.py
 :::
 
-OCS2 `demo` / `split_body` / `full_body` also declare the first-class EEF / profile arguments via `create_robot_profile_launch_arguments()` / `create_platform_launch_arguments()`.
+OCS2 `demo`, `split_body`, and `full_body` also declare the first-class EEF and profile arguments via `create_robot_profile_launch_arguments()` and `create_platform_launch_arguments()`.
 
-## GitHub Release `.deb`
+## 7. GitHub Release `.deb`
 
-`ros-jazzy-robot-descriptions-common` is distributed as a GitHub Release `.deb`. Workflow: [`.github/workflows/build-common-deb.yml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/.github/workflows/build-common-deb.yml). Rules: [README.deb.md](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.deb.md).
+- **Package:** `ros-jazzy-robot-descriptions-common` (distributed as a GitHub Release `.deb`)
+- **Workflow:** [`.github/workflows/build-common-deb.yml`](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/.github/workflows/build-common-deb.yml)
+- **Rules:** [README.deb.md](https://github.com/fiveages-sim/robot-descriptions-common/blob/main/README.deb.md)
 
-**Primary path:** in `open-deploy-ws` / `fa-deploy-ws`, run `./init_repo.sh` and choose `d` for common, or `./scripts/install_core_debs.sh --only common`.
+**Primary installation path** (in `open-deploy-ws` or `fa-deploy-ws`):
+
+- Run `./init_repo.sh` and choose `d` for common, or
+- Run `./scripts/install_core_debs.sh --only common`.
 
 README.deb.md example:
 
@@ -274,7 +286,7 @@ gh release download pre-release --repo fiveages-sim/robot-descriptions-common --
 sudo dpkg -i ros-jazzy-robot-descriptions-common_*.deb
 :::
 
-## Related
+## 8. Related
 
 - [robot_descriptions](1-robot_descriptions.md) — umbrella path `common`
 - [Switch Robot](../../2-how_to/1-basic_operations/2-switch_robot.md)

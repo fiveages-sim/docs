@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FiveAges Sim \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 15:27+0800\n"
+"POT-Creation-Date: 2026-12-30 11:06+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,40 +18,63 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/4-reference/controllers/5-lina_planning.md:1
-#: 5bdf93f67dea40d6af7d97b61f8a41a4
+#: f0775a2c802e4dd5b2daf451234edaf8
 msgid "lina_planning"
 msgstr "lina_planning"
 
 #: ../../source/4-reference/controllers/5-lina_planning.md:3
-#: 653648dde08e4df9b056f02dd1fbc618
+#: 0461ebdf573340ccb3728e6c8c08acb7
 msgid "Trajectory primitive library for motion planning."
 msgstr "用于运动规划的轨迹原语库。"
 
 #: ../../source/4-reference/controllers/5-lina_planning.md:5
-#: b62a964721b7440e95d67caf3e6f2efe
-msgid "`lina_planning` is installed with the standard `ros-jazzy-arms-ros2-control` GitHub Release package. Its source repository is private; access is only needed to modify the source."
-msgstr "`lina_planning` 随标准的 `ros-jazzy-arms-ros2-control` GitHub Release 软件包安装。其源码仓库是私有的，只有修改源码时才需要访问权限。"
+#: 38081b67b0e14d53813b9cf34de72ba3
+msgid ""
+"`lina_planning` is installed with the standard `ros-jazzy-arms-"
+"ros2-control` GitHub Release package. Its source repository is private; "
+"access is only needed to modify the source."
+msgstr ""
+"`lina_planning` 随标准的 `ros-jazzy-arms-ros2-control` GitHub Release "
+"软件包安装。其源码仓库是私有的，只有修改源码时才需要访问权限。"
 
 #: ../../source/4-reference/controllers/5-lina_planning.md:7
-#: 2ecfd15db9af4ed98570084bb8904cc9
-msgid "It is used by the [OCS2 Arm Controller](2-ocs2_arm_controller.md) for Cartesian motion in MOVEJ; see [Cartesian topics](2-ocs2_arm_controller.md) there and the `movel_*` parameters in [Controller ROS 2 parameters](8-ros2_parameters.md)."
-msgstr "它由 [OCS2 Arm Controller](2-ocs2_arm_controller.md) 用于 MOVEJ 下的笛卡尔运动；详见该页的[笛卡尔话题](2-ocs2_arm_controller.md)说明，以及[控制器 ROS 2 参数](8-ros2_parameters.md)中的 `movel_*` 参数。"
+#: ff9873ffd1f24689b34f53339e3114bb
+msgid ""
+"It is used by the [OCS2 Arm Controller](2-ocs2_arm_controller.md) for "
+"Cartesian motion in MOVEJ. For configuration and usage details, see:"
+msgstr ""
+"它由 [OCS2 Arm Controller](2-ocs2_arm_controller.md) 用于 MOVEJ "
+"下的笛卡尔运动。有关配置与使用的详细说明，请参见："
 
 #: ../../source/4-reference/controllers/5-lina_planning.md:9
-#: 2c58438efc9b4256a4cf6e7bba6b1d1f
-msgid "Related"
-msgstr "相关内容"
+#: af254e192c744a9fa81e7dc9ce4ba2fc
+msgid ""
+"[Cartesian topics](2-ocs2_arm_controller.md) in the OCS2 Arm Controller "
+"documentation"
+msgstr "OCS2 Arm Controller 文档中的[笛卡尔话题](2-ocs2_arm_controller.md)"
 
-#: ../../source/4-reference/controllers/5-lina_planning.md:11
-#: 84d89c5e3fe54849bccdd54fb02ccc70
+#: ../../source/4-reference/controllers/5-lina_planning.md:10
+#: 7f084fd8f168459a94213d8cd9a1bacc
+msgid ""
+"`movel_*` parameters in [Controller ROS 2 "
+"parameters](8-ros2_parameters.md)"
+msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)中的 `movel_*` 参数"
+
+#: ../../source/4-reference/controllers/5-lina_planning.md:12
+#: 6a053c79a0c34403b95fb5b6a6df2e68
+msgid "1. Related"
+msgstr "1. 相关内容"
+
+#: ../../source/4-reference/controllers/5-lina_planning.md:14
+#: c2176504cd8341b5900f106bd33aba18
 msgid "[OCS2 Arm Controller](2-ocs2_arm_controller.md)"
 msgstr "[OCS2 Arm Controller](2-ocs2_arm_controller.md)"
 
-#: ../../source/4-reference/controllers/5-lina_planning.md:12
-#: 056f510932694353a986d0ce52902ba7
+#: ../../source/4-reference/controllers/5-lina_planning.md:15
+#: 2d21e42659d44a758ab012293c08166b
 msgid "[Controller ROS 2 parameters](8-ros2_parameters.md)"
 msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 
@@ -94,7 +117,17 @@ msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 #~ "    end_pose,\n"
 #~ "    duration\n"
 #~ ");\n"
-#~ msgstr "#include <lina_planning/trajectory_primitives.h>\\n\\n// MoveJ: Joint space trajectory\\nauto traj = lina_planning::MoveJ(\\n    start_joints,\\n    end_joints,\\n    duration\\n);\\n\\n// MoveL: Linear Cartesian trajectory\\nauto traj = lina_planning::MoveL(\\n    start_pose,\\n    end_pose,\\n    duration\\n);\\n\\n// Circular: Arc trajectory\\nauto traj = lina_planning::Circular(\\n    start_pose,\\n    via_pose,\\n    end_pose,\\n    duration\\n);\\n"
+#~ msgstr ""
+#~ "#include <lina_planning/trajectory_primitives.h>\\n\\n// "
+#~ "MoveJ: Joint space trajectory\\nauto traj "
+#~ "= lina_planning::MoveJ(\\n    start_joints,\\n    "
+#~ "end_joints,\\n    duration\\n);\\n\\n// MoveL: "
+#~ "Linear Cartesian trajectory\\nauto traj = "
+#~ "lina_planning::MoveL(\\n    start_pose,\\n    end_pose,\\n"
+#~ "    duration\\n);\\n\\n// Circular: Arc "
+#~ "trajectory\\nauto traj = lina_planning::Circular(\\n"
+#~ "    start_pose,\\n    via_pose,\\n    end_pose,\\n"
+#~ "    duration\\n);\\n"
 
 #~ msgid "Trajectory Types"
 #~ msgstr "Trajectory Types"
@@ -164,25 +197,43 @@ msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 #~ "        execute_trajectory(traj);\n"
 #~ "    }\n"
 #~ "};\n"
-#~ msgstr "// Example integration\\nclass MotionExecutor {\\n    void execute_movej(const JointState& target) {\\n        auto traj = lina_planning::MoveJ(current_, target, 2.0);\\n        execute_trajectory(traj);\\n    }\\n};\\n"
+#~ msgstr ""
+#~ "// Example integration\\nclass MotionExecutor "
+#~ "{\\n    void execute_movej(const JointState& "
+#~ "target) {\\n        auto traj = "
+#~ "lina_planning::MoveJ(current_, target, 2.0);\\n        "
+#~ "execute_trajectory(traj);\\n    }\\n};\\n"
 
 #~ msgid ""
 #~ "lina_planning:\n"
 #~ "  default_joint_velocity: 1.0  # rad/s\n"
 #~ "  default_cartesian_velocity: 0.1  # m/s\n"
 #~ "  interpolation_dt: 0.01  # seconds\n"
-#~ msgstr "lina_planning:\\n  default_joint_velocity: 1.0  # rad/s\\n  default_cartesian_velocity: 0.1  # m/s\\n  interpolation_dt: 0.01  # seconds\\n"
+#~ msgstr ""
+#~ "lina_planning:\\n  default_joint_velocity: 1.0  #"
+#~ " rad/s\\n  default_cartesian_velocity: 0.1  # "
+#~ "m/s\\n  interpolation_dt: 0.01  # seconds\\n"
 
 #~ msgid "Access Required"
 #~ msgstr "需要访问权限"
 
-#~ msgid "This package requires private repository access. Contact your team lead for access."
+#~ msgid ""
+#~ "This package requires private repository "
+#~ "access. Contact your team lead for "
+#~ "access."
 #~ msgstr "该软件包需要私有仓库访问权限。请联系团队负责人申请访问。"
 
 #~ msgid "TODO"
 #~ msgstr "待完成"
 
-#~ msgid "For the complete list of available trajectory types, API documentation, and usage examples, refer to the repository's README and header files. The overview below is general; consult the in-repo docs for accurate details."
+#~ msgid ""
+#~ "For the complete list of available "
+#~ "trajectory types, API documentation, and "
+#~ "usage examples, refer to the "
+#~ "repository's README and header files. "
+#~ "The overview below is general; consult"
+#~ " the in-repo docs for accurate "
+#~ "details."
 #~ msgstr "完整的轨迹类型列表、API 文档和使用示例，请参阅仓库中的 README 和头文件。下文仅为概述；请以仓库内文档为准。"
 
 #~ msgid "The library typically provides trajectory primitives such as:"
@@ -194,25 +245,46 @@ msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 #~ msgid "Cartesian space motion planning"
 #~ msgstr "笛卡尔空间运动规划"
 
-#~ msgid "API details, function signatures, and code examples are in that repository’s documentation and header files."
+#~ msgid ""
+#~ "API details, function signatures, and "
+#~ "code examples are in that repository’s"
+#~ " documentation and header files."
 #~ msgstr "API 细节、函数签名和代码示例应以仓库文档和头文件为准。不要依赖其他地方给出的示例。"
 
 #~ msgid "Configuration"
 #~ msgstr "配置"
 
-#~ msgid "Configuration parameters and default values are maintained in the repository. Check the package's config files for current options."
+#~ msgid ""
+#~ "Configuration parameters and default values"
+#~ " are maintained in the repository. "
+#~ "Check the package's config files for "
+#~ "current options."
 #~ msgstr "配置参数和默认值维护在仓库中。请查看该软件包的配置文件以了解当前选项。"
 
-#~ msgid "`lina_planning` is used by higher-level controllers and planners in the stack."
+#~ msgid ""
+#~ "`lina_planning` is used by higher-level"
+#~ " controllers and planners in the "
+#~ "stack."
 #~ msgstr "`lina_planning` 由本技术栈中更高层的控制器和规划器使用。"
 
 #~ msgid "Public deb / private source"
 #~ msgstr "公开 deb / 私有源码"
 
-#~ msgid "**Run from the deb**: `lina_planning` ships prebuilt in the `ros-jazzy-arms-ros2-control` GitHub Release `.deb` (see [OCS2 WBC Controller](3-ocs2_wbc.md))."
-#~ msgstr "**直接用 deb 运行**：`lina_planning` 已预编译在 `ros-jazzy-arms-ros2-control` 的 GitHub Release `.deb` 中（见 [OCS2 WBC Controller](3-ocs2_wbc.md)）。"
+#~ msgid ""
+#~ "**Run from the deb**: `lina_planning` "
+#~ "ships prebuilt in the `ros-jazzy-"
+#~ "arms-ros2-control` GitHub Release `.deb` "
+#~ "(see [OCS2 WBC Controller](3-ocs2_wbc.md))."
+#~ msgstr ""
+#~ "**直接用 deb 运行**：`lina_planning` 已预编译在 `ros-"
+#~ "jazzy-arms-ros2-control` 的 GitHub "
+#~ "Release `.deb` 中（见 [OCS2 WBC "
+#~ "Controller](3-ocs2_wbc.md)）。"
 
-#~ msgid "**Source**: Building from source or reading the C++ headers requires access to the private `lina_planning` repository."
+#~ msgid ""
+#~ "**Source**: Building from source or "
+#~ "reading the C++ headers requires access"
+#~ " to the private `lina_planning` repository."
 #~ msgstr "**源码**：从源码构建或阅读 C++ 头文件需要私有仓库 `lina_planning` 的访问权限。"
 
 #~ msgid "**Repository:** lina_planning (private)"
@@ -221,7 +293,11 @@ msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 #~ msgid "Purpose"
 #~ msgstr "用途"
 
-#~ msgid "`lina_planning` provides trajectory primitive generators for motion planning, including joint space and Cartesian space trajectories."
+#~ msgid ""
+#~ "`lina_planning` provides trajectory primitive "
+#~ "generators for motion planning, including "
+#~ "joint space and Cartesian space "
+#~ "trajectories."
 #~ msgstr "`lina_planning` 提供运动规划用的轨迹原语生成器，包括关节空间与笛卡尔空间轨迹。"
 
 #~ msgid "Features"
@@ -233,23 +309,44 @@ msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 #~ msgid "`moveJ`: joint-space interpolation"
 #~ msgstr "`moveJ`：关节空间插补"
 
-#~ msgid "`moveL`: Cartesian straight-line interpolation, with linear motion plus orientation slerp / axis rotation"
+#~ msgid ""
+#~ "`moveL`: Cartesian straight-line "
+#~ "interpolation, with linear motion plus "
+#~ "orientation slerp / axis rotation"
 #~ msgstr "`moveL`：笛卡尔直线插补，包含直线运动和姿态 slerp / 绕轴旋转"
 
-#~ msgid "`CircularCurver`: circular interpolation (three-point circle or parametric arc), with orientation interpolation"
+#~ msgid ""
+#~ "`CircularCurver`: circular interpolation (three-"
+#~ "point circle or parametric arc), with"
+#~ " orientation interpolation"
 #~ msgstr "`CircularCurver`：圆弧插补（三点求圆或参数化圆弧），并做姿态插值"
 
 #~ msgid "`SpeedJ`: joint velocity interpolation"
 #~ msgstr "`SpeedJ`：关节速度插补"
 
-#~ msgid "`BezierCurve`: 5th-order Bezier curve with intermediate-point constraints and velocity / acceleration / jerk limits"
+#~ msgid ""
+#~ "`BezierCurve`: 5th-order Bezier curve "
+#~ "with intermediate-point constraints and "
+#~ "velocity / acceleration / jerk limits"
 #~ msgstr "`BezierCurve`：5 阶贝塞尔曲线，支持中间点约束以及速度 / 加速度 / jerk 限制"
 
-#~ msgid "`SmoothCurveOfMultiJointsUsingBlending`: smooth blended transitions between multiple `moveJ` segments"
+#~ msgid ""
+#~ "`SmoothCurveOfMultiJointsUsingBlending`: smooth blended"
+#~ " transitions between multiple `moveJ` "
+#~ "segments"
 #~ msgstr "`SmoothCurveOfMultiJointsUsingBlending`：多段 `moveJ` 之间的平滑混合转接"
 
-#~ msgid "The README also describes the supporting `common`, `kinematics` (FiveAges W2 waist FK / IK), and `velocity_planner` (`Doubles` seven-segment profile) modules. API details are in the repository headers."
-#~ msgstr "README 还介绍了配套的 `common`、`kinematics`（第五纪 W2 腰部正/逆运动学）和 `velocity_planner`（`Doubles` 七段速度曲线）模块。API 细节见仓库头文件。"
+#~ msgid ""
+#~ "The README also describes the supporting"
+#~ " `common`, `kinematics` (FiveAges W2 waist"
+#~ " FK / IK), and `velocity_planner` "
+#~ "(`Doubles` seven-segment profile) modules. "
+#~ "API details are in the repository "
+#~ "headers."
+#~ msgstr ""
+#~ "README 还介绍了配套的 `common`、`kinematics`（第五纪 W2 "
+#~ "腰部正/逆运动学）和 `velocity_planner`（`Doubles` 七段速度曲线）模块。API "
+#~ "细节见仓库头文件。"
 
 #~ msgid "Usage"
 #~ msgstr "使用方法"
@@ -260,8 +357,29 @@ msgstr "[控制器 ROS 2 参数](8-ros2_parameters.md)"
 #~ msgid "Integration"
 #~ msgstr "集成"
 
-#~ msgid "**IK MoveL in MOVEJ**: [OCS2 Arm Controller](2-ocs2_arm_controller.md) uses `lina_planning` (`StateMoveJ.startLinearTrajectory`) to run IK MoveL for stamped Cartesian goals (`/left_target/stamped`, right / dual) while in MOVEJ."
-#~ msgstr "**MOVEJ 下的 IK MoveL**：[OCS2 Arm Controller](2-ocs2_arm_controller.md) 在 MOVEJ 状态下使用 `lina_planning`（`StateMoveJ.startLinearTrajectory`），对带时间戳的笛卡尔目标（`/left_target/stamped`，以及右侧 / 双臂）执行 IK MoveL。"
+#~ msgid ""
+#~ "**IK MoveL in MOVEJ**: [OCS2 Arm "
+#~ "Controller](2-ocs2_arm_controller.md) uses `lina_planning`"
+#~ " (`StateMoveJ.startLinearTrajectory`) to run IK"
+#~ " MoveL for stamped Cartesian goals "
+#~ "(`/left_target/stamped`, right / dual) while"
+#~ " in MOVEJ."
+#~ msgstr ""
+#~ "**MOVEJ 下的 IK MoveL**：[OCS2 Arm "
+#~ "Controller](2-ocs2_arm_controller.md) 在 MOVEJ 状态下使用"
+#~ " "
+#~ "`lina_planning`（`StateMoveJ.startLinearTrajectory`），对带时间戳的笛卡尔目标（`/left_target/stamped`，以及右侧"
+#~ " / 双臂）执行 IK MoveL。"
 
-#~ msgid "**MOVEJ Cartesian markers**: `arms_target_manager` enables `enable_movej_cartesian_markers` by default when `lina_planning` is present (see [Controller ROS 2 parameters](8-ros2_parameters.md))."
-#~ msgstr "**MOVEJ 笛卡尔标记**：有 `lina_planning` 时，`arms_target_manager` 默认启用 `enable_movej_cartesian_markers`（见[控制器 ROS 2 参数](8-ros2_parameters.md)）。"
+#~ msgid ""
+#~ "**MOVEJ Cartesian markers**: `arms_target_manager`"
+#~ " enables `enable_movej_cartesian_markers` by "
+#~ "default when `lina_planning` is present "
+#~ "(see [Controller ROS 2 "
+#~ "parameters](8-ros2_parameters.md))."
+#~ msgstr ""
+#~ "**MOVEJ 笛卡尔标记**：有 `lina_planning` "
+#~ "时，`arms_target_manager` 默认启用 "
+#~ "`enable_movej_cartesian_markers`（见[控制器 ROS 2 "
+#~ "参数](8-ros2_parameters.md)）。"
+

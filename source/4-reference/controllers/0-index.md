@@ -2,7 +2,7 @@
 
 ROS 2 controllers in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control).
 
-## Split body vs full body
+## 1. Split body vs full body
 
 | Mode | Controllers | Launch |
 |------|-------------|---------|
@@ -11,11 +11,11 @@ ROS 2 controllers in [arms_ros2_control](https://github.com/fiveages-sim/arms_ro
 
 - **Concepts**: [Split body vs full body](../../3-concepts/7-split_vs_wbc.md)
 - **How-to**: [Use Basic Joint Controller](../../2-how_to/4-controllers/11-basic_joint.md), [How to use impedance control](../../2-how_to/4-controllers/13-force_control.md)
-- **FSM and topics**: `/fsm_command` uses `std_msgs/Int32`. Action / Service types and WBC body/head topics: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md)
+- **FSM and topics**: `/fsm_command` uses `std_msgs/Int32`. For Action/Service types and WBC body/head topics, see [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 - **Message definitions**: [`arms_ros2_control_msgs` README](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_ros2_control_msgs/README.md)
 - **End-effectors on OCS2 launches**: `type` / `left_type` / `right_type` from [robot_common_launch](../descriptions/2-common.md)
 
-## In This Section
+## 2. In This Section
 
 ```{toctree}
 :maxdepth: 1
@@ -30,7 +30,7 @@ ROS 2 controllers in [arms_ros2_control](https://github.com/fiveages-sim/arms_ro
 8-ros2_parameters
 ```
 
-## Quick Reference
+## 3. Quick Reference
 
 | Controller | Purpose | Visibility |
 |------------|---------|------------|

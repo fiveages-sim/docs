@@ -2,9 +2,10 @@
 
 USD environment and project scenes used with Isaac Sim. These directories sit under `environment/`, alongside `robots/`.
 
-Robot models: [robot_usds](3-robot_usds.md). Start Sim with `./run.sh`, then open the scene USD from `environment/`. Steps: [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
+- **Robot models:** [robot_usds](3-robot_usds.md).
+- **Usage:** Start Sim with `./run.sh`, then open the scene USD from `environment/`. See [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md) for steps.
 
-## Location in FaSim-Isaac
+## 1. Location in FaSim-Isaac
 
 :::{code-block} none
 FaSim-Isaac/
@@ -17,9 +18,14 @@ FaSim-Isaac/
     └── ArtVIP/                  # official ArtVIP download (gitignore)
 :::
 
-Top-level URLs: [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/.gitmodules). `./init.sh` operation 1 uses `submodules_visibility.conf`. `environment/fa-project-usd` and `environment/labutopia-usd` are marked private, so they stay unchecked until you have access. The [artvip-usd](https://github.com/fiveages-sim/artvip-usd) repository is also private. If you do not have access to it, uncheck `environment/artvip-usd` in `./init.sh` operation 1.
+Submodule setup and visibility:
 
-## fiveages_env
+- Top-level URLs are listed in [FaSim-Isaac `.gitmodules`](https://github.com/fiveages-sim/FaSim-Isaac/blob/main/.gitmodules).
+- `./init.sh` operation 1 uses `submodules_visibility.conf`.
+- `environment/fa-project-usd` and `environment/labutopia-usd` are marked private, so they stay unchecked until you have access.
+- The [artvip-usd](https://github.com/fiveages-sim/artvip-usd) repository is also private. If you lack access to it, uncheck `environment/artvip-usd` in `./init.sh` operation 1.
+
+## 2. fiveages_env
 
 **Repository:** [fiveages-sim/fiveages-env-usds](https://github.com/fiveages-sim/fiveages-env-usds) (public)
 
@@ -37,27 +43,33 @@ Browse the repository for the current USD files. Open a scene under `environment
 
 (fa-project-usd)=
 
-## fa-project-usd
+## 3. fa-project-usd
 
 **Repository:** [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) (private; the link needs access)
 
-Internal project scenes. On `main`, a project is `scene.usd(a)`, `objects/`, and a runnable `env/` ([README](https://github.com/fiveages-sim/fa-project-usd/blob/main/README.md)). Projects may sit at the repository root or under a series directory.
+Internal project scenes. On `main`, a project consists of `scene.usd(a)`, `objects/`, and a runnable `env/` ([README](https://github.com/fiveages-sim/fa-project-usd/blob/main/README.md)). Projects may sit at the repository root or under a series directory.
 
-`NavigationLaunch` can point `map` at a `map.yaml` stored in that project, as a path relative to the opened `env/` layer. The node itself is documented under [FaSim-Isaac Navigation](2-fasim_isaac.md#navigation). The public way to run a project directory is [lerobot_ros2 `examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md): `motion-generation` with `LEROBOT_ROOT` set. Keep camera rigs in the scene USD.
+Runtime notes:
 
-## ArtVIP and LabUtopia
+- `NavigationLaunch` can point `map` at a `map.yaml` stored in that project, as a path relative to the opened `env/` layer. See [FaSim-Isaac Navigation](2-fasim_isaac.md#7-navigation) for node details.
+- To run a project directory publicly, follow [lerobot_ros2 `examples/IsaacSim/README.md`](https://github.com/fiveages-sim/lerobot_ros2/blob/main/examples/IsaacSim/README.md): `motion-generation` with `LEROBOT_ROOT` set.
+- Keep camera rigs in the scene USD.
 
-`environment/artvip-usd` ([artvip-usd](https://github.com/fiveages-sim/artvip-usd)) holds ArtVIP scene components that payload the official dataset. `./init.sh` operation 3 downloads the official data into `environment/ArtVIP/` with `tools/artvip_kitchen.py`. `artvip-usd` stores the USD scene components, and `environment/ArtVIP/` holds the downloaded official dataset locally (git-ignored).
+## 4. ArtVIP and LabUtopia
 
-`environment/labutopia-usd` ([labutopia-usd](https://github.com/fiveages-sim/labutopia-usd)) holds LabUtopia components. The repository is private, and FaSim marks the submodule private.
+- **ArtVIP:**
+  - `environment/artvip-usd` ([artvip-usd](https://github.com/fiveages-sim/artvip-usd)) stores the USD scene components that payload the official dataset.
+  - `./init.sh` operation 3 downloads the official dataset into `environment/ArtVIP/` (git-ignored locally) using `tools/artvip_kitchen.py`.
+- **LabUtopia:**
+  - `environment/labutopia-usd` ([labutopia-usd](https://github.com/fiveages-sim/labutopia-usd)) holds LabUtopia components. The repository is private, and FaSim marks the submodule private.
 
-## Creating a custom scene
+## 5. Creating a custom scene
 
 1. Create the USD scene in Isaac Sim.
 2. Put it under `environment/fiveages_env/` or, with access, under [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) using the `scene` / `objects` / `env` layout on `main`.
 3. Start Sim with `./run.sh` and open that file.
 
-## Related
+## 6. Related
 
 - [robot_usds](3-robot_usds.md)
 - [FaSim-Isaac](2-fasim_isaac.md)

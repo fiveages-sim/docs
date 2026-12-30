@@ -6,9 +6,9 @@ TCP hardware interface plugin for Dobot CR. It communicates over fixed TCP ports
 
 **Plugin:** `dobot_ros2_control/DobotHardware`. All parameters apply at startup only.
 
-How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
+See [Hardware Interfaces](0-index.md) for definitions of **Startup only** and **Runtime**.
 
-## Parameters
+## 1. Parameters
 
 All rows in this table are **Startup only**.
 

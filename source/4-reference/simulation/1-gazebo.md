@@ -2,52 +2,52 @@
 
 Physics simulation with Gazebo.
 
-## Installation
+## 1. Installation
 
 ```bash
 sudo apt install ros-jazzy-gz-*
 ```
 
-## Usage
+## 2. Usage
 
-### Launch
+### 2.1 Launch
 
 ```bash
 ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz
 ```
 
-### Parameters
+### 2.2 Parameters
 
 | Parameter | Values | Description |
 |-----------|--------|-------------|
 | `hardware` | `gz` | Use Gazebo backend |
 | `world` | World key | Gazebo world (default `dart`) |
 
-## Features
+## 3. Features
 
-### Physics
+### 3.1 Physics
 
 - Rigid body dynamics
 - Contact simulation
 - Joint dynamics
 
-### Sensors
+### 3.2 Sensors
 
 - Camera simulation
 - Depth sensors
-- Force-torque
+- Force-torque sensors
 
-## Worlds
+## 4. Worlds
 
-Default world includes ground plane. Custom worlds:
+The default world includes a ground plane. To launch a custom world:
 
 ```bash
 ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz world:=<world>
 ```
 
-## Integration
+## 5. Integration
 
-### ros2_control Bridge
+### 5.1 ros2_control Bridge
 
 `gz_ros2_control` bridges Gazebo physics to ROS 2:
 
@@ -59,35 +59,37 @@ ros2 launch ocs2_arm_controller demo.launch.py hardware:=gz world:=<world>
 </ros2_control>
 ```
 
-### Topics
+### 5.2 Topics
 
-Gazebo publishes ROS 2 topics:
+Gazebo publishes the following ROS 2 topics:
+
 - `/joint_states` — Joint feedback
 - `/clock` — Simulation time
 - Sensor topics as configured
 
-## Debugging
+## 6. Debugging
 
-### Check Gazebo Status
+### 6.1 Check Gazebo Status
 
 ```bash
 gz topic -l
 ```
 
-### View Simulation
+### 6.2 View Simulation
 
 ```bash
 gz gui
 ```
 
-### Slow Simulation
+### 6.3 Slow Simulation
 
-If simulation runs slow:
-1. Reduce world complexity
-2. Use headless mode
-3. Check GPU acceleration
+If simulation runs slowly:
 
-## Related
+- Reduce world complexity
+- Use headless mode
+- Check GPU acceleration
+
+## 7. Related
 
 - [Isaac Sim](2-fasim_isaac.md)
 - [ros2_control here](../../3-concepts/1-ros2_control_here.md)

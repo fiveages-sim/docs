@@ -1,20 +1,26 @@
 # robot_usds
 
-USD robot asset superproject for Isaac Sim. In FaSim-Isaac this tree is the `robots/` submodule.
+USD robot asset superproject for Isaac Sim. In FaSim-Isaac, this tree is the `robots/` submodule.
 
 **Repository:** [fiveages-sim/robot_usds](https://github.com/fiveages-sim/robot_usds)
 
 Folder names use the English brand identifiers listed in [README_zh-CN.md §3.1](https://github.com/fiveages-sim/robot_usds/blob/main/README_zh-CN.md#31-中文简称与英文标识对照), such as **FiveAges**, **Galbot**, **ARX**, **HighTorque** / Panthera, and **Dobot**.
 
-The [upstream README](https://github.com/fiveages-sim/robot_usds/blob/main/README.md) is the gallery and the full model list. This page records how the tree is checked out and which paths are git submodules.
+The [upstream README](https://github.com/fiveages-sim/robot_usds/blob/main/README.md) contains the gallery and the full model list. This page records how the tree is checked out and which paths are git submodules.
 
-## Purpose
+## 1. Purpose
 
 `robot_usds` holds the robot USD models used in Isaac Sim, including in-tree brand folders and a small set of git submodules. Environment and project scenes sit beside it under FaSim `environment/`. See [Environment assets](5-env_assets.md).
 
-## Checkout
+## 2. Checkout
 
-**Primary path:** inside FaSim-Isaac, `./init.sh` operation 1 initializes `robots/` according to `submodules_visibility.conf`. Start Sim with `./run.sh`, then open the USD from `robots/` or from a scene under `environment/`. Steps: [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md).
+**Primary path** (inside FaSim-Isaac):
+
+1. Run `./init.sh` operation 1 to initialize `robots/` according to `submodules_visibility.conf`.
+2. Start Sim with `./run.sh`.
+3. Open the USD from `robots/` or from a scene under `environment/`.
+
+See [Isaac Sim](../../2-how_to/2-simulation/4-isaac_sim.md) for the full steps.
 
 `submodules_visibility.conf` on FaSim-Isaac `main` marks:
 
@@ -26,12 +32,14 @@ The [upstream README](https://github.com/fiveages-sim/robot_usds/blob/main/READM
 | `humanoid/Galbot` | public | [galbot-usds](https://github.com/fiveages-sim/galbot-usds) |
 | `humanoid/Ubtech` | private | [ubtech-usds](https://github.com/fiveages-sim/ubtech-usds) (needs access) |
 
-Public rows start checked in operation 1. Private rows stay unchecked until you can open them. A later run only adds what you check.
+- Public rows start checked in operation 1.
+- Private rows stay unchecked until you have access to open them.
+- A later run adds only the rows you check.
 
 :::{admonition} Manual fallback
 :class: note
 
-Standalone clone only if you are not using FaSim. After a plain clone, submodule directories are empty until you init them at the paths in `.gitmodules`:
+Use a standalone clone only for setups outside FaSim. After a plain clone, initialize the empty submodule directories at the paths in `.gitmodules`:
 
 :::{code-block} bash
 git clone https://github.com/fiveages-sim/robot_usds.git
@@ -39,14 +47,18 @@ cd robot_usds
 git submodule update --init
 :::
 
-To init one public gitlink, for example Gen2: `git submodule update --init humanoid/FiveAges/Gen2`. If you use robot_usds outside FaSim, put `environment/fiveages_env` next to this tree so scene USDs can reference it ([environment README note](https://github.com/fiveages-sim/robot_usds/blob/main/README.md)).
+- To initialize one public gitlink (for example, Gen2), run: `git submodule update --init humanoid/FiveAges/Gen2`.
+- For standalone `robot_usds` setups, put `environment/fiveages_env` next to this tree so scene USDs can reference it ([environment README note](https://github.com/fiveages-sim/robot_usds/blob/main/README.md)).
 :::
 
 (robot-usds-submodules)=
 
-## Git submodules
+## 3. Git submodules
 
-These are the only USD remotes in `robot_usds/.gitmodules` on `main`. Each gitlink has `branch = main`. The superproject still pins a commit; `git submodule update` checks out that revision.
+`robot_usds/.gitmodules` on `main` defines the following USD remotes:
+
+- Each gitlink has `branch = main`.
+- The superproject pins a specific commit; `git submodule update` checks out that revision.
 
 | Path | Repository | What is in the public tree |
 |------|------------|----------------------------|
@@ -56,9 +68,10 @@ These are the only USD remotes in `robot_usds/.gitmodules` on `main`. Each gitli
 | `humanoid/Galbot` | [galbot-usds](https://github.com/fiveages-sim/galbot-usds) | Galbot mobile manipulator USD |
 | `humanoid/Ubtech` | [ubtech-usds](https://github.com/fiveages-sim/ubtech-usds) | Ubtech humanoid USD (private remote; needs access) |
 
-URDF / deploy for FiveAges robots: [FiveAges robot descriptions](../descriptions/4-fiveages_umbrella.md). Gen1 and Gen2 under `humanoid/FiveAges/` are wheeled-arm USD.
+- URDF and deployment for FiveAges robots: [FiveAges robot descriptions](../descriptions/4-fiveages_umbrella.md).
+- Gen1 and Gen2 under `humanoid/FiveAges/` are wheeled-arm USD models.
 
-To see the pin, or to move one submodule (example: Galbot):
+To view the pinned commit or update one submodule (example: Galbot):
 
 :::{code-block} bash
 cd robot_usds
@@ -69,9 +82,9 @@ git submodule update --remote humanoid/Galbot
 
 Prefer FaSim `./init.sh --update` when you work inside the Isaac workspace.
 
-## In-tree categories
+## 4. In-tree categories
 
-Assets that are not git submodules live in the superproject itself. Category roots on `main`:
+Remaining assets live directly in the superproject under these category roots on `main`:
 
 | Directory | Content |
 |-----------|---------|
@@ -85,9 +98,10 @@ Assets that are not git submodules live in the superproject itself. Category roo
 | `components/` | Shared wheels and fixtures |
 | `sensors/` | Camera, lidar, and related models |
 
-The full product list is in the [robot_usds README §3](https://github.com/fiveages-sim/robot_usds/blob/main/README.md). Swerve graph examples used by the FaSim steering extension: [Swerve extension](2-fasim_isaac.md#swerve-extension).
+- Full product list: [robot_usds README §3](https://github.com/fiveages-sim/robot_usds/blob/main/README.md).
+- Swerve graph examples used by the FaSim steering extension: [Swerve extension](2-fasim_isaac.md#4-swerve-extension).
 
-## Related
+## 5. Related
 
 - [FaSim-Isaac](2-fasim_isaac.md)
 - [Environment assets](5-env_assets.md)

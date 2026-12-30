@@ -10,25 +10,25 @@ This package requires private repository access.
 
 **Repository:** teleop-joint-mapper (private)
 
-## Purpose
+## 1. Purpose
 
 Translates the left and right DexCap arm joint angles into dual-arm joint targets for the robot:
 
 - Joint mapping with a per-joint sign and offset (`q_robot = sign * q_source + offset_k * pi/2`)
 - Joint limits
 - Trajectory interpolation (Ruckig or online)
-- MOVEJ gating: by default the node publishes only while the FSM is in MOVEJ (state `4`)
+- MOVEJ gating: by default, the node publishes only while the FSM is in MOVEJ (state `4`)
 
-The package maps the two arms only. It does not handle the waist, the gloves, grippers, or dexterous hands.
+The package maps the two arms only.
 
-## Supported Mappings
+## 2. Supported Mappings
 
 | Source | Target Robot |
 |--------|-------------|
 | DexCap left and right arms | Tianji M6 CCS dual arm (14 joints) |
 | DexCap left and right arms | Other arms, through a `profiles.<robot>` profile |
 
-## Usage
+## 3. Usage
 
 ```bash
 ros2 launch teleop_joint_mapper teleop_joint_mapper.launch.py
@@ -36,9 +36,9 @@ ros2 launch teleop_joint_mapper teleop_joint_mapper.launch.py
 
 The launch file takes a `config_file` argument. The default is the package `config/joint_mapper.yaml`.
 
-## Topics
+## 4. Topics
 
-### Subscribed
+### 4.1 Subscribed
 
 | Topic | Type | Description |
 |-------|------|-------------|
@@ -47,13 +47,13 @@ The launch file takes a `config_file` argument. The default is the package `conf
 | `/joint_states` | `sensor_msgs/msg/JointState` | Current robot arm positions, used as the interpolation start |
 | `/fsm_state` | `std_msgs/msg/Int32` | FSM state for MOVEJ gating |
 
-### Published
+### 4.2 Published
 
 | Topic | Type | Description |
 |-------|------|-------------|
 | `/ocs2_arm_controller/target_joint_position` | `std_msgs/msg/Float64MultiArray` | 14 dual-arm joint targets |
 
-## Configuration
+## 5. Configuration
 
 ```yaml
 teleop_joint_mapper:
@@ -81,13 +81,13 @@ teleop_joint_mapper:
     profiles.tianji.right_offset_k: [-1.0, -1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
 ```
 
-Each profile also sets `lower_limits` and `upper_limits` (14 values each). `robot` selects the profile.
+The `robot` parameter selects the profile. Each profile also sets `lower_limits` and `upper_limits` (14 values each).
 
-## Trajectory Smoothing
+## 6. Trajectory Smoothing
 
-Ruckig generates the trajectory within the velocity, acceleration, and jerk limits. `interpolation_type: online` selects the online interpolator instead.
+Ruckig generates the trajectory within the velocity, acceleration, and jerk limits. Setting `interpolation_type: online` selects the online interpolator.
 
-## Related
+## 7. Related
 
 - [DexCap System](3-dexcap.md)
 - [DexCap Teleop How-To](../../2-how_to/5-teleoperation/8-dexcap_teleop.md)

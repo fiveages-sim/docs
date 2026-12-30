@@ -9,13 +9,14 @@ CAN hardware interface plugins for **ARX** X5 / Acone (dual-arm) and Lift 2S lif
 | `arx_ros2_control/ArxX5Hardware` | One instance per arm (X5 SDK). MIT MIX: `position` + `velocity` + `effort`; kp/kd from `joint_k_gains` / `joint_d_gains` |
 | `arx_ros2_control/ArxLiftHardware` | Lift2S column (default CAN `can5`). `hybrid` or `soft_p` / `position`; optional `/cmd_vel` chassis |
 
-Acone `hardware:=real` xacro uses `arx_ros2_control/ArxX5Hardware` ([ros2_control in This Stack](../../3-concepts/1-ros2_control_here.md)). Field how-to: [ARX Lift 2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md).
+- Acone `hardware:=real` xacro uses `arx_ros2_control/ArxX5Hardware` ([ros2_control in This Stack](../../3-concepts/1-ros2_control_here.md)).
+- Field how-to: [ARX Lift 2S](../../2-how_to/6-deployment/9-go_real_hardware/1-arx_lift2s.md).
+- URDF `<param>` entries are also declared as node parameters so rqt or `ros2 param set` can change the **Runtime** rows.
+- How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 
-URDF `<param>` are also declared as node parameters so rqt / `ros2 param set` can change the **Runtime** rows. How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
+## 1. `arx_ros2_control/ArxX5Hardware`
 
-## `arx_ros2_control/ArxX5Hardware`
-
-`ArxX5Hardware` targets the X5 arm model and runs in `full_control` (MIT MIX) mode. A `control_mode` other than `full_control` is logged as a warning and ignored.
+`ArxX5Hardware` targets the X5 arm model and runs in `full_control` (MIT MIX) mode. Any other `control_mode` value is logged as a warning and ignored.
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|
@@ -31,7 +32,7 @@ URDF `<param>` are also declared as node parameters so rqt / `ros2 param set` ca
 | `shutdown_home_timeout` | double / `2.0` | **Startup only** | Shutdown timeout (s) |
 | `status_debug` | bool / `false` | **Runtime** | Extra MIT/status logs |
 
-## `arx_ros2_control/ArxLiftHardware`
+## 2. `arx_ros2_control/ArxLiftHardware`
 
 The plugin defaults `enable_chassis_cmd_vel` to `false`. The Lift 2S robot xacro sets it to `true` when chassis velocity control is used.
 
@@ -62,9 +63,7 @@ The plugin defaults `enable_chassis_cmd_vel` to `false`. The Lift 2S robot xacro
 | `shutdown_home_timeout` | double / `2.0` | **Startup only** | Shutdown timeout |
 | `status_debug` | bool / `false` | **Runtime** | Debug logs. Also a node param |
 
-On activate, Lift also declares these **node** parameters (`add_on_set_parameters_callback`):
-
-All rows in this table are **Runtime**.
+On activate, Lift also declares these **node** parameters (`add_on_set_parameters_callback`). All rows in this table are **Runtime**.
 
 | Parameter | Seeded from | Meaning |
 |---|---|---|

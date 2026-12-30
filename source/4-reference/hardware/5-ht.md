@@ -4,15 +4,24 @@ Serial hardware interface plugin for **HighTorque Panthera HT**.
 
 **Repository:** [fiveages-sim/ht-ros2-control](https://github.com/fiveages-sim/ht-ros2-control) · [README](https://github.com/fiveages-sim/ht-ros2-control/blob/main/README.md)
 
-**Plugin:** `ht_ros2_control/PantheraHardwareInterface`. `config_file` is required in `on_init`. The robot xacro selects `Panthera.yaml` for a single arm, or `PantheraDual.yaml` for dual arms through the `dual_config_file` xacro argument, and passes the resolved path to `config_file`. Motor YAML in `external/motor_cpp/robot_param/` (`Panthera.yaml` / `PantheraDual.yaml`). Default devices `/dev/ttyACM*`.
+**Plugin:** `ht_ros2_control/PantheraHardwareInterface`
 
-Features from that README: isomorphic master–slave teleop path on the description launch; gravity compensation via `ht_gravity_compensation` when kp/kd are not command interfaces. Field how-to: [HighTorque Panthera HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md).
+- `config_file` is required in `on_init`. The robot xacro selects `Panthera.yaml` for a single arm, or `PantheraDual.yaml` for dual arms through the `dual_config_file` xacro argument, and passes the resolved path to `config_file`.
+- Motor YAML files live in `external/motor_cpp/robot_param/` (`Panthera.yaml` / `PantheraDual.yaml`).
+- Default devices: `/dev/ttyACM*`.
 
-`joint_kp` / `joint_kd` / `gripper_kp` / `gripper_kd` are exposed as node parameters. The I/O thread re-reads them about every 200 ms, so `ros2 param set` or rqt changes take effect at runtime without a reload.
+Features documented in the repository README:
+
+- Isomorphic master–slave teleop path on the description launch.
+- Gravity compensation via `ht_gravity_compensation` when kp/kd are not command interfaces.
+
+Field how-to: [HighTorque Panthera HT](../../2-how_to/6-deployment/9-go_real_hardware/2-panthera_ht.md).
+
+`joint_kp`, `joint_kd`, `gripper_kp`, and `gripper_kd` are exposed as node parameters. The I/O thread re-reads them about every 200 ms, so `ros2 param set` or rqt changes take effect immediately at runtime.
 
 How to read **Startup only** / **Runtime**: [Hardware Interfaces](0-index.md).
 
-## Parameters
+## 1. Parameters
 
 | Parameter | Type / default | When | Meaning |
 |---|---|---|---|

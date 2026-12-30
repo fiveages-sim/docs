@@ -1,14 +1,19 @@
 # Controller ROS 2 parameters
 
-ROS 2 parameters for public controllers in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control). Code pin: [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/tree/9a1da3ba3747b3042866422c2269c1d49bb02f48). **Startup / Runtime** wording matches the READMEs in [pull request #120](https://github.com/fiveages-sim/arms_ros2_control/pull/120) (`e1b7a147`). How to load and inspect: [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md). Topics and FSM integers: the per-controller pages (not repeated here).
+ROS 2 parameters for public controllers in [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control):
+
+- Code pin: [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/tree/9a1da3ba3747b3042866422c2269c1d49bb02f48).
+- **Startup / Runtime** wording matches the READMEs in [pull request #120](https://github.com/fiveages-sim/arms_ros2_control/pull/120) (`e1b7a147`).
+- How to load and inspect: [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md).
+- Topics and FSM integers are documented on the per-controller pages.
 
 ```{admonition} Source of truth
 :class: important
 
-Names, types, and defaults come from the linked README (or `auto_declare` / `declare_parameter` at the code pin when the README says so). **When** tags are **Runtime** / **Startup only** / **Unverified** as in #120. Framework commons (`joints`, `update_rate`, `command_interfaces`, `state_interfaces`, optional `command_prefix`) are on the [how-to](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters) only.
+Names, types, and defaults come from the linked README (or `auto_declare` / `declare_parameter` at the code pin when the README says so). **When** tags are **Runtime** / **Startup only** / **Unverified** as in #120. Framework commons (`joints`, `update_rate`, `command_interfaces`, `state_interfaces`, optional `command_prefix`) are documented in [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters).
 ```
 
-## How to read the tables
+## 1. How to read the tables
 
 Three columns: **Parameter**, **Type / default**, **Meaning** (the **When** tag is the last sentence of Meaning).
 
@@ -18,17 +23,31 @@ Three columns: **Parameter**, **Type / default**, **Meaning** (the **When** tag 
 | **Startup only** | Member set in `on_init` / constructor / first waist-planner create; or README “reload / restart” |
 | **Unverified** | No documented key in these tables is Unverified in #120 |
 
-`config/ocs2/*.info` is **not** the ROS 2 parameter server. `robot_name` selects `{robot_name}_description`; the task file is `{pkg}/config/ocs2/task.info` unless launch YAML sets `info_file_name`.
+`config/ocs2/*.info` is loaded from files on disk (`robot_name` selects `{robot_name}_description`; the task file is `{pkg}/config/ocs2/task.info` unless launch YAML sets `info_file_name`).
 
-## Shared FSM parameters
+## 2. Shared FSM parameters
 
-**Basic Joint Controller** and **OCS2 Arm Controller** both use `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`). This section indexes those shared ROS 2 names. Package-specific keys stay in the controller sections below, and the controller Hold sections link to the shared Hold table. Fuller prose: [Shared mechanisms](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms).
+**Basic Joint Controller** and **OCS2 Arm Controller** both use `libraries/arms_controller_common/` (`StateHome`, `StateHold`, `StateMoveJ`). This section indexes those shared ROS 2 names:
 
-Separate lists on this page: [framework-common parameters](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters) (`joints`, `update_rate`, `command_interfaces`, `state_interfaces`, optional `command_prefix`); [Adaptive Gripper Controller](#adaptive-gripper-controller) (`joint` and the force keys); [arms_target_manager](#arms-target-manager) (command node). [OCS2 WBC Controller](#ocs2-wbc-controller) names are the private `ocs2-wbc-controller` README after access. At pin [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/tree/9a1da3ba3747b3042866422c2269c1d49bb02f48) the public tree’s Home / Hold `auto_declare` calls are in Basic Joint and OCS2 Arm, so this index stops at those two controllers. Waist keys stay in each controller section (only `waist_lifting_duration` is **Runtime**).
+- Package-specific keys stay in the controller sections below, and the controller Hold sections link to the shared Hold table.
+- Fuller prose: [Shared mechanisms](../../2-how_to/4-controllers/12-ros2_parameters.md#shared-mechanisms).
 
-### Home (`StateHome`)
+Separate lists and scope rules:
 
-Both controllers pass `auto_declare` into `StateHome::init`, which reads `home_1` … `home_10` from YAML overrides and stops at the first missing name. They also `auto_declare` `home_duration`, `home_interpolation_type` (`"linear"`), `home_tanh_scale`, and `switch_command_base`. The `StateHome` constructor calls `declare_parameter` for `home_max_velocity`, `home_max_acceleration`, and `home_max_jerk` when those names are absent (defaults `2.0` / `4.0` / `20.0`). The common README lists those limits; the Basic Joint §3 YAML example omits them. Same defaults and **When** tags: [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome). OCS2-only `home_pos` / `rest_pos` are rows on the [OCS2 Arm Controller](#ocs2-arm-controller) table.
+- [Framework-common parameters](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters): `joints`, `update_rate`, `command_interfaces`, `state_interfaces`, optional `command_prefix`.
+- [Adaptive Gripper Controller](#4-adaptive-gripper-controller): `joint` and the force keys.
+- [arms_target_manager](#arms-target-manager): command node parameters.
+- [OCS2 WBC Controller](#7-ocs2-wbc-controller): names come from the private `ocs2-wbc-controller` README after access.
+- At pin [`9a1da3ba`](https://github.com/fiveages-sim/arms_ros2_control/tree/9a1da3ba3747b3042866422c2269c1d49bb02f48), the public tree’s Home / Hold `auto_declare` calls are in Basic Joint and OCS2 Arm, so this index covers those two controllers.
+- Waist keys stay in each controller section (only `waist_lifting_duration` is **Runtime**).
+
+### 2.1 Home (`StateHome`)
+
+- Both controllers pass `auto_declare` into `StateHome::init`, which reads `home_1` … `home_10` from YAML overrides and stops at the first missing name.
+- Both controllers `auto_declare` `home_duration`, `home_interpolation_type` (`"linear"`), `home_tanh_scale`, and `switch_command_base`.
+- The `StateHome` constructor calls `declare_parameter` for `home_max_velocity`, `home_max_acceleration`, and `home_max_jerk` when those names are absent (defaults `2.0` / `4.0` / `20.0`). The common README lists those limits; the Basic Joint §3 YAML example omits them.
+- Same defaults and **When** tags: [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome).
+- OCS2-only `home_pos` / `rest_pos` are rows on the [OCS2 Arm Controller](#5-ocs2-arm-controller) table.
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -42,7 +61,7 @@ Both controllers pass `auto_declare` into `StateHome::init`, which reads `home_1
 | `switch_command_base` | integer / `100` | HOME config switching. **Startup only** (constructor). |
 
 (shared-state-hold)=
-### Hold (`StateHold`)
+### 2.2 Hold (`StateHold`)
 
 Both controllers `auto_declare` these keys (default `0.1`) and use `arms_controller_common::StateHold`. Enter and each HOLD `run`: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). MIX HOLD impedance (`default_gains`) stays on the OCS2 Arm table.
 
@@ -51,21 +70,25 @@ Both controllers `auto_declare` these keys (default `0.1`) and use `arms_control
 | `hold_first_check_position_threshold` | double / `0.1` | First HOLD check after enter (measured vs hold targets). If any joint exceeds this, retarget hold to current measured positions to avoid a startup jump, then mark the first check passed. `≤ 0` skips the first check. **Runtime**. |
 | `hold_position_threshold` | double / `0.1` | After the first check has passed, if measured vs hold target exceeds this, retarget hold to current measured positions. `≤ 0` disables automatic adjustment. **Runtime**. |
 
-### MoveJ (`StateMoveJ`)
+### 2.3 MoveJ (`StateMoveJ`)
 
-The primary MoveJ parameter table is [Basic Joint → MoveJ](#basic-joint-movej). **OCS2 Arm Controller** declare-time deltas against that table are `movej_interpolation_type` `"linear"` and `movej_trajectory_blend_ratio` `0.2`, stated on the [OCS2 Arm Controller](#ocs2-arm-controller) section.
+The primary MoveJ parameter table is [Basic Joint → MoveJ](#basic-joint-movej). **OCS2 Arm Controller** declare-time deltas against that table are `movej_interpolation_type` `"linear"` and `movej_trajectory_blend_ratio` `0.2`, stated on the [OCS2 Arm Controller](#5-ocs2-arm-controller) section.
 
 (basic-joint-controller)=
-## Basic Joint Controller
+## 3. Basic Joint Controller
 
-Plugin `basic_joint_controller/BasicJointController`. Also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters). Home keys: [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome). Hold keys: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold). README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/basic_joint_controller/README.md) / [README_zh](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/basic_joint_controller/README_zh.md). Topics: [Basic Joint Controller](7-basic_joint_controller.md). How-to: [Use Basic Joint Controller](../../2-how_to/4-controllers/11-basic_joint.md).
+- Plugin: `basic_joint_controller/BasicJointController`.
+- Shared parameters: [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters), [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome), and [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold).
+- Source docs: README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/basic_joint_controller/README.md) / [README_zh](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/basic_joint_controller/README_zh.md).
+- Topics: [Basic Joint Controller](7-basic_joint_controller.md).
+- How-to: [Use Basic Joint Controller](../../2-how_to/4-controllers/11-basic_joint.md).
 
-This is the **primary MoveJ parameter table**. Dexterous hand uses `target_command_*` on this controller (not **Adaptive Gripper Controller**).
+This is the **primary MoveJ parameter table**. Dexterous hand uses `target_command_*` on this controller.
 
 (basic-joint-movej)=
-### MoveJ
+### 3.1 MoveJ
 
-README defaults below. Shared C++ `auto_declare` on **OCS2 Arm Controller** uses `movej_interpolation_type` `"linear"` and `movej_trajectory_blend_ratio` `0.2` — see that page’s delta, not a second MoveJ table.
+README defaults appear below. Shared C++ `auto_declare` on **OCS2 Arm Controller** uses `movej_interpolation_type` `"linear"` and `movej_trajectory_blend_ratio` `0.2` (documented as a delta in the OCS2 Arm Controller section).
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -79,11 +102,11 @@ README defaults below. Shared C++ `auto_declare` on **OCS2 Arm Controller** uses
 | `movej_max_jerk` | double / `20.0` | doubles only. **Runtime**. |
 | `movej_auto_extend_duration` | bool / `true` | `false` keeps a fixed duration. **Runtime**. |
 
-`none` is not duration-extended. `joint_trajectory_with_para` uses the same vel/acc/jerk when a waypoint omits those arrays.
+`none` keeps a fixed duration without extension. `joint_trajectory_with_para` uses the same vel/acc/jerk when a waypoint omits those arrays.
 
 MOVEJ `cartesian_defaults.*` (IK MoveL when `lina_planning` is present) are **Runtime** on the next MOVEJ command — [`arms_target_manager` README in #120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/command/arms_target_manager/README.md).
 
-### dexterous hand (`target_command`)
+### 3.2 dexterous hand (`target_command`)
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -91,7 +114,7 @@ MOVEJ `cartesian_defaults.*` (IK MoveL when `lina_planning` is present) are **Ru
 | `target_command_close_config` | int / `1` | Close pose index in Home configs (0-based). **Startup only**. |
 | `target_command_open_config` | int / `0` | Open pose index. **Startup only**. |
 
-### Waist
+### 3.3 Waist
 
 Only `waist_lifting_duration` is **Runtime**. Type, speed triples, kinematics, and TF frames are **Startup only** (first planner create or `on_init`).
 
@@ -116,7 +139,7 @@ Only `waist_lifting_duration` is **Runtime**. Type, speed triples, kinematics, a
 Lift 2S example (`body_joint_controller`): `waist_lifting_enabled: true`, `waist_lifting_type: single_joint`, `waist_absolute_source_frame: base_link`, `waist_absolute_target_frame: lift_link`. Overlay: [`arx_lift2s_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot-descriptions-arx/blob/main/arx_lift2s_description/config/ros2_control/ros2_controllers.yaml).
 
 (basic-joint-hold)=
-### Hold
+### 3.4 Hold
 
 `arms_controller_common::StateHold` keys. Fuller prose and enter/`run` behavior: [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold).
 
@@ -124,11 +147,14 @@ Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `a
 
 
 (adaptive-gripper-controller)=
-## Adaptive Gripper Controller
+## 4. Adaptive Gripper Controller
 
-Gripper. Plugin `adaptive_gripper_controller/AdaptiveGripperController`. README [configuration parameters](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/adaptive_gripper_controller/README.md). Command channels: [Adaptive Gripper Controller](6-gripper_teleop_plugins.md). Open/close limits come from `/robot_description`.
-
-Uses `joint` (singular), not `joints`. `update_rate` and ControllerInterface command/state lists are **Startup only** at load. No `on_set_parameters` callback and no re-read in `update()`.
+- Plugin: `adaptive_gripper_controller/AdaptiveGripperController` (gripper).
+- Source docs: README [configuration parameters](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/adaptive_gripper_controller/README.md).
+- Command channels: [Adaptive Gripper Controller](6-gripper_teleop_plugins.md).
+- Open/close limits come from `/robot_description`.
+- Uses the singular `joint` parameter.
+- `update_rate` and ControllerInterface command/state lists are **Startup only** at load (without an `on_set_parameters` callback or re-read in `update()`).
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -138,13 +164,27 @@ Uses `joint` (singular), not `joints`. `update_rate` and ControllerInterface com
 | `force_feedback_ratio` | double / `0.5` | After trigger: `0.0` stop here, `1.0` continue to original target. **Startup only**. |
 
 (ocs2-arm-controller)=
-## OCS2 Arm Controller
+## 5. OCS2 Arm Controller
 
-Plugin `ocs2_arm_controller/Ocs2ArmController`. Also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters), the [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome) names, and the [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold) keys. README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/ocs2_arm_controller/README.md). FSM / launch: [OCS2 Arm Controller](2-ocs2_arm_controller.md). Public YAML: [`cr5_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot-descriptions-dobot/blob/main/cr5_description/config/ros2_control/ros2_controllers.yaml). Optional dual-arm overlay in `robot_descriptions`: [`taku_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/config/ros2_control/ros2_controllers.yaml).
+- Plugin: `ocs2_arm_controller/Ocs2ArmController`.
+- Shared parameters: [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters), [shared Home](../../2-how_to/4-controllers/12-ros2_parameters.md#home-statehome) names, and [shared Hold](../../2-how_to/4-controllers/12-ros2_parameters.md#hold-statehold) keys.
+- Source docs: README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/controller/ocs2_arm_controller/README.md).
+- FSM / launch: [OCS2 Arm Controller](2-ocs2_arm_controller.md).
+- Public YAML: [`cr5_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot-descriptions-dobot/blob/main/cr5_description/config/ros2_control/ros2_controllers.yaml).
+- Optional dual-arm overlay in `robot_descriptions`: [`taku_description/.../ros2_controllers.yaml`](https://github.com/fiveages-sim/robot_descriptions/blob/feature/agilex/humanoid/Dyna/taku_description/config/ros2_control/ros2_controllers.yaml).
 
-README FSM is **HOME / HOLD / OCS2** (`3` = OCS2). Source also constructs `StateMoveJ` for canonical `/fsm_command` `4` (and IK MoveL when `lina_planning` is present). MoveJ uses the [Basic Joint → MoveJ](#basic-joint-movej) parameters. The declared defaults match Basic Joint except `movej_trajectory_blend_ratio`, which defaults to `0.2` here (`0.0` on Basic Joint). Both controllers declare `movej_interpolation_type` as `"linear"`; the Basic Joint README YAML example uses `"tanh"`. Waist keys, when `waist_lifting_enabled`, follow the Basic Joint waist table (only `waist_lifting_duration` is Runtime).
+FSM and shared state behavior:
 
-Older README names that are **not** parameters at this pin: `zero_pos` (use `rest_pos`), `robot_pkg` (use `robot_name`), `force_gains` (use `default_gains` / `pd_gains`).
+- README FSM is **HOME / HOLD / OCS2** (`3` = OCS2). Source also constructs `StateMoveJ` for canonical `/fsm_command` `4` (and IK MoveL when `lina_planning` is present).
+- MoveJ uses the [Basic Joint → MoveJ](#basic-joint-movej) parameters. The declared defaults match Basic Joint except `movej_trajectory_blend_ratio`, which defaults to `0.2` here (`0.0` on Basic Joint).
+- Both controllers declare `movej_interpolation_type` as `"linear"`; the Basic Joint README YAML example uses `"tanh"`.
+- Waist keys, when `waist_lifting_enabled`, follow the Basic Joint waist table (only `waist_lifting_duration` is Runtime).
+
+Parameter renames at this pin (replacing older README names):
+
+- Use `rest_pos` (replaces `zero_pos`).
+- Use `robot_name` (replaces `robot_pkg`).
+- Use `default_gains` / `pd_gains` (replaces `force_gains`).
 
 | Parameter | Type / default | Meaning |
 |-----------|----------------|---------|
@@ -170,19 +210,23 @@ Older README names that are **not** parameters at this pin: `zero_pos` (use `res
 YAML frame overrides are injected in memory at Interface construction.
 
 (ocs2-arm-hold)=
-### Hold
+### 5.1 Hold
 
 Uses `hold_first_check_position_threshold` and `hold_position_threshold` from `arms_controller_common::StateHold`. See the {ref}`Shared Hold parameter table <shared-state-hold>`. For MIX-mode HOLD impedance, configure `default_gains` in the table above.
 
 
 (arms-target-manager)=
-## arms_target_manager
+## 6. arms_target_manager
 
-This is a **command node**, not a ros2_control controller. README: [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/command/arms_target_manager/README.md). Cartesian topics: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md), [Adaptive Gripper Controller](6-gripper_teleop_plugins.md).
+- Role: standalone **command node** (separate from ros2_control controllers).
+- Source docs: README [#120](https://github.com/fiveages-sim/arms_ros2_control/blob/e1b7a147effca2f29f7cced0b2942837b096c1ff/command/arms_target_manager/README.md).
+- Cartesian topics: [FSM and Topics](../../3-concepts/4-fsm_and_topics.md), [Adaptive Gripper Controller](6-gripper_teleop_plugins.md).
+- YAML: package [`config/default.yaml`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/config/default.yaml), or a robot `config/ocs2/target_manager.yaml`.
 
-YAML: package [`config/default.yaml`](https://github.com/fiveages-sim/arms_ros2_control/blob/9a1da3ba3747b3042866422c2269c1d49bb02f48/command/arms_target_manager/config/default.yaml), or a robot `config/ocs2/target_manager.yaml`.
+Parameter lifecycle:
 
-`declare_parameter` in `main` then values go into constructors. No `on_set_parameters` callback and no later `get_parameter`. Every row below is **Startup only**. Controller frames (`base_frame`, `left_ee_frame`, `right_ee_frame`, WBC `body_frame`) belong to the **controller** node — **Startup only** there.
+- `declare_parameter` runs in `main` and passes values directly into constructors (without an `on_set_parameters` callback or later `get_parameter`). Every row below is **Startup only**.
+- Controller frames (`base_frame`, `left_ee_frame`, `right_ee_frame`, WBC `body_frame`) belong to the **controller** node and are **Startup only** there.
 
 | Parameter | Type / default | Meaning |
 |-----------|---------|---------|
@@ -201,9 +245,11 @@ YAML: package [`config/default.yaml`](https://github.com/fiveages-sim/arms_ros2_
 | `enable_vr` | bool / `false` in `default.yaml`; C++ declare `true` | Enable VR handler. Launch YAML overrides the C++ default. **Startup only**. |
 
 (ocs2-wbc-controller)=
-## OCS2 WBC Controller
+## 7. OCS2 WBC Controller
 
-`ocs2_wbc_controller` runs from the `ros-jazzy-arms-ros2-control` deb. Public launch: `ros2 launch ocs2_arm_controller full_body.launch.py` — [OCS2 WBC Controller](3-ocs2_wbc.md). Extra frame `body_frame` is **Startup only** per the target-manager notes in #120.
+- Package: `ocs2_wbc_controller` runs from the `ros-jazzy-arms-ros2-control` deb.
+- Public launch: `ros2 launch ocs2_arm_controller full_body.launch.py` — [OCS2 WBC Controller](3-ocs2_wbc.md).
+- Extra frame `body_frame` is **Startup only** per the target-manager notes in #120.
 
 Public YAML may still list an `ocs2_wbc_controller:` block (Lift 2S `home_3` / `home_4`; Taku). Treat those keys as machine overlays.
 
@@ -223,7 +269,7 @@ Public YAML may still list an `ocs2_wbc_controller:` block (Lift 2S `home_3` / `
 
 The controller also declares the [framework-common keys](../../2-how_to/4-controllers/12-ros2_parameters.md#framework-common-parameters) such as `joints` and `update_rate`.
 
-## Related
+## 8. Related
 
 - [Configure ROS 2 controller parameters](../../2-how_to/4-controllers/12-ros2_parameters.md)
 - [Hardware Interfaces](../hardware/0-index.md) — per-driver `<param>` tables

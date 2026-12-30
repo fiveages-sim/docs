@@ -4,22 +4,27 @@ Hand pose retargeting for Wuji hands.
 
 **Repository:** [fiveages-sim/wuji-retargeting](https://github.com/fiveages-sim/wuji-retargeting) (company mirror of [wuji-technology/wuji-retargeting](https://github.com/wuji-technology/wuji-retargeting))
 
-## Purpose
+## 1. Purpose
 
 wuji-retargeting maps human hand keypoints to Wuji Hand joint angles. It takes 21 MediaPipe-ordered keypoints `(21, 3)` and returns 20 joint angles `(20,)` through an optimization-based `Retargeter`.
 
-In the [lerobot_ros2](4-lerobot_ros2.md) grasp pipeline, [HUG](6-hug.md) outputs MANO landmarks, and retargeting converts them to the joint angles sent to the hand controller. The reference hand is Wuji Hand2.
+In the [lerobot_ros2](4-lerobot_ros2.md) grasp pipeline:
 
-## Installation
+- [HUG](6-hug.md) outputs MANO landmarks.
+- Retargeting converts the landmarks to the joint angles sent to the hand controller.
+- The reference hand is Wuji Hand2.
 
-The repository is registered as the optional submodule `submodules/wuji-retargeting` in lerobot_ros2. Runtime retargeting in the grasp pipeline uses the PyPI package `wuji-sdk`, which `./init.sh install-grasp` (or `./init.sh all-grasp`) installs into the lerobot_ros2 environment:
+## 2. Installation
+
+In `lerobot_ros2`, this package is set up as follows:
+
+- The repository is registered as the optional submodule `submodules/wuji-retargeting` (initialized without its nested MuJoCo repositories `mujoco-sim` and `wuji-description`, which are only needed to tune the open-source algorithm).
+- Runtime retargeting in the grasp pipeline uses the PyPI package `wuji-sdk`, which `./init.sh install-grasp` (or `./init.sh all-grasp`) installs into the `lerobot_ros2` environment:
 
 ```bash
 cd lerobot_ros2
 ./init.sh all-grasp
 ```
-
-The submodule is initialized without its nested MuJoCo repositories (`mujoco-sim`, `wuji-description`). Those are only needed to tune the open-source algorithm.
 
 To work on the wuji-retargeting package itself, install it inside a project virtual environment:
 
@@ -29,7 +34,7 @@ cd wuji-retargeting
 pip install -e .
 ```
 
-## Usage
+## 3. Usage
 
 Load a `Retargeter` from a YAML config and retarget keypoints:
 
@@ -42,7 +47,7 @@ qpos = retargeter.retarget(keypoints)  # keypoints: (21, 3) -> qpos: (20,)
 
 Example configs are under `example/config/`.
 
-## Runtime integration (`wuji-sdk`)
+## 4. Runtime integration (`wuji-sdk`)
 
 For runtime retargeting in lerobot_ros2, use `wuji-sdk`:
 
@@ -55,7 +60,7 @@ q = session.step(keypoints_21x3)  # -> (20,)
 
 Details: [docs/WUJI_RETARGETING.md](https://github.com/fiveages-sim/lerobot_ros2/blob/main/docs/WUJI_RETARGETING.md) in lerobot_ros2.
 
-## Related
+## 5. Related
 
 - [lerobot_ros2](4-lerobot_ros2.md)
 - [HUG](6-hug.md)

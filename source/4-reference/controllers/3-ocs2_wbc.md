@@ -2,18 +2,18 @@
 
 Whole-body MPC — **whole-body control** (`ocs2_wbc_controller`) — for wheeled dual-arm robots, using `ocs2_wheel_humanoid`.
 
-`ocs2_wbc_controller` is installed with the standard `ros-jazzy-arms-ros2-control` GitHub Release package ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)). Its source repository is private; access is only needed to modify the source. The standard package excludes the `ros-jazzy-arms-ros2-control-full` variant and is not on Ubuntu or ROS apt.
+- **Distribution**: `ocs2_wbc_controller` is installed with the standard `ros-jazzy-arms-ros2-control` GitHub Release package ([arms deb notes](https://github.com/fiveages-sim/arms_ros2_control/blob/main/README.deb.md)).
+- **Source access**: Its source repository is private; access is only needed to modify the source.
+- **Package scope**: The standard package excludes the `ros-jazzy-arms-ros2-control-full` variant and is distributed exclusively via GitHub Releases (absent from Ubuntu or ROS apt).
+- **Deploy workspace installation**: Choose `d` for arms in `./init_repo.sh` (`open-deploy-ws` or `fa-deploy-ws`), or run `./scripts/install_core_debs.sh --only arms`.
 
-To install it from a deploy workspace, choose `d` for arms in `./init_repo.sh` (`open-deploy-ws` or `fa-deploy-ws`), or run `./scripts/install_core_debs.sh --only arms`.
+## 1. Role
 
-## Role
+- **Unified whole-body control stack**: uses a single `ocs2_wbc_controller` to manage the arms, body, and head together.
+- **Motion library**: `ocs2_wheel_humanoid` (see [ocs2-humanoid](4-ocs2_humanoid.md)).
+- **Split-body alternative**: [OCS2 Arm Controller](2-ocs2_arm_controller.md) + [Basic Joint Controller](7-basic_joint_controller.md) via `split_body.launch.py`.
 
-- Unified **whole-body control** stack: a single `ocs2_wbc_controller` instead of arm MPC plus separate body/head joint controllers.
-- Motion library: `ocs2_wheel_humanoid` (see [ocs2-humanoid](4-ocs2_humanoid.md)).
-
-Contrast with **split-body control**: [OCS2 Arm Controller](2-ocs2_arm_controller.md) + [Basic Joint Controller](7-basic_joint_controller.md) via `split_body.launch.py`.
-
-## What it provides
+## 2. What it provides
 
 - **Whole-body MPC**: one `ros2_control` plugin that coordinates dual-arm end-effector tracking, torso constraints, and base motion.
 - **FSM**: HOLD, HOME, OCS2, and MOVEJ, switched with `/fsm_command` (`std_msgs/Int32`).
@@ -22,7 +22,7 @@ Contrast with **split-body control**: [OCS2 Arm Controller](2-ocs2_arm_controlle
 - **Waist in MOVEJ**: when `waist_lifting_enabled` is `true`, accepts waist targets such as `/ocs2_wbc_controller/waist_lifting_pose_relative` and `/ocs2_wbc_controller/waist_lifting_pose_absolute`, and the `waist_lifting_pose` action.
 - **Joint trajectories**: `/ocs2_wbc_controller/target_joint_trajectory` and the `/ocs2_wbc_controller/joint_trajectory_with_para` service for MoveJ.
 
-## Launch (from `ocs2_arm_controller`)
+## 3. Launch (from `ocs2_arm_controller`)
 
 Load this controller with:
 
@@ -34,19 +34,19 @@ ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>
 - **Profile & end-effector arguments**: Declares `type` and `create_robot_profile_launch_arguments()` (`left_type` / `right_type`, `use_profile_eef`). For end-effector details, see [OCS2 Arm Controller](2-ocs2_arm_controller.md) and [robot_common_launch](../descriptions/2-common.md).
 - **Planning URDF**: Uses the same xacro path (`planning_urdf_path`).
 
-## How to use
+## 4. How to use
 
-- **Launch**: `ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>` (see [Launch](#launch-from-ocs2_arm_controller) above).
+- **Launch**: `ros2 launch ocs2_arm_controller full_body.launch.py robot:=<robot>` (see [Launch](#3-launch-from-ocs2_arm_controller) above).
 - **Switch the FSM**: publish `1` HOME, `2` HOLD, `3` OCS2, or `4` MOVEJ to `/fsm_command`.
 - **Body and head targets**: `/body_target*` and `/head_target*` — see [FSM and Topics](../../3-concepts/4-fsm_and_topics.md).
 - **Mode commands**: follow {ref}`how to switch modes <wbc-mode-command>` and check {ref}`current-state fields <wbc-current-state>`.
 - **Python**: `ros2_robot_interface` methods such as `send_fsm_command`, `send_mode_command`, and `send_body_target*` — [ros2_robot_interface](../python_apps/1-ros2_robot_interface.md).
 
-## Tunable parameters
+## 5. Tunable parameters
 
-See [OCS2 WBC Controller parameters](8-ros2_parameters.md#ocs2-wbc-controller).
+See [OCS2 WBC Controller parameters](8-ros2_parameters.md#7-ocs2-wbc-controller).
 
-## Public command surface
+## 6. Public command surface
 
 In whole-body control, use the following public interfaces to send targets, switch modes, and monitor state:
 
@@ -66,9 +66,9 @@ Complete topic tables are listed in [FSM and Topics](../../3-concepts/4-fsm_and_
 - **Robot-dependent capabilities**: Capability bits (`WbcCapability`) depend on the specific robot configuration.
 :::
 
-## Related
+## 7. Related
 
-- [Controller ROS 2 parameters](8-ros2_parameters.md#ocs2-wbc-controller) — WBC parameter table
+- [Controller ROS 2 parameters](8-ros2_parameters.md#7-ocs2-wbc-controller) — WBC parameter table
 - [OCS2 Arm Controller](2-ocs2_arm_controller.md) — split-body control / `split_body.launch.py`
 - [Basic Joint Controller](7-basic_joint_controller.md)
 - [ocs2-humanoid](4-ocs2_humanoid.md) — `ocs2_wheel_humanoid`

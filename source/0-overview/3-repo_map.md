@@ -107,7 +107,7 @@ The standard package is the one `./scripts/install_core_debs.sh --only arms` ins
 | [galbot-usds](https://github.com/fiveages-sim/galbot-usds) | [P] | Galbot USD assets |
 | [fiveages-env-usds](https://github.com/fiveages-sim/fiveages-env-usds) | [P] | Environment USD assets |
 | [fiveages-gen1-robot-usds](https://github.com/fiveages-sim/fiveages-gen1-robot-usds) | [P] | Gen1 USD (W1) |
-| [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | [P] | Gen2 USD (W2 / S2; not W2R / S2R) |
+| [fiveages-gen2-robot-usds](https://github.com/fiveages-sim/fiveages-gen2-robot-usds) | [P] | Gen2 USD (W2, W2R, S2, S2R) |
 | [fa-project-usd](https://github.com/fiveages-sim/fa-project-usd) | [I] | FaSim project assets |
 
 ## L5: Teleop and Applications
