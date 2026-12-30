@@ -350,15 +350,12 @@ msgstr "代码块"
 #, python-brace-format
 msgid ""
 "Use fenced code blocks with a language tag (or `{code-block} none` for "
-"trees). Unlabeled `` ``` `` fences become RST `::` and zh_CN HTML can "
-"leak a bare `::`. Keep the matching `.po` `msgstr` **identical** to "
-"`msgid` for every code or tree block: a translated comment, extra line, "
-"or dropped line is re-parsed as RST `::`, and MyST `colon_fence` then "
-"drops the real block."
+"trees). In the `.po` file, a code or tree block may translate its "
+"comments. `source/conf.py` renders the translated text as a code block, "
+"so keep the same lines and only change the comments."
 msgstr ""
-"代码块要带语言标记（目录树用 `{code-block} none`）。无语言标记的 `` ``` `` 围栏会变成 RST 的 "
-"`::`，zh_CN HTML 可能漏出裸的 `::`。每个代码/目录树块的 `.po` `msgstr` 必须与 `msgid` "
-"**完全一致**：翻译了注释、多一行或少一行，都会被再解析成 RST `::`，然后 MyST `colon_fence` 丢掉真正的代码块。"
+"代码块要带语言标记（目录树用 `{code-block} none`）。`.po` 文件里的代码块和目录树可以翻译注释，"
+"`source/conf.py` 会把译文按代码块渲染。行数保持不变，只改注释。"
 
 #: ../../source/5-developer/2-docs_build.md:154
 #: 9b82fd8f2f90470980ea7563ed695eff

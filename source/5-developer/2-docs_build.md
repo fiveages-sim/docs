@@ -149,7 +149,7 @@ Admonition content.
 
 ### Code Blocks
 
-Use fenced code blocks with a language tag (or `{code-block} none` for trees). Unlabeled `` ``` `` fences become RST `::` and zh_CN HTML can leak a bare `::`. Keep the matching `.po` `msgstr` **identical** to `msgid` for every code or tree block: a translated comment, extra line, or dropped line is re-parsed as RST `::`, and MyST `colon_fence` then drops the real block.
+Use fenced code blocks with a language tag (or `{code-block} none` for trees). In the `.po` file, a code or tree block may translate its comments. `source/conf.py` renders the translated text as a code block, so keep the same lines and only change the comments.
 
 :::{code-block} none
 Controllers

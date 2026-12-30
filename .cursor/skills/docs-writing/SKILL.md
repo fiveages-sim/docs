@@ -114,7 +114,7 @@ zh_CN coverage must stay 100% (CI threshold 95%). Also run `python3 scripts/chec
 
 For `{include}` slices of `_vendored/` READMEs, prefer `:start-line:` / `:end-line:` (1-based). Set `:end-line:` to the last line of the slice (the blank line or `---` **before** the next heading) and recompute after a vendor bump. Docutils `:end-before:` / `:start-after:` cut **mid-line**: a marker such as `Demo Launch` against `## 7. Demo Launch` leaves `## 7.` as a heading. You cannot put `#` in those option values (Docutils comment).
 
-Code / tree `literal-block` catalog entries must keep `msgstr` identical to `msgid`. A translated comment or an extra/missing line is re-parsed as RST `::`, and MyST `colon_fence` leaks a bare `::` in zh_CN HTML.
+Code / tree `literal-block` catalog entries may translate comments; keep the line count equal to `msgid`. `source/conf.py` patches `sphinx.transforms.i18n.publish_msgstr` so translated literal blocks are built directly (Sphinx would otherwise re-parse them as RST `::` through MyST and leak a bare `::`) and numbered headings like `8. 目录结构` are not read as ordered lists.
 
 ## Sidebar chapters and 导读
 
